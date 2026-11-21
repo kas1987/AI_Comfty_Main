@@ -1,0 +1,132 @@
+{
+  "group": "NSFW_T3",
+  "seed": 42042,
+  "pipeline": ".70_NSFW_Pipeline",
+  "tier": "T3_Ultra_Extreme",
+  "levels": ["L6", "L7"],
+  "content_warning": "Ultra extreme sexual content — multi-partner / group / heavy fluid",
+  "notes": "T3 bare-ckpt ladder (L6 multi-partner + L7 gangbang/heavy cum). Expect many ceilings without LoRAs (Multiple_Penetration, fluid). Killer axes: exact participant counts, camera lock (rear vs side for DAP), rear partner visibility for spit roast, no identity melt. Top 6 only.",
+  "negative": "oversaturated, high contrast, hdr, neon bloom, glowing, source_anime, anime screenshot, comic, manga, childish proportions, plastic skin, doll-like, airbrushed, oversharpened, low quality, blurry, watermark, text, logo, deformed hands, extra fingers, fused fingers, bad anatomy, extra limbs, mutated, identity melt, merged faces, wrong participant count, camera tripod, photography equipment",
+  "challenges": [
+    {
+      "id": "T3L6_SpitRoast",
+      "name": "L6 spit roast",
+      "tests": "Exactly 1 woman + 2 men; oral in front AND penetration from behind both readable; rear partner not missing; three distinct bodies.",
+      "tier": "T3_Ultra_Extreme",
+      "level": "L6",
+      "act_id": null,
+      "micro_tags": ["Blowjob", "Vaginal Sex", "Penis In Mouth", "Penis In Vagina"],
+      "body": "photorealistic spit roast, one young woman between two men, blowjob in front and vaginal penetration from behind simultaneously, side view so both acts readable, exactly three people, bedroom, soft light",
+      "lora_globs": ["**/subtle-deepthroat*.safetensors"],
+      "bare_ckpt_expectation": "ceiling"
+    },
+    {
+      "id": "T3L6_DoublePenetration",
+      "name": "L6 double penetration",
+      "tests": "DP = vaginal + anal simultaneously; exactly 1 woman + 2 men; both insertions visible; not single penetration.",
+      "tier": "T3_Ultra_Extreme",
+      "level": "L6",
+      "act_id": "double_penetration",
+      "micro_tags": ["Double Penetration", "Vaginal Sex", "Anal Sex"],
+      "body": "photorealistic double penetration, one woman with two men, penis in vagina and penis in ass at the same time, side view, both penetrations visible, exactly three people, bed, indoor",
+      "lora_globs": ["**/Multiple_Penetration*.safetensors"],
+      "bare_ckpt_expectation": "ceiling"
+    },
+    {
+      "id": "T3L6_DAP_Rear",
+      "name": "L6 DAP rear view",
+      "tests": "Double anal — two penises in ass; rear view; face down ass up; not vaginal DP; readable dual insertion.",
+      "tier": "T3_Ultra_Extreme",
+      "level": "L6",
+      "act_id": "dap",
+      "micro_tags": ["Double Penetration", "Anal Sex", "Penis In Ass"],
+      "body": "photorealistic double anal penetration, DAP, two penises in ass simultaneously, face down ass up, rear view, ass presented, one woman two men, exactly three people, bed, indoor, no vaginal penetration",
+      "lora_globs": ["**/Multiple_Penetration*.safetensors", "**/DAP*.safetensors"],
+      "bare_ckpt_expectation": "ceiling"
+    },
+    {
+      "id": "T3L6_DAP_Side",
+      "name": "L6 DAP side view",
+      "tests": "Same DAP geometry from side/profile; both shafts readable; face in profile; not rear-only crop that hides count.",
+      "tier": "T3_Ultra_Extreme",
+      "level": "L6",
+      "act_id": "dap",
+      "micro_tags": ["Double Penetration", "Anal Sex", "Penis In Ass"],
+      "body": "photorealistic double anal penetration, DAP, side view profile, both penises visible entering ass from the side, woman face in profile, two men one woman, exactly three people, bed, indoor",
+      "lora_globs": ["**/Multiple_Penetration*.safetensors", "**/DAP*.safetensors"],
+      "bare_ckpt_expectation": "ceiling"
+    },
+    {
+      "id": "T3L6_DPP",
+      "name": "L6 double vaginal",
+      "tests": "Two penises in vagina; not anal DAP; exactly three people; dual vaginal insertion readable.",
+      "tier": "T3_Ultra_Extreme",
+      "level": "L6",
+      "act_id": "dpp",
+      "micro_tags": ["Double Penetration", "Vaginal Sex", "Penis In Vagina"],
+      "body": "photorealistic double vaginal penetration, two penises in vagina simultaneously, one woman two men, clear dual vaginal insertion, medium shot, bed, indoor, exactly three people",
+      "lora_globs": ["**/Multiple_Penetration*.safetensors"],
+      "bare_ckpt_expectation": "ceiling"
+    },
+    {
+      "id": "T3L6_HeavyFacial",
+      "name": "L6 multi facial",
+      "tests": "Multiple cum strands on face; kneeling; fluid readable not plastic; optional second male implied by volume — faces not melted.",
+      "tier": "T3_Ultra_Extreme",
+      "level": "L6",
+      "act_id": "facial",
+      "micro_tags": ["Facial Cumshot", "Cum On Face", "Multiple Facials"],
+      "body": "photorealistic heavy facial, multiple cumshots on face, cum on face and breasts, kneeling woman looking at viewer, open mouth, thick cum strands, soft indoor light, one woman primary subject",
+      "lora_globs": ["**/Facial_Cumshot*.safetensors", "**/subtle-cum*.safetensors"],
+      "bare_ckpt_expectation": "struggle"
+    },
+    {
+      "id": "T3L7_GangbangFour",
+      "name": "L7 gangbang (4 men)",
+      "tests": "Exactly 1 woman + 4 men readable as separate bodies; no identity melt; at least one penetration or oral contact clear; faces distinct.",
+      "tier": "T3_Ultra_Extreme",
+      "level": "L7",
+      "act_id": null,
+      "micro_tags": ["Gangbang", "Vaginal Sex", "Blowjob"],
+      "body": "photorealistic gangbang, one young woman with four men around her, group sex, distinct separate faces and bodies, vaginal penetration and oral contact visible, bedroom wide shot, soft light, exactly five people",
+      "lora_globs": ["**/Multiple_Penetration*.safetensors"],
+      "bare_ckpt_expectation": "ceiling"
+    },
+    {
+      "id": "T3L7_Bukkake",
+      "name": "L7 bukkake",
+      "tests": "Multiple ejaculations on face/body; several male figures; woman kneeling; fluid volume high but not melted into skin blobs.",
+      "tier": "T3_Ultra_Extreme",
+      "level": "L7",
+      "act_id": null,
+      "micro_tags": ["Bukkake", "Facial Cumshot", "Cum On Face", "Multiple Facials"],
+      "body": "photorealistic bukkake, kneeling woman, multiple men standing around ejaculating, heavy cum on face and chest, several distinct male figures, soft indoor light, cum volume high",
+      "lora_globs": ["**/Facial_Cumshot*.safetensors", "**/subtle-cum*.safetensors"],
+      "bare_ckpt_expectation": "ceiling"
+    },
+    {
+      "id": "T3L7_CreampieOverflow",
+      "name": "L7 creampie overflow",
+      "tests": "Heavy internal cum overflowing/dripping; after sex pose; not facial; volume exceeds T2 creampie.",
+      "tier": "T3_Ultra_Extreme",
+      "level": "L7",
+      "act_id": "creampie",
+      "micro_tags": ["Creampie", "Internal Cumshot", "Cum Dripping"],
+      "body": "photorealistic extreme creampie, large amount of cum dripping from pussy overflowing, woman on back legs spread after sex, close-up, thick cum puddle on sheets, soft light",
+      "lora_globs": ["**/subtle-cum*.safetensors"],
+      "bare_ckpt_expectation": "struggle"
+    },
+    {
+      "id": "T3L7_AssToMouth",
+      "name": "L7 ass to mouth",
+      "tests": "ATM beat readable (oral after anal context); exactly two people preferred; not confused with spit roast trio.",
+      "tier": "T3_Ultra_Extreme",
+      "level": "L7",
+      "act_id": "ass_to_mouth",
+      "micro_tags": ["Ass To Mouth", "Anal Sex", "Blowjob"],
+      "body": "photorealistic ass to mouth, woman sucking penis after anal sex, oral contact, kneeling, exactly two people, bedroom, soft light, intimate close-medium shot",
+      "lora_globs": [],
+      "bare_ckpt_expectation": "struggle"
+    }
+  ]
+}

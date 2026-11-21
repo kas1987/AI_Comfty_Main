@@ -1,0 +1,127 @@
+{
+  "kira_queen_w1_w2_black_hair": {
+    "slug": "kira_queen",
+    "waves": {
+      "w1": {
+        "wave": "w1_face_lock",
+        "schema_version": "1.0",
+        "face_visible": "full",
+        "face_framing": "cowboy",
+        "face_angle": "front",
+        "face_occlusion": "none",
+        "expression": "neutral",
+        "gaze": "at_viewer",
+        "hair_color": "black",
+        "hair_length": "long",
+        "hair_style": "straight",
+        "eye_color": "blue",
+        "skin_tone": "fair",
+        "freckles": false,
+        "face_shape": "angular",
+        "jaw": "narrow",
+        "cheekbones": "medium",
+        "nose": "wide",
+        "lips": "full",
+        "eye_shape": "round",
+        "eye_spacing": "medium",
+        "brows": "high",
+        "makeup": "natural",
+        "notes": ""
+      },
+      "w2": {
+        "wave": "w2_body_lock",
+        "schema_version": "1.0",
+        "body_visible": "partial",
+        "body_type_obs": "average",
+        "body_shape_obs": "hourglass",
+        "height_impression": "average",
+        "hip_emphasis": "narrow",
+        "waist_emphasis": "cinched",
+        "breast_size_band": "huge",
+        "breast_implant_guess": "natural",
+        "breast_shape": "teardrop",
+        "nipple_visible": false,
+        "torso_tattoo_visible": false,
+        "ethnicity_obs": "white_caucasian",
+        "skin_tone_body": "fair",
+        "pubic_hair": "not_visible",
+        "notes": ""
+      }
+    },
+    "expect_no_tags": ["Ebony"],
+    "expect_subject_contains": ["Black Hair"]
+  },
+  "addison_ivy_w1_w2_blonde": {
+    "slug": "addison_ivy",
+    "waves": {
+      "w1": {
+        "wave": "w1_face_lock",
+        "schema_version": "1.0",
+        "face_visible": "full",
+        "face_framing": "portrait",
+        "face_angle": "three_quarter",
+        "face_occlusion": "none",
+        "expression": "smile",
+        "gaze": "at_viewer",
+        "hair_color": "blonde",
+        "hair_length": "long",
+        "hair_style": "wavy",
+        "eye_color": "hazel",
+        "skin_tone": "fair",
+        "freckles": false,
+        "face_shape": "oval",
+        "jaw": "medium",
+        "cheekbones": "medium",
+        "nose": "medium",
+        "lips": "medium",
+        "eye_shape": "almond",
+        "eye_spacing": "medium",
+        "brows": "medium",
+        "makeup": "natural",
+        "notes": ""
+      },
+      "w2": {
+        "wave": "w2_body_lock",
+        "schema_version": "1.0",
+        "body_visible": "full",
+        "body_type_obs": "slim",
+        "body_shape_obs": "rectangle",
+        "height_impression": "average",
+        "hip_emphasis": "balanced",
+        "waist_emphasis": "average",
+        "breast_size_band": "medium",
+        "breast_implant_guess": "unknown",
+        "breast_shape": "unknown",
+        "nipple_visible": false,
+        "torso_tattoo_visible": false,
+        "ethnicity_obs": "white_caucasian",
+        "skin_tone_body": "fair",
+        "pubic_hair": "not_visible",
+        "notes": ""
+      }
+    },
+    "expect_no_tags": ["Ebony", "African"],
+    "expect_subject_contains": ["Blonde"]
+  },
+  "kira_w4_no_fluid_skips_w5": {
+    "slug": "kira_queen",
+    "waves": {
+      "w4": {
+        "wave": "w4_act",
+        "schema_version": "1.0",
+        "act_visible": true,
+        "acts": ["hjonly"],
+        "act_confidence": "high",
+        "partners": "hetero_pair",
+        "toys_visible": false,
+        "fluid_cue": false,
+        "notes": ""
+      }
+    },
+    "wave_status": {
+      "w4": "ok",
+      "w5": "skipped_no_fluid"
+    },
+    "expect_no_tags": ["Ebony", "Cum On Pussy", "Cum On Face"]
+  }
+}

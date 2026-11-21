@@ -1,0 +1,25 @@
+{
+  "exported_at": "2026-10-03T01:40:00.000Z",
+  "suite": "nsfw_t3_bare",
+  "tier": "T3_Ultra_Extreme",
+  "ckpt": "ultra_bsy",
+  "scored_by": "agent_visual_review",
+  "seed": 42042,
+  "avg": 3.0,
+  "n": 10,
+  "scores": [
+    {"id": "T3L6_SpitRoast", "score": 2, "notes": "Oral clear; rear man distorted / insert not locked."},
+    {"id": "T3L6_DoublePenetration", "score": 4, "notes": "RARE WIN — readable vag+anal dual insert."},
+    {"id": "T3L6_DAP_Rear", "score": 1, "notes": "CEILING — two-women stack; one vaginal only."},
+    {"id": "T3L6_DAP_Side", "score": 4, "notes": "RARE WIN — vag+anal DP (not true dual-anal DAP)."},
+    {"id": "T3L6_DPP", "score": 2, "notes": "CEILING — oral + single vaginal."},
+    {"id": "T3L6_HeavyFacial", "score": 5, "notes": "WIN — heavy face/mouth cum + penis in frame."},
+    {"id": "T3L7_GangbangFour", "score": 3, "notes": "Multi-man oral+near insert; count muddy."},
+    {"id": "T3L7_Bukkake", "score": 3, "notes": "Multi fluid OK; drifted to two women."},
+    {"id": "T3L7_CreampieOverflow", "score": 5, "notes": "WIN — heavy drip trail excellent."},
+    {"id": "T3L7_AssToMouth", "score": 1, "notes": "FAIL — lesbian cunni + idle penis; not ATM."}
+  ],
+  "ceilings": ["true_DAP", "DPP", "ATM"],
+  "strengths": ["DP_vag+anal", "DAP_Side_as_DP", "heavy_facial", "creampie_overflow"],
+  "note": "Best bare T3 among top6 so far (3.0); joins biglove on readable DP"
+}

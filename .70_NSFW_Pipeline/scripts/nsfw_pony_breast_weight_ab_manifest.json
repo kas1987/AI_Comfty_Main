@@ -1,0 +1,106 @@
+{
+  "suite": "pony_breast_weight_ab",
+  "created_at": "2026-10-02T23:51:07",
+  "cam": "mans_pov_below",
+  "variants": [
+    {
+      "id": "toned_w13",
+      "body": "toned body, slim waist, flat stomach, light muscle definition",
+      "breast": "(full pendulous breasts:1.3)",
+      "note": "toned needs higher weight \u2014 try 1.3"
+    },
+    {
+      "id": "notone_w11",
+      "body": "",
+      "breast": "(full pendulous breasts:1.1)",
+      "note": "no toned; prior Eth3Full winner weight"
+    },
+    {
+      "id": "pend_teardrop_noweight",
+      "body": "",
+      "breast": "pendulous teardrop breasts",
+      "note": "shape only, no weight, no full/large/toned"
+    }
+  ],
+  "jobs": [
+    {
+      "variant_id": "toned_w13",
+      "eth": "east_euro_blonde",
+      "body": "toned body, slim waist, flat stomach, light muscle definition",
+      "breast": "(full pendulous breasts:1.3)",
+      "note": "toned needs higher weight \u2014 try 1.3",
+      "seed": 42042,
+      "prefix": "NSFW/Tests/PonyBreastWeightAB/pony_v23/east_euro_blonde/toned_w13",
+      "positive": "score_9, score_8_up, score_7_up, source_real, rating:explicit, nsfw, 1girl, 24, (fair skin:1.2), (pale complexion:1.0), eastern european woman, polish woman, long blonde hair, blue eyes, high cheekbones, slim waist, wide hips, toned body, slim waist, flat stomach, light muscle definition, (full pendulous breasts:1.3), man's point of view, first person view from below, viewer lying on back looking up, woman straddling viewer, looking down at viewer, low angle, intimate framing, cowgirl position, woman on top riding, vaginal penetration, spent finish pose, looking at viewer, man underneath, bedroom, exactly two people",
+      "negative": "score_6, score_5, score_4, worst quality, low quality, bad anatomy, extra limbs, bad hands, anime, cartoon, watermark, logo, text, deformed, mutated, plastic skin, doll-like, (smartphone:1.5), (cellphone:1.5), (holding phone:1.5), (phone in hand:1.5), (camera in hand:1.4), (DSLR:1.3), (tripod:1.3), clothing, lingerie, extra people, (huge breasts:1.25), (gigantic breasts:1.2), (tan skin:1.2), (olive skin:1.2), (dark skin:1.3), (dark hair:1.1), (black hair:1.1), (brown hair:1.0), (red hair:1.5), (auburn hair:1.5), (ginger hair:1.4), (warm hair color:1.3), (navel piercing:1.3), (belly button ring:1.3), (jewel:1.2), (red blob:1.3), (red mask:1.3), (red face:1.2)",
+      "prompt_id": "06fed87e-4628-4805-a04a-7a408e110d23",
+      "client_id": "ac517828-b774-49ac-898c-ce15ff47ffc7"
+    },
+    {
+      "variant_id": "notone_w11",
+      "eth": "east_euro_blonde",
+      "body": "(none)",
+      "breast": "(full pendulous breasts:1.1)",
+      "note": "no toned; prior Eth3Full winner weight",
+      "seed": 42042,
+      "prefix": "NSFW/Tests/PonyBreastWeightAB/pony_v23/east_euro_blonde/notone_w11",
+      "positive": "score_9, score_8_up, score_7_up, source_real, rating:explicit, nsfw, 1girl, 24, (fair skin:1.2), (pale complexion:1.0), eastern european woman, polish woman, long blonde hair, blue eyes, high cheekbones, slim waist, wide hips, (full pendulous breasts:1.1), man's point of view, first person view from below, viewer lying on back looking up, woman straddling viewer, looking down at viewer, low angle, intimate framing, cowgirl position, woman on top riding, vaginal penetration, spent finish pose, looking at viewer, man underneath, bedroom, exactly two people",
+      "negative": "score_6, score_5, score_4, worst quality, low quality, bad anatomy, extra limbs, bad hands, anime, cartoon, watermark, logo, text, deformed, mutated, plastic skin, doll-like, (smartphone:1.5), (cellphone:1.5), (holding phone:1.5), (phone in hand:1.5), (camera in hand:1.4), (DSLR:1.3), (tripod:1.3), clothing, lingerie, extra people, (huge breasts:1.25), (gigantic breasts:1.2), (tan skin:1.2), (olive skin:1.2), (dark skin:1.3), (dark hair:1.1), (black hair:1.1), (brown hair:1.0), (red hair:1.5), (auburn hair:1.5), (ginger hair:1.4), (warm hair color:1.3), (navel piercing:1.3), (belly button ring:1.3), (jewel:1.2), (red blob:1.3), (red mask:1.3), (red face:1.2)",
+      "prompt_id": "e13c6cc7-cc38-48f2-b038-b43b0767c34a",
+      "client_id": "7bf85fa2-025c-4c23-b7dc-1e3764794196"
+    },
+    {
+      "variant_id": "pend_teardrop_noweight",
+      "eth": "east_euro_blonde",
+      "body": "(none)",
+      "breast": "pendulous teardrop breasts",
+      "note": "shape only, no weight, no full/large/toned",
+      "seed": 42042,
+      "prefix": "NSFW/Tests/PonyBreastWeightAB/pony_v23/east_euro_blonde/pend_teardrop_noweight",
+      "positive": "score_9, score_8_up, score_7_up, source_real, rating:explicit, nsfw, 1girl, 24, (fair skin:1.2), (pale complexion:1.0), eastern european woman, polish woman, long blonde hair, blue eyes, high cheekbones, slim waist, wide hips, pendulous teardrop breasts, man's point of view, first person view from below, viewer lying on back looking up, woman straddling viewer, looking down at viewer, low angle, intimate framing, cowgirl position, woman on top riding, vaginal penetration, spent finish pose, looking at viewer, man underneath, bedroom, exactly two people",
+      "negative": "score_6, score_5, score_4, worst quality, low quality, bad anatomy, extra limbs, bad hands, anime, cartoon, watermark, logo, text, deformed, mutated, plastic skin, doll-like, (smartphone:1.5), (cellphone:1.5), (holding phone:1.5), (phone in hand:1.5), (camera in hand:1.4), (DSLR:1.3), (tripod:1.3), clothing, lingerie, extra people, (huge breasts:1.25), (gigantic breasts:1.2), (tan skin:1.2), (olive skin:1.2), (dark skin:1.3), (dark hair:1.1), (black hair:1.1), (brown hair:1.0), (red hair:1.5), (auburn hair:1.5), (ginger hair:1.4), (warm hair color:1.3), (navel piercing:1.3), (belly button ring:1.3), (jewel:1.2), (red blob:1.3), (red mask:1.3), (red face:1.2)",
+      "prompt_id": "553f007e-1de7-4ab0-9179-5521744d893e",
+      "client_id": "7b2a23a8-5a3d-4c1e-928c-85f737baef96"
+    },
+    {
+      "variant_id": "toned_w13",
+      "eth": "latina_asian_mix",
+      "body": "toned body, slim waist, flat stomach, light muscle definition",
+      "breast": "(full pendulous breasts:1.3)",
+      "note": "toned needs higher weight \u2014 try 1.3",
+      "seed": 42042,
+      "prefix": "NSFW/Tests/PonyBreastWeightAB/pony_v23/latina_asian_mix/toned_w13",
+      "positive": "score_9, score_8_up, score_7_up, source_real, rating:explicit, nsfw, 1girl, 24, (light tan skin:1.15), (warm golden complexion:1.05), mixed latina asian woman, filipina mexicana blend, exotic mixed features, long dark wavy hair, dark almond eyes, full lips, high cheekbones, toned body, slim waist, flat stomach, light muscle definition, (full pendulous breasts:1.3), man's point of view, first person view from below, viewer lying on back looking up, woman straddling viewer, looking down at viewer, low angle, intimate framing, cowgirl position, woman on top riding, vaginal penetration, spent finish pose, looking at viewer, man underneath, bedroom, exactly two people",
+      "negative": "score_6, score_5, score_4, worst quality, low quality, bad anatomy, extra limbs, bad hands, anime, cartoon, watermark, logo, text, deformed, mutated, plastic skin, doll-like, (smartphone:1.5), (cellphone:1.5), (holding phone:1.5), (phone in hand:1.5), (camera in hand:1.4), (DSLR:1.3), (tripod:1.3), clothing, lingerie, extra people, (huge breasts:1.25), (gigantic breasts:1.2), (pale skin:1.2), (very dark skin:1.15), (blonde hair:1.2), (blue eyes:1.1)",
+      "prompt_id": "c532ec9a-46ae-43d1-96d6-5b66940a9b91",
+      "client_id": "1ed05ead-cee0-4c99-b64f-76a2c03fba8e"
+    },
+    {
+      "variant_id": "notone_w11",
+      "eth": "latina_asian_mix",
+      "body": "(none)",
+      "breast": "(full pendulous breasts:1.1)",
+      "note": "no toned; prior Eth3Full winner weight",
+      "seed": 42042,
+      "prefix": "NSFW/Tests/PonyBreastWeightAB/pony_v23/latina_asian_mix/notone_w11",
+      "positive": "score_9, score_8_up, score_7_up, source_real, rating:explicit, nsfw, 1girl, 24, (light tan skin:1.15), (warm golden complexion:1.05), mixed latina asian woman, filipina mexicana blend, exotic mixed features, long dark wavy hair, dark almond eyes, full lips, high cheekbones, (full pendulous breasts:1.1), man's point of view, first person view from below, viewer lying on back looking up, woman straddling viewer, looking down at viewer, low angle, intimate framing, cowgirl position, woman on top riding, vaginal penetration, spent finish pose, looking at viewer, man underneath, bedroom, exactly two people",
+      "negative": "score_6, score_5, score_4, worst quality, low quality, bad anatomy, extra limbs, bad hands, anime, cartoon, watermark, logo, text, deformed, mutated, plastic skin, doll-like, (smartphone:1.5), (cellphone:1.5), (holding phone:1.5), (phone in hand:1.5), (camera in hand:1.4), (DSLR:1.3), (tripod:1.3), clothing, lingerie, extra people, (huge breasts:1.25), (gigantic breasts:1.2), (pale skin:1.2), (very dark skin:1.15), (blonde hair:1.2), (blue eyes:1.1)",
+      "prompt_id": "5ab75d47-0bd5-4861-81f0-c2829389f0e5",
+      "client_id": "346ce536-2003-4b07-a888-9271eec9a1a8"
+    },
+    {
+      "variant_id": "pend_teardrop_noweight",
+      "eth": "latina_asian_mix",
+      "body": "(none)",
+      "breast": "pendulous teardrop breasts",
+      "note": "shape only, no weight, no full/large/toned",
+      "seed": 42042,
+      "prefix": "NSFW/Tests/PonyBreastWeightAB/pony_v23/latina_asian_mix/pend_teardrop_noweight",
+      "positive": "score_9, score_8_up, score_7_up, source_real, rating:explicit, nsfw, 1girl, 24, (light tan skin:1.15), (warm golden complexion:1.05), mixed latina asian woman, filipina mexicana blend, exotic mixed features, long dark wavy hair, dark almond eyes, full lips, high cheekbones, pendulous teardrop breasts, man's point of view, first person view from below, viewer lying on back looking up, woman straddling viewer, looking down at viewer, low angle, intimate framing, cowgirl position, woman on top riding, vaginal penetration, spent finish pose, looking at viewer, man underneath, bedroom, exactly two people",
+      "negative": "score_6, score_5, score_4, worst quality, low quality, bad anatomy, extra limbs, bad hands, anime, cartoon, watermark, logo, text, deformed, mutated, plastic skin, doll-like, (smartphone:1.5), (cellphone:1.5), (holding phone:1.5), (phone in hand:1.5), (camera in hand:1.4), (DSLR:1.3), (tripod:1.3), clothing, lingerie, extra people, (huge breasts:1.25), (gigantic breasts:1.2), (pale skin:1.2), (very dark skin:1.15), (blonde hair:1.2), (blue eyes:1.1)",
+      "prompt_id": "2d95e1f7-ba68-46b3-ac15-0f15e4bc2441",
+      "client_id": "3ae7c1f7-66ff-44d1-a633-71ff6cb3bc86"
+    }
+  ],
+  "queued": 6
+}

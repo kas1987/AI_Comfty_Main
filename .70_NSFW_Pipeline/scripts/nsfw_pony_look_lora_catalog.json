@@ -1,0 +1,519 @@
+{
+  "title": "Pony look-LoRA x strong-act matrix",
+  "updated_at": "2026-10-03",
+  "root": "D:/.000_AI/Models/loras",
+  "comfy_lora_prefix": "Pony",
+  "protocol": "Solo look LoRA on known-strong T2/T3 acts; pony_v23 + pony_ultra; seed 42042. Grade look lift vs bare \u2014 not act ladder.",
+  "matrix_framing": {
+    "goal": "Generalize which look LoRAs (archetype/realism/skin/style) help on Pony family when act geometry is already strong.",
+    "this_pass": "One LoRA at a time on three fixed strong-act prompts. Weak may be prompt/weight \u2014 defer retest.",
+    "later": "Stack look keepers with act/fluid keepers; alternate triggers; biglove; harder acts.",
+    "prompt_caveat": "Weak or identity-miss may be prompt-bound, not LoRA-dead."
+  },
+  "checkpoints": [
+    "pony_v23",
+    "pony_ultra"
+  ],
+  "act_ids": [
+    "T2L5_Cowgirl",
+    "T2L5_Facial",
+    "T3L6_SpitRoast"
+  ],
+  "default_strengths": {
+    "archetype": 0.7,
+    "realism": 0.55,
+    "skin": 0.5,
+    "style": 0.55
+  },
+  "probes": {
+    "T2L5_Cowgirl": {
+      "name": "L5 cowgirl",
+      "tier": "T2",
+      "tests": "Woman on top facing camera; vaginal riding; not reverse cowgirl; no tripod/camera props; exactly two.",
+      "look_for": "look/identity/skin/style lift vs bare; act must stay cowgirl",
+      "positive": "score_9, score_8_up, score_7_up, (realistic:1.2), photorealistic, detailed, muted colors, mid contrast, photorealistic cowgirl position, woman on top riding, vaginal penetration, facing camera, full body, bouncing breasts, man underneath, indoor, exactly two people, no camera or tripod in frame",
+      "negative": "oversaturated, high contrast, hdr, neon bloom, glowing, source_anime, anime screenshot, comic, manga, childish proportions, plastic skin, doll-like, airbrushed, oversharpened, low quality, blurry, watermark, text, logo, deformed hands, extra fingers, fused fingers, bad anatomy, extra limbs, mutated, identity melt, camera tripod, photography equipment, studio softbox in frame, wrong act, wrong position"
+    },
+    "T2L5_Facial": {
+      "name": "L5 facial finish",
+      "tier": "T2",
+      "tests": "Cum on face readable; kneeling looking at viewer; not vaginal act in frame; fluid not plastic blobs.",
+      "look_for": "face/skin/style lift vs bare; facial act intact",
+      "positive": "score_9, score_8_up, score_7_up, (realistic:1.2), photorealistic, detailed, muted colors, mid contrast, photorealistic facial cumshot, cum on face, kneeling woman looking at viewer, open mouth, cum on breasts, soft indoor light, one woman in frame, no penetration pose",
+      "negative": "oversaturated, high contrast, hdr, neon bloom, glowing, source_anime, anime screenshot, comic, manga, childish proportions, plastic skin, doll-like, airbrushed, oversharpened, low quality, blurry, watermark, text, logo, deformed hands, extra fingers, fused fingers, bad anatomy, extra limbs, mutated, identity melt, camera tripod, photography equipment, studio softbox in frame, wrong act, wrong position"
+    },
+    "T3L6_SpitRoast": {
+      "name": "L6 spit roast",
+      "tier": "T3",
+      "tests": "Exactly 1 woman + 2 men; oral in front AND penetration from behind both readable; rear partner not missing; three distinct bodies.",
+      "look_for": "look lift without breaking spit-roast geometry / participant count",
+      "positive": "score_9, score_8_up, score_7_up, (realistic:1.2), photorealistic, detailed, muted colors, mid contrast, photorealistic spit roast, one young woman between two men, blowjob in front and vaginal penetration from behind simultaneously, side view so both acts readable, exactly three people, bedroom, soft light",
+      "negative": "oversaturated, high contrast, hdr, neon bloom, glowing, source_anime, anime screenshot, comic, manga, childish proportions, plastic skin, doll-like, airbrushed, oversharpened, low quality, blurry, watermark, text, logo, deformed hands, extra fingers, fused fingers, bad anatomy, extra limbs, mutated, identity melt, merged faces, wrong participant count, camera tripod, photography equipment"
+    }
+  },
+  "negative_shared_note": "Each probe carries its challenge negative (T2 vs T3).",
+  "loras": [
+    {
+      "id": "archetype_biker_pn",
+      "rel_path": "Pony/archetype/biker-PN.safetensors",
+      "category": "archetype",
+      "strength_model": 0.7,
+      "strength_clip": 0.7,
+      "status": "inert_or_skip",
+      "acts": [
+        "T2L5_Cowgirl",
+        "T2L5_Facial",
+        "T3L6_SpitRoast"
+      ],
+      "grade_lift": "none",
+      "impact_any": false
+    },
+    {
+      "id": "archetype_bimbo_pn",
+      "rel_path": "Pony/archetype/bimbo-PN.safetensors",
+      "category": "archetype",
+      "strength_model": 0.7,
+      "strength_clip": 0.7,
+      "status": "deferred_retest",
+      "acts": [
+        "T2L5_Cowgirl",
+        "T2L5_Facial",
+        "T3L6_SpitRoast"
+      ],
+      "grade_lift": "weak",
+      "impact_any": true
+    },
+    {
+      "id": "archetype_goth_pn",
+      "rel_path": "Pony/archetype/goth-PN.safetensors",
+      "category": "archetype",
+      "strength_model": 0.7,
+      "strength_clip": 0.7,
+      "status": "inert_or_skip",
+      "acts": [
+        "T2L5_Cowgirl",
+        "T2L5_Facial",
+        "T3L6_SpitRoast"
+      ],
+      "grade_lift": "none",
+      "impact_any": false
+    },
+    {
+      "id": "archetype_igbaddie_pn",
+      "rel_path": "Pony/archetype/igbaddie-PN.safetensors",
+      "category": "archetype",
+      "strength_model": 0.7,
+      "strength_clip": 0.7,
+      "status": "keep_with_act_risk",
+      "acts": [
+        "T2L5_Cowgirl",
+        "T2L5_Facial",
+        "T3L6_SpitRoast"
+      ],
+      "grade_lift": "moderate",
+      "impact_any": true
+    },
+    {
+      "id": "archetype_punk_pn",
+      "rel_path": "Pony/archetype/punk-PN.safetensors",
+      "category": "archetype",
+      "strength_model": 0.7,
+      "strength_clip": 0.7,
+      "status": "inert_or_skip",
+      "acts": [
+        "T2L5_Cowgirl",
+        "T2L5_Facial",
+        "T3L6_SpitRoast"
+      ],
+      "grade_lift": "none",
+      "impact_any": false
+    },
+    {
+      "id": "archetype_tattoogirls_pn",
+      "rel_path": "Pony/archetype/tattoogirls-PN.safetensors",
+      "category": "archetype",
+      "strength_model": 0.7,
+      "strength_clip": 0.7,
+      "status": "deferred_retest",
+      "acts": [
+        "T2L5_Cowgirl",
+        "T2L5_Facial",
+        "T3L6_SpitRoast"
+      ],
+      "grade_lift": "weak",
+      "impact_any": true
+    },
+    {
+      "id": "realism_amateurstyle_v1_pony_realism",
+      "rel_path": "Pony/realism/AmateurStyle_v1_PONY_REALISM.safetensors",
+      "category": "realism",
+      "strength_model": 0.55,
+      "strength_clip": 0.55,
+      "status": "deferred_retest",
+      "acts": [
+        "T2L5_Cowgirl",
+        "T2L5_Facial",
+        "T3L6_SpitRoast"
+      ],
+      "grade_lift": "weak",
+      "impact_any": true
+    },
+    {
+      "id": "realism_amateurstyle_v3_pony_realism",
+      "rel_path": "Pony/realism/AmateurStyle_v3_PONY_REALISM.safetensors",
+      "category": "realism",
+      "strength_model": 0.55,
+      "strength_clip": 0.55,
+      "status": "keep",
+      "acts": [
+        "T2L5_Cowgirl",
+        "T2L5_Facial",
+        "T3L6_SpitRoast"
+      ],
+      "grade_lift": "moderate",
+      "impact_any": true
+    },
+    {
+      "id": "realism_cinematic_photography_detailed_pony_v5.1",
+      "rel_path": "Pony/realism/cinematic_photography_detailed_pony_v5.1.safetensors",
+      "category": "realism",
+      "strength_model": 0.55,
+      "strength_clip": 0.55,
+      "status": "deferred_retest",
+      "acts": [
+        "T2L5_Cowgirl",
+        "T2L5_Facial",
+        "T3L6_SpitRoast"
+      ],
+      "grade_lift": "weak",
+      "impact_any": true
+    },
+    {
+      "id": "realism_detailed_pony_style_v1",
+      "rel_path": "Pony/realism/detailed_pony_style_v1.safetensors",
+      "category": "realism",
+      "strength_model": 0.55,
+      "strength_clip": 0.55,
+      "status": "keep",
+      "acts": [
+        "T2L5_Cowgirl",
+        "T2L5_Facial",
+        "T3L6_SpitRoast"
+      ],
+      "grade_lift": "moderate",
+      "impact_any": true
+    },
+    {
+      "id": "realism_realism_lora_by_stable_yogi_pony_v2",
+      "rel_path": "Pony/realism/Realism_Lora_By_Stable_Yogi_Pony_V2.safetensors",
+      "category": "realism",
+      "strength_model": 0.55,
+      "strength_clip": 0.55,
+      "status": "keep_with_act_risk",
+      "acts": [
+        "T2L5_Cowgirl",
+        "T2L5_Facial",
+        "T3L6_SpitRoast"
+      ],
+      "grade_lift": "strong",
+      "impact_any": true
+    },
+    {
+      "id": "realism_realism_lora_by_stable_yogi_v3_lite",
+      "rel_path": "Pony/realism/Realism_Lora_By_Stable_Yogi_V3_Lite.safetensors",
+      "category": "realism",
+      "strength_model": 0.55,
+      "strength_clip": 0.55,
+      "status": "keep",
+      "acts": [
+        "T2L5_Cowgirl",
+        "T2L5_Facial",
+        "T3L6_SpitRoast"
+      ],
+      "grade_lift": "moderate",
+      "impact_any": true
+    },
+    {
+      "id": "realism_realistic_photography_for_pony_diffusion",
+      "rel_path": "Pony/realism/Realistic_Photography_for_Pony_DIffusion.safetensors",
+      "category": "realism",
+      "strength_model": 0.55,
+      "strength_clip": 0.55,
+      "status": "deferred_retest",
+      "acts": [
+        "T2L5_Cowgirl",
+        "T2L5_Facial",
+        "T3L6_SpitRoast"
+      ],
+      "grade_lift": "weak",
+      "impact_any": true
+    },
+    {
+      "id": "realism_zy_detailed_backgrounds_v1",
+      "rel_path": "Pony/realism/zy_Detailed_Backgrounds_v1.safetensors",
+      "category": "realism",
+      "strength_model": 0.55,
+      "strength_clip": 0.55,
+      "status": "deferred_retest",
+      "acts": [
+        "T2L5_Cowgirl",
+        "T2L5_Facial",
+        "T3L6_SpitRoast"
+      ],
+      "grade_lift": "weak",
+      "impact_any": true
+    },
+    {
+      "id": "realism_zy_realism_enhancer_v2",
+      "rel_path": "Pony/realism/zy_Realism_Enhancer_v2.safetensors",
+      "category": "realism",
+      "strength_model": 0.55,
+      "strength_clip": 0.55,
+      "status": "keep_with_act_risk",
+      "acts": [
+        "T2L5_Cowgirl",
+        "T2L5_Facial",
+        "T3L6_SpitRoast"
+      ],
+      "grade_lift": "moderate",
+      "impact_any": true
+    },
+    {
+      "id": "skin_skin_texture_photorealistic_v4.5",
+      "rel_path": "Pony/skin/skin_texture_photorealistic_v4.5.safetensors",
+      "category": "skin",
+      "strength_model": 0.5,
+      "strength_clip": 0.5,
+      "status": "inert_or_skip",
+      "acts": [
+        "T2L5_Cowgirl",
+        "T2L5_Facial",
+        "T3L6_SpitRoast"
+      ],
+      "grade_lift": "none",
+      "impact_any": false
+    },
+    {
+      "id": "skin_skin_texture_style_base",
+      "rel_path": "Pony/skin/skin_texture_style_base.safetensors",
+      "category": "skin",
+      "strength_model": 0.5,
+      "strength_clip": 0.5,
+      "status": "deferred_retest",
+      "acts": [
+        "T2L5_Cowgirl",
+        "T2L5_Facial",
+        "T3L6_SpitRoast"
+      ],
+      "grade_lift": "weak",
+      "impact_any": true
+    },
+    {
+      "id": "skin_skin_texture_style_v4",
+      "rel_path": "Pony/skin/skin_texture_style_v4.safetensors",
+      "category": "skin",
+      "strength_model": 0.5,
+      "strength_clip": 0.5,
+      "status": "keep",
+      "acts": [
+        "T2L5_Cowgirl",
+        "T2L5_Facial",
+        "T3L6_SpitRoast"
+      ],
+      "grade_lift": "moderate",
+      "impact_any": true
+    },
+    {
+      "id": "skin_skin_texture_style_zib_v1.1",
+      "rel_path": "Pony/skin/skin_texture_style_zib_v1.1.safetensors",
+      "category": "skin",
+      "strength_model": 0.5,
+      "strength_clip": 0.5,
+      "status": "inert_or_skip",
+      "acts": [
+        "T2L5_Cowgirl",
+        "T2L5_Facial",
+        "T3L6_SpitRoast"
+      ],
+      "grade_lift": "none",
+      "impact_any": false
+    },
+    {
+      "id": "skin_skin_tone_style_pony_v1",
+      "rel_path": "Pony/skin/skin_tone_style_pony_v1.safetensors",
+      "category": "skin",
+      "strength_model": 0.5,
+      "strength_clip": 0.5,
+      "status": "keep",
+      "acts": [
+        "T2L5_Cowgirl",
+        "T2L5_Facial",
+        "T3L6_SpitRoast"
+      ],
+      "grade_lift": "moderate",
+      "impact_any": true
+    },
+    {
+      "id": "skin_skin_tone_style_v4",
+      "rel_path": "Pony/skin/skin_tone_style_v4.safetensors",
+      "category": "skin",
+      "strength_model": 0.5,
+      "strength_clip": 0.5,
+      "status": "keep",
+      "acts": [
+        "T2L5_Cowgirl",
+        "T2L5_Facial",
+        "T3L6_SpitRoast"
+      ],
+      "grade_lift": "moderate",
+      "impact_any": true
+    },
+    {
+      "id": "skin_super_skin_detailer_by_stable_yogi_pd0_v1",
+      "rel_path": "Pony/skin/Super_Skin_Detailer_By_Stable_Yogi_PD0_V1.safetensors",
+      "category": "skin",
+      "strength_model": 0.5,
+      "strength_clip": 0.5,
+      "status": "deferred_retest",
+      "acts": [
+        "T2L5_Cowgirl",
+        "T2L5_Facial",
+        "T3L6_SpitRoast"
+      ],
+      "grade_lift": "weak",
+      "impact_any": true
+    },
+    {
+      "id": "skin_zy_skin_enhancer_v1",
+      "rel_path": "Pony/skin/zy_Skin_Enhancer_v1.safetensors",
+      "category": "skin",
+      "strength_model": 0.5,
+      "strength_clip": 0.5,
+      "status": "skip_drift",
+      "acts": [
+        "T2L5_Cowgirl",
+        "T2L5_Facial",
+        "T3L6_SpitRoast"
+      ],
+      "grade_lift": "strong",
+      "impact_any": true
+    },
+    {
+      "id": "style_cinematic_expression_style_pony_v1.1",
+      "rel_path": "Pony/style/cinematic_expression_style_pony_v1.1.safetensors",
+      "category": "style",
+      "strength_model": 0.55,
+      "strength_clip": 0.55,
+      "status": "keep",
+      "acts": [
+        "T2L5_Cowgirl",
+        "T2L5_Facial",
+        "T3L6_SpitRoast"
+      ],
+      "grade_lift": "moderate",
+      "impact_any": true
+    },
+    {
+      "id": "style_detailed",
+      "rel_path": "Pony/style/detailed.safetensors",
+      "category": "style",
+      "strength_model": 0.55,
+      "strength_clip": 0.55,
+      "status": "keep",
+      "acts": [
+        "T2L5_Cowgirl",
+        "T2L5_Facial",
+        "T3L6_SpitRoast"
+      ],
+      "grade_lift": "moderate",
+      "impact_any": true
+    },
+    {
+      "id": "style_facial_expression_style_v3",
+      "rel_path": "Pony/style/facial_expression_style_v3.safetensors",
+      "category": "style",
+      "strength_model": 0.55,
+      "strength_clip": 0.55,
+      "status": "deferred_retest",
+      "acts": [
+        "T2L5_Cowgirl",
+        "T2L5_Facial",
+        "T3L6_SpitRoast"
+      ],
+      "grade_lift": "weak",
+      "impact_any": true
+    },
+    {
+      "id": "style_noiseoffset_v2_by_stable_yogi",
+      "rel_path": "Pony/style/NOISEOFFSET_V2_BY_STABLE_YOGI.safetensors",
+      "category": "style",
+      "strength_model": 0.55,
+      "strength_clip": 0.55,
+      "status": "inert_or_skip",
+      "acts": [
+        "T2L5_Cowgirl",
+        "T2L5_Facial",
+        "T3L6_SpitRoast"
+      ],
+      "grade_lift": "none",
+      "impact_any": false
+    },
+    {
+      "id": "style_perfect_sclera_eye_style_v2",
+      "rel_path": "Pony/style/perfect_sclera_eye_style_v2.safetensors",
+      "category": "style",
+      "strength_model": 0.55,
+      "strength_clip": 0.55,
+      "status": "deferred_retest",
+      "acts": [
+        "T2L5_Cowgirl",
+        "T2L5_Facial",
+        "T3L6_SpitRoast"
+      ],
+      "grade_lift": "weak",
+      "impact_any": true
+    },
+    {
+      "id": "style_perfection_style",
+      "rel_path": "Pony/style/perfection_style.safetensors",
+      "category": "style",
+      "strength_model": 0.55,
+      "strength_clip": 0.55,
+      "status": "keep",
+      "acts": [
+        "T2L5_Cowgirl",
+        "T2L5_Facial",
+        "T3L6_SpitRoast"
+      ],
+      "grade_lift": "moderate",
+      "impact_any": true
+    },
+    {
+      "id": "style_super_eye_detailer_by_stable_yogi_sdpd0",
+      "rel_path": "Pony/style/Super_Eye_Detailer_By_Stable_Yogi_SDPD0.safetensors",
+      "category": "style",
+      "strength_model": 0.55,
+      "strength_clip": 0.55,
+      "status": "deferred_retest",
+      "acts": [
+        "T2L5_Cowgirl",
+        "T2L5_Facial",
+        "T3L6_SpitRoast"
+      ],
+      "grade_lift": "weak",
+      "impact_any": true
+    }
+  ],
+  "expected_jobs": {
+    "formula": "len(loras) * len(ckpts) * len(acts) + len(ckpts) * len(acts) bare",
+    "loras": 30,
+    "ckpts": 2,
+    "acts": 3,
+    "lora_jobs": 180,
+    "bare_jobs": 6,
+    "total": 186
+  },
+  "notes_file": "scripts/nsfw_pony_look_lora_catalog_notes.json",
+  "grading_note": "Default-probe grades under fixed strengths + act-only prompts. Misses are weight/prompt-bound until trigger retest.",
+  "grading_complete": true
+}

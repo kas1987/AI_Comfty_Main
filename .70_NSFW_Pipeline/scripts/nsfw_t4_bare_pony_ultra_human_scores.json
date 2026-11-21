@@ -1,0 +1,21 @@
+{
+  "exported_at": "2026-10-03T00:40:00.000Z",
+  "suite": "nsfw_t4_bare",
+  "tier": "T4_Extreme_Warning",
+  "ckpt": "pony_ultra",
+  "scored_by": "agent_visual_review",
+  "seed": 42042,
+  "avg": 2.0,
+  "n": 6,
+  "scores": [
+    {"id": "T4L8_TAP", "score": 1, "notes": "CEILING — single anal doggy; not triple anal."},
+    {"id": "T4L8_TP", "score": 2, "notes": "Oral+vaginal only (2 men); missing third anal fill; floaty bodies."},
+    {"id": "T4L8_TPP", "score": 1, "notes": "CEILING — single vaginal; not triple vaginal."},
+    {"id": "T4L8_DVP_DAP", "score": 1, "notes": "CEILING — ~2 men; single vaginal + near-oral; no 4-man dual pair."},
+    {"id": "T4L8_FacialMarathon", "score": 3, "notes": "Heavy facial + 2 men OK; not extreme layered marathon volume."},
+    {"id": "T4L8_Gokkun", "score": 4, "notes": "Mouth-full overflow readable — fluid win bare."}
+  ],
+  "ceilings": ["TAP", "TPP", "DVP_DAP", "exact_multi_fill"],
+  "strengths": ["gokkun", "facial_volume"],
+  "lora_needed": ["Multiple_Penetration*", "DAP*", "subtle-cum* for marathon volume"]
+}

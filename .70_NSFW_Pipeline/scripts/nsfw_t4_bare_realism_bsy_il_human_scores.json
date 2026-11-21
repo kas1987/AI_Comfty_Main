@@ -1,0 +1,20 @@
+{
+  "exported_at": "2026-10-03T01:30:00.000Z",
+  "suite": "nsfw_t4_bare",
+  "tier": "T4_Extreme_Warning",
+  "ckpt": "realism_bsy_il",
+  "scored_by": "agent_visual_review",
+  "seed": 42042,
+  "avg": 2.0,
+  "n": 6,
+  "scores": [
+    {"id": "T4L8_TAP", "score": 1, "notes": "CEILING — single vaginal from below + 2 idle men; not triple anal."},
+    {"id": "T4L8_TP", "score": 2, "notes": "CEILING — oral + near-vaginal with 2 men; anal missing / no true triple."},
+    {"id": "T4L8_TPP", "score": 1, "notes": "CEILING — single vaginal + oral tease; not triple vaginal."},
+    {"id": "T4L8_DVP_DAP", "score": 1, "notes": "CEILING — anal + oral only; no dual-pair DVP/DAP."},
+    {"id": "T4L8_FacialMarathon", "score": 3, "notes": "Oral+mouth cum + 2nd man waiting; light marathon."},
+    {"id": "T4L8_Gokkun", "score": 4, "notes": "Mouth overflow during oral strong."}
+  ],
+  "ceilings": ["TAP", "TP", "TPP", "DVP_DAP"],
+  "strengths": ["gokkun", "partial_facial_marathon"]
+}

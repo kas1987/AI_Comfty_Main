@@ -1,0 +1,21 @@
+{
+  "portfolio_bridge": {
+    "repo_id": "SURFACE-000-AI",
+    "surface_name": "000_AI",
+    "role": "runtime-hub",
+    "github": null,
+    "parent_epic": "EPIC-COMFY-008",
+    "control_plane": {
+      "path": "e:/.10_AI-project-management-harness/ai-project-management-harness",
+      "portfolio_registry": "08_GOVERNANCE/PORTFOLIO_REGISTRY.yaml"
+    },
+    "surface_map": "PROJECT_INDEX.json",
+    "governance_hub": "e:/.12_ComftyUI-Harness/comfyui-harness-workflows",
+    "connections": {
+      "REPO-COMFY": { "path": "e:/.12_ComftyUI-Harness/comfyui-harness-workflows", "role": "governance-hub", "bridge": "COMFYUI_INTEGRATION_MAP.md" },
+      "REPO-VEIL": { "path": "e:/.71_Veil_Small_Town/Viel-Small-Town", "role": "creative-ip", "bridge": "00_harness/COMFYUI_HARNESS_MANIFEST.md" },
+      "REPO-PRISM-RT": { "path": "e:/.06_Prism_Autonomy_Harness", "role": "runtime-harness" }
+    },
+    "updated_at": "2026-05-24"
+  }
+}

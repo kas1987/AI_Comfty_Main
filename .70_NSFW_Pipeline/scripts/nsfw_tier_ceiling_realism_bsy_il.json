@@ -1,0 +1,22 @@
+{
+  "ckpt": "realism_bsy_il",
+  "family": "illustrious",
+  "scored_at": "2026-10-03",
+  "protocol": "bare_then_lora",
+  "tier_avgs": {"T2": 3.25, "T3": 2.5, "T4": 2.0},
+  "overall_avg": 2.58,
+  "summary": "Strong bare T2 (ties pony_v23): missionary/titjob/creampie wins. T3 fluids strong (creampie overflow 5) but multi-pen geometry same ceiling. T4 collapses to couple+extras; no true triples. Doggy→lesbian and lesbian→futa drifts are IL-specific fails.",
+  "can_do": [
+    "T2 missionary, titjob, creampie, BJ, cowgirl, solo",
+    "T3 creampie overflow, heavy facial; partial gangbang",
+    "T4 gokkun; light facial marathon"
+  ],
+  "struggles": [
+    "T2 doggy→lesbian dildo",
+    "T2 lesbian cunni→futa",
+    "T2 anal reads vaginal; anal toy not inserted",
+    "All multi-penetration / triples"
+  ],
+  "ceilings_need_lora": ["DP", "DAP", "DPP", "TAP", "TPP", "TP", "DVP+DAP"],
+  "vs_pony_v23": "Same T2 avg 3.25; higher T3 (2.5 vs 2.4); lower T4 (2.0 vs 2.33)"
+}

@@ -1,0 +1,101 @@
+{
+  "title": "Breast × act loop grades (by family batch)",
+  "updated_at": "2026-10-03",
+  "status": "parked_for_tomorrow — user: not full/saggy enough yet; finish family batches then fresh lock",
+  "user_note_2026-10-03": "Size band OK-ish but want fuller + saggier. See remaining Pony EE + SDXL + IL before re-locking. Handoff: nsfw_breast_tomorrow_lock.md",
+  "batches": {
+    "pony_v23_latina_curvy": {
+      "n_graded": 16,
+      "acts": {
+        "cowgirl_lean_pov": {
+          "pov_ok": true,
+          "size": "moderate (good)",
+          "hang": "mild–medium on lean",
+          "breast_rank": [
+            "pend_teardrop",
+            "soft_hang_full",
+            "full_pend_11",
+            "full_sag_11"
+          ],
+          "note": "Best act for reading size+shape. All four cues stay in moderate band; none hyper. pend_teardrop / soft_hang_full slightly better natural hang."
+        },
+        "blowjob_pov": {
+          "pov_ok": true,
+          "size": "moderate",
+          "hang": "weak (angle hides hang)",
+          "breast_rank": [
+            "full_pend_11",
+            "pend_teardrop",
+            "soft_hang_full"
+          ],
+          "note": "Face/act dominate; breasts secondary. soft_hang_full sometimes clothed bikini top ghost. Cue differences small."
+        },
+        "doggy_pov": {
+          "pov_ok": false,
+          "size": "moderate",
+          "hang": "side-profile mild",
+          "breast_rank": [
+            "soft_hang_full",
+            "full_pend_11",
+            "pend_teardrop"
+          ],
+          "note": "FAILED man's POV — keeps drifting to third-person side shot. Breast cues still moderate size. Fix cam prompt before trusting doggy grades."
+        },
+        "missionary_pov": {
+          "pov_ok": "mixed",
+          "size": "small–moderate",
+          "hang": "poor (often firm/round on back or wrong pose)",
+          "breast_rank": [
+            "full_pend_11",
+            "pend_teardrop"
+          ],
+          "note": "Often flips to woman-on-top looking down (cowgirl-like) instead of man-on-top looking down. Breasts read smaller/firmer. Weak act for sag test."
+        },
+        "titjob_pov": {
+          "pov_ok": true,
+          "size": "large (inflated)",
+          "hang": "n/a (squeezed)",
+          "breast_rank": [
+            "pend_teardrop",
+            "full_pend_11",
+            "soft_hang_full"
+          ],
+          "note": "Act itself pumps size — all cues look bigger. Soft_hang_full / full_pend especially massy. Use titjob to test wrap, not size lock."
+        }
+      },
+      "cue_summary": {
+        "pend_teardrop": "Best generalist on cowgirl; stable moderate size; works BJ; OK doggy side",
+        "soft_hang_full": "Good cowgirl hang; BJ clothing ghost risk; doggy OK; titjob too big",
+        "full_pend_11": "Safe default; moderate everywhere except titjob inflate",
+        "full_sag_11": "Cowgirl only so far — smaller/firmer lean; need more acts"
+      },
+      "working_combos_so_far": [
+        {
+          "breast": "pendulous teardrop breasts",
+          "acts": ["cowgirl_lean_pov", "blowjob_pov"],
+          "note": "size calm + shape readable"
+        },
+        {
+          "breast": "(full pendulous breasts:1.1)",
+          "acts": ["cowgirl_lean_pov", "blowjob_pov"],
+          "note": "safe default across eth later"
+        },
+        {
+          "breast": "soft hanging full breasts",
+          "acts": ["cowgirl_lean_pov"],
+          "note": "best hang of the moderate set; watch clothing ghosts"
+        }
+      ],
+      "avoid_for_size_lock": [
+        "titjob_pov (inflates all cues)",
+        "doggy_pov until true man's POV fixed",
+        "missionary_pov until pose holds man-on-top"
+      ]
+    }
+  },
+  "pending_batches": [
+    "pony_v23 east_euro_blonde (same 4×5)",
+    "ultra_bsy SDXL family matrix",
+    "realism_bsy_il Illustrious family matrix"
+  ]
+}

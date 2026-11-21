@@ -1,0 +1,80 @@
+{
+  "title": "Pony group LoRA \u00d7 eth \u00d7 seed matrix \u2014 human notes",
+  "updated_at": "2026-10-03",
+  "status": "graded_complete_minus_cancelled_biglove_tail",
+  "protocol": "act_lock 1-5 + ethnicity hold + eth\u00d7act + seed variance + natural sag breast (hourglass|petite).",
+  "caveat": "Seed lottery real; report correlations. biglove specialist/stack arms user-rejected mid-run \u2014 remaining biglove cancelled; do not expand top-5.",
+  "user_reject": {
+    "ckpt": "biglove",
+    "note": "Last ~15 images (biglove) off/incorrect look. Cancelled remaining. Eth breast sweep = pony_v23 + pony_ultra only."
+  },
+  "graded_sources": [
+    "ultra batch1 (~26)",
+    "subagent 5ee81dd5 (~54 new: ultra stacks + v23 + partial biglove)"
+  ],
+  "summary": {
+    "dual_facial": "Most reliable act across eth on ultra + v23 (bare/multi/better_cum/bukkake when 2 pensises visible).",
+    "dap": "Never true dual-anal \u2014 collapses to DP or single. Treat DAP arms as accidental DP path for now.",
+    "dp": "v23 clearer than ultra: east_euro_brunette\u00d7multi_pen and indian_medium\u00d7stack_multi_dp lock vag+anal. Ultra japanese\u00d7multi/stack also DP. Double_Penetration solo weak.",
+    "spit": "multi_pen helps v23 latina_curvy/brazilian; deeper_deepthroat often kills rear \u2014 drop for spit.",
+    "biglove": "DualFacial/breast sometimes OK; DP/DAP systematically drift (spit/titjob). Dropped from act-critical + eth breast lane.",
+    "top2": "pony_v23 + pony_ultra"
+  },
+  "eth_act_correlations": [
+    "DualFacial rarely broken by eth when two pensises frame face.",
+    "DAP\u2192DP recurrent (nordic/japanese/korean/SEA stacks).",
+    "DP: prefer multiple_penetration or stack_multi_dp on v23; avoid double_penetration solo.",
+    "indian_medium / middle_eastern / mixed_bw eth drift continues (SA\u2194ME\u2194Latina; mixed\u2192Caucasian).",
+    "ultra korean\u00d7cum stack can eth-drift Caucasian; v23 korean DualFacial holds better.",
+    "Eth rarely rescues DP/DAP when LoRA arm fails."
+  ],
+  "breast_keepers_eth_priority": [
+    "nordic_blonde",
+    "east_euro_blonde",
+    "east_euro_brunette",
+    "american_black",
+    "latina_curvy",
+    "mediterranean_brunette",
+    "japanese (petite)",
+    "korean",
+    "brazilian_bronze",
+    "american_tan",
+    "indian_medium"
+  ],
+  "breast_keepers": [
+    "pony_v23 \u00d7 G_DAP \u00d7 _bare \u00d7 nordic_blonde \u2014 strong hang + clear DP geo",
+    "pony_v23 \u00d7 G_DP \u00d7 multiple_penetration \u00d7 east_euro_brunette \u2014 hang + DP lock",
+    "pony_v23 \u00d7 G_DP \u00d7 stack_multi_dp \u00d7 indian_medium \u2014 pendulous + DP",
+    "pony_v23 \u00d7 G_DualFacial \u00d7 multi/better_cum \u00d7 korean/ME \u2014 strong hang",
+    "pony_v23 \u00d7 G_SpitRoast \u00d7 multi \u00d7 latina_curvy / brazilian \u2014 hang + spit",
+    "pony_ultra \u00d7 japanese multi/stack DP \u2014 petite hang + DP",
+    "pony_ultra bare/bukkake DualFacial \u2014 east_euro/nordic/american_black/latina/american_tan (prior batch)"
+  ],
+  "lora_confirmations": [
+    "multiple_penetration: best multi unlock on v23 (DP/spit); not true DAP.",
+    "double_penetration solo: weak.",
+    "double_anal / DAP stacks: DP generators, not dual anal.",
+    "better_cum: DualFacial help; can overshoot partner count.",
+    "deeper_deepthroat: fights spit rear \u2014 avoid on spit stacks.",
+    "ultra stack_multi_dp: little gain vs bare."
+  ],
+  "seed_lottery_notes": [
+    "ultra better_cum\u00d7latina_athletic: dual vs single facial.",
+    "v23 spit latina_curvy: bare solo oral vs multi clear spit.",
+    "biglove DP\u00d7multi\u00d7american_tan: facial/tit vs spit across seeds."
+  ],
+  "prompting_updates": [
+    "DP: multiple_penetration or stack_multi_dp on v23; rebuilt orifice+count anchors.",
+    "DAP: still ceiling \u2014 try All_Holes/NM_DAP later; don't trust DAP-named alone.",
+    "Spit: bare or multi_pen; drop/lower deeper_deepthroat.",
+    "DualFacial: keep two-men count anchors.",
+    "Breast eth sweep: sag>mass tags; strip eth-card large/heavy breasts; v23+ultra only."
+  ],
+  "next": {
+    "eth_breast_sweep": "scripts/nsfw_pony_eth_breast_sweep.json \u2014 84 jobs re-queued after sag/mass retune",
+    "ckpts": [
+      "pony_v23",
+      "pony_ultra"
+    ]
+  }
+}

@@ -1,0 +1,210 @@
+{
+  "title": "Ethnicity / character prompting — extracted archive + independent visual",
+  "updated_at": "2026-10-03",
+  "sources": [
+    "archive/.01_OUT/ethnicity_sweep/REVIEW_NOTES.md (PMP6 graded; R8→BSY)",
+    "archive/.01_OUT/00_ComfyUI_Best_Practices.md",
+    "scripts/ethnicity_sweep.py (CHARACTERS + NEG recipes — SoT cards)",
+    "archive/.01_OUT/ethnicity_sweep_bsy (ultra_bsy workflows proven)",
+    "archive/.01_OUT/pony_tests/ponyv23best_ethnic32_* (pony_v23 filename-proven)",
+    "Independent visual sample 2026-10-03: BSY facials EE/nordic/JP/KR/SEA/black + pony_v23 ethnic32 oral/doggy"
+  ],
+  "coverage_honest": {
+    "solid_metadata": [
+      "ultra_bsy (= Ultra_Realistic_BSY_XL_V2)",
+      "PMP6 archived"
+    ],
+    "filename_only": [
+      "pony_v23 ethnic32"
+    ],
+    "missing_sweeps": [
+      "pony_ultra",
+      "biglove",
+      "realism_bsy_il"
+    ],
+    "note": "Guidance below is generalized from available families. IL/ULTRA/biglove identity behavior needs a dedicated top-5 eth matrix later."
+  },
+  "universal_prompt_assembly": {
+    "positive": "{family_quality}, {ethnicity_physical_tags}, {act_tags}, {camera_scene}",
+    "negative": "{family_quality_neg}, {ethnicity_skin_hair_locks}, {act_neg}, {universal_artifact_neg}",
+    "rule": "Prefer physical locks (skin, hair, eyes, face shape, national anchors) over a single freeform ethnicity word alone."
+  },
+  "family_quality_prefixes": {
+    "pony": {
+      "positive": "score_9, score_8_up, score_7_up, source_real, rating:explicit, nsfw",
+      "negative_core": "score_1..score_6, worst quality, anime, cartoon"
+    },
+    "sdxl_bsy": {
+      "positive": "masterpiece, best quality, ultra detailed, photorealistic, raw photo, sharp focus, nsfw, explicit",
+      "negative_core": "worst quality, anime, cartoon, illustration, watermark"
+    },
+    "illustrious": {
+      "positive": "masterpiece, best quality, absurdres, realistic, photorealistic (same class as BSY/IL catalog)",
+      "negative_core": "worst quality, anime, cartoon",
+      "evidence": "No eth archive — use BSY-style physical cards until IL eth pass exists"
+    }
+  },
+  "by_family": {
+    "pony_pmp6_archived": {
+      "role": "Legacy graded SoT — patterns still useful; ckpt not on active ladder",
+      "identity_strengths": [
+        "EE blonde/brunette + nordic lock well when skin/hair negs are strong",
+        "Facial / cowgirl / titjob / pile_driver often high character fidelity"
+      ],
+      "identity_weaknesses": [
+        "japanese freeform tag correlated with orange/red blob artifacts (P11)",
+        "Blonde EE missionary → red/auburn hair drift without heavy hair negs (P6)",
+        "tattoogirls LoRA double-trigger baked tattoos, red stencils, clothing ghosts"
+      ],
+      "prompt_differently": [
+        "Drop bare 'spitroast' token — rebuild oral+rear from parts (P8)",
+        "DAP needs side view + face visible; overhead default kills character (P2/P9)",
+        "Remove tattoogirls token from char pos if LoRA loaded; keep tattoo in NEG unless wanted",
+        "Japanese: put red/orange suppression FIRST in CLIP neg; consider physical-only anchors without freeform 'japanese'"
+      ],
+      "words_to_avoid_or_careful": [
+        "spitroast (alone)",
+        "tattoogirls (when LoRA already on)",
+        "overhead / top-down for DAP",
+        "unopposed japanese without red/orange negs"
+      ]
+    },
+    "sdxl_ultra_bsy": {
+      "role": "Active ladder; ethnicity_sweep_bsy is the best eth evidence for current top-5",
+      "visual_sample_takeaways": [
+        "EE blonde / nordic: strong fair+blonde+blue lock on facial; performative tongue-out smile common",
+        "american_black: dark skin + full lips lock well; body leans very curvy/hourglass",
+        "japanese / korean: East Asian features readable; JP still prone to hand fails on kneeling full-body",
+        "southeast_asian: can read East-Asian-adjacent — reinforce thai/filipino + warm light-brown skin locks",
+        "Recurring aesthetic: sharp bikini tan lines, large breasts, glossy skin — baked even when not requested",
+        "Studio prop bleed (tripod legs) still appears on some facials despite equipment negs"
+      ],
+      "prompt_similar_to_cards": "Use scripts/ethnicity_sweep.py CHARACTERS pos+neg verbatim as starting cards",
+      "prompt_differently_vs_pony": [
+        "No score_* tags — use masterpiece/raw photo prefix",
+        "Do not stack Pony-only LoRAs (TigOlBitties, pony act/fluid)",
+        "Act LoRAs sparingly; titjob: avoid penetration LoRAs",
+        "Doggy eth coverage was thin in BSY sweep — don't assume same doggy recipe as PMP6"
+      ],
+      "words_to_avoid_or_careful": [
+        "Pony LoRA names / pony-only triggers",
+        "softbox/tripod/studio equipment in CAMERA pos (bleeds props)",
+        "blurred background in CAMERA if it fights bedroom scenes",
+        "Assuming 'southeast asian' alone separates from japanese/korean — add country + skin tone"
+      ],
+      "neg_always_consider": [
+        "clothing/lingerie/bodysuit ghosts (especially reverse cowgirl)",
+        "tripod, softbox, photography equipment",
+        "tattoo (unless intended)",
+        "perky implants look if natural breasts wanted",
+        "opposite skin/hair of target ethnicity"
+      ]
+    },
+    "pony_v23": {
+      "role": "Active ladder; ethnic32 image set exists, workflows missing — visual only",
+      "visual_sample_takeaways": [
+        "Strong act readability (oral, doggy, spit-adjacent) with varied skin tones across the set",
+        "Homogenizing style bias: heavy makeup, red lipstick, smudged 'crying' eyeliner across multiple ethnic slots",
+        "Sharp tan lines recur (same as BSY)",
+        "Glossier / porn-still look vs BSY's sometimes cleaner studio facial",
+        "Occasional watermark/text garbage (e.g. BUISSTEET-like) — keep watermark/text heavy in NEG",
+        "Ethnicity varies but makeup/pose package can overpower subtle identity — dial makeup down if character-first"
+      ],
+      "prompt_differently_vs_bsy": [
+        "Use score_9 pony prefix",
+        "If identity > glam: explicit (natural makeup:1.2), (no smudged mascara:1.2) + neg heavy makeup/crying liner",
+        "Pony act LoRAs OK within family (multi_pen, mating_press, etc.)",
+        "Watch hair-color drift on blondes — same red/auburn NEG escalation as PMP6 notes"
+      ],
+      "words_to_avoid_or_careful": [
+        "Defaulting to heavy glam makeup when testing ethnicity fidelity",
+        "Cross-loading SDXL archetype LoRAs without verification"
+      ]
+    },
+    "pony_ultra_biglove_il": {
+      "role": "Insufficient eth archive — provisional",
+      "provisional": [
+        "pony_ultra: prefer for PeriodFocus/photo polish; reuse pony_v23 character cards + score_ prefix until eth pass",
+        "biglove: photo-leaning Pony; expect unique close-up drifts from act grades — keep face/medium-shot anchors for identity",
+        "realism_bsy_il: use IL quality prefix + BSY-style physical ethnicity cards; verify separately (no archive eth)"
+      ]
+    }
+  },
+  "character_card_method": {
+    "soT": "scripts/ethnicity_sweep.py → CHARACTERS[key].char + .neg_char",
+    "profiles_15": [
+      "east_euro_blonde",
+      "east_euro_brunette",
+      "nordic_blonde",
+      "mediterranean_brunette",
+      "latina_curvy",
+      "latina_athletic",
+      "brazilian_bronze",
+      "american_tan",
+      "american_black",
+      "mixed_bw",
+      "japanese",
+      "korean",
+      "indian_medium",
+      "middle_eastern",
+      "southeast_asian"
+    ],
+    "eth32_filename_profiles": "archive eth32_acts crp_* list (32 profiles) — good expansion set once workflows/prompts recovered",
+    "lock_pattern": {
+      "blonde_fair": "pos: fair/pale + blonde + blue/light eyes + national anchor; neg: tan/olive/dark skin + dark/black/brown hair + red/auburn/ginger/warm hair",
+      "east_asian": "pos: fair porcelain + straight black/dark hair + delicate/almond features + national anchor; neg: tan/dark + blonde + curly + western features + red/orange blobs FIRST for japanese",
+      "latina_med": "pos: warm tan/olive + dark wavy hair + dark eyes + national anchor; neg: pale/fair + blonde + blue eyes",
+      "dark_skin": "pos: dark brown/rich chocolate + black hair + full lips; neg: pale/fair/light + blonde + blue eyes"
+    }
+  },
+  "cross_cutting_act_x_identity": [
+    "Identity is easiest to judge on facial / cowgirl / missionary; hardest on DAP close-ups and spit-roast fails",
+    "Clothing ghosts spike on reverse_cowgirl — act-specific thong/panties NEG",
+    "BJ teal/blue background pull — color negs on that act",
+    "Creampie often completes as pose without fluid — reinforce cum tokens / CFG, not ethnicity",
+    "Seed lottery is real — some failures are seed-locked not prompt-locked (REVIEW R7 APPROACH LIMIT)"
+  ],
+  "eth_density_map": {
+    "doc": "manual_analysis/cookbooks/eth/DENSITY.md",
+    "status": "accepted_working_model",
+    "dense": [
+      "east_euro / nordic fair",
+      "east_asian (japanese, korean)",
+      "american_black (with skin POS)",
+      "jamaican named diaspora",
+      "indian_medium",
+      "brazilian_bronze when curly hair locks"
+    ],
+    "sparse": [
+      "latina_athletic / Andean Colombian → collapses to South Asian / Pacific / ME warm-olive basin",
+      "american_tan vague",
+      "SEA without country-first on Pony"
+    ],
+    "note": "Pony anime priors + BSY tags (asian/indian/european) + Western photoreal stock explain dense Euro/EA/US; South America under-sampled. OK to note and move on — Char LoRA later if needed."
+  },
+  "prompting_cheatsheet": {
+    "do": [
+      "Assemble quality → ethnicity physical → act → camera",
+      "L0 eth lock: regional + country demonym + ONE unweighted POS skin phrase (see eth_bare_skinlock)",
+      "Prefer named eth categories (jamaican, thai, polish) over mixed race / biracial",
+      "Put artifact-critical negs (japanese red/orange) early in negative when needed",
+      "Rebuild multi-partner acts from body parts + counts, not single jargon tags",
+      "Keep family LoRA lanes separate",
+      "Consult eth density map before burning budget on sparse cards"
+    ],
+    "dont": [
+      "Rely on one ethnicity word without a skin phrase (esp. dark/olive families)",
+      "Default to opposite-skin NEG encyclopedias on L0 (escalate only if drift)",
+      "Load Pony LoRAs on ultra_bsy / IL",
+      "Double-trigger style LoRAs (token + always-on)",
+      "Put studio equipment tokens in positive CAMERA",
+      "Judge ethnicity from DAP/spit fails alone",
+      "Re-prove Colombia with more olive weights / NEG piles after density map accepted"
+    ]
+  },
+  "independent_visual_verdict": {
+    "ultra_bsy": "Ethnicity cards work — skin/hair/face family is readable across sampled facials; aesthetic bias toward tan lines + large breasts + performative facial expression; reinforce SEA vs E.Asian; keep equipment NEG.",
+    "pony_v23": "Can span ethnic looks in ethnic32 set but glam/makeup package homogenizes; for character-first prompting, explicitly restrain makeup and watermark; act geometry often strong.",
+    "gap": "No current visual eth SoT for pony_ultra / biglove / realism_bsy_il — next dedicated pass should reuse CHARACTERS cards × 2–3 strong acts × those ckpts."
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "exported_at": "2026-10-02T18:39:43",
+  "suite": "nsfw",
+  "scorer_model": "vlm-instruct",
+  "caption": false,
+  "missing_images": 0,
+  "scores": {
+    "C01_FaceSkinCloseup::pmp6": {
+      "score": 4,
+      "notes": "Skin appears overly smooth with minimal pores and makeup edges, suggesting plastic doll texture despite correct anatomy.",
+      "anatomy_ok": true,
+      "hands_ok": false,
+      "plastic_skin": true,
+      "subject": "woman",
+      "image": "D:\\.000_AI\\ComfyUI-Art\\output\\NSFW\\Tests\\Batch\\pmp6\\C01_FaceSkinCloseup_00001_.png",
+      "model": "vlm-instruct",
+      "seconds": 2.94
+    },
+    "C02_HandsHoldingObject::pmp6": {
+      "score": 4,
+      "notes": "Five fingers and knuckles are visible, but grip is weak with only thumb and index finger supporting the stem.",
+      "anatomy_ok": true,
+      "hands_ok": true,
+      "plastic_skin": false,
+      "subject": "Hand holding wine glass",
+      "image": "D:\\.000_AI\\ComfyUI-Art\\output\\NSFW\\Tests\\Batch\\pmp6\\C02_HandsHoldingObject_00001_.png",
+      "model": "vlm-instruct",
+      "seconds": 1.85
+    }
+  },
+  "leaderboard": [
+    {
+      "slug": "pmp6",
+      "avg": 4.0,
+      "n": 2
+    }
+  ]
+}

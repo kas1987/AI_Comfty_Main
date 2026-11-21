@@ -1,0 +1,134 @@
+{
+  "created_at": "2026-10-07T14:46:26",
+  "suite": "pony_group_lora_matrix",
+  "batch": "PonyGroupLoraMatrix",
+  "catalog": "D:\\.000_AI\\.70_NSFW_Pipeline\\scripts\\nsfw_pony_group_lora_matrix.json",
+  "comfy": "http://127.0.0.1:8188",
+  "matrix_master_seed": 20261003,
+  "seeds_per_cell": 2,
+  "size": [
+    896,
+    1152
+  ],
+  "output_root_hint": "D:\\.000_AI\\.20_Matrix_Seeds\\_OUT\\NSFW\\Tests\\PonyGroupLoraMatrix",
+  "matrix_framing": {
+    "goal": "Improve/confirm group DP, DAP, dual-male facial under varied eth+seed; verify Multiple_Penetration and specialist LoRAs with rebuilt prompts.",
+    "stacking": "Solo LoRA for confirmation; thin stacks only on DP/DAP/DualFacial.",
+    "prompt_caveat": "Rebuild multi-partner from parts + counts; no lone spitroast token; DAP prefers side/3-4 view with face visible.",
+    "ethnicity_correlation": "Grade how eth cards change act lock / composition / body \u2014 not just skin tone. Seed lottery is real; look for recurring eth\u00d7act patterns across seeds, not single-image proof.",
+    "breast_target": "Flag natural-looking large full breasts with realistic hang/sag on hourglass OR petite frames (not perky implants). Correlate which eth cards + ckpts deliver that look.",
+    "later": "Widen LoRA inventory (All_Holes, Group, NM_DAP) if this pass still ceilings; trigger/weight sweeps; eth-locked retests on breast keepers."
+  },
+  "checkpoints": [
+    {
+      "slug": "pony_v23",
+      "label": "Pony Realism V23",
+      "ckpt": "Pony\\ponyRealism_V23.safetensors"
+    }
+  ],
+  "expected_jobs": 96,
+  "job_count": 6,
+  "jobs": [
+    {
+      "ckpt_slug": "pony_v23",
+      "act_id": "G_DP",
+      "arm": "_bare",
+      "eth": "east_euro_blonde",
+      "eth_label": "East Euro Blonde",
+      "seed": 1309532111,
+      "loras": [],
+      "prefix": "NSFW/Tests/PonyGroupLoraMatrix/pony_v23/G_DP/_bare_east_euro_blonde_s1309532111",
+      "subfolder": "NSFW/Tests/PonyGroupLoraMatrix/pony_v23/G_DP"
+    },
+    {
+      "ckpt_slug": "pony_v23",
+      "act_id": "G_DP",
+      "arm": "_bare",
+      "eth": "southeast_asian",
+      "eth_label": "Southeast Asian",
+      "seed": 10593778,
+      "loras": [],
+      "prefix": "NSFW/Tests/PonyGroupLoraMatrix/pony_v23/G_DP/_bare_southeast_asian_s10593778",
+      "subfolder": "NSFW/Tests/PonyGroupLoraMatrix/pony_v23/G_DP"
+    },
+    {
+      "ckpt_slug": "pony_v23",
+      "act_id": "G_DP",
+      "arm": "multiple_penetration",
+      "eth": "latina_athletic",
+      "eth_label": "Latina Athletic",
+      "seed": 1963358242,
+      "loras": [
+        {
+          "id": "multiple_penetration",
+          "rel_path": "Pony/acts/multi/multi_penetration/Multiple_Penetration_Pony_v1.safetensors",
+          "strength_model": 0.55
+        }
+      ],
+      "prefix": "NSFW/Tests/PonyGroupLoraMatrix/pony_v23/G_DP/multiple_penetration_latina_athletic_s1963358242",
+      "subfolder": "NSFW/Tests/PonyGroupLoraMatrix/pony_v23/G_DP"
+    },
+    {
+      "ckpt_slug": "pony_v23",
+      "act_id": "G_DP",
+      "arm": "multiple_penetration",
+      "eth": "nordic_blonde",
+      "eth_label": "Nordic Blonde",
+      "seed": 1807550043,
+      "loras": [
+        {
+          "id": "multiple_penetration",
+          "rel_path": "Pony/acts/multi/multi_penetration/Multiple_Penetration_Pony_v1.safetensors",
+          "strength_model": 0.55
+        }
+      ],
+      "prefix": "NSFW/Tests/PonyGroupLoraMatrix/pony_v23/G_DP/multiple_penetration_nordic_blonde_s1807550043",
+      "subfolder": "NSFW/Tests/PonyGroupLoraMatrix/pony_v23/G_DP"
+    },
+    {
+      "ckpt_slug": "pony_v23",
+      "act_id": "G_DP",
+      "arm": "stack_multi_dp",
+      "eth": "american_tan",
+      "eth_label": "American Tan",
+      "seed": 619428310,
+      "loras": [
+        {
+          "id": "multiple_penetration",
+          "rel_path": "Pony/acts/multi/multi_penetration/Multiple_Penetration_Pony_v1.safetensors",
+          "strength_model": 0.55
+        },
+        {
+          "id": "double_penetration",
+          "rel_path": "Pony/acts/multi/multi_penetration/Double_Penetration_LoRa__PonyXL-000031.safetensors",
+          "strength_model": 0.55
+        }
+      ],
+      "prefix": "NSFW/Tests/PonyGroupLoraMatrix/pony_v23/G_DP/stack_multi_dp_american_tan_s619428310",
+      "subfolder": "NSFW/Tests/PonyGroupLoraMatrix/pony_v23/G_DP"
+    },
+    {
+      "ckpt_slug": "pony_v23",
+      "act_id": "G_DP",
+      "arm": "stack_multi_dp",
+      "eth": "american_black",
+      "eth_label": "American Black",
+      "seed": 229458886,
+      "loras": [
+        {
+          "id": "multiple_penetration",
+          "rel_path": "Pony/acts/multi/multi_penetration/Multiple_Penetration_Pony_v1.safetensors",
+          "strength_model": 0.55
+        },
+        {
+          "id": "double_penetration",
+          "rel_path": "Pony/acts/multi/multi_penetration/Double_Penetration_LoRa__PonyXL-000031.safetensors",
+          "strength_model": 0.55
+        }
+      ],
+      "prefix": "NSFW/Tests/PonyGroupLoraMatrix/pony_v23/G_DP/stack_multi_dp_american_black_s229458886",
+      "subfolder": "NSFW/Tests/PonyGroupLoraMatrix/pony_v23/G_DP"
+    }
+  ],
+  "queued": 6
+}

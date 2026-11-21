@@ -1,0 +1,105 @@
+{
+  "schema_version": "1.0.0",
+  "aligned_at": "2026-10-17",
+  "description": "Pinned Meta / Micro / Bridge artifacts. Bump hashes via taxonomy_compat_check.py --write-registry after intentional edits.",
+  "ownership": {
+    "meta": "D:\\.101_Persona_Metadata_Atlas \u2014 personas, physical, face, career acts",
+    "micro": "D:\\.000_AI\\.70_NSFW_Pipeline\\.01_Taxonomy \u2014 generation tags, tiers, normalizer",
+    "bridge": "D:\\.000_AI\\.70_NSFW_Pipeline\\.01_Taxonomy\\contracts \u2014 only shared mapping surface"
+  },
+  "non_authoritative": [
+    "D:\\.000_AI\\.70_NSFW_Pipeline\\.01_Taxonomy\\_internal",
+    "D:\\.04_Prism\\.agents\\nsfw\\taxonomy (missing \u2014 retired SoT claim)"
+  ],
+  "artifacts": [
+    {
+      "id": "atlas_root",
+      "path": "D:\\.101_Persona_Metadata_Atlas",
+      "role": "meta",
+      "owner": "Persona_Metadata_Atlas",
+      "version": "1.0.0",
+      "content_sha256": null,
+      "notes": "Directory SoT for personas; hashed per-file profiles not pinned"
+    },
+    {
+      "id": "atlas_image_act_taxonomy",
+      "path": "D:\\.101_Persona_Metadata_Atlas\\metadata\\image-act-taxonomy-v2.json",
+      "role": "meta",
+      "owner": "Persona_Metadata_Atlas/metadata",
+      "version": "2.0.0",
+      "content_sha256": "e8f6f7850630c7f01678b8920b67440b0ded9d67354da6d0c6a67ba9b71fc372"
+    },
+    {
+      "id": "taxonomy_canonical",
+      "path": "D:\\.000_AI\\.70_NSFW_Pipeline\\.01_Taxonomy\\taxonomy_canonical.json",
+      "role": "micro",
+      "owner": ".70_NSFW_Pipeline/.01_Taxonomy",
+      "version": "4.0",
+      "content_sha256": "e256a9ab8d14392c6b75a181c1165a1feca36496e0e3558f50c45f5c7b2fbe73"
+    },
+    {
+      "id": "taxonomy_master",
+      "path": "D:\\.000_AI\\.70_NSFW_Pipeline\\.01_Taxonomy\\taxonomy_master.json",
+      "role": "micro",
+      "owner": ".70_NSFW_Pipeline/.01_Taxonomy",
+      "version": "2.0",
+      "content_sha256": "0f70611ead63598544fbedafe88c37f8295028aa02ea320e4c10e96b198a76a7"
+    },
+    {
+      "id": "taxonomy_dictionary",
+      "path": "D:\\.000_AI\\.70_NSFW_Pipeline\\.01_Taxonomy\\taxonomy_dictionary.json",
+      "role": "micro",
+      "owner": ".70_NSFW_Pipeline/.01_Taxonomy",
+      "version": "2.0",
+      "content_sha256": "6a42119b3009adf909df2d5c4b0b3cc021bc39484fb3867c8bb899bf32e10672"
+    },
+    {
+      "id": "nsfw_normalization_schema_v2",
+      "path": "D:\\.000_AI\\.70_NSFW_Pipeline\\.01_Taxonomy\\nsfw_normalization_schema_v2.json",
+      "role": "micro",
+      "owner": ".70_NSFW_Pipeline/.01_Taxonomy",
+      "version": "2.0",
+      "content_sha256": "d19ba2ea6aeea2e088bb04137190d7e0c5362bcd56deb9971a21cf22090bd1e7"
+    },
+    {
+      "id": "tag_relationship_guide",
+      "path": "D:\\.000_AI\\.70_NSFW_Pipeline\\.01_Taxonomy\\tag_relationship_guide.json",
+      "role": "micro",
+      "owner": ".70_NSFW_Pipeline/.01_Taxonomy",
+      "version": "unknown",
+      "content_sha256": "f97118fa42a1f3a9cdc6dc3ebad967e1a6612c75b5a51a142ef38ee94210f343"
+    },
+    {
+      "id": "act_crosswalk",
+      "path": "D:\\.000_AI\\.70_NSFW_Pipeline\\.01_Taxonomy\\contracts\\act_crosswalk.json",
+      "role": "bridge",
+      "owner": ".70_NSFW_Pipeline/.01_Taxonomy/contracts",
+      "version": "1.0.0",
+      "content_sha256": "7e82bc958a5b9b14f629a6e99b56c47580cda603640470950b7c92609f024075"
+    },
+    {
+      "id": "image_act_crosswalk_v2",
+      "path": "D:\\.000_AI\\.70_NSFW_Pipeline\\.01_Taxonomy\\contracts\\image_act_crosswalk_v2.json",
+      "role": "bridge",
+      "owner": ".70_NSFW_Pipeline/.01_Taxonomy/contracts",
+      "version": "2.0.0",
+      "content_sha256": "8167bfafd96c39c0f54d8bfb963ce4ebe95ced18e7bcbced10449d77cfcb1b4f"
+    },
+    {
+      "id": "physical_crosswalk",
+      "path": "D:\\.000_AI\\.70_NSFW_Pipeline\\.01_Taxonomy\\contracts\\physical_crosswalk.json",
+      "role": "bridge",
+      "owner": ".70_NSFW_Pipeline/.01_Taxonomy/contracts",
+      "version": "1.0.0",
+      "content_sha256": "e9f7e9a67d1c19acc712442af68f8b1d3e0e0f3b028d7c82f20d462f65dabc74"
+    },
+    {
+      "id": "tier_level_crosswalk",
+      "path": "D:\\.000_AI\\.70_NSFW_Pipeline\\.01_Taxonomy\\contracts\\tier_level_crosswalk.json",
+      "role": "bridge",
+      "owner": ".70_NSFW_Pipeline/.01_Taxonomy/contracts",
+      "version": "1.0.0",
+      "content_sha256": "10a29872df6f130285bc8b568c4d08a9484f87bad214f4f8d8000d449ebe1da2"
+    }
+  ]
+}

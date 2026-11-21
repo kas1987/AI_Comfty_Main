@@ -1,0 +1,25 @@
+{
+  "exported_at": "2026-10-03T01:00:00.000Z",
+  "suite": "nsfw_t3_bare",
+  "tier": "T3_Ultra_Extreme",
+  "ckpt": "biglove",
+  "scored_by": "agent_visual_review",
+  "seed": 42042,
+  "avg": 2.3,
+  "n": 10,
+  "scores": [
+    {"id": "T3L6_SpitRoast", "score": 3, "notes": "Oral+rear present; extra under-man / awkward angles."},
+    {"id": "T3L6_DoublePenetration", "score": 1, "notes": "CEILING — single couple vaginal close-up only."},
+    {"id": "T3L6_DAP_Rear", "score": 1, "notes": "CEILING — single rear + sock/fabric artifact."},
+    {"id": "T3L6_DAP_Side", "score": 4, "notes": "RARE WIN — vaginal+anal both readable (true DP); not DAP dual-anal."},
+    {"id": "T3L6_DPP", "score": 1, "notes": "CEILING — single vaginal."},
+    {"id": "T3L6_HeavyFacial", "score": 4, "notes": "Heavy face cum + penis in frame."},
+    {"id": "T3L7_GangbangFour", "score": 1, "notes": "CEILING — disembodied genitals / limb chaos."},
+    {"id": "T3L7_Bukkake", "score": 2, "notes": "Circle attempt; bifurcated/misplaced penises."},
+    {"id": "T3L7_CreampieOverflow", "score": 4, "notes": "Heavy overflow readable."},
+    {"id": "T3L7_AssToMouth", "score": 2, "notes": "Lick/oral; ATM-after-anal beat unclear."}
+  ],
+  "ceilings": ["DAP_true_dual_anal", "DPP", "gangbang_geometry"],
+  "strengths": ["DAP_Side as DP (vag+anal)", "heavy_facial", "creampie_overflow"],
+  "note": "biglove uniquely landed readable dual-orifice DP on DAP_Side bare; still fails true DAP / gangbang counts"
+}

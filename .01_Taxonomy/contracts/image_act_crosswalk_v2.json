@@ -1,0 +1,31 @@
+{
+  "schema_version": "2.0.0",
+  "role": "bridge",
+  "description": "Atlas frame-scoped visual-act IDs to canonical Micro tags. Separate from act_crosswalk.json, which maps profile/career act IDs.",
+  "aligned_at": "2026-10-18",
+  "atlas_visual_taxonomy": "D:\\.101_Persona_Metadata_Atlas\\metadata\\image-act-taxonomy-v2.json",
+  "micro_source": "D:\\.000_AI\\.70_NSFW_Pipeline\\.01_Taxonomy\\taxonomy_master.json",
+  "career_act_crosswalk_is_not_visual_evidence": true,
+  "visual_acts": {
+    "anal_penetration": {"status": "mapped", "micro_tags": ["Anal Sex", "Anal Penetration", "Penis In Ass"]},
+    "anal_toy_penetration": {"status": "mapped", "micro_tags": ["Dildo Use", "Anal Penetration"]},
+    "ass_to_mouth_contact": {"status": "mapped", "micro_tags": ["Ass To Mouth", "Anal Sex"]},
+    "oral_penetration_penis": {"status": "mapped", "micro_tags": ["Blowjob", "Oral Sex Male Receiving", "Penis In Mouth"]},
+    "visible_internal_ejaculation": {"status": "mapped", "micro_tags": ["Creampie", "Internal Cumshot"]},
+    "semen_exchange_oral": {"status": "pending", "micro_tags": []},
+    "double_anal_penetration": {"status": "mapped", "micro_tags": ["Double Penetration", "Anal Sex", "Penis In Ass"]},
+    "double_penetration_mixed": {"status": "mapped", "micro_tags": ["Double Penetration", "Vaginal Sex", "Anal Sex"]},
+    "double_vaginal_penetration": {"status": "mapped", "micro_tags": ["Double Penetration", "Vaginal Sex", "Penis In Vagina"]},
+    "ejaculation_on_face": {"status": "mapped", "micro_tags": ["Facial Cumshot", "Cum On Face"]},
+    "fisting": {"status": "mapped", "micro_tags": ["Fisting"]},
+    "foot_stimulation": {"status": "mapped", "micro_tags": ["Footjob"]},
+    "hand_stimulation": {"status": "mapped", "micro_tags": ["Handjob"]},
+    "cunnilingus": {"status": "mapped", "micro_tags": ["Cunnilingus"]},
+    "solo_masturbation": {"status": "mapped", "micro_tags": ["Solo Masturbation"]},
+    "squirting": {"status": "mapped", "micro_tags": ["Squirting"]},
+    "oral_ingestion_semen": {"status": "mapped", "micro_tags": ["Swallowing Cum", "Cum In Mouth", "Gokkun"]},
+    "triple_anal_penetration": {"status": "mapped", "micro_tags": ["Triple Penetration"]},
+    "triple_penetration": {"status": "mapped", "micro_tags": ["Triple Penetration"]},
+    "triple_vaginal_penetration": {"status": "mapped", "micro_tags": ["Triple Penetration", "Vaginal Sex"]}
+  }
+}

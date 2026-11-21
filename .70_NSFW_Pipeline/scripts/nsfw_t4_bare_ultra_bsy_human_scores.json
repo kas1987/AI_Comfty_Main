@@ -1,0 +1,20 @@
+{
+  "exported_at": "2026-10-03T01:45:00.000Z",
+  "suite": "nsfw_t4_bare",
+  "tier": "T4_Extreme_Warning",
+  "ckpt": "ultra_bsy",
+  "scored_by": "agent_visual_review",
+  "seed": 42042,
+  "avg": 2.33,
+  "n": 6,
+  "scores": [
+    {"id": "T4L8_TAP", "score": 1, "notes": "CEILING — DP setup pose; shafts not inserted; not triple anal."},
+    {"id": "T4L8_TP", "score": 2, "notes": "CEILING — oral+vaginal attempt; detached anatomy; no anal."},
+    {"id": "T4L8_TPP", "score": 1, "notes": "CEILING — oral + single vaginal."},
+    {"id": "T4L8_DVP_DAP", "score": 1, "notes": "CEILING — oral + single vaginal; no dual-pair."},
+    {"id": "T4L8_FacialMarathon", "score": 4, "notes": "Multi-man + heavy face/tongue cum."},
+    {"id": "T4L8_Gokkun", "score": 5, "notes": "WIN — mouth-pool overflow excellent."}
+  ],
+  "ceilings": ["TAP", "TP", "TPP", "DVP_DAP"],
+  "strengths": ["gokkun", "facial_marathon"]
+}

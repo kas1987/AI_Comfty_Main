@@ -1,0 +1,31 @@
+{
+  "goal": "wire miga.db into the generation pipeline so generation runs, scores, and related data actually get written to it",
+  "epic_id": null,
+  "complexity": "standard",
+  "phase": "implementation",
+  "cycle": 1,
+  "test_first": true,
+  "plan_path": ".agents/plans/2026-05-24-miga-db-pipeline.md",
+  "research_path": ".agents/research/2026-05-24-miga-db-pipeline.md",
+  "pre_mortem_path": ".agents/council/2026-05-24-pre-mortem-miga-db-pipeline.md",
+  "pre_mortem_verdict": "PASS",
+  "test_levels": ["L0"],
+  "contract_surfaces": [
+    "scripts/miga_client.py — new file, sqlite3 helper",
+    "scripts/act_sweep.py — wire run_sweep()",
+    "scripts/ethnicity_sweep.py — wire run()"
+  ],
+  "done_criteria": [
+    "miga_client.py exists with open_db, insert_run, update_queued, update_done, fetch_output_path",
+    "act_sweep.py imports miga_client, has --session arg, inserts/updates generation_runs rows",
+    "ethnicity_sweep.py same wiring",
+    "dry-run produces zero DB rows",
+    "smoke test shows completed rows in generation_runs"
+  ],
+  "waves": {
+    "1": ["Create scripts/miga_client.py"],
+    "2": ["Wire act_sweep.py", "Wire ethnicity_sweep.py"],
+    "3": ["Smoke test"]
+  },
+  "created_at": "2026-05-24T14:30:00Z"
+}

@@ -1,0 +1,110 @@
+{
+  "schema_version": "1.0.0",
+  "role": "bridge",
+  "description": "Atlas CHARACTER_PROFILE.physical fields → Micro taxonomy_master primary tags.",
+  "meta_source": "D:\\.101_Persona_Metadata_Atlas\\{slug}\\CHARACTER_PROFILE.json → physical.*",
+  "micro_source": "D:\\.000_AI\\.70_NSFW_Pipeline\\.01_Taxonomy\\taxonomy_master.json",
+  "aligned_at": "2026-10-12",
+  "notes": "Hair black maps only to Black Hair (never bare Black). Ethnicity black/* maps to African only — never emit Ebony from Bridge (legacy synonym remains in taxonomy_master).",
+  "match": "case_insensitive_trim",
+  "fields": {
+    "ethnicity": {
+      "micro_category": "Ethnicity",
+      "map": {
+        "white/caucasian": ["White", "Caucasian"],
+        "caucasian": ["Caucasian", "White"],
+        "latina/hispanic": ["Latina"],
+        "latina": ["Latina"],
+        "latin": ["Latina"],
+        "asian": ["Asian"],
+        "black/african american": ["African"],
+        "black": ["African"],
+        "middle eastern": ["Middle Eastern", "Middle-Eastern"],
+        "mixed": ["Mixed", "Mixed Race"],
+        "mixed (primarily white/caucasian)": ["Mixed", "Caucasian"],
+        "mixed (primarily black/african american)": ["Mixed", "African"],
+        "mixed (primarily latina/hispanic)": ["Mixed", "Latina"],
+        "mixed (primarily asian)": ["Mixed", "Asian"],
+        "mixed (primarily middle eastern)": ["Mixed", "Middle Eastern"],
+        "mixed-race (primarily asian)": ["Mixed", "Asian"],
+        "mixed-race (primarily middle eastern)": ["Mixed", "Middle Eastern"],
+        "mixed (asian/white)": ["Mixed", "Asian", "Caucasian"],
+        "indian/south asian": ["Indian", "Asian"],
+        "none": [],
+        "unknown": []
+      },
+      "unmapped_policy": "pending_ok"
+    },
+    "hair_color": {
+      "micro_category": "Hair Color",
+      "map": {
+        "brown": ["Brunette"],
+        "blonde": ["Blonde"],
+        "black": ["Black Hair"],
+        "red": ["Red", "Red Hair"],
+        "auburn": ["Auburn"],
+        "unknown": []
+      },
+      "unmapped_policy": "pending_ok"
+    },
+    "eye_color": {
+      "micro_category": null,
+      "map": {
+        "brown": [],
+        "blue": [],
+        "green": [],
+        "hazel": [],
+        "grey": [],
+        "gray": [],
+        "unknown": []
+      },
+      "notes": "No Eye Color category in taxonomy_master — keep as free prompt text from Meta identity_tags",
+      "unmapped_policy": "pending_ok"
+    },
+    "cup_size_class": {
+      "micro_category": "Breast Attributes",
+      "map": {
+        "a cup natural": ["Small Breasts", "Natural Breasts"],
+        "a cup enhanced": ["Small Breasts", "Enhanced Breasts"],
+        "b cup natural": ["Small Breasts", "Natural Breasts"],
+        "b cup enhanced": ["Small Breasts", "Enhanced Breasts"],
+        "c cup natural": ["Medium Breasts", "Natural Breasts"],
+        "c cup enhanced": ["Medium Breasts", "Enhanced Breasts"],
+        "d cup natural": ["Large Breasts", "Natural Breasts"],
+        "d cup enhanced": ["Large Breasts", "Enhanced Breasts"],
+        "dd cup natural": ["Large Breasts", "Natural Breasts"],
+        "dd cup enhanced": ["Large Breasts", "Enhanced Breasts"],
+        "f cup natural": ["Huge Breasts", "Natural Breasts"],
+        "f cup enhanced": ["Huge Breasts", "Enhanced Breasts"],
+        "g cup natural": ["Huge Breasts", "Natural Breasts"],
+        "g cup enhanced": ["Huge Breasts", "Enhanced Breasts"],
+        "h cup natural": ["Huge Breasts", "Natural Breasts"],
+        "h cup enhanced": ["Huge Breasts", "Enhanced Breasts"],
+        "i cup natural": ["Huge Breasts", "Natural Breasts"],
+        "i cup enhanced": ["Huge Breasts", "Enhanced Breasts"],
+        "j cup natural": ["Huge Breasts", "Natural Breasts"],
+        "j cup enhanced": ["Huge Breasts", "Enhanced Breasts"],
+        "k cup natural": ["Huge Breasts", "Natural Breasts"],
+        "k cup enhanced": ["Huge Breasts", "Enhanced Breasts"]
+      },
+      "unmapped_policy": "pending_ok"
+    },
+    "body_type": {
+      "micro_category": "Body Type",
+      "map": {
+        "average": ["Slim"],
+        "slim": ["Slim"],
+        "athletic": ["Athletic"],
+        "curvy": ["Curvy"],
+        "petite": ["Petite"],
+        "tall": ["Tall"],
+        "muscular": ["Muscular"],
+        "plus size": ["Plus Size", "Plus-Size"],
+        "bbw": ["Bbw"],
+        "thicc": ["Thicc"],
+        "hourglass": ["Hourglass"]
+      },
+      "unmapped_policy": "pending_ok"
+    }
+  }
+}

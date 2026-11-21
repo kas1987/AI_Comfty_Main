@@ -1,0 +1,36 @@
+{
+  "ckpt": "cyber_xl",
+  "family": "sdxl",
+  "scored_at": "2026-10-03",
+  "protocol": "bare_then_lora",
+  "tier_avgs": {
+    "T2": 2.83,
+    "T3": 2.1,
+    "T4": 2.0
+  },
+  "overall_avg": 2.31,
+  "summary": "Photo-real SDXL skin/face strong, but bare act locks lag top5. Fluids (creampie/facial/gokkun/facial marathon) and titjob/BJ carry T2; doggy solo, anal\u2192futa, lesbian\u2192futa, and all multi-pen geometry are hard ceilings. Outside top5 \u2014 do not expand ladder.",
+  "can_do": [
+    "T2 titjob, blowjob, creampie, facial, solo",
+    "T3 heavy facial, creampie overflow; partial bukkake",
+    "T4 facial marathon, gokkun"
+  ],
+  "struggles": [
+    "T2 doggy \u2192 solo rear presentation",
+    "T2 anal \u2192 futa; anal toy \u2192 vaginal",
+    "T2 lesbian cunni \u2192 futa penis",
+    "T2 cowgirl genital origin / merge",
+    "ATM beat missing (lesbian anilingus)",
+    "All multi-penetration / triples"
+  ],
+  "ceilings_need_lora": [
+    "DP",
+    "DAP",
+    "DPP",
+    "TAP",
+    "TP",
+    "TPP",
+    "DVP+DAP"
+  ],
+  "vs_top5": "overall 2.31 below biglove 2.43 \u2014 not top5; photo fluids competitive with ultra_bsy lane, act geometry weaker"
+}

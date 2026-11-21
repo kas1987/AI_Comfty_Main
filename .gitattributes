@@ -1,0 +1,23 @@
+# Normalize text line endings on Windows checkouts
+* text=auto
+
+# Treat as text even if binary-looking
+*.md text diff=markdown
+*.json text
+*.jsonl text
+*.yaml text
+*.yml text
+*.toml text
+*.py text
+*.ps1 text
+*.bat text
+*.sh text eol=lf
+
+# Never diff heavyweight types (should stay gitignored; belt-and-suspenders)
+*.safetensors -diff -merge
+*.ckpt -diff -merge
+*.gguf -diff -merge
+*.pt -diff -merge
+*.pth -diff -merge
+*.db -diff -merge
+*.sqlite -diff -merge

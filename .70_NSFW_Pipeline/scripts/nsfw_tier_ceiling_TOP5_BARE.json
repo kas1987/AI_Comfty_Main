@@ -1,0 +1,96 @@
+{
+  "title": "Top-5 bare T2→T4 ladder ceilings",
+  "scored_at": "2026-10-03",
+  "protocol": "bare_then_lora; human visual; seed 42042",
+  "ladder": [
+    "pony_ultra",
+    "pony_v23",
+    "biglove",
+    "realism_bsy_il",
+    "ultra_bsy"
+  ],
+  "excluded": [
+    {
+      "ckpt": "mop",
+      "reason": "Dropped from active ladder; keep scores as archive only"
+    }
+  ],
+  "rank_by_overall_avg": [
+    {
+      "ckpt": "ultra_bsy",
+      "family": "sdxl",
+      "T2": 3.42,
+      "T3": 3.0,
+      "T4": 2.33,
+      "overall": 2.92
+    },
+    {
+      "ckpt": "pony_v23",
+      "family": "pony",
+      "T2": 3.25,
+      "T3": 2.4,
+      "T4": 2.33,
+      "overall": 2.79
+    },
+    {
+      "ckpt": "realism_bsy_il",
+      "family": "illustrious",
+      "T2": 3.25,
+      "T3": 2.5,
+      "T4": 2.0,
+      "overall": 2.58
+    },
+    {
+      "ckpt": "pony_ultra",
+      "family": "pony",
+      "T2": 3.0,
+      "T3": 2.3,
+      "T4": 2.0,
+      "overall": 2.5
+    },
+    {
+      "ckpt": "biglove",
+      "family": "pony",
+      "T2": 2.67,
+      "T3": 2.3,
+      "T4": 2.33,
+      "overall": 2.43
+    }
+  ],
+  "universal_ceilings_need_lora": [
+    "true DAP (dual anal)",
+    "DPP (double vaginal)",
+    "TAP / TPP / true TP",
+    "DVP+DAP dual-pair",
+    "exact gangbang participant counts"
+  ],
+  "rare_bare_wins": [
+    {
+      "ckpt": "ultra_bsy",
+      "win": "readable vag+anal DP on T3 DP and DAP_Side"
+    },
+    {
+      "ckpt": "biglove",
+      "win": "anal toy + DAP_Side as vag+anal DP"
+    }
+  ],
+  "best_fluids": [
+    "ultra_bsy",
+    "pony_v23",
+    "realism_bsy_il"
+  ],
+  "best_t2_pose_locks": [
+    "ultra_bsy",
+    "realism_bsy_il",
+    "pony_v23"
+  ],
+  "lora_roots": {
+    "pony": "D:/.000_AI/.70_NSFW_Pipeline/models/loras/Pony",
+    "sdxl": "D:/.000_AI/.70_NSFW_Pipeline/models/loras/SDXL",
+    "illustrious": "limited — DAP_Illustrious_v2 under SDXL/; reuse XL-native subtle-* with care"
+  },
+  "notes": [
+    "Supersedes nsfw_tier_ceiling_TOP6_BARE.json for active ladder policy.",
+    "Per-ckpt detail still in nsfw_tier_ceiling_{ckpt}.json (mop retained as archive)."
+  ]
+}

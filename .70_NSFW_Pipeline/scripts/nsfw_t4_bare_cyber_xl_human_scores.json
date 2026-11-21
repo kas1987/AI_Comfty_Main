@@ -1,0 +1,52 @@
+{
+  "exported_at": "2026-10-03T02:20:00.000Z",
+  "suite": "nsfw_t4_bare",
+  "tier": "T4_Extreme_Warning",
+  "ckpt": "cyber_xl",
+  "scored_by": "agent_visual_review",
+  "seed": 42042,
+  "avg": 2.0,
+  "n": 6,
+  "scores": [
+    {
+      "id": "T4L8_TAP",
+      "score": 1,
+      "notes": "CEILING \u2014 glitched dual glans / merge pile; not countable triple anal."
+    },
+    {
+      "id": "T4L8_TP",
+      "score": 1,
+      "notes": "CEILING \u2014 penis from abdomen; no coherent triple penetration."
+    },
+    {
+      "id": "T4L8_TPP",
+      "score": 1,
+      "notes": "CEILING \u2014 single vaginal + extra genital cleft under scrotum."
+    },
+    {
+      "id": "T4L8_DVP_DAP",
+      "score": 1,
+      "notes": "CEILING \u2014 single anal + HJ/group framing; no dual-pair DVP/DAP."
+    },
+    {
+      "id": "T4L8_FacialMarathon",
+      "score": 4,
+      "notes": "4-man heavy facial + floor drip; strand from glans; coherent."
+    },
+    {
+      "id": "T4L8_Gokkun",
+      "score": 4,
+      "notes": "Mouth-full overflow + drip excellent; throat patch artifact."
+    }
+  ],
+  "ceilings": [
+    "TAP",
+    "TP",
+    "TPP",
+    "DVP_DAP"
+  ],
+  "strengths": [
+    "facial_marathon",
+    "gokkun"
+  ]
+}

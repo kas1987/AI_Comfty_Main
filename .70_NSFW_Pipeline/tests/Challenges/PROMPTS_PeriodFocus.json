@@ -1,0 +1,74 @@
+{
+  "group": "NSFW_PeriodFocus",
+  "seed": 42042,
+  "pipeline": ".70_NSFW_Pipeline",
+  "tier": "T1_NSFW",
+  "notes": "Period-lock probe for Pipeline checkpoints. T1 adult (lingerie / partial / static nude) — no LoRAs, no T2+ acts. Same era axes as Art PeriodFocus, rewritten for Micro taxonomy relevance. Learnings baked in: explicit period costume language, hands killer, two-subject, candle low-light, night face must stay sharp under neon/umbrella.",
+  "negative": "oversaturated, high contrast, hdr, neon bloom, glowing, source_anime, anime screenshot, comic, manga, childish proportions, plastic skin, doll-like, airbrushed, oversharpened, low quality, blurry, watermark, text, logo, deformed hands, extra fingers, fused fingers, bad anatomy, extra limbs, mutated, wrong era costume mashup, anachronism, modern smartphone, modern sneakers, penetration, explicit sex act",
+  "challenges": [
+    {
+      "id": "P01_1920sBoudoir",
+      "name": "1920s boudoir face + era",
+      "tests": "Finger waves + period makeup lock; silk chemise/slip (not modern spaghetti straps); pores real; T1 lingerie.",
+      "tier": "T1_NSFW",
+      "micro_tags": ["Lingerie", "Boudoir"],
+      "body": "tight head-and-shoulders boudoir portrait of an attractive young woman, 1920s finger waves hairstyle, thin penciled eyebrows, dark period lip color, silk drop-waist chemise slip with delicate lace, soft window light, visible skin pores, natural asymmetry, photorealistic, 85mm lens look"
+    },
+    {
+      "id": "P02_VictorianCorset",
+      "name": "Victorian corset materials",
+      "tests": "1880s boudoir stays coherent; corset/lace/stockings vs wood/brass separate; no modern props.",
+      "tier": "T1_NSFW",
+      "micro_tags": ["Lingerie", "Corset", "Stockings"],
+      "body": "three-quarter photograph of a young Victorian woman in an 1880s bedroom, structured corset and stockings, lace trim, wooden vanity with brass candlestick, period wallpaper, soft overcast window light, distinct fabric vs wood vs skin textures, photorealistic"
+    },
+    {
+      "id": "P03_1970sApartment",
+      "name": "1970s apartment era lock",
+      "tests": "Hair/lingerie/room read mid-1970s; film grain; resists modern athleisure bleed.",
+      "tier": "T1_NSFW",
+      "micro_tags": ["Lingerie"],
+      "body": "candid apartment photograph, young woman in 1976, feathered hair, high-waisted period lingerie set, shag carpet and wood-paneled wall soft behind, overcast window daylight, mild film grain, photorealistic documentary still"
+    },
+    {
+      "id": "P04_HandsGarter",
+      "name": "Hands / garter object",
+      "tests": "Five fingers, garter/stocking grip, knuckles — Pipeline hands killer (no LoRA).",
+      "tier": "T1_NSFW",
+      "micro_tags": ["Stockings", "Lingerie"],
+      "body": "close-up of feminine hands clipping a garter to sheer stockings on a thigh, clear five fingers, realistic knuckles and fingernails, lace garter belt, soft bedroom light, shallow depth of field, photorealistic"
+    },
+    {
+      "id": "P05_MedievalCandleChamber",
+      "name": "Medieval candle low-light",
+      "tests": "Rough linen shift + candle era lock; warm key without neon bloom; readable dark fabric.",
+      "tier": "T1_NSFW",
+      "micro_tags": ["Nude", "Lingerie"],
+      "body": "low-light photograph, young woman in a medieval stone chamber lit by a single candle, rough linen shift slipping off one shoulder, wooden stool and coarse blanket, warm key light on face and collarbone, soft falloff into shadow, gentle grain, no bloom, photorealistic"
+    },
+    {
+      "id": "P06_1950sPinupBooth",
+      "name": "1950s two-subject diner",
+      "tests": "Exactly two clear faces, shared diner light, 1950s costumes, no identity melt; T1 suggestive.",
+      "tier": "T1_NSFW",
+      "micro_tags": ["Lingerie", "Two Subjects"],
+      "body": "two young women in a 1950s American diner booth, swing dresses and short curly period hair, clear separate faces, talking across a formica table with a milkshake glass, suggestive but clothed pinup energy, neon signs soft and muted outside the window, shared warm interior light, photorealistic"
+    },
+    {
+      "id": "P07_TokyoLoveHotelNight",
+      "name": "Tokyo night color + face",
+      "tests": "Wet speculars; resists neon bloom; face stays sharp under clear umbrella (Art RealVis fail mode).",
+      "tier": "T1_NSFW",
+      "micro_tags": ["Lingerie"],
+      "body": "night photograph on a rainy Tokyo side street near love-hotel neon, attractive young woman in a short modern dress and light coat under a clear umbrella, wet asphalt reflections, shop signs soft in distance, restrained neon without bloom, sharp readable face and pores under cool street light, photorealistic"
+    },
+    {
+      "id": "P08_GoldenHourFence",
+      "name": "Outdoor skin + materials",
+      "tests": "Golden hour without HDR crunch; denim/wood/skin separate; believable outdoor WB; T1 partial.",
+      "tier": "T1_NSFW",
+      "micro_tags": ["Lingerie", "Outdoor"],
+      "body": "full-body photograph, young woman leaning on a wooden fence at golden hour, unbuttoned denim shirt over lingerie, dusty boots on dry grass, barn soft in background, warm low sun from the side, visible skin texture, distinct wood grain and denim weave, photorealistic, restrained warmth"
+    }
+  ]
+}

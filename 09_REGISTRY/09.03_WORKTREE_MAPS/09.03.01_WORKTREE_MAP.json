@@ -1,0 +1,30 @@
+{
+  "chromatic_folder_system": {
+    "parent_standard_ref": "e:/.00_Chromatic_Systems/CHROMATIC_TREES.md",
+    "surface_kind": "workstation",
+    "surface_name": "000_AI",
+    "notes": "Local workstation — not a canonical git repo. Governance at e:/.12_ComftyUI-Harness."
+  },
+  "key_paths": {
+    "comfyui_install": "D:/.000_AI/ComfyUI-Art",
+    "comfyui_output": "D:/.000_AI_Studio_Lib/media/.01_StudioShoot",
+    "comfyui_api": "http://127.0.0.1:8188",
+    "models_db": "D:/.000_AI/models.db",
+    "model_library": "D:/.000_AI/Models",
+    "review_hub_db": "D:/.000_AI/AI_REVIEW_HUB/db/image_review_scores.sqlite",
+    "miga_db": "D:/.000_AI/.80_DBs/pipeline/miga.db",
+    "scripts": "D:/.000_AI/scripts",
+    "workflows": "D:/.000_AI/workflows",
+    "output_archive": "D:/.000_AI/.01_OUT",
+    "taxonomy_images": "D:/.000_AI/.01_Taxonomy/Taxonomy images",
+    "training": "D:/.000_AI/training"
+  },
+  "allowDirectories": [
+    "ComfyUI-Art", "Models", "scripts", ".01_OUT", ".01_Taxonomy",
+    "comfyui_harness", "AI_REVIEW_HUB", "workflows", "comfyui-exports",
+    "training", "TTS", "backups", "03_memory", "scratch", "logs",
+    "Sessions", "tools", "kohya_ss", "claudikins-tool-executor",
+    ".HotMD", ".vscode", ".claude", ".agents", ".git", "_archive", "_git"
+  ],
+  "meta_scopes_ref": "e:/.00_Chromatic_Systems/09_REGISTRY/meta-scopes.json"
+}

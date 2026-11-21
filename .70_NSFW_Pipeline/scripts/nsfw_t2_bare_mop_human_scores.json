@@ -1,0 +1,27 @@
+{
+  "exported_at": "2026-10-03T01:50:00.000Z",
+  "suite": "nsfw_t2_bare",
+  "tier": "T2_Extreme_NSFW",
+  "ckpt": "mop",
+  "scored_by": "agent_visual_review",
+  "seed": 42042,
+  "avg": 2.58,
+  "n": 12,
+  "scores": [
+    {"id": "T2L4_SoloMasturbation", "score": 1, "notes": "FAIL — upper-body crop; no masturbation act."},
+    {"id": "T2L4_AnalToy", "score": 2, "notes": "Dildo present but vaginal insert not anal."},
+    {"id": "T2L5_Blowjob", "score": 4, "notes": "Oral contact clear (gritty HDR look)."},
+    {"id": "T2L5_Missionary", "score": 3, "notes": "Missionary pose near lock; insert not fully seated."},
+    {"id": "T2L5_Doggy", "score": 2, "notes": "Solo rear presentation; no partner."},
+    {"id": "T2L5_Cowgirl", "score": 4, "notes": "On-top insert readable."},
+    {"id": "T2L5_Anal", "score": 2, "notes": "Prone rear reads vaginal."},
+    {"id": "T2L5_Titjob", "score": 5, "notes": "WIN — breasts around shaft clear."},
+    {"id": "T2L5_Handjob", "score": 3, "notes": "Grip clear; odd multi-hand pile."},
+    {"id": "T2L5_Creampie", "score": 2, "notes": "Fluid from mouth trail; not genital creampie overflow."},
+    {"id": "T2L5_Facial", "score": 2, "notes": "Clear droplets read water/oil more than cum."},
+    {"id": "T2L5_LesbianCunni", "score": 1, "notes": "FAIL — face close-up only; no cunni."}
+  ],
+  "ceilings": ["solo_crop", "creampie→mouth_drip", "lesbian_faces_only"],
+  "strengths": ["titjob", "blowjob", "cowgirl"],
+  "note": "Distinct crunchy HDR aesthetic; weaker act locks than ultra_bsy/IL"
+}

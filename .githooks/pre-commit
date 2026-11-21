@@ -1,0 +1,34 @@
+#!/bin/sh
+# Local hooks path: .githooks (see docs/GIT.md)
+
+set -e
+
+max_kb=5120
+
+fail() {
+  echo "pre-commit: $1" >&2
+  exit 1
+}
+
+while IFS= read -r path; do
+  [ -z "$path" ] && continue
+  case "$path" in
+    *.safetensors|*.ckpt|*.gguf|*.pt|*.pth|*.db|*.sqlite|*.onnx)
+      fail "refuse weight/db file: $path"
+      ;;
+  esac
+  if [ -f "$path" ]; then
+  size_kb=$(($(wc -c <"$path" | tr -d ' ') / 1024))
+    if [ "$size_kb" -gt "$max_kb" ]; then
+      fail "file > ${max_kb}KB staged: $path (${size_kb}KB)"
+    fi
+  fi
+done <<EOF
+$(git diff --cached --name-only --diff-filter=ACM)
+EOF
+
+repo_root="$(git rev-parse --show-toplevel)"
+if [ -f "$repo_root/.beads/hooks/pre-commit" ]; then
+  # shellcheck disable=SC1091
+  . "$repo_root/.beads/hooks/pre-commit"
+fi

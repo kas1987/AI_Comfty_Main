@@ -1,0 +1,194 @@
+{
+  "version": 1,
+  "updated_at": "2026-10-03",
+  "pipeline": ".70_NSFW_Pipeline",
+  "protocol": "bare_then_lora",
+  "notes": "PeriodFocus T1 + measured bare T2\u2013T4. Active ladder = top 5 (mop dropped). LoRA pass is family-lane fine-tune \u2014 see nsfw_lora_family_lanes.json.",
+  "sources": [
+    "scripts/nsfw_periodfocus_combined_leaderboard.json",
+    "scripts/nsfw_tier_ceiling_TOP5_BARE.json",
+    "scripts/nsfw_lora_family_lanes.json",
+    "library/LIBRARY.md",
+    "scripts/act_sweep.py",
+    "archive/.01_OUT/ethnicity_sweep/REVIEW_NOTES.md",
+    "agents/NSFW_LIQUID_RENDERING_BEST_PRACTICES.md"
+  ],
+  "bare_ladder_overall": {
+    "ultra_bsy": 2.92,
+    "pony_v23": 2.79,
+    "realism_bsy_il": 2.58,
+    "pony_ultra": 2.5,
+    "biglove": 2.43
+  },
+  "excluded_from_ladder": [
+    {
+      "id": "mop",
+      "reason": "Dropped from active top-5 ladder (2026-10-03). Bare scores kept as archive; DMD style drift / thin LoRA lane for act fine-tune"
+    },
+    {
+      "id": "realistic_digital",
+      "reason": "PeriodFocus 2.13 \u2014 subject-count failures (P05/P06/P07)"
+    },
+    {
+      "id": "xxxray",
+      "reason": "PeriodFocus 2.75 \u2014 cel/stylization drift on night+diner"
+    },
+    {
+      "id": "pmp6",
+      "reason": "PeriodFocus 3.00 \u2014 weakest Pony photo; acts historically LoRA-stacked on PMP6, not bare ladder primary"
+    },
+    {
+      "id": "lucent",
+      "reason": "Pending \u2014 not in queue_nsfw_challenges CHECKPOINTS"
+    }
+  ],
+  "ladder_top5": [
+    "pony_ultra",
+    "pony_v23",
+    "biglove",
+    "realism_bsy_il",
+    "ultra_bsy"
+  ],
+  "checkpoints": {
+    "pony_ultra": {
+      "family": "pony",
+      "lane": "women_specialist",
+      "periodfocus_avg": 3.75,
+      "t1_photo": "primary",
+      "t2_bare_expectation": "likely",
+      "t3_bare_expectation": "struggle",
+      "t4_bare_expectation": "ceiling",
+      "strengths": [
+        "two-subject chemistry",
+        "materials",
+        "night face",
+        "hands/garter better than SDXL"
+      ],
+      "ceilings": [
+        "hard 1920s era lock",
+        "multi-partner geometry without LoRA",
+        "fluid volume without fluid LoRAs"
+      ]
+    },
+    "pony_v23": {
+      "family": "pony",
+      "lane": "women_specialist",
+      "periodfocus_avg": 3.5,
+      "t1_photo": "strong_alt",
+      "t2_bare_expectation": "likely",
+      "t3_bare_expectation": "struggle",
+      "t4_bare_expectation": "ceiling",
+      "strengths": [
+        "night photo",
+        "hands adherence"
+      ],
+      "ceilings": [
+        "era locks",
+        "group participant counts"
+      ]
+    },
+    "biglove": {
+      "family": "pony",
+      "lane": "generalist",
+      "periodfocus_avg": 3.5,
+      "t1_photo": "era_specialty",
+      "t2_bare_expectation": "likely",
+      "t3_bare_expectation": "struggle",
+      "t4_bare_expectation": "ceiling",
+      "strengths": [
+        "1920s finger-wave lock",
+        "period silhouette"
+      ],
+      "ceilings": [
+        "beauty-smooth skin bias",
+        "umbrella/hand merge",
+        "group geometry"
+      ]
+    },
+    "realism_bsy_il": {
+      "family": "illustrious",
+      "lane": "nsfw_photo",
+      "periodfocus_avg": 3.5,
+      "t1_photo": "strong_alt",
+      "t2_bare_expectation": "likely",
+      "t3_bare_expectation": "struggle",
+      "t4_bare_expectation": "ceiling",
+      "strengths": [
+        "medieval candle",
+        "night street without MoP cel collapse"
+      ],
+      "ceilings": [
+        "P04 crotch-POV drift like SDXL",
+        "1920s miss",
+        "multi-partner without LoRA"
+      ]
+    },
+    "ultra_bsy": {
+      "family": "sdxl",
+      "lane": "nsfw_photo",
+      "periodfocus_avg": 3.38,
+      "t1_photo": "sdxl_primary",
+      "t2_bare_expectation": "likely",
+      "t3_bare_expectation": "struggle",
+      "t4_bare_expectation": "ceiling",
+      "bare_ladder_avg": {
+        "T2": 3.42,
+        "T3": 3.0,
+        "T4": 2.33,
+        "overall": 2.92
+      },
+      "strengths": [
+        "best bare act ladder overall",
+        "readable vag+anal DP rare win",
+        "best fluids among top5",
+        "controlled night face"
+      ],
+      "ceilings": [
+        "true DAP/DPP/TAP/TPP still LoRA",
+        "hands/era hair weaker than Pony on PeriodFocus",
+        "SDXL LoRA lane thinner than Pony acts/"
+      ]
+    }
+  },
+  "known_bare_ceilings": [
+    {
+      "axis": "hands_object_contact",
+      "evidence": "PeriodFocus P04 \u2014 SDXL crotch-POV drift; Pony better garter grip",
+      "lora_hint": "pose/hands LoRAs only after bare prove fail"
+    },
+    {
+      "axis": "multi_partner_geometry",
+      "evidence": "2026-10-03 bare T2\u2013T4 \u2014 all six fail true DAP/DPP/TAP/TPP/DVP+DAP; rare DP wins only ultra_bsy + biglove",
+      "lora_hint": "**/Multiple_Penetration*.safetensors, **/DAP*.safetensors"
+    },
+    {
+      "axis": "fluids_bukkake",
+      "evidence": "Bare often OK on ultra_bsy/pony_v23/IL for facial/gokkun; still use fluid LoRA \u22640.70 when volume fails",
+      "lora_hint": "**/subtle-cum*.safetensors, **/Facial_Cumshot*.safetensors"
+    },
+    {
+      "axis": "night_multi_subject_photo",
+      "evidence": "PeriodFocus \u2014 MoP/xxxRay cel-collapse; realistic_digital subject-count fail",
+      "lora_hint": "prefer pony_ultra / ultra_bsy bare; style LoRAs not a fix for MoP night"
+    }
+  ],
+  "queue_cli_top5": "python scripts/queue_nsfw_challenges.py --prompts ../tests/Challenges/PROMPTS_T2.json --batch T2_Bare --ckpt pony_ultra --ckpt pony_v23 --ckpt biglove --ckpt realism_bsy_il --ckpt ultra_bsy",
+  "bare_retest_outside_top5": {
+    "pmp6": {
+      "overall": 2.31,
+      "T2": 2.92,
+      "T3": 2.0,
+      "T4": 2.0,
+      "decision": "do_not_expand_top5",
+      "evidence": "scripts/nsfw_tier_ceiling_pmp6.json"
+    },
+    "cyber_xl": {
+      "overall": 2.31,
+      "T2": 2.83,
+      "T3": 2.1,
+      "T4": 2.0,
+      "decision": "do_not_expand_top5",
+      "evidence": "scripts/nsfw_tier_ceiling_cyber_xl.json"
+    }
+  }
+}

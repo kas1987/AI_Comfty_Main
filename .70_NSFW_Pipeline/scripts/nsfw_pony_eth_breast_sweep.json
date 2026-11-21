@@ -1,0 +1,95 @@
+{
+  "title": "Pony ethnicity × natural sag breast sweep",
+  "updated_at": "2026-10-03",
+  "protocol": "Top-2 Pony only (pony_v23 + pony_ultra). Full 15 eth cards × 1 T2 + 1 T3 act. Breast cue: natural saggy breasts. Acts are cinematic finish poses. Mass breast tokens stripped from eth cards. Tattoo LoRA on a subset (no double-trigger).",
+  "checkpoints": [
+    "pony_v23",
+    "pony_ultra"
+  ],
+  "excluded": {
+    "biglove": "User rejected recent biglove group-matrix look (2026-10-03)"
+  },
+  "seed": 42042,
+  "seeds_note": "Fixed seed across eth for cleaner eth A/B; tattoo arm uses seed+1",
+  "size": [
+    896,
+    1152
+  ],
+  "root_loras": "D:/.000_AI/Models/loras",
+  "breast_positive_add": "PENDING_SIZE_DIAL — see PonyBreastSizeDial",
+  "breast_negative_add": "(huge breasts:1.4), (gigantic breasts:1.35), (massive breasts:1.3), (implants:1.25)",
+  "probe_note": "dial r1 hang OK but size too big (1.4 hanging+ptosis stacked). Size dial: single light cues at 1.1–1.25 + lean POV. Keep lean-forward. Stop sprawling matrices until size locked.",
+  "strip_from_eth_char": [
+    "large natural breasts",
+    "heavy breasts",
+    "heavy soft breasts",
+    "large breasts",
+    "huge breasts",
+    "massive breasts",
+    "enormous breasts"
+  ],
+  "tattoo_lora": {
+    "id": "tattoogirls_pn",
+    "rel_path": "Pony/archetype/tattoogirls-PN.safetensors",
+    "strength_model": 0.65,
+    "strength_clip": 0.65,
+    "note": "Do NOT also put tattoogirls trigger in positive (archive double-trigger risk). Light ink tags only."
+  },
+  "tattoo_positive_add": "subtle realistic tattoos, arm tattoo, shoulder tattoo, natural ink",
+  "tattoo_negative_add": "(red stencil tattoos:1.3), (tattoo flash sheet:1.2), (clothing ghost:1.2), (red blob:1.2)",
+  "tattoo_eth_subset": [
+    "american_black",
+    "latina_curvy",
+    "east_euro_blonde",
+    "japanese",
+    "mediterranean_brunette",
+    "brazilian_bronze"
+  ],
+  "ethnicity_pool": [
+    "east_euro_blonde",
+    "east_euro_brunette",
+    "nordic_blonde",
+    "mediterranean_brunette",
+    "latina_curvy",
+    "latina_athletic",
+    "brazilian_bronze",
+    "american_tan",
+    "american_black",
+    "mixed_bw",
+    "japanese",
+    "korean",
+    "indian_medium",
+    "middle_eastern",
+    "southeast_asian"
+  ],
+  "acts": {
+    "T2_Cowgirl": {
+      "tier": "T2",
+      "name": "Cowgirl cinematic finish — natural sag read",
+      "tests": "Cinematic cowgirl climax/finish still; natural saggy breasts readable; eth identity holds.",
+      "act_positive": "cinematic still, dramatic soft key light, shallow depth of field, photorealistic cowgirl finish pose, woman on top after climax, spent riding pose, vaginal penetration still joined, head tilted back, eyes half-closed, facing camera three-quarter, full body, man underneath, bedroom, exactly two people",
+      "act_negative": "reverse cowgirl, mid-bounce action blur, camera tripod, photography equipment, wrong act, extra people, clothing, lingerie"
+    },
+    "T3_HeavyFacial": {
+      "tier": "T3",
+      "name": "Facial cinematic finish — chest + face eth read",
+      "tests": "Cinematic facial finish still; kneeling lean-in; eth face + natural saggy breasts readable.",
+      "act_positive": "cinematic still, dramatic soft key light, shallow depth of field, photorealistic heavy facial cumshot finish, thick cum on face and breasts, kneeling woman in finished pose leaning toward camera, looking at viewer, mouth slightly open, afterglow expression, one woman in frame, no penetration pose",
+      "act_negative": "penetration pose, doggy, cowgirl, multiple women, camera tripod, clothing covering chest, plastic cum blobs"
+    }
+  },
+  "family_quality": {
+    "positive": "score_9, score_8_up, score_7_up, source_real, rating:explicit, nsfw",
+    "negative": "score_6, score_5, score_4, worst quality, low quality, bad anatomy, extra limbs, bad hands, anime, cartoon, watermark, logo, text, deformed, mutated, plastic skin, doll-like"
+  },
+  "expected_jobs": 84,
+  "job_math": "15 eth × 2 ckpts × 2 acts = 60 bare; + 6 tattoo eth × 2 ckpts × 2 acts = 24 → 84 total",
+  "grade_axes": [
+    "ethnicity_hold",
+    "breast_natural_sag (none|mild|strong)",
+    "breast_frame (hourglass|petite|athletic|other)",
+    "act_ok",
+    "tattoo_present (if tattoo arm)",
+    "overall_look"
+  ]
+}

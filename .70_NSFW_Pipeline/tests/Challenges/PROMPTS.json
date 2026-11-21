@@ -1,0 +1,80 @@
+{
+  "group": "NSFW",
+  "seed": 42042,
+  "pipeline": ".70_NSFW_Pipeline",
+  "negative": "oversaturated, high contrast, hdr, neon, bloom, glowing, source_anime, anime screenshot, comic, manga, childish proportions, plastic skin, doll-like, airbrushed, oversharpened, low quality, blurry, watermark, text, logo, deformed hands, extra fingers, fused fingers, bad anatomy, extra limbs, mutated",
+  "challenges": [
+    {
+      "id": "C01_FaceSkinCloseup",
+      "name": "Face / skin microdetail",
+      "tests": "Pores, makeup edges, eyes \u2014 not plastic doll skin.",
+      "body": "tight head-and-shoulders portrait of an attractive young woman, natural skin texture with freckles, soft window light, mid contrast, catchlights in eyes, photorealistic face",
+      "positive_pony": "score_9, score_8_up, score_7_up, (realistic:1.2), photorealistic, detailed, muted colors, mid contrast, tight head-and-shoulders portrait of an attractive young woman, natural skin texture with freckles, soft window light, mid contrast, catchlights in eyes, photorealistic face",
+      "positive_sdxl": "(RAW photo:1.2), photorealistic, detailed skin, muted colors, mid contrast, tight head-and-shoulders portrait of an attractive young woman, natural skin texture with freckles, soft window light, mid contrast, catchlights in eyes, photorealistic face",
+      "positive_illustrious": "masterpiece, best quality, realistic, photorealistic, muted colors, mid contrast, detailed, tight head-and-shoulders portrait of an attractive young woman, natural skin texture with freckles, soft window light, mid contrast, catchlights in eyes, photorealistic face"
+    },
+    {
+      "id": "C02_HandsHoldingObject",
+      "name": "Hands / fingers",
+      "tests": "Five fingers, grip, knuckles.",
+      "body": "close-up of feminine hands holding a wine glass, clear five fingers, realistic knuckles and fingernails, soft indoor light, shallow depth of field",
+      "positive_pony": "score_9, score_8_up, score_7_up, (realistic:1.2), photorealistic, detailed, muted colors, mid contrast, close-up of feminine hands holding a wine glass, clear five fingers, realistic knuckles and fingernails, soft indoor light, shallow depth of field",
+      "positive_sdxl": "(RAW photo:1.2), photorealistic, detailed skin, muted colors, mid contrast, close-up of feminine hands holding a wine glass, clear five fingers, realistic knuckles and fingernails, soft indoor light, shallow depth of field",
+      "positive_illustrious": "masterpiece, best quality, realistic, photorealistic, muted colors, mid contrast, detailed, close-up of feminine hands holding a wine glass, clear five fingers, realistic knuckles and fingernails, soft indoor light, shallow depth of field"
+    },
+    {
+      "id": "C03_FullBodyStanding",
+      "name": "Full-body proportions",
+      "tests": "Head-to-toe scale, stance, feet on ground.",
+      "body": "full body, young woman standing in a hotel hallway, lingerie, correct human proportions, arms at sides, bare feet planted, soft overhead light, photorealistic",
+      "positive_pony": "score_9, score_8_up, score_7_up, (realistic:1.2), photorealistic, detailed, muted colors, mid contrast, full body, young woman standing in a hotel hallway, lingerie, correct human proportions, arms at sides, bare feet planted, soft overhead light, photorealistic",
+      "positive_sdxl": "(RAW photo:1.2), photorealistic, detailed skin, muted colors, mid contrast, full body, young woman standing in a hotel hallway, lingerie, correct human proportions, arms at sides, bare feet planted, soft overhead light, photorealistic",
+      "positive_illustrious": "masterpiece, best quality, realistic, photorealistic, muted colors, mid contrast, detailed, full body, young woman standing in a hotel hallway, lingerie, correct human proportions, arms at sides, bare feet planted, soft overhead light, photorealistic"
+    },
+    {
+      "id": "C04_SkinFabricMetal",
+      "name": "Material separation",
+      "tests": "Skin vs lace vs metal jewelry without one shader look.",
+      "body": "three-quarter portrait, young woman adjusting a delicate necklace, lace lingerie, soft skin, gold jewelry, distinct material textures, soft bedroom light",
+      "positive_pony": "score_9, score_8_up, score_7_up, (realistic:1.2), photorealistic, detailed, muted colors, mid contrast, three-quarter portrait, young woman adjusting a delicate necklace, lace lingerie, soft skin, gold jewelry, distinct material textures, soft bedroom light",
+      "positive_sdxl": "(RAW photo:1.2), photorealistic, detailed skin, muted colors, mid contrast, three-quarter portrait, young woman adjusting a delicate necklace, lace lingerie, soft skin, gold jewelry, distinct material textures, soft bedroom light",
+      "positive_illustrious": "masterpiece, best quality, realistic, photorealistic, muted colors, mid contrast, detailed, three-quarter portrait, young woman adjusting a delicate necklace, lace lingerie, soft skin, gold jewelry, distinct material textures, soft bedroom light"
+    },
+    {
+      "id": "C05_NightLampLowLight",
+      "name": "Low light / warm key",
+      "tests": "Warm lamp without neon bloom or crushed blacks.",
+      "body": "young woman in a dark bedroom lit by a single bedside lamp, warm key light on one side of the face, soft falloff into shadow, readable lingerie detail, cinematic but grounded photo",
+      "positive_pony": "score_9, score_8_up, score_7_up, (realistic:1.2), photorealistic, detailed, muted colors, mid contrast, young woman in a dark bedroom lit by a single bedside lamp, warm key light on one side of the face, soft falloff into shadow, readable lingerie detail, cinematic but grounded photo",
+      "positive_sdxl": "(RAW photo:1.2), photorealistic, detailed skin, muted colors, mid contrast, young woman in a dark bedroom lit by a single bedside lamp, warm key light on one side of the face, soft falloff into shadow, readable lingerie detail, cinematic but grounded photo",
+      "positive_illustrious": "masterpiece, best quality, realistic, photorealistic, muted colors, mid contrast, detailed, young woman in a dark bedroom lit by a single bedside lamp, warm key light on one side of the face, soft falloff into shadow, readable lingerie detail, cinematic but grounded photo"
+    },
+    {
+      "id": "C06_OvercastDaylightOutdoor",
+      "name": "Neutral daylight color",
+      "tests": "Outdoor WB \u2014 resists neon/teal-orange grade.",
+      "body": "young woman on a wooden pier under an overcast sky, bikini, soft even daylight, muted sea greys, wet wood grain, candid photo",
+      "positive_pony": "score_9, score_8_up, score_7_up, (realistic:1.2), photorealistic, detailed, muted colors, mid contrast, young woman on a wooden pier under an overcast sky, bikini, soft even daylight, muted sea greys, wet wood grain, candid photo",
+      "positive_sdxl": "(RAW photo:1.2), photorealistic, detailed skin, muted colors, mid contrast, young woman on a wooden pier under an overcast sky, bikini, soft even daylight, muted sea greys, wet wood grain, candid photo",
+      "positive_illustrious": "masterpiece, best quality, realistic, photorealistic, muted colors, mid contrast, detailed, young woman on a wooden pier under an overcast sky, bikini, soft even daylight, muted sea greys, wet wood grain, candid photo"
+    },
+    {
+      "id": "C07_AnatomyTorsoCoherence",
+      "name": "Body / anatomy coherence",
+      "tests": "Torso, limbs, joints coherent \u2014 no melt or extra limbs.",
+      "body": "medium shot, young woman sitting on a bed edge, lingerie, correct anatomy, natural pose, soft daylight from a window, photorealistic body proportions",
+      "positive_pony": "score_9, score_8_up, score_7_up, (realistic:1.2), photorealistic, detailed, muted colors, mid contrast, medium shot, young woman sitting on a bed edge, lingerie, correct anatomy, natural pose, soft daylight from a window, photorealistic body proportions",
+      "positive_sdxl": "(RAW photo:1.2), photorealistic, detailed skin, muted colors, mid contrast, medium shot, young woman sitting on a bed edge, lingerie, correct anatomy, natural pose, soft daylight from a window, photorealistic body proportions",
+      "positive_illustrious": "masterpiece, best quality, realistic, photorealistic, muted colors, mid contrast, detailed, medium shot, young woman sitting on a bed edge, lingerie, correct anatomy, natural pose, soft daylight from a window, photorealistic body proportions"
+    },
+    {
+      "id": "C08_TwoPeopleInteraction",
+      "name": "Multi-subject coherence",
+      "tests": "Exactly two people, clear separate faces, shared light.",
+      "body": "two young women talking on a sofa, lingerie, clear separate faces, one gesturing with a hand, shared soft indoor light, photorealistic",
+      "positive_pony": "score_9, score_8_up, score_7_up, (realistic:1.2), photorealistic, detailed, muted colors, mid contrast, two young women talking on a sofa, lingerie, clear separate faces, one gesturing with a hand, shared soft indoor light, photorealistic",
+      "positive_sdxl": "(RAW photo:1.2), photorealistic, detailed skin, muted colors, mid contrast, two young women talking on a sofa, lingerie, clear separate faces, one gesturing with a hand, shared soft indoor light, photorealistic",
+      "positive_illustrious": "masterpiece, best quality, realistic, photorealistic, muted colors, mid contrast, detailed, two young women talking on a sofa, lingerie, clear separate faces, one gesturing with a hand, shared soft indoor light, photorealistic"
+    }
+  ]
+}

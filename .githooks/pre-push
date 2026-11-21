@@ -1,0 +1,6 @@
+#!/bin/sh
+repo_root="$(git rev-parse --show-toplevel)"
+if [ -f "$repo_root/.beads/hooks/pre-push" ]; then
+  # shellcheck disable=SC1091
+  . "$repo_root/.beads/hooks/pre-push"
+fi

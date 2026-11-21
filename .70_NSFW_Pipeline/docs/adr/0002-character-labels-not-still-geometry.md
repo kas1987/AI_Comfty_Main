@@ -1,0 +1,3 @@
+# Character labels are not read off a still
+
+The character profile prose may repeat the cup letter and body type in `CHARACTER_PROFILE.json`. The projection is only a way to find that folder. When the two differ, or when the file is missing, the file wins and an empty field stays unspecified. It does not assign either from drop or upper slope, and it does not take proportions from Zelex. Waist and hip numbers with an unknown unit do not become a waist-hip ratio. The compiler narrates stills already in the ledger and abstains where the character field or the still measurement is missing. It does not mutate prompts and it does not queue stills.

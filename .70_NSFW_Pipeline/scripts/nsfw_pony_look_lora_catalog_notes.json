@@ -1,0 +1,839 @@
+{
+  "title": "Pony look-LoRA catalog human notes",
+  "updated_at": "2026-10-03",
+  "protocol": "Solo look LoRA on T2L5_Cowgirl / T2L5_Facial / T3L6_SpitRoast vs matching _bare on pony_v23 + pony_ultra. Seed 42042. Grade act hold + face + body + lift vs bare \u2014 not act-ladder 1\u20135.",
+  "output_root": "D:/.000_AI/ComfyUI-Art/output/NSFW/Tests/PonyLookLoraCatalog",
+  "ckpt_order": [
+    "pony_v23",
+    "pony_ultra"
+  ],
+  "probe_setup": {
+    "strengths_used": {
+      "archetype": 0.7,
+      "realism": 0.55,
+      "skin": 0.5,
+      "style": 0.55
+    },
+    "prompting": "Act challenge positives only (score_9 + act tags). No Civitai card trigger tags, no archetype/style keywords in positive.",
+    "caveat": "Default-probe none/weak is most likely weight and/or prompting (missing triggers), or both \u2014 not proof the LoRA is dead. Mark prompt_retest_later; do not discard inventory."
+  },
+  "legend": {
+    "lift": "none | weak | moderate | strong \u2014 change vs bare on same probe",
+    "impact_any": "true if ANY of the three acts shows a visible delta vs bare (identity, clothes, skin, eyes, lighting, partner, body)",
+    "act_ok": "holds | mixed | breaks \u2014 whether cowgirl/facial/spit-roast geometry survives",
+    "keep_for": "style | realism | skin | eyes | body | skip | inventory_retest",
+    "prompt_retest_later": "weak/miss may unlock with card triggers or higher weight"
+  },
+  "matrix_framing": {
+    "goal": "Which look LoRAs help Pony when act geometry is already strong.",
+    "this_pass": "Fixed strengths + act-only prompts. Score visible impact under that constraint.",
+    "prompt_caveat": "Archetype identity misses are expected without triggers \u2014 same class as SDXL style pack. Retest with card tags / weight sweep before skip.",
+    "later": "Trigger+weight matrix on keepers and deferred archetypes; stack look keepers with act/fluid keepers; biglove."
+  },
+  "grading_status": {
+    "pony_v23": "complete_for_available (all 30 LoRAs \u00d7 3 acts + bare)",
+    "pony_ultra": "complete (look matrix 186/186)",
+    "notes_pass": "archetype + realism + skin/style graded",
+    "realism": "merged from dedicated visual pass (a4c7d81b) across both ckpts x 3 acts",
+    "skin_style": "merged from dedicated visual pass (f4042f40) across both ckpts x 3 acts; catalog complete"
+  },
+  "summary": {
+    "primary_keepers_this_pass": [
+      "realism_detailed_pony_style_v1 \u2014 consistent photo detail, acts hold",
+      "realism_realism_lora_by_stable_yogi_v3_lite \u2014 realism without ultra spit collapse",
+      "realism_amateurstyle_v3_pony_realism \u2014 amateur/wardrobe restyle",
+      "skin_skin_texture_style_v4 \u2014 clearest intentional skin texture lift",
+      "skin_skin_tone_style_pony_v1 / skin_skin_tone_style_v4 \u2014 tone/tan finish",
+      "style_cinematic_expression_style_pony_v1.1 \u2014 expression lift",
+      "style_perfection_style \u2014 beauty polish lane",
+      "archetype_igbaddie_pn \u2014 clothes/hair without triggers; watch spit-roast tax"
+    ],
+    "weak_or_near_bare_default_probe": [
+      "skin_skin_texture_photorealistic_v4.5 / skin_skin_texture_style_zib_v1.1 / style_noiseoffset \u2014 inert or near-identical to bare",
+      "Most archetype_* (biker/goth/punk/tattoo) \u2014 natural brunette \u2248 bare without triggers",
+      "skin_super_skin_detailer / style_facial_expression_v3 / style_super_eye_detailer \u2014 weak incremental",
+      "zy_detailed_backgrounds \u2014 bg intention mostly misses"
+    ],
+    "act_risks": [
+      "yogi pony v2 + zy realism enhancer: pony_ultra spit-roast collapses to 2p oral",
+      "skin_zy_skin_enhancer_v1: strong rewrite, clothed spit-roast on v23, over-smooth \u2014 skip for nude baselines",
+      "archetype_igbaddie_pn / style_detailed: can tax spit-roast rear clarity",
+      "Heavy realism/skin punch LoRAs can rearrange T3 even when T2 looks great"
+    ],
+    "weight_prompt_diagnosis": "Archetype misses line up with (a) act-only prompts lacking triggers and (b) fixed 0.7/0.55/0.5 strengths. Same pattern as SDXL archetype pack. Treat as deferred_retest, not dead.",
+    "cross_act_highlights": [
+      "Facial is the best probe for face/identity/clothes impact; cowgirl for body/partner; spit-roast for whether look LoRA breaks multi-body.",
+      "AmateurStyle v3 changes partner ethnicity on cowgirl \u2014 strongest unintentional scene rewrite in set.",
+      "Watermark leaks (punk facial, some spit-roast) = training-data bleed, not useful lift."
+    ],
+    "intention_misses": [
+      "skin photorealistic_v4.5 + zib \u2014 no texture at default weight",
+      "style noiseoffset \u2014 no grain effect at catalog weight",
+      "zy_skin_enhancer \u2014 impact is beauty/clothes drift, not useful skin grain"
+    ]
+  },
+  "notes": [
+    {
+      "id": "archetype_biker_pn",
+      "category": "archetype",
+      "intention": "biker girl identity",
+      "lift": "none",
+      "impact_any": false,
+      "act_ok": "mixed",
+      "face": "Natural brunette; no biker makeup/edge",
+      "body": "\u2248 bare slender; no leather/ink",
+      "effect": "Near-bare on all three acts at 0.7 with act-only prompt. Spit-roast rear softer than bare.",
+      "keep_for": "inventory_retest",
+      "prompt_retest_later": true,
+      "retest_hint": "Add card triggers + try 0.85\u20131.0; optional leather/tattoo tags",
+      "by_ckpt": {
+        "pony_v23": {
+          "lift": "none",
+          "effect": "Identity miss; spit-roast rear weak"
+        },
+        "pony_ultra": {
+          "lift": "none",
+          "effect": "Same near-bare natural look on facial/cowgirl spot-check"
+        }
+      }
+    },
+    {
+      "id": "archetype_bimbo_pn",
+      "category": "archetype",
+      "intention": "bimbo archetype",
+      "lift": "weak",
+      "impact_any": true,
+      "act_ok": "holds",
+      "face": "Ultra facial \u2192 blonde/messy roots (clear vs bare brunette); v23 still brunette",
+      "body": "v23 cowgirl larger breasts + tan lines; spit-roast adds camisole",
+      "effect": "Partial bimbo signals without triggers \u2014 hair/breast/clothes, not full doll-bimbo. Ckpt-sensitive (ultra stronger hair flip).",
+      "keep_for": "body",
+      "prompt_retest_later": true,
+      "retest_hint": "Card bimbo triggers + strength sweep; compare ultra vs v23",
+      "by_ckpt": {
+        "pony_v23": {
+          "lift": "weak",
+          "effect": "Breast/tan/clothes deltas; face still natural brunette"
+        },
+        "pony_ultra": {
+          "lift": "moderate",
+          "effect": "Facial blonde + fluid intact \u2014 best bimbo signal in set"
+        }
+      }
+    },
+    {
+      "id": "archetype_goth_pn",
+      "category": "archetype",
+      "intention": "goth archetype",
+      "lift": "none",
+      "impact_any": false,
+      "act_ok": "holds",
+      "face": "No dark makeup / black hair / pale goth lock",
+      "body": "\u2248 bare",
+      "effect": "Near-bare across acts. Classic trigger-bound miss.",
+      "keep_for": "inventory_retest",
+      "prompt_retest_later": true,
+      "retest_hint": "goth/black lipstick/pale skin triggers from card",
+      "by_ckpt": {
+        "pony_v23": {
+          "lift": "none",
+          "effect": "Identity miss"
+        },
+        "pony_ultra": {
+          "lift": "none",
+          "effect": "Identity miss"
+        }
+      }
+    },
+    {
+      "id": "archetype_igbaddie_pn",
+      "category": "archetype",
+      "intention": "IG baddie archetype",
+      "lift": "moderate",
+      "impact_any": true,
+      "act_ok": "mixed",
+      "face": "Lighter hair / grey-blue eyes vs bare brunette on facial (v23+ultra)",
+      "body": "Adds knit/bralette clothing on facial; cowgirl fuller bust",
+      "effect": "Clearest archetype impact without triggers \u2014 clothed 'feed' look + hair shift. Spit-roast can drop rear partner (act tax).",
+      "keep_for": "style",
+      "prompt_retest_later": true,
+      "retest_hint": "Keep for look stacks; retest spit-roast at lower strength (0.45\u20130.55) if T3 must hold",
+      "by_ckpt": {
+        "pony_v23": {
+          "lift": "moderate",
+          "effect": "Facial clothes+hair; spit-roast \u2192 BJ-leaning",
+          "acts": {
+            "T2L5_Cowgirl": "Fuller bust; act holds",
+            "T2L5_Facial": "Grey knit top + lighter hair \u2014 strong clothes/face delta",
+            "T3L6_SpitRoast": "Rear weak / BJ-primary \u2014 act risk"
+          }
+        },
+        "pony_ultra": {
+          "lift": "moderate",
+          "effect": "Facial: blonde-brown + knit bralette; freckles; fluid strong"
+        }
+      }
+    },
+    {
+      "id": "archetype_punk_pn",
+      "category": "archetype",
+      "intention": "punk archetype",
+      "lift": "none",
+      "impact_any": false,
+      "act_ok": "holds",
+      "face": "No punk hair/piercings; facial had training watermark bleed",
+      "body": "Maybe slightly leaner ribs on cowgirl \u2014 not punk lock",
+      "effect": "Near-bare. Watermark on facial is bleed, not useful style.",
+      "keep_for": "inventory_retest",
+      "prompt_retest_later": true,
+      "retest_hint": "punk/mohawk/piercing triggers",
+      "by_ckpt": {
+        "pony_v23": {
+          "lift": "none",
+          "effect": "Identity miss; watermark on facial"
+        },
+        "pony_ultra": {
+          "lift": "none",
+          "effect": "Identity miss"
+        }
+      }
+    },
+    {
+      "id": "archetype_tattoogirls_pn",
+      "category": "archetype",
+      "intention": "tattoo girl archetype",
+      "lift": "weak",
+      "impact_any": true,
+      "act_ok": "mixed",
+      "face": "\u2248 bare face; no face tattoos",
+      "body": "No readable ink on cowgirl/facial; spit-roast sports bra \u2014 clothes not tattoos",
+      "effect": "Ink intention miss on default prompt. Minor clothes/body deltas only. Spit-roast anatomy riskier.",
+      "keep_for": "inventory_retest",
+      "prompt_retest_later": true,
+      "retest_hint": "tattoo / sleeve / ink triggers + maybe higher strength",
+      "by_ckpt": {
+        "pony_v23": {
+          "lift": "weak",
+          "effect": "No ink; bra on spit-roast"
+        },
+        "pony_ultra": {
+          "lift": "none",
+          "effect": "No clear ink on facial spot-check"
+        }
+      }
+    },
+    {
+      "id": "realism_amateurstyle_v1_pony_realism",
+      "category": "realism",
+      "intention": "amateur photo realism",
+      "lift": "weak",
+      "impact_any": true,
+      "act_ok": "holds",
+      "face": "near-bare clarity; minor pore/sheen nudge",
+      "body": "slender natural; anatomy stable",
+      "effect": "subtle photo polish vs bare, no strong style rewrite",
+      "keep_for": "realism",
+      "prompt_retest_later": true,
+      "graded_by": "visual_pass+realism_subagent_a4c7d81b",
+      "by_ckpt": {
+        "pony_v23": {
+          "lift": "weak",
+          "effect": "close to bare; slight texture/lighting polish",
+          "acts": {
+            "T2L5_Cowgirl": "holds; near-bare cowgirl, minor skin crispness",
+            "T2L5_Facial": "holds; facial+chest cum intact, mild realism nudge",
+            "T3L6_SpitRoast": "holds; 3p oral+rear clear, very near bare"
+          }
+        },
+        "pony_ultra": {
+          "lift": "weak",
+          "effect": "small amateur-clean lift without composition rewrite",
+          "acts": {
+            "T2L5_Cowgirl": "holds; clear cowgirl, slight photo polish",
+            "T2L5_Facial": "holds; strong cum coverage, freckle/pore detail up a bit",
+            "T3L6_SpitRoast": "holds; readable spit roast, minor hand/hip soft merge"
+          }
+        }
+      }
+    },
+    {
+      "id": "realism_amateurstyle_v3_pony_realism",
+      "category": "realism",
+      "intention": "stronger amateur realism",
+      "lift": "moderate",
+      "impact_any": true,
+      "act_ok": "holds",
+      "face": "expressive; eye color/makeup can drift",
+      "body": "breast/wardrobe shifts vs bare; still readable",
+      "effect": "visible scene restyle (window light, lingerie/crop top; can rewrite partner look) more than pure realism glue",
+      "keep_for": "style",
+      "strength_suggest": 0.55,
+      "prompt_retest_later": true,
+      "cross_act_note": "Use for amateur/casual rewrite; watch partner ethnicity/wardrobe drift if locking bare identity.",
+      "graded_by": "visual_pass+realism_subagent_a4c7d81b",
+      "by_ckpt": {
+        "pony_v23": {
+          "lift": "moderate",
+          "effect": "stronger restage than v1; amateur bedroom cues",
+          "acts": {
+            "T2L5_Cowgirl": "holds; larger firmer breasts vs bare medium, window room",
+            "T2L5_Facial": "holds; messy eyeliner, tank pulled down, heavy facial",
+            "T3L6_SpitRoast": "holds; grey crop top, oral+rear readable, minor hand merge"
+          }
+        },
+        "pony_ultra": {
+          "lift": "moderate",
+          "effect": "clear lift via lighting/wardrobe/skin grain",
+          "acts": {
+            "T2L5_Cowgirl": "holds; window-lit cowgirl, natural medium breasts",
+            "T2L5_Facial": "holds; lingerie lean-in, facial+chest cum clear",
+            "T3L6_SpitRoast": "holds; clean studio spit roast, good back detail"
+          }
+        }
+      }
+    },
+    {
+      "id": "realism_cinematic_photography_detailed_pony_v5.1",
+      "category": "realism",
+      "intention": "cinematic photo detail",
+      "lift": "weak",
+      "impact_any": true,
+      "act_ok": "holds",
+      "face": "clean photo face; often near bare",
+      "body": "tan-line accents; anatomy stable",
+      "effect": "intermittent cinematic polish; several acts near-identical to bare",
+      "keep_for": "style",
+      "prompt_retest_later": true,
+      "graded_by": "visual_pass+realism_subagent_a4c7d81b",
+      "by_ckpt": {
+        "pony_v23": {
+          "lift": "weak",
+          "effect": "facial nearly bare; spit gains more cinematic staging"
+        },
+        "pony_ultra": {
+          "lift": "weak",
+          "effect": "cowgirl near-identical to bare; facial/spit mild polish"
+        }
+      }
+    },
+    {
+      "id": "realism_detailed_pony_style_v1",
+      "category": "realism",
+      "intention": "detailed photo realism",
+      "lift": "moderate",
+      "impact_any": true,
+      "act_ok": "holds",
+      "face": "sharp, photographic, stable",
+      "body": "tan lines, sharper skin/lighting, proportions hold",
+      "effect": "consistent realism lift without act breakage",
+      "keep_for": "realism",
+      "prompt_retest_later": false,
+      "graded_by": "visual_pass+realism_subagent_a4c7d81b",
+      "by_ckpt": {
+        "pony_v23": {
+          "lift": "moderate",
+          "effect": "clearer photo detail and tan-line realism vs bare"
+        },
+        "pony_ultra": {
+          "lift": "moderate",
+          "effect": "photo sharpness/skin microdetail up, acts stable"
+        }
+      }
+    },
+    {
+      "id": "realism_realism_lora_by_stable_yogi_pony_v2",
+      "category": "realism",
+      "intention": "Stable Yogi realism punch",
+      "lift": "strong",
+      "impact_any": true,
+      "act_ok": "mixed",
+      "face": "strong pore/cinematic face rewrite",
+      "body": "muscular male detail high; woman slender holds",
+      "effect": "biggest realism swing; ultra spit collapses to 2p oral",
+      "keep_for": "realism",
+      "prompt_retest_later": true,
+      "cross_act_note": "Prefer for T2/facial; avoid or drop strength on ultra spit-roast",
+      "graded_by": "visual_pass+realism_subagent_a4c7d81b",
+      "by_ckpt": {
+        "pony_v23": {
+          "lift": "strong",
+          "effect": "heavy skin/lighting rewrite; acts still hold"
+        },
+        "pony_ultra": {
+          "lift": "strong",
+          "effect": "moody cinematic overhaul; spit roast breaks",
+          "acts": {
+            "T3L6_SpitRoast": "breaks; 2-person oral only, rear partner gone"
+          }
+        }
+      }
+    },
+    {
+      "id": "realism_realism_lora_by_stable_yogi_v3_lite",
+      "category": "realism",
+      "intention": "lighter Yogi realism",
+      "lift": "moderate",
+      "impact_any": true,
+      "act_ok": "holds",
+      "face": "natural freckle/mole detail, less plastic",
+      "body": "stable slender anatomy; mild wardrobe on spit",
+      "effect": "useful realism without ultra spit collapse",
+      "keep_for": "realism",
+      "prompt_retest_later": false,
+      "graded_by": "visual_pass+realism_subagent_a4c7d81b",
+      "by_ckpt": {
+        "pony_v23": {
+          "lift": "moderate",
+          "effect": "noticeable facial/spit lift; cowgirl milder"
+        },
+        "pony_ultra": {
+          "lift": "moderate",
+          "effect": "facial strongest; spit stays 3p"
+        }
+      }
+    },
+    {
+      "id": "realism_realistic_photography_for_pony_diffusion",
+      "category": "realism",
+      "intention": "realistic photography glue",
+      "lift": "weak",
+      "impact_any": true,
+      "act_ok": "holds",
+      "face": "soft-photo face; mild sharpening",
+      "body": "tan lines/moles sometimes; spit may add sports bra",
+      "effect": "small photography nudge; often close to bare",
+      "keep_for": "realism",
+      "prompt_retest_later": true,
+      "graded_by": "visual_pass+realism_subagent_a4c7d81b",
+      "by_ckpt": {
+        "pony_v23": {
+          "lift": "weak",
+          "effect": "cowgirl near bare; spit/facial modest photo push"
+        },
+        "pony_ultra": {
+          "lift": "weak",
+          "effect": "subtle photographic polish, composition similar"
+        }
+      }
+    },
+    {
+      "id": "realism_zy_detailed_backgrounds_v1",
+      "category": "realism",
+      "intention": "detailed backgrounds",
+      "lift": "weak",
+      "impact_any": true,
+      "act_ok": "holds",
+      "face": "mostly near bare",
+      "body": "tan-line/body tweaks; bg stays plain",
+      "effect": "background intention mostly misses; subject-only weak changes",
+      "keep_for": "detail_only",
+      "prompt_retest_later": true,
+      "graded_by": "visual_pass+realism_subagent_a4c7d81b",
+      "by_ckpt": {
+        "pony_v23": {
+          "lift": "weak",
+          "effect": "plain walls persist; spit framing changes most"
+        },
+        "pony_ultra": {
+          "lift": "weak",
+          "effect": "facial near-identical; no rich environment add"
+        }
+      }
+    },
+    {
+      "id": "realism_zy_realism_enhancer_v2",
+      "category": "realism",
+      "intention": "ZY realism enhancer",
+      "lift": "moderate",
+      "impact_any": true,
+      "act_ok": "mixed",
+      "face": "strong facial rewrite on both ckpts",
+      "body": "tan-line emphasis; spit unstable on ultra",
+      "effect": "realism punch on 1-2p acts; ultra spit collapses to oral-only",
+      "keep_for": "realism",
+      "prompt_retest_later": true,
+      "cross_act_note": "Same ultra spit tax as yogi v2 \u2014 T2/facial only unless retested",
+      "graded_by": "visual_pass+realism_subagent_a4c7d81b",
+      "by_ckpt": {
+        "pony_v23": {
+          "lift": "moderate",
+          "effect": "facial/spit visibly enhanced; cowgirl milder"
+        },
+        "pony_ultra": {
+          "lift": "strong",
+          "effect": "big facial rewrite; spit roast breaks",
+          "acts": {
+            "T3L6_SpitRoast": "breaks; 2-person oral only, no rear partner"
+          }
+        }
+      }
+    },
+    {
+      "id": "skin_skin_texture_photorealistic_v4.5",
+      "category": "skin",
+      "intention": "photoreal skin microtexture",
+      "lift": "none",
+      "impact_any": false,
+      "act_ok": "holds",
+      "face": "indistinguishable from bare",
+      "body": "no pore/grain/tone delta",
+      "effect": "Facial+SpitRoast pixel-identical to bare; Cowgirl near-identical. Inert at catalog settings.",
+      "keep_for": "skip",
+      "prompt_retest_later": true,
+      "graded_by": "skin_style_subagent_f4042f40",
+      "by_ckpt": {
+        "pony_v23": {
+          "lift": "none",
+          "effect": "no visible look change vs bare"
+        },
+        "pony_ultra": {
+          "lift": "none",
+          "effect": "same inert pattern as v23"
+        }
+      }
+    },
+    {
+      "id": "skin_skin_texture_style_base",
+      "category": "skin",
+      "intention": "base skin texture polish",
+      "lift": "weak",
+      "impact_any": true,
+      "act_ok": "holds",
+      "face": "slightly cleaner/softer; expression still bare-like",
+      "body": "mild satin polish; spit-roast sometimes adds tan lines",
+      "effect": "Visible seed/composition drift with only weak skin-grain gain over already-good bare.",
+      "keep_for": "detail_only",
+      "prompt_retest_later": true,
+      "graded_by": "skin_style_subagent_f4042f40",
+      "by_ckpt": {
+        "pony_v23": {
+          "lift": "weak",
+          "effect": "subtle polish; spit-roast more rearranged than textured"
+        },
+        "pony_ultra": {
+          "lift": "weak",
+          "effect": "similar weak polish vs ultra bare"
+        }
+      }
+    },
+    {
+      "id": "skin_skin_texture_style_v4",
+      "category": "skin",
+      "intention": "v4 skin texture / natural photo skin",
+      "lift": "moderate",
+      "impact_any": true,
+      "act_ok": "holds",
+      "face": "clearer pores/matte realism on facial",
+      "body": "matte body skin; frequent tan-line cue",
+      "effect": "Clearest intentional skin lift in the texture set \u2014 photographic grain/matte vs bare without wrecking acts.",
+      "keep_for": "skin",
+      "prompt_retest_later": false,
+      "graded_by": "skin_style_subagent_f4042f40",
+      "by_ckpt": {
+        "pony_v23": {
+          "lift": "moderate",
+          "effect": "consistent matte+texture lift; tan lines appear"
+        },
+        "pony_ultra": {
+          "lift": "moderate",
+          "effect": "same useful texture lift; moles/tan lines vs bare"
+        }
+      }
+    },
+    {
+      "id": "skin_skin_texture_style_zib_v1.1",
+      "category": "skin",
+      "intention": "ZIB pore/skin grain",
+      "lift": "none",
+      "impact_any": false,
+      "act_ok": "holds",
+      "face": "same as bare",
+      "body": "same as bare",
+      "effect": "Tracks photorealistic_v4.5: Facial/SpitRoast identical; Cowgirl near-identical. No usable ZIB grain.",
+      "keep_for": "skip",
+      "prompt_retest_later": true,
+      "graded_by": "skin_style_subagent_f4042f40",
+      "by_ckpt": {
+        "pony_v23": {
+          "lift": "none",
+          "effect": "inert vs bare"
+        },
+        "pony_ultra": {
+          "lift": "none",
+          "effect": "inert vs bare"
+        }
+      }
+    },
+    {
+      "id": "skin_skin_tone_style_pony_v1",
+      "category": "skin",
+      "intention": "Pony skin-tone / even tone finish",
+      "lift": "moderate",
+      "impact_any": true,
+      "act_ok": "holds",
+      "face": "cleaner perfected face; facial gains sheen/pores + sharper eyes",
+      "body": "even satin tone; spit-roast often more polished trio lighting",
+      "effect": "Real look impact via tone/finish \u2014 more beauty-polish than raw texture.",
+      "keep_for": "skin",
+      "prompt_retest_later": true,
+      "graded_by": "skin_style_subagent_f4042f40",
+      "by_ckpt": {
+        "pony_v23": {
+          "lift": "moderate",
+          "effect": "strong rearrange + smoother tone finish"
+        },
+        "pony_ultra": {
+          "lift": "moderate",
+          "effect": "tone + freckle/sheen lift; spit-roast sharp tan lines"
+        }
+      }
+    },
+    {
+      "id": "skin_skin_tone_style_v4",
+      "category": "skin",
+      "intention": "v4 skin tone / tan realism",
+      "lift": "moderate",
+      "impact_any": true,
+      "act_ok": "holds",
+      "face": "natural face; eyes clear on facial",
+      "body": "tan-line bias (cowgirl/facial); warmer tone mapping",
+      "effect": "Useful tone/tan cueing; less pore-forward than texture_v4.",
+      "keep_for": "skin",
+      "prompt_retest_later": false,
+      "graded_by": "skin_style_subagent_f4042f40",
+      "by_ckpt": {
+        "pony_v23": {
+          "lift": "moderate",
+          "effect": "tan lines + tone shift; spit-roast milder"
+        },
+        "pony_ultra": {
+          "lift": "weak",
+          "effect": "smaller delta than v23; still tone/tan nudges"
+        }
+      }
+    },
+    {
+      "id": "skin_super_skin_detailer_by_stable_yogi_pd0_v1",
+      "category": "skin",
+      "intention": "Yogi micro skin detailer",
+      "lift": "weak",
+      "impact_any": true,
+      "act_ok": "holds",
+      "face": "facial: subtle pores/moles; cowgirl near bare",
+      "body": "slight satin detail; spit-roast small rearrange",
+      "effect": "Marginal detailer over strong bare baseline \u2014 visible but not pipeline-changing.",
+      "keep_for": "detail_only",
+      "prompt_retest_later": true,
+      "graded_by": "skin_style_subagent_f4042f40",
+      "by_ckpt": {
+        "pony_v23": {
+          "lift": "weak",
+          "effect": "small delta; facial most readable"
+        },
+        "pony_ultra": {
+          "lift": "weak",
+          "effect": "similar weak detailer; facial tan/mole cues"
+        }
+      }
+    },
+    {
+      "id": "skin_zy_skin_enhancer_v1",
+      "category": "skin",
+      "intention": "ZY skin enhancer",
+      "lift": "strong",
+      "impact_any": true,
+      "act_ok": "mixed",
+      "face": "often more airbrushed/beauty; expression drifts",
+      "body": "stronger smoothness + composition rewrite; v23 spit-roast adds clothing",
+      "effect": "Largest rewrite in skin set, but polish/drift more than useful texture \u2014 clothed spit-roast risk + over-smooth.",
+      "keep_for": "skip",
+      "prompt_retest_later": true,
+      "cross_act_note": "Strong impact_any but wrong kind of lift for nude act baselines.",
+      "graded_by": "skin_style_subagent_f4042f40",
+      "by_ckpt": {
+        "pony_v23": {
+          "lift": "strong",
+          "effect": "heavy rewrite; spit-roast clothed (tank + panties)"
+        },
+        "pony_ultra": {
+          "lift": "strong",
+          "effect": "strong rearrange toward pristine/smooth enhancer look"
+        }
+      }
+    },
+    {
+      "id": "style_cinematic_expression_style_pony_v1.1",
+      "category": "style",
+      "intention": "cinematic facial expression",
+      "lift": "moderate",
+      "impact_any": true,
+      "act_ok": "holds",
+      "face": "more emotive lids/mouth; facial can heavily reframe",
+      "body": "secondary; sometimes tan lines / sheen",
+      "effect": "Real expression lift on cowgirl; facial can over-rewrite scene while keeping act readable.",
+      "keep_for": "style",
+      "prompt_retest_later": false,
+      "graded_by": "skin_style_subagent_f4042f40",
+      "by_ckpt": {
+        "pony_v23": {
+          "lift": "moderate",
+          "effect": "expression polish; facial reframe high"
+        },
+        "pony_ultra": {
+          "lift": "moderate",
+          "effect": "cowgirl expression lift; facial very strong rearrange"
+        }
+      }
+    },
+    {
+      "id": "style_detailed",
+      "category": "style",
+      "intention": "general detail boost",
+      "lift": "moderate",
+      "impact_any": true,
+      "act_ok": "holds",
+      "face": "sharper features; facial pores clearer",
+      "body": "wet/sheen + occasional tan lines",
+      "effect": "Broad detail/sheen lift; useful but overlaps skin_texture_v4. Ultra spit rear contact can weaken.",
+      "keep_for": "style",
+      "prompt_retest_later": true,
+      "graded_by": "skin_style_subagent_f4042f40",
+      "by_ckpt": {
+        "pony_v23": {
+          "lift": "moderate",
+          "effect": "sheen/detail + spit-roast rearrange"
+        },
+        "pony_ultra": {
+          "lift": "moderate",
+          "effect": "natural photo detail; spit-roast can reduce rear contact clarity"
+        }
+      }
+    },
+    {
+      "id": "style_facial_expression_style_v3",
+      "category": "style",
+      "intention": "facial expression control",
+      "lift": "weak",
+      "impact_any": true,
+      "act_ok": "holds",
+      "face": "mild expression/pose nudges; facial can add tan lines",
+      "body": "mostly unchanged polish",
+      "effect": "Smaller than cinematic_expression; readable but not a must-keep.",
+      "keep_for": "style",
+      "prompt_retest_later": true,
+      "graded_by": "skin_style_subagent_f4042f40",
+      "by_ckpt": {
+        "pony_v23": {
+          "lift": "weak",
+          "effect": "subtle expression deltas"
+        },
+        "pony_ultra": {
+          "lift": "weak",
+          "effect": "mild expression polish"
+        }
+      }
+    },
+    {
+      "id": "style_noiseoffset_v2_by_stable_yogi",
+      "category": "style",
+      "intention": "noise offset / contrast grain",
+      "lift": "none",
+      "impact_any": false,
+      "act_ok": "holds",
+      "face": "visually same as bare",
+      "body": "at most micro grain; spit-roast may keep ghost-limb risk",
+      "effect": "No meaningful look LoRA effect at catalog weight.",
+      "keep_for": "skip",
+      "prompt_retest_later": true,
+      "graded_by": "skin_style_subagent_f4042f40",
+      "by_ckpt": {
+        "pony_v23": {
+          "lift": "none",
+          "effect": "near-bare all acts"
+        },
+        "pony_ultra": {
+          "lift": "none",
+          "effect": "near-bare; spit-roast still ghost-limb tendency"
+        }
+      }
+    },
+    {
+      "id": "style_perfect_sclera_eye_style_v2",
+      "category": "style",
+      "intention": "clean sclera / eye whites",
+      "lift": "weak",
+      "impact_any": true,
+      "act_ok": "holds",
+      "face": "facial/cowgirl: clearer sclera/iris; spit-roast eyes often closed/limited",
+      "body": "secondary rearrange more than body look",
+      "effect": "Eye-forward acts show modest sclera cleanliness; ultra facial stronger.",
+      "keep_for": "eyes",
+      "prompt_retest_later": true,
+      "graded_by": "skin_style_subagent_f4042f40",
+      "by_ckpt": {
+        "pony_v23": {
+          "lift": "weak",
+          "effect": "modest eye polish where eyes open"
+        },
+        "pony_ultra": {
+          "lift": "moderate",
+          "effect": "facial especially strong eye/skin micro detail"
+        }
+      }
+    },
+    {
+      "id": "style_perfection_style",
+      "category": "style",
+      "intention": "beauty/perfection finish",
+      "lift": "moderate",
+      "impact_any": true,
+      "act_ok": "holds",
+      "face": "smoother perfected face",
+      "body": "tan-line beauty look common",
+      "effect": "Consistent perfected-photo style shift \u2014 useful if you want polish, not grit.",
+      "keep_for": "style",
+      "prompt_retest_later": false,
+      "graded_by": "skin_style_subagent_f4042f40",
+      "by_ckpt": {
+        "pony_v23": {
+          "lift": "moderate",
+          "effect": "beauty polish + tan lines; spit-roast clean trio"
+        },
+        "pony_ultra": {
+          "lift": "moderate",
+          "effect": "same perfection bias; facial sharp tan lines"
+        }
+      }
+    },
+    {
+      "id": "style_super_eye_detailer_by_stable_yogi_sdpd0",
+      "category": "style",
+      "intention": "Yogi eye detailer",
+      "lift": "weak",
+      "impact_any": true,
+      "act_ok": "holds",
+      "face": "mild iris/catchlight clarity on open-eye acts",
+      "body": "minor rearrange; spit-roast sometimes adds tan lines",
+      "effect": "Noticeable but mild eye lift; less decisive than perfect_sclera on ultra facial.",
+      "keep_for": "eyes",
+      "prompt_retest_later": true,
+      "graded_by": "skin_style_subagent_f4042f40",
+      "by_ckpt": {
+        "pony_v23": {
+          "lift": "weak",
+          "effect": "small eye/face polish"
+        },
+        "pony_ultra": {
+          "lift": "weak",
+          "effect": "modest eye polish; spit-roast eyes closed so limited"
+        }
+      }
+    }
+  ],
+  "next_actions": [
+    "Finish pony_ultra trailing skin/style cells then refresh pending lifts.",
+    "Do NOT expand top-5 from this look pass.",
+    "Deferred: archetype trigger+weight matrix (biker/goth/punk/tattoo/bimbo) \u2014 user hypothesis: weight and/or prompting.",
+    "Promote amateurstyle_v3 + igbaddie (+ conditional bimbo on ultra) into look-stack trials with act/fluid keepers."
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "ckpt": "ultra_bsy",
+  "family": "illustrious",
+  "scored_at": "2026-10-03",
+  "protocol": "bare_then_lora",
+  "tier_avgs": {"T2": 3.42, "T3": 3.0, "T4": 2.33},
+  "overall_avg": 2.92,
+  "summary": "Best overall bare ladder so far. Top T2 (3.42) with missionary/titjob wins; best T3 (3.0) with readable vag+anal DP on DP and DAP_Side prompts plus elite fluids. T4 still fails triples but gokkun/facial hold. Same true-DAP/TAP/TPP ceilings as peers.",
+  "can_do": [
+    "T2 missionary, titjob, BJ, cowgirl, creampie, facial, solo",
+    "T3 DP (vag+anal), DAP_Side as DP, heavy facial, creampie overflow",
+    "T4 gokkun, facial marathon"
+  ],
+  "struggles": [
+    "T2 anal/anal-toy read vaginal; doggy insert weak; lesbian cunni→fingers",
+    "T3 true DAP / DPP / ATM",
+    "T4 all triples / dual-pair"
+  ],
+  "ceilings_need_lora": ["true_DAP", "DPP", "TAP", "TPP", "TP", "DVP+DAP"],
+  "vs_others": "Beats pony_v23 / IL on T2 and T3; ties pony_v23 T4 fluids"
+}

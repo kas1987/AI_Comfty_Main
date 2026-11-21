@@ -1,0 +1,31 @@
+# Backup legacy models.db (+ optional Art library sqlite) for session end.
+# GameArt findings SoT: ComfyUI-Art\library\ — not this DB.
+
+$timestamp = Get-Date -Format "yyyy-MM-dd_HH-mm"
+$dest = "D:\.000_AI\backups\$timestamp"
+New-Item -ItemType Directory -Path $dest -Force | Out-Null
+
+$sources = @(
+    "D:\.000_AI\models.db",
+    "D:\.000_AI\ComfyUI-Art\library\checkpoint_library.sqlite",
+    "D:\.000_AI\Models\model_compatibility.db",
+    "D:\.000_AI\Models\checkpoint_cards.sqlite"
+)
+
+$copied = 0
+foreach ($source in $sources) {
+    if (-not (Test-Path $source)) {
+        Write-Warning "Skip missing: $source"
+        continue
+    }
+    $name = Split-Path $source -Leaf
+    Copy-Item -Path $source -Destination (Join-Path $dest $name) -Force
+    Write-Host "Backed up $name -> $dest\$name"
+    $copied++
+}
+
+if ($copied -eq 0) {
+    Write-Warning "Nothing backed up"
+    exit 0
+}
+

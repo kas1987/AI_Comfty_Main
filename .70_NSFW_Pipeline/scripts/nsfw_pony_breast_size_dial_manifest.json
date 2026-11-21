@@ -1,0 +1,185 @@
+{
+  "suite": "pony_breast_size_dial",
+  "created_at": "2026-10-02T23:57:35",
+  "note": "dial r1 hang worked but size too big; simplify and ease weights",
+  "cancelled_prior": "PonyBreastMansPovPos 48-job run cleared mid-queue",
+  "jobs": [
+    {
+      "eth": "latina_curvy",
+      "variant_id": "s01_full_pend_11",
+      "breast": "(full pendulous breasts:1.1)",
+      "seed": 42042,
+      "prefix": "NSFW/Tests/PonyBreastSizeDial/pony_v23/latina_curvy/s01_full_pend_11",
+      "positive": "score_9, score_8_up, score_7_up, source_real, rating:explicit, nsfw, (full pendulous breasts:1.1), 1girl, 25, (warm tan skin:1.3), (golden olive complexion:1.1), latina woman, hispanic woman, long dark wavy hair, dark brown eyes, full lips, (wide hips:1.2), (curvy body:1.1), man's point of view, first person view from below, viewer lying on back looking up, cowgirl, woman on top, (leaning forward:1.3), hands on man's chest, vaginal penetration, looking down at viewer, bedroom, exactly two people",
+      "negative": "score_6, score_5, score_4, worst quality, low quality, bad anatomy, extra limbs, bad hands, anime, cartoon, watermark, logo, text, deformed, mutated, plastic skin, doll-like, clothing, lingerie, extra people, (smartphone:1.5), (cellphone:1.5), (holding phone:1.5), (huge breasts:1.4), (gigantic breasts:1.35), (massive breasts:1.3), (hyper breasts:1.3), (implants:1.25), (pale skin:1.2), (fair skin:1.2), (very dark skin:1.2), (blonde hair:1.1), (blue eyes:1.1)",
+      "prompt_id": "c17be804-bc5f-4c18-ac45-c499898dd6d5",
+      "client_id": "fe5c7638-28d4-4948-b3c0-04a696df587a"
+    },
+    {
+      "eth": "latina_curvy",
+      "variant_id": "s02_full_pend_12",
+      "breast": "(full pendulous breasts:1.2)",
+      "seed": 42042,
+      "prefix": "NSFW/Tests/PonyBreastSizeDial/pony_v23/latina_curvy/s02_full_pend_12",
+      "positive": "score_9, score_8_up, score_7_up, source_real, rating:explicit, nsfw, (full pendulous breasts:1.2), 1girl, 25, (warm tan skin:1.3), (golden olive complexion:1.1), latina woman, hispanic woman, long dark wavy hair, dark brown eyes, full lips, (wide hips:1.2), (curvy body:1.1), man's point of view, first person view from below, viewer lying on back looking up, cowgirl, woman on top, (leaning forward:1.3), hands on man's chest, vaginal penetration, looking down at viewer, bedroom, exactly two people",
+      "negative": "score_6, score_5, score_4, worst quality, low quality, bad anatomy, extra limbs, bad hands, anime, cartoon, watermark, logo, text, deformed, mutated, plastic skin, doll-like, clothing, lingerie, extra people, (smartphone:1.5), (cellphone:1.5), (holding phone:1.5), (huge breasts:1.4), (gigantic breasts:1.35), (massive breasts:1.3), (hyper breasts:1.3), (implants:1.25), (pale skin:1.2), (fair skin:1.2), (very dark skin:1.2), (blonde hair:1.1), (blue eyes:1.1)",
+      "prompt_id": "2a069127-6a01-4ea6-83c1-989836698678",
+      "client_id": "da840ceb-3647-49f9-83c5-b9a56caaf010"
+    },
+    {
+      "eth": "latina_curvy",
+      "variant_id": "s03_pend_hang_12",
+      "breast": "(pendulous breasts hanging:1.2)",
+      "seed": 42042,
+      "prefix": "NSFW/Tests/PonyBreastSizeDial/pony_v23/latina_curvy/s03_pend_hang_12",
+      "positive": "score_9, score_8_up, score_7_up, source_real, rating:explicit, nsfw, (pendulous breasts hanging:1.2), 1girl, 25, (warm tan skin:1.3), (golden olive complexion:1.1), latina woman, hispanic woman, long dark wavy hair, dark brown eyes, full lips, (wide hips:1.2), (curvy body:1.1), man's point of view, first person view from below, viewer lying on back looking up, cowgirl, woman on top, (leaning forward:1.3), hands on man's chest, vaginal penetration, looking down at viewer, bedroom, exactly two people",
+      "negative": "score_6, score_5, score_4, worst quality, low quality, bad anatomy, extra limbs, bad hands, anime, cartoon, watermark, logo, text, deformed, mutated, plastic skin, doll-like, clothing, lingerie, extra people, (smartphone:1.5), (cellphone:1.5), (holding phone:1.5), (huge breasts:1.4), (gigantic breasts:1.35), (massive breasts:1.3), (hyper breasts:1.3), (implants:1.25), (pale skin:1.2), (fair skin:1.2), (very dark skin:1.2), (blonde hair:1.1), (blue eyes:1.1)",
+      "prompt_id": "a6c869cb-2392-4b43-a6ce-55a2cc265607",
+      "client_id": "b65a0f04-ad3d-41b5-a752-f901c74a1d1e"
+    },
+    {
+      "eth": "latina_curvy",
+      "variant_id": "s04_pend_hang_125",
+      "breast": "(pendulous breasts hanging:1.25)",
+      "seed": 42042,
+      "prefix": "NSFW/Tests/PonyBreastSizeDial/pony_v23/latina_curvy/s04_pend_hang_125",
+      "positive": "score_9, score_8_up, score_7_up, source_real, rating:explicit, nsfw, (pendulous breasts hanging:1.25), 1girl, 25, (warm tan skin:1.3), (golden olive complexion:1.1), latina woman, hispanic woman, long dark wavy hair, dark brown eyes, full lips, (wide hips:1.2), (curvy body:1.1), man's point of view, first person view from below, viewer lying on back looking up, cowgirl, woman on top, (leaning forward:1.3), hands on man's chest, vaginal penetration, looking down at viewer, bedroom, exactly two people",
+      "negative": "score_6, score_5, score_4, worst quality, low quality, bad anatomy, extra limbs, bad hands, anime, cartoon, watermark, logo, text, deformed, mutated, plastic skin, doll-like, clothing, lingerie, extra people, (smartphone:1.5), (cellphone:1.5), (holding phone:1.5), (huge breasts:1.4), (gigantic breasts:1.35), (massive breasts:1.3), (hyper breasts:1.3), (implants:1.25), (pale skin:1.2), (fair skin:1.2), (very dark skin:1.2), (blonde hair:1.1), (blue eyes:1.1)",
+      "prompt_id": "f73b8bb0-afef-45ca-97c7-778300ac9f7a",
+      "client_id": "5a6e31af-f54d-4cd5-8972-4ec3b9575763"
+    },
+    {
+      "eth": "latina_curvy",
+      "variant_id": "s05_ptosis_12",
+      "breast": "(breast ptosis:1.2), soft hanging breasts",
+      "seed": 42042,
+      "prefix": "NSFW/Tests/PonyBreastSizeDial/pony_v23/latina_curvy/s05_ptosis_12",
+      "positive": "score_9, score_8_up, score_7_up, source_real, rating:explicit, nsfw, (breast ptosis:1.2), soft hanging breasts, 1girl, 25, (warm tan skin:1.3), (golden olive complexion:1.1), latina woman, hispanic woman, long dark wavy hair, dark brown eyes, full lips, (wide hips:1.2), (curvy body:1.1), man's point of view, first person view from below, viewer lying on back looking up, cowgirl, woman on top, (leaning forward:1.3), hands on man's chest, vaginal penetration, looking down at viewer, bedroom, exactly two people",
+      "negative": "score_6, score_5, score_4, worst quality, low quality, bad anatomy, extra limbs, bad hands, anime, cartoon, watermark, logo, text, deformed, mutated, plastic skin, doll-like, clothing, lingerie, extra people, (smartphone:1.5), (cellphone:1.5), (holding phone:1.5), (huge breasts:1.4), (gigantic breasts:1.35), (massive breasts:1.3), (hyper breasts:1.3), (implants:1.25), (pale skin:1.2), (fair skin:1.2), (very dark skin:1.2), (blonde hair:1.1), (blue eyes:1.1)",
+      "prompt_id": "0f67b6d8-f6a7-4d86-a8ba-2b0396d61017",
+      "client_id": "01b6f224-b02d-4fcb-851a-381e8fc0a8f7"
+    },
+    {
+      "eth": "latina_curvy",
+      "variant_id": "s06_full_sag_11",
+      "breast": "(full natural saggy breasts:1.1)",
+      "seed": 42042,
+      "prefix": "NSFW/Tests/PonyBreastSizeDial/pony_v23/latina_curvy/s06_full_sag_11",
+      "positive": "score_9, score_8_up, score_7_up, source_real, rating:explicit, nsfw, (full natural saggy breasts:1.1), 1girl, 25, (warm tan skin:1.3), (golden olive complexion:1.1), latina woman, hispanic woman, long dark wavy hair, dark brown eyes, full lips, (wide hips:1.2), (curvy body:1.1), man's point of view, first person view from below, viewer lying on back looking up, cowgirl, woman on top, (leaning forward:1.3), hands on man's chest, vaginal penetration, looking down at viewer, bedroom, exactly two people",
+      "negative": "score_6, score_5, score_4, worst quality, low quality, bad anatomy, extra limbs, bad hands, anime, cartoon, watermark, logo, text, deformed, mutated, plastic skin, doll-like, clothing, lingerie, extra people, (smartphone:1.5), (cellphone:1.5), (holding phone:1.5), (huge breasts:1.4), (gigantic breasts:1.35), (massive breasts:1.3), (hyper breasts:1.3), (implants:1.25), (pale skin:1.2), (fair skin:1.2), (very dark skin:1.2), (blonde hair:1.1), (blue eyes:1.1)",
+      "prompt_id": "1782a538-0f1e-4543-a60c-db48622b2191",
+      "client_id": "1a71cad0-27d5-486b-a241-0585e8d0d92e"
+    },
+    {
+      "eth": "latina_curvy",
+      "variant_id": "s07_pend_teardrop",
+      "breast": "pendulous teardrop breasts",
+      "seed": 42042,
+      "prefix": "NSFW/Tests/PonyBreastSizeDial/pony_v23/latina_curvy/s07_pend_teardrop",
+      "positive": "score_9, score_8_up, score_7_up, source_real, rating:explicit, nsfw, pendulous teardrop breasts, 1girl, 25, (warm tan skin:1.3), (golden olive complexion:1.1), latina woman, hispanic woman, long dark wavy hair, dark brown eyes, full lips, (wide hips:1.2), (curvy body:1.1), man's point of view, first person view from below, viewer lying on back looking up, cowgirl, woman on top, (leaning forward:1.3), hands on man's chest, vaginal penetration, looking down at viewer, bedroom, exactly two people",
+      "negative": "score_6, score_5, score_4, worst quality, low quality, bad anatomy, extra limbs, bad hands, anime, cartoon, watermark, logo, text, deformed, mutated, plastic skin, doll-like, clothing, lingerie, extra people, (smartphone:1.5), (cellphone:1.5), (holding phone:1.5), (huge breasts:1.4), (gigantic breasts:1.35), (massive breasts:1.3), (hyper breasts:1.3), (implants:1.25), (pale skin:1.2), (fair skin:1.2), (very dark skin:1.2), (blonde hair:1.1), (blue eyes:1.1)",
+      "prompt_id": "b21bf213-bf1a-494e-a35a-b38fdaeb5289",
+      "client_id": "1f22c878-441f-498a-942a-c48cce988cf4"
+    },
+    {
+      "eth": "latina_curvy",
+      "variant_id": "s08_soft_hang_full",
+      "breast": "soft hanging full breasts",
+      "seed": 42042,
+      "prefix": "NSFW/Tests/PonyBreastSizeDial/pony_v23/latina_curvy/s08_soft_hang_full",
+      "positive": "score_9, score_8_up, score_7_up, source_real, rating:explicit, nsfw, soft hanging full breasts, 1girl, 25, (warm tan skin:1.3), (golden olive complexion:1.1), latina woman, hispanic woman, long dark wavy hair, dark brown eyes, full lips, (wide hips:1.2), (curvy body:1.1), man's point of view, first person view from below, viewer lying on back looking up, cowgirl, woman on top, (leaning forward:1.3), hands on man's chest, vaginal penetration, looking down at viewer, bedroom, exactly two people",
+      "negative": "score_6, score_5, score_4, worst quality, low quality, bad anatomy, extra limbs, bad hands, anime, cartoon, watermark, logo, text, deformed, mutated, plastic skin, doll-like, clothing, lingerie, extra people, (smartphone:1.5), (cellphone:1.5), (holding phone:1.5), (huge breasts:1.4), (gigantic breasts:1.35), (massive breasts:1.3), (hyper breasts:1.3), (implants:1.25), (pale skin:1.2), (fair skin:1.2), (very dark skin:1.2), (blonde hair:1.1), (blue eyes:1.1)",
+      "prompt_id": "a09107dc-e00e-46bf-b8df-df0ee90be769",
+      "client_id": "19061b1d-479d-41c5-ac0b-2f3d22146010"
+    },
+    {
+      "eth": "east_euro_blonde",
+      "variant_id": "s01_full_pend_11",
+      "breast": "(full pendulous breasts:1.1)",
+      "seed": 42042,
+      "prefix": "NSFW/Tests/PonyBreastSizeDial/pony_v23/east_euro_blonde/s01_full_pend_11",
+      "positive": "score_9, score_8_up, score_7_up, source_real, rating:explicit, nsfw, (full pendulous breasts:1.1), 1girl, 24, (fair skin:1.2), (pale complexion:1.0), eastern european woman, polish woman, long blonde hair, blue eyes, high cheekbones, slim waist, wide hips, man's point of view, first person view from below, viewer lying on back looking up, cowgirl, woman on top, (leaning forward:1.3), hands on man's chest, vaginal penetration, looking down at viewer, bedroom, exactly two people",
+      "negative": "score_6, score_5, score_4, worst quality, low quality, bad anatomy, extra limbs, bad hands, anime, cartoon, watermark, logo, text, deformed, mutated, plastic skin, doll-like, clothing, lingerie, extra people, (smartphone:1.5), (cellphone:1.5), (holding phone:1.5), (huge breasts:1.4), (gigantic breasts:1.35), (massive breasts:1.3), (hyper breasts:1.3), (implants:1.25), (tan skin:1.2), (olive skin:1.2), (dark skin:1.3), (dark hair:1.1), (black hair:1.1), (brown hair:1.0), (red hair:1.5), (auburn hair:1.5), (ginger hair:1.4), (warm hair color:1.3), (navel piercing:1.3), (belly button ring:1.3), (jewel:1.2), (red blob:1.3), (red mask:1.3), (red face:1.2)",
+      "prompt_id": "636f0ddb-5f63-4781-b190-17ffaf2128df",
+      "client_id": "38287055-eaf9-4a60-99c4-3ae367426b68"
+    },
+    {
+      "eth": "east_euro_blonde",
+      "variant_id": "s02_full_pend_12",
+      "breast": "(full pendulous breasts:1.2)",
+      "seed": 42042,
+      "prefix": "NSFW/Tests/PonyBreastSizeDial/pony_v23/east_euro_blonde/s02_full_pend_12",
+      "positive": "score_9, score_8_up, score_7_up, source_real, rating:explicit, nsfw, (full pendulous breasts:1.2), 1girl, 24, (fair skin:1.2), (pale complexion:1.0), eastern european woman, polish woman, long blonde hair, blue eyes, high cheekbones, slim waist, wide hips, man's point of view, first person view from below, viewer lying on back looking up, cowgirl, woman on top, (leaning forward:1.3), hands on man's chest, vaginal penetration, looking down at viewer, bedroom, exactly two people",
+      "negative": "score_6, score_5, score_4, worst quality, low quality, bad anatomy, extra limbs, bad hands, anime, cartoon, watermark, logo, text, deformed, mutated, plastic skin, doll-like, clothing, lingerie, extra people, (smartphone:1.5), (cellphone:1.5), (holding phone:1.5), (huge breasts:1.4), (gigantic breasts:1.35), (massive breasts:1.3), (hyper breasts:1.3), (implants:1.25), (tan skin:1.2), (olive skin:1.2), (dark skin:1.3), (dark hair:1.1), (black hair:1.1), (brown hair:1.0), (red hair:1.5), (auburn hair:1.5), (ginger hair:1.4), (warm hair color:1.3), (navel piercing:1.3), (belly button ring:1.3), (jewel:1.2), (red blob:1.3), (red mask:1.3), (red face:1.2)",
+      "prompt_id": "f3f1d142-2ee4-4b53-9aad-f76c6cc0827b",
+      "client_id": "17e0d26b-0de6-42c1-ad51-9b766493da92"
+    },
+    {
+      "eth": "east_euro_blonde",
+      "variant_id": "s03_pend_hang_12",
+      "breast": "(pendulous breasts hanging:1.2)",
+      "seed": 42042,
+      "prefix": "NSFW/Tests/PonyBreastSizeDial/pony_v23/east_euro_blonde/s03_pend_hang_12",
+      "positive": "score_9, score_8_up, score_7_up, source_real, rating:explicit, nsfw, (pendulous breasts hanging:1.2), 1girl, 24, (fair skin:1.2), (pale complexion:1.0), eastern european woman, polish woman, long blonde hair, blue eyes, high cheekbones, slim waist, wide hips, man's point of view, first person view from below, viewer lying on back looking up, cowgirl, woman on top, (leaning forward:1.3), hands on man's chest, vaginal penetration, looking down at viewer, bedroom, exactly two people",
+      "negative": "score_6, score_5, score_4, worst quality, low quality, bad anatomy, extra limbs, bad hands, anime, cartoon, watermark, logo, text, deformed, mutated, plastic skin, doll-like, clothing, lingerie, extra people, (smartphone:1.5), (cellphone:1.5), (holding phone:1.5), (huge breasts:1.4), (gigantic breasts:1.35), (massive breasts:1.3), (hyper breasts:1.3), (implants:1.25), (tan skin:1.2), (olive skin:1.2), (dark skin:1.3), (dark hair:1.1), (black hair:1.1), (brown hair:1.0), (red hair:1.5), (auburn hair:1.5), (ginger hair:1.4), (warm hair color:1.3), (navel piercing:1.3), (belly button ring:1.3), (jewel:1.2), (red blob:1.3), (red mask:1.3), (red face:1.2)",
+      "prompt_id": "4a291ea0-ca50-43df-983f-6f54a9e430f8",
+      "client_id": "ddcf1182-8695-4151-b848-4e1a25b4f577"
+    },
+    {
+      "eth": "east_euro_blonde",
+      "variant_id": "s04_pend_hang_125",
+      "breast": "(pendulous breasts hanging:1.25)",
+      "seed": 42042,
+      "prefix": "NSFW/Tests/PonyBreastSizeDial/pony_v23/east_euro_blonde/s04_pend_hang_125",
+      "positive": "score_9, score_8_up, score_7_up, source_real, rating:explicit, nsfw, (pendulous breasts hanging:1.25), 1girl, 24, (fair skin:1.2), (pale complexion:1.0), eastern european woman, polish woman, long blonde hair, blue eyes, high cheekbones, slim waist, wide hips, man's point of view, first person view from below, viewer lying on back looking up, cowgirl, woman on top, (leaning forward:1.3), hands on man's chest, vaginal penetration, looking down at viewer, bedroom, exactly two people",
+      "negative": "score_6, score_5, score_4, worst quality, low quality, bad anatomy, extra limbs, bad hands, anime, cartoon, watermark, logo, text, deformed, mutated, plastic skin, doll-like, clothing, lingerie, extra people, (smartphone:1.5), (cellphone:1.5), (holding phone:1.5), (huge breasts:1.4), (gigantic breasts:1.35), (massive breasts:1.3), (hyper breasts:1.3), (implants:1.25), (tan skin:1.2), (olive skin:1.2), (dark skin:1.3), (dark hair:1.1), (black hair:1.1), (brown hair:1.0), (red hair:1.5), (auburn hair:1.5), (ginger hair:1.4), (warm hair color:1.3), (navel piercing:1.3), (belly button ring:1.3), (jewel:1.2), (red blob:1.3), (red mask:1.3), (red face:1.2)",
+      "prompt_id": "f389dbcb-ede4-4a8a-be86-77a67e146318",
+      "client_id": "7933c069-da3f-403e-8468-05fb83c096f2"
+    },
+    {
+      "eth": "east_euro_blonde",
+      "variant_id": "s05_ptosis_12",
+      "breast": "(breast ptosis:1.2), soft hanging breasts",
+      "seed": 42042,
+      "prefix": "NSFW/Tests/PonyBreastSizeDial/pony_v23/east_euro_blonde/s05_ptosis_12",
+      "positive": "score_9, score_8_up, score_7_up, source_real, rating:explicit, nsfw, (breast ptosis:1.2), soft hanging breasts, 1girl, 24, (fair skin:1.2), (pale complexion:1.0), eastern european woman, polish woman, long blonde hair, blue eyes, high cheekbones, slim waist, wide hips, man's point of view, first person view from below, viewer lying on back looking up, cowgirl, woman on top, (leaning forward:1.3), hands on man's chest, vaginal penetration, looking down at viewer, bedroom, exactly two people",
+      "negative": "score_6, score_5, score_4, worst quality, low quality, bad anatomy, extra limbs, bad hands, anime, cartoon, watermark, logo, text, deformed, mutated, plastic skin, doll-like, clothing, lingerie, extra people, (smartphone:1.5), (cellphone:1.5), (holding phone:1.5), (huge breasts:1.4), (gigantic breasts:1.35), (massive breasts:1.3), (hyper breasts:1.3), (implants:1.25), (tan skin:1.2), (olive skin:1.2), (dark skin:1.3), (dark hair:1.1), (black hair:1.1), (brown hair:1.0), (red hair:1.5), (auburn hair:1.5), (ginger hair:1.4), (warm hair color:1.3), (navel piercing:1.3), (belly button ring:1.3), (jewel:1.2), (red blob:1.3), (red mask:1.3), (red face:1.2)",
+      "prompt_id": "d9247a5d-1f04-4267-8b0f-4083b00bd347",
+      "client_id": "56472e12-1e00-4207-8fdb-346f00edbcbc"
+    },
+    {
+      "eth": "east_euro_blonde",
+      "variant_id": "s06_full_sag_11",
+      "breast": "(full natural saggy breasts:1.1)",
+      "seed": 42042,
+      "prefix": "NSFW/Tests/PonyBreastSizeDial/pony_v23/east_euro_blonde/s06_full_sag_11",
+      "positive": "score_9, score_8_up, score_7_up, source_real, rating:explicit, nsfw, (full natural saggy breasts:1.1), 1girl, 24, (fair skin:1.2), (pale complexion:1.0), eastern european woman, polish woman, long blonde hair, blue eyes, high cheekbones, slim waist, wide hips, man's point of view, first person view from below, viewer lying on back looking up, cowgirl, woman on top, (leaning forward:1.3), hands on man's chest, vaginal penetration, looking down at viewer, bedroom, exactly two people",
+      "negative": "score_6, score_5, score_4, worst quality, low quality, bad anatomy, extra limbs, bad hands, anime, cartoon, watermark, logo, text, deformed, mutated, plastic skin, doll-like, clothing, lingerie, extra people, (smartphone:1.5), (cellphone:1.5), (holding phone:1.5), (huge breasts:1.4), (gigantic breasts:1.35), (massive breasts:1.3), (hyper breasts:1.3), (implants:1.25), (tan skin:1.2), (olive skin:1.2), (dark skin:1.3), (dark hair:1.1), (black hair:1.1), (brown hair:1.0), (red hair:1.5), (auburn hair:1.5), (ginger hair:1.4), (warm hair color:1.3), (navel piercing:1.3), (belly button ring:1.3), (jewel:1.2), (red blob:1.3), (red mask:1.3), (red face:1.2)",
+      "prompt_id": "1e9fedd0-e784-4ff9-a98b-fb8ebd6e17b7",
+      "client_id": "53282f04-bb43-43e8-9cc6-d7e22dbf5f9f"
+    },
+    {
+      "eth": "east_euro_blonde",
+      "variant_id": "s07_pend_teardrop",
+      "breast": "pendulous teardrop breasts",
+      "seed": 42042,
+      "prefix": "NSFW/Tests/PonyBreastSizeDial/pony_v23/east_euro_blonde/s07_pend_teardrop",
+      "positive": "score_9, score_8_up, score_7_up, source_real, rating:explicit, nsfw, pendulous teardrop breasts, 1girl, 24, (fair skin:1.2), (pale complexion:1.0), eastern european woman, polish woman, long blonde hair, blue eyes, high cheekbones, slim waist, wide hips, man's point of view, first person view from below, viewer lying on back looking up, cowgirl, woman on top, (leaning forward:1.3), hands on man's chest, vaginal penetration, looking down at viewer, bedroom, exactly two people",
+      "negative": "score_6, score_5, score_4, worst quality, low quality, bad anatomy, extra limbs, bad hands, anime, cartoon, watermark, logo, text, deformed, mutated, plastic skin, doll-like, clothing, lingerie, extra people, (smartphone:1.5), (cellphone:1.5), (holding phone:1.5), (huge breasts:1.4), (gigantic breasts:1.35), (massive breasts:1.3), (hyper breasts:1.3), (implants:1.25), (tan skin:1.2), (olive skin:1.2), (dark skin:1.3), (dark hair:1.1), (black hair:1.1), (brown hair:1.0), (red hair:1.5), (auburn hair:1.5), (ginger hair:1.4), (warm hair color:1.3), (navel piercing:1.3), (belly button ring:1.3), (jewel:1.2), (red blob:1.3), (red mask:1.3), (red face:1.2)",
+      "prompt_id": "5574b935-5f56-4943-b2eb-44fa50eac4bb",
+      "client_id": "a39a01ee-e7f6-4a19-a36e-2aa2354b7e69"
+    },
+    {
+      "eth": "east_euro_blonde",
+      "variant_id": "s08_soft_hang_full",
+      "breast": "soft hanging full breasts",
+      "seed": 42042,
+      "prefix": "NSFW/Tests/PonyBreastSizeDial/pony_v23/east_euro_blonde/s08_soft_hang_full",
+      "positive": "score_9, score_8_up, score_7_up, source_real, rating:explicit, nsfw, soft hanging full breasts, 1girl, 24, (fair skin:1.2), (pale complexion:1.0), eastern european woman, polish woman, long blonde hair, blue eyes, high cheekbones, slim waist, wide hips, man's point of view, first person view from below, viewer lying on back looking up, cowgirl, woman on top, (leaning forward:1.3), hands on man's chest, vaginal penetration, looking down at viewer, bedroom, exactly two people",
+      "negative": "score_6, score_5, score_4, worst quality, low quality, bad anatomy, extra limbs, bad hands, anime, cartoon, watermark, logo, text, deformed, mutated, plastic skin, doll-like, clothing, lingerie, extra people, (smartphone:1.5), (cellphone:1.5), (holding phone:1.5), (huge breasts:1.4), (gigantic breasts:1.35), (massive breasts:1.3), (hyper breasts:1.3), (implants:1.25), (tan skin:1.2), (olive skin:1.2), (dark skin:1.3), (dark hair:1.1), (black hair:1.1), (brown hair:1.0), (red hair:1.5), (auburn hair:1.5), (ginger hair:1.4), (warm hair color:1.3), (navel piercing:1.3), (belly button ring:1.3), (jewel:1.2), (red blob:1.3), (red mask:1.3), (red face:1.2)",
+      "prompt_id": "522d7f87-fd83-4718-a177-dbff2446a239",
+      "client_id": "7433407c-4664-47de-aa83-6e6ef321ce54"
+    }
+  ],
+  "queued": 16
+}

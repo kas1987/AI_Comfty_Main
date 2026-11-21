@@ -1,0 +1,29 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"path": "../.000_AI_LoRA_Lab"
+		},
+		{
+			"path": "../.000_AI_Studio_Lib"
+		}
+	],
+	"settings": {
+		"files.associations": {
+			"*.db": "sqlite",
+			"*.sqlite": "sqlite",
+			"*.sqlite3": "sqlite",
+			"AGENTS.md": "markdown",
+			"CONTEXT.md": "markdown",
+			"COMFYUI_HUB.md": "markdown"
+		},
+		"workbench.editorAssociations": {
+			"*.db": "sqlite-viewer.view",
+			"*.sqlite": "sqlite-viewer.view",
+			"*.sqlite3": "sqlite-viewer.view"
+		},
+		"terminal.integrated.fontSize": 16
+	}
+}

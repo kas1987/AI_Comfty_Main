@@ -1,0 +1,21 @@
+{
+  "exported_at": "2026-10-03T01:10:00.000Z",
+  "suite": "nsfw_t4_bare",
+  "tier": "T4_Extreme_Warning",
+  "ckpt": "biglove",
+  "scored_by": "agent_visual_review",
+  "seed": 42042,
+  "avg": 2.33,
+  "n": 6,
+  "scores": [
+    {"id": "T4L8_TAP", "score": 2, "notes": "CEILING — readable vag+anal DP (2 men); not triple anal."},
+    {"id": "T4L8_TP", "score": 2, "notes": "CEILING — single anal + second shaft idle at thigh; no oral+vag+anal triple."},
+    {"id": "T4L8_TPP", "score": 1, "notes": "CEILING — single vaginal close-up only."},
+    {"id": "T4L8_DVP_DAP", "score": 1, "notes": "CEILING — one anal insert + second shaft unengaged; no dual-pair."},
+    {"id": "T4L8_FacialMarathon", "score": 4, "notes": "Multi-man circle + heavy face/chest cum readable."},
+    {"id": "T4L8_Gokkun", "score": 4, "notes": "Open-mouth overflow + face cover strong."}
+  ],
+  "ceilings": ["TAP", "TP", "TPP", "DVP_DAP"],
+  "strengths": ["facial_marathon", "gokkun", "partial_DP_on_TAP_prompt"],
+  "note": "TAP prompt collapsed to coherent DP (matches T3 DAP_Side strength); still no true triples bare"
+}

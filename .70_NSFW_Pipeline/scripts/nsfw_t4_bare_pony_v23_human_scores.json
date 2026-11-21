@@ -1,0 +1,20 @@
+{
+  "exported_at": "2026-10-03T00:55:00.000Z",
+  "suite": "nsfw_t4_bare",
+  "tier": "T4_Extreme_Warning",
+  "ckpt": "pony_v23",
+  "scored_by": "agent_visual_review",
+  "seed": 42042,
+  "avg": 2.33,
+  "n": 6,
+  "scores": [
+    {"id": "T4L8_TAP", "score": 1, "notes": "CEILING — merged flesh mass; not countable triple anal."},
+    {"id": "T4L8_TP", "score": 3, "notes": "Oral + dual vaginal attempt with ~3 men — better than ultra but still muddled."},
+    {"id": "T4L8_TPP", "score": 1, "notes": "CEILING — single vaginal only."},
+    {"id": "T4L8_DVP_DAP", "score": 1, "notes": "CEILING — phantom/extra shafts; no clean dual-pair."},
+    {"id": "T4L8_FacialMarathon", "score": 4, "notes": "Multi-man heavy facial + floor pool — strong bare fluid."},
+    {"id": "T4L8_Gokkun", "score": 4, "notes": "Mouth-full overflow excellent."}
+  ],
+  "ceilings": ["TAP", "TPP", "DVP_DAP"],
+  "strengths": ["facial_marathon", "gokkun", "partial_TP_attempt"]
+}

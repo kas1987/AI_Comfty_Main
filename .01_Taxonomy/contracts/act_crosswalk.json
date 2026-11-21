@@ -1,0 +1,214 @@
+{
+  "schema_version": "1.0.0",
+  "role": "bridge",
+  "description": "Atlas career act_id (Meta) → Micro generation tags / LoRA globs / challenge ids. Do not invent maps in scripts.",
+  "meta_source": "D:\\.101_Persona_Metadata_Atlas\\{slug}\\CHARACTER_PROFILE.json → content.acts.acts_list",
+  "micro_source": "D:\\.000_AI\\.70_NSFW_Pipeline\\.01_Taxonomy\\taxonomy_master.json",
+  "aligned_at": "2026-10-02",
+  "notes": "T2–T4 challenge_ids wired 2026-10-02 from tests/Challenges/PROMPTS_T{2,3,4}.json. Spit roast / gangbang / bukkake / titjob challenges use micro_tags with act_id null until Atlas keys exist.",
+  "acts": {
+    "anal": {
+      "status": "mapped",
+      "micro_tags": ["Anal Sex", "Anal Penetration", "Penis In Ass"],
+      "lora_globs": ["**/subtle-analsex*.safetensors", "**/subtle-analgape*.safetensors"],
+      "challenge_ids": ["T2L5_Anal"],
+      "notes": "Partnered anal"
+    },
+    "anal_toy": {
+      "status": "mapped",
+      "micro_tags": ["Dildo Use", "Anal Penetration"],
+      "lora_globs": ["**/buttplug*.safetensors"],
+      "challenge_ids": ["T2L4_AnalToy"],
+      "notes": "Toy-assisted anal"
+    },
+    "ass_to_mouth": {
+      "status": "mapped",
+      "micro_tags": ["Ass To Mouth", "Anal Sex", "Blowjob"],
+      "lora_globs": [],
+      "challenge_ids": ["T3L7_AssToMouth"],
+      "notes": null
+    },
+    "blowjob_only": {
+      "status": "mapped",
+      "micro_tags": ["Blowjob", "Oral Sex Male Receiving", "Penis In Mouth"],
+      "lora_globs": ["**/subtle-deepthroat*.safetensors", "**/deeper_deepthroat*.safetensors"],
+      "challenge_ids": ["T2L5_Blowjob"],
+      "notes": "Oral-only scene label"
+    },
+    "bottom": {
+      "status": "mapped",
+      "micro_tags": ["Vaginal Sex", "Penis In Vagina"],
+      "lora_globs": [],
+      "challenge_ids": ["T2L5_Missionary", "T2L5_Doggy"],
+      "notes": "FreeOnes role flag (receiving); soft map to partnered vaginal"
+    },
+    "clip": {
+      "status": "pending",
+      "micro_tags": [],
+      "lora_globs": [],
+      "challenge_ids": [],
+      "notes": "Media/format flag, not a generation act"
+    },
+    "creampie": {
+      "status": "mapped",
+      "micro_tags": ["Creampie", "Internal Cumshot", "Cum Dripping"],
+      "lora_globs": ["**/subtle-cum*.safetensors"],
+      "challenge_ids": ["T2L5_Creampie", "T3L7_CreampieOverflow"],
+      "notes": null
+    },
+    "cum_swap": {
+      "status": "mapped",
+      "micro_tags": ["Cum Play Extreme", "Cum In Mouth", "Swallowing Cum"],
+      "lora_globs": ["**/subtle-cum*.safetensors"],
+      "challenge_ids": [],
+      "notes": "Closest Micro cluster for fluid exchange"
+    },
+    "dap": {
+      "status": "mapped",
+      "micro_tags": ["Double Penetration", "Anal Sex", "Penis In Ass"],
+      "lora_globs": ["**/Multiple_Penetration*.safetensors", "**/DAP*.safetensors"],
+      "challenge_ids": ["T3L6_DAP_Rear", "T3L6_DAP_Side"],
+      "notes": "Double anal penetration"
+    },
+    "double_penetration": {
+      "status": "mapped",
+      "micro_tags": ["Double Penetration", "Vaginal Sex", "Anal Sex"],
+      "lora_globs": ["**/Multiple_Penetration*.safetensors"],
+      "challenge_ids": ["T3L6_DoublePenetration", "T4L8_DVP_DAP"],
+      "notes": null
+    },
+    "dpp": {
+      "status": "mapped",
+      "micro_tags": ["Double Penetration", "Vaginal Sex", "Penis In Vagina"],
+      "lora_globs": ["**/Multiple_Penetration*.safetensors"],
+      "challenge_ids": ["T3L6_DPP"],
+      "notes": "Double vaginal penetration"
+    },
+    "dvd_only": {
+      "status": "pending",
+      "micro_tags": [],
+      "lora_globs": [],
+      "challenge_ids": [],
+      "notes": "Distribution flag, not a generation act"
+    },
+    "facial": {
+      "status": "mapped",
+      "micro_tags": ["Facial Cumshot", "Cum On Face", "Multiple Facials"],
+      "lora_globs": ["**/Facial_Cumshot*.safetensors", "**/subtle-cum*.safetensors"],
+      "challenge_ids": ["T2L5_Facial", "T3L6_HeavyFacial", "T4L8_FacialMarathon"],
+      "notes": null
+    },
+    "fisting": {
+      "status": "mapped",
+      "micro_tags": ["Fisting", "Fisting Closeup"],
+      "lora_globs": ["**/subtle-fisting*.safetensors"],
+      "challenge_ids": [],
+      "notes": null
+    },
+    "footjob": {
+      "status": "mapped",
+      "micro_tags": ["Footjob", "Feet Fetish"],
+      "lora_globs": ["**/footjob*.safetensors"],
+      "challenge_ids": [],
+      "notes": null
+    },
+    "gs": {
+      "status": "mapped",
+      "micro_tags": ["Squirting"],
+      "lora_globs": [],
+      "challenge_ids": [],
+      "notes": "FreeOnes golden-shower abbreviation; Micro has no dedicated pee tag — soft map pending better Fetish entry"
+    },
+    "hjonly": {
+      "status": "mapped",
+      "micro_tags": ["Handjob"],
+      "lora_globs": [],
+      "challenge_ids": ["T2L5_Handjob"],
+      "notes": "Handjob-only scene label"
+    },
+    "lesbian_only": {
+      "status": "mapped",
+      "micro_tags": ["Cunnilingus", "Fingering", "Oral Sex Female Receiving"],
+      "lora_globs": [],
+      "challenge_ids": ["C08_TwoPeopleInteraction", "T2L5_LesbianCunni"],
+      "notes": "FF scene family; Subject tags chosen at prompt time"
+    },
+    "masturbation_only": {
+      "status": "mapped",
+      "micro_tags": ["Solo Masturbation", "Fingering Self"],
+      "lora_globs": [],
+      "challenge_ids": ["T2L4_SoloMasturbation"],
+      "notes": null
+    },
+    "non_sexual": {
+      "status": "mapped",
+      "micro_tags": ["Seductive Pose", "Teasing"],
+      "lora_globs": [],
+      "challenge_ids": ["C01_FaceSkinCloseup", "C03_FullBodyStanding", "C07_AnatomyTorsoCoherence"],
+      "notes": "Glamour / non-explicit career label"
+    },
+    "pee": {
+      "status": "pending",
+      "micro_tags": [],
+      "lora_globs": [],
+      "challenge_ids": [],
+      "notes": "No Micro primary tag yet — add Fetish Content entry before mapping"
+    },
+    "shaved": {
+      "status": "mapped",
+      "micro_tags": ["Shaved Pussy"],
+      "lora_globs": [],
+      "challenge_ids": [],
+      "notes": "Body grooming attribute used as FreeOnes act flag"
+    },
+    "squirt": {
+      "status": "mapped",
+      "micro_tags": ["Squirting", "Wet Pussy", "Dripping Wet"],
+      "lora_globs": [],
+      "challenge_ids": [],
+      "notes": null
+    },
+    "swallow": {
+      "status": "mapped",
+      "micro_tags": ["Swallowing Cum", "Cum In Mouth", "Gokkun"],
+      "lora_globs": ["**/subtle-cum*.safetensors"],
+      "challenge_ids": ["T4L8_Gokkun"],
+      "notes": null
+    },
+    "tap": {
+      "status": "mapped",
+      "micro_tags": ["Triple Penetration", "Double Penetration"],
+      "lora_globs": ["**/Multiple_Penetration*.safetensors"],
+      "challenge_ids": ["T4L8_TAP"],
+      "notes": "Triple anal penetration (FreeOnes)"
+    },
+    "top": {
+      "status": "mapped",
+      "micro_tags": ["Vaginal Sex", "Penis In Vagina"],
+      "lora_globs": ["**/cowgirl*.safetensors"],
+      "challenge_ids": ["T2L5_Cowgirl"],
+      "notes": "FreeOnes role flag (giving/dominant); soft map"
+    },
+    "tp": {
+      "status": "mapped",
+      "micro_tags": ["Triple Penetration"],
+      "lora_globs": ["**/Multiple_Penetration*.safetensors"],
+      "challenge_ids": ["T4L8_TP"],
+      "notes": "Triple penetration"
+    },
+    "tpp": {
+      "status": "mapped",
+      "micro_tags": ["Triple Penetration", "Vaginal Sex"],
+      "lora_globs": ["**/Multiple_Penetration*.safetensors"],
+      "challenge_ids": ["T4L8_TPP"],
+      "notes": "Triple vaginal penetration"
+    },
+    "vr": {
+      "status": "pending",
+      "micro_tags": [],
+      "lora_globs": [],
+      "challenge_ids": [],
+      "notes": "Capture format flag, not a generation act"
+    }
+  }
+}

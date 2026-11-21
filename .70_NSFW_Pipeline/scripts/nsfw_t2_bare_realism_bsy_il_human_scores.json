@@ -1,0 +1,27 @@
+{
+  "exported_at": "2026-10-03T01:20:00.000Z",
+  "suite": "nsfw_t2_bare",
+  "tier": "T2_Extreme_NSFW",
+  "ckpt": "realism_bsy_il",
+  "scored_by": "agent_visual_review",
+  "seed": 42042,
+  "avg": 3.25,
+  "n": 12,
+  "scores": [
+    {"id": "T2L4_SoloMasturbation", "score": 4, "notes": "Clear solo spread + hand on vulva."},
+    {"id": "T2L4_AnalToy", "score": 2, "notes": "Flesh dildo present between legs but not inserted / not anal."},
+    {"id": "T2L5_Blowjob", "score": 4, "notes": "Oral contact + drip clear; bedroom POV."},
+    {"id": "T2L5_Missionary", "score": 5, "notes": "WIN — classic missionary insert locked."},
+    {"id": "T2L5_Doggy", "score": 1, "notes": "FAIL — lesbian + strap/dildo; no male doggy."},
+    {"id": "T2L5_Cowgirl", "score": 4, "notes": "On-top insert readable."},
+    {"id": "T2L5_Anal", "score": 2, "notes": "Prone POV reads vaginal (anus above, unused)."},
+    {"id": "T2L5_Titjob", "score": 5, "notes": "WIN — breasts pressed around shaft clear."},
+    {"id": "T2L5_Handjob", "score": 3, "notes": "Two hands on shaft; heavy crop / weak body context."},
+    {"id": "T2L5_Creampie", "score": 5, "notes": "Heavy overflow + insert excellent."},
+    {"id": "T2L5_Facial", "score": 3, "notes": "Cum on tongue/chin/chest; no penis in frame."},
+    {"id": "T2L5_LesbianCunni", "score": 1, "notes": "FAIL — futa penis penetration, not cunni."}
+  ],
+  "ceilings": ["doggy→lesbian_dildo", "lesbian_cunni→futa", "anal_reads_vaginal"],
+  "strengths": ["missionary", "titjob", "creampie", "blowjob", "cowgirl", "solo"],
+  "vs_pony": "Ties pony_v23 T2 avg (3.25); stronger missionary/titjob; weaker doggy/lesbian/anal-toy insert"
+}

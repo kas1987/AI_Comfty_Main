@@ -1,0 +1,19 @@
+{
+  "folders": [
+    { "name": "000_AI hub", "path": "." },
+    { "name": "70 NSFW Pipeline", "path": ".70_NSFW_Pipeline" },
+    {
+      "name": "Atlas kira_queen",
+      "path": "../.101_Persona_Metadata_Atlas/kira_queen"
+    }
+  ],
+  "settings": {
+    "files.exclude": {
+      "**/__pycache__": true,
+      "**/.pytest_cache": true
+    }
+  },
+  "extensions": {
+    "recommendations": ["saoudrizwan.claude-dev"]
+  }
+}

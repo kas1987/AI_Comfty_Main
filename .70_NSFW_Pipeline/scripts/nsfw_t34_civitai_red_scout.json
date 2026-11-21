@@ -1,0 +1,2654 @@
+{
+  "title": "Civitai Red scout for T3/T4 acts",
+  "updated_at": "2026-10-03",
+  "source": "civitai.com/api/v1/models?nsfw=true (MCP search_models strips Red/X)",
+  "owned_already": {
+    "pony": [
+      "Pony/acts/Multiple_Penetration_Pony_v1.safetensors",
+      "Pony subtle-* / fluid/*"
+    ],
+    "sdxl_il": [
+      "SDXL/DAP_Illustrious_v2.safetensors",
+      "SDXL/Facial_Cumshot_v1.safetensors"
+    ]
+  },
+  "shortlist": {
+    "priority_download_pony": [
+      {
+        "id": 482827,
+        "name": "Double Penetration LoRa | PonyXL & Illustrious",
+        "why": "33k DL; Pony+IL versions; direct DP for T3",
+        "url": "https://civitai.com/models/482827"
+      },
+      {
+        "id": 938371,
+        "name": "Multiple Penetration - Pony",
+        "why": "Named match to our Multiple_Penetration ceiling; Pony+IL",
+        "url": "https://civitai.com/models/938371"
+      },
+      {
+        "id": 482233,
+        "name": "Gangbang/Group Sex Slider - Pony / Illustrious",
+        "why": "28k DL slider for T3L7 count stress",
+        "url": "https://civitai.com/models/482233"
+      },
+      {
+        "id": 941143,
+        "name": "Double Anal | Goofy Ai",
+        "why": "DAP-specific; Pony+IL",
+        "url": "https://civitai.com/models/941143"
+      },
+      {
+        "id": 609055,
+        "name": "Double / Triple Penetration - Pony",
+        "why": "T4 TAP/TPP bridge",
+        "url": "https://civitai.com/models/609055"
+      },
+      {
+        "id": 764808,
+        "name": "All Holes Filled - Pony",
+        "why": "TP / airtight lean",
+        "url": "https://civitai.com/models/764808"
+      },
+      {
+        "id": 649869,
+        "name": "Spitroast Pov",
+        "why": "T3 spit-roast pose lock",
+        "url": "https://civitai.com/models/649869"
+      }
+    ],
+    "priority_download_illustrious": [
+      {
+        "id": 482827,
+        "name": "DP LoRa IL version",
+        "why": "Same pack as Pony; use IL file on realism_bsy_il"
+      },
+      {
+        "id": 1442763,
+        "name": "Spitroast Concept COMMISSION",
+        "why": "18k DL IL spit roast"
+      },
+      {
+        "id": 1383577,
+        "name": "Spitroast Pose Variations",
+        "why": "12k DL pose pack"
+      },
+      {
+        "id": 1185033,
+        "name": "Double anal DAP Pony|IL",
+        "why": "NM_DAP trigger; complements owned DAP_Illustrious_v2"
+      },
+      {
+        "id": 1348933,
+        "name": "Double Anal DAP Real Diffusion IL",
+        "why": "Quiron DAP variants"
+      }
+    ],
+    "priority_download_sdxl": [
+      {
+        "id": 2213910,
+        "name": "DP full nelson SDXL/IL",
+        "why": "Rare native SDXL DP LoRA"
+      },
+      {
+        "id": 361752,
+        "name": "Gangbang Blowjob SDXL",
+        "why": "8.8k DL fluid/group for ultra_bsy"
+      }
+    ],
+    "checkpoint_optional_only": [
+      {
+        "id": 1031307,
+        "name": "PornMaster-Pro Pony",
+        "note": "Specialist act ckpt \u2014 would need full PeriodFocus+ladder retest; not a drop-in for top5"
+      },
+      {
+        "id": 974693,
+        "name": "Realism Illustrious By Stable Yogi",
+        "note": "Already in family orbit; IL photo not act-specialist"
+      }
+    ],
+    "owned_keep_testing_first": [
+      "Multiple_Penetration_Pony_v1 (catalog in flight)",
+      "DAP_Illustrious_v2",
+      "Facial_Cumshot_v1 + Pony fluid/*"
+    ],
+    "mcp_note": "user-civitai search_models returns SFW-scrubbed hits; use REST ?nsfw=true or this scout file for Red."
+  },
+  "details": [
+    {
+      "id": 938371,
+      "name": "Multiple Penetration - Pony",
+      "type": "LORA",
+      "nsfw": true,
+      "nsfwLevel": 60,
+      "downloads": 6782,
+      "baseModel": "Illustrious",
+      "versionId": 1260728,
+      "versionName": "Double Anal - Illustrious",
+      "triggers": [
+        "anal",
+        "double anal",
+        "d0u88l3"
+      ],
+      "sizeKB": 223101.92578125,
+      "tags": [
+        "concept",
+        "dvp",
+        "triple penetration",
+        "double penetration",
+        "dap"
+      ],
+      "url": "https://civitai.com/models/938371",
+      "all_versions": [
+        {
+          "id": 1260728,
+          "name": "Double Anal - Illustrious",
+          "baseModel": "Illustrious",
+          "triggers": [
+            "anal",
+            "double anal",
+            "d0u88l3"
+          ]
+        },
+        {
+          "id": 1226251,
+          "name": "Double Anal - Chrismix",
+          "baseModel": "Pony",
+          "triggers": [
+            "double anal",
+            "double penetration",
+            "penis",
+            "mmf threesome",
+            "anal"
+          ]
+        },
+        {
+          "id": 1050473,
+          "name": "V1",
+          "baseModel": "Pony",
+          "triggers": [
+            "DAP",
+            "Double Anal Penetration",
+            "DVP",
+            "Double Vaginal Penetration",
+            "DP",
+            "Anal",
+            "Vaginal",
+            "Double Penetration",
+            "Triple Penetration",
+            "3Penises",
+            "3boys",
+            "2boys"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 609055,
+      "name": "Double / Triple Penetration - Pony",
+      "type": "LORA",
+      "nsfw": true,
+      "nsfwLevel": 60,
+      "downloads": 5256,
+      "baseModel": "Pony",
+      "versionId": 680790,
+      "versionName": "V1",
+      "triggers": [
+        "D0U813",
+        "Double Anal",
+        "Anal",
+        "double penetration",
+        "1girl"
+      ],
+      "sizeKB": 223100.79296875,
+      "tags": [
+        "man",
+        "anal",
+        "hardcore",
+        "double anal",
+        "double penetration",
+        "concept"
+      ],
+      "url": "https://civitai.com/models/609055",
+      "all_versions": [
+        {
+          "id": 680790,
+          "name": "V1",
+          "baseModel": "Pony",
+          "triggers": [
+            "D0U813",
+            "Double Anal",
+            "Anal",
+            "double penetration",
+            "1girl"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 764808,
+      "name": "All Holes Filled - Pony",
+      "type": "LORA",
+      "nsfw": true,
+      "nsfwLevel": 60,
+      "downloads": 3785,
+      "baseModel": "Pony",
+      "versionId": 855433,
+      "versionName": "V1",
+      "triggers": [
+        "All holes filled",
+        "Double Penetration",
+        "Anal",
+        "Vaginal",
+        "Fellatio / Double Fellatio",
+        "3boys / 4boys",
+        " 1girl",
+        "airtight"
+      ],
+      "sizeKB": 223099.75390625,
+      "tags": [
+        "double oral",
+        "concept",
+        "double penetration"
+      ],
+      "url": "https://civitai.com/models/764808",
+      "all_versions": [
+        {
+          "id": 855433,
+          "name": "V1",
+          "baseModel": "Pony",
+          "triggers": [
+            "All holes filled",
+            "Double Penetration",
+            "Anal",
+            "Vaginal",
+            "Fellatio / Double Fellatio",
+            "3boys / 4boys",
+            " 1girl",
+            "airtight"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1609499,
+      "name": "Multiple penetrations",
+      "type": "LORA",
+      "nsfw": true,
+      "nsfwLevel": 60,
+      "downloads": 443,
+      "baseModel": "Pony",
+      "versionId": 1821415,
+      "versionName": "Multiple penetrations",
+      "triggers": [
+        "Multiple penetrations, double anal, DAP, double vaginal, DP, "
+      ],
+      "sizeKB": 445792.19140625,
+      "tags": [
+        "gang bang",
+        "style",
+        "double anal",
+        "group sex",
+        "double penetration"
+      ],
+      "url": "https://civitai.com/models/1609499",
+      "all_versions": [
+        {
+          "id": 1821415,
+          "name": "Multiple penetrations",
+          "baseModel": "Pony",
+          "triggers": [
+            "Multiple penetrations, double anal, DAP, double vaginal, DP, "
+          ]
+        }
+      ]
+    },
+    {
+      "id": 89125,
+      "name": "Multiple insertion / penetration",
+      "type": "LORA",
+      "nsfw": true,
+      "nsfwLevel": 60,
+      "downloads": 36410,
+      "baseModel": "Pony",
+      "versionId": 812378,
+      "versionName": "v0.2-pony",
+      "triggers": [
+        "multiple penetrations",
+        "multiple insertions",
+        "anal object insertion",
+        "vaginal object insertion"
+      ],
+      "sizeKB": 56113.03515625,
+      "tags": [
+        "sex toy",
+        "dildo",
+        "tentacles",
+        "hentai",
+        "sex",
+        "concept",
+        "object insertion",
+        "anal",
+        "anime",
+        "vaginal"
+      ],
+      "url": "https://civitai.com/models/89125",
+      "all_versions": [
+        {
+          "id": 812378,
+          "name": "v0.2-pony",
+          "baseModel": "Pony",
+          "triggers": [
+            "multiple penetrations",
+            "multiple insertions",
+            "anal object insertion",
+            "vaginal object insertion"
+          ]
+        },
+        {
+          "id": 94843,
+          "name": "v0.2",
+          "baseModel": "SD 1.5",
+          "triggers": [
+            "multiple insertions"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1442763,
+      "name": "Spitroast - Concept - COMMISSION",
+      "type": "LORA",
+      "nsfw": true,
+      "nsfwLevel": 60,
+      "downloads": 18907,
+      "baseModel": "Illustrious",
+      "versionId": 2705832,
+      "versionName": "booru v7",
+      "triggers": [
+        "<lora:spitroast-v7-illustriousxl-lora-nochekaiser:1>, spitroast, blush, standing, nipples, hetero, sweat, uncensored, penis, sex, from side, vaginal, testicles, oral, trembling, fellatio, motion lines, sex from behind, group sex, hand on another's head, cum in mouth, threesome, nipple stimulation, nipple tweak, mmf threesome, standing sex, double penetration, irrumatio, deepthroat, completely nude,"
+      ],
+      "sizeKB": 223114.90234375,
+      "tags": [
+        "concept"
+      ],
+      "url": "https://civitai.com/models/1442763",
+      "all_versions": [
+        {
+          "id": 2705832,
+          "name": "booru v7",
+          "baseModel": "Illustrious",
+          "triggers": [
+            "<lora:spitroast-v7-illustriousxl-lora-nochekaiser:1>, spitroast, blush, standing, nipples, hetero, sweat, uncensored, penis, sex, from side, vaginal, testicles, oral, trembling, fellatio, motion lines, sex from behind, group sex, hand on another's head, cum in mouth, threesome, nipple stimulation, nipple tweak, mmf threesome, standing sex, double penetration, irrumatio, deepthroat, completely nude,"
+          ]
+        },
+        {
+          "id": 2580131,
+          "name": "booru v6",
+          "baseModel": "Illustrious",
+          "triggers": [
+            "<lora:spitroast-v6-illustriousxl-lora-nochekaiser:1>, spitroast, nipples, ass, hetero, sweat, nude, completely nude, multiple boys, penis, pussy, solo focus, 2boys, sex, cum, vaginal, uncensored, anus, cum in pussy, testicles, oral, straddling, fellatio, group sex, veins, ass grab, threesome, veiny penis, mmf threesome, double penetration,"
+          ]
+        },
+        {
+          "id": 2390992,
+          "name": "booru v5",
+          "baseModel": "Illustrious",
+          "triggers": [
+            "<lora:spitroast-v5-illustriousxl-lora-nochekaiser:1>, spitroast, looking at viewer, blush, underwear, panties, ass, hetero, nude, uncensored, penis, solo focus, sex, spread legs, on bed, oral, fellatio, sex from behind, group sex, doggystyle, threesome, panties aside, mmf threesome, double penetration, pov,"
+          ]
+        },
+        {
+          "id": 2146911,
+          "name": "booru v4",
+          "baseModel": "Illustrious",
+          "triggers": [
+            "<lora:spitroast-v4-illustriousxl-lora-nochekaiser:1>, spitroast, blush, 2boys, navel, standing, nipples, closed eyes, hetero, sweat, completely nude, penis, solo focus, sex, vaginal, completely nude, oral, standing on one leg, fellatio, group sex, threesome, hanging breasts, mmf threesome, from below, hands up, thigh grab,"
+          ]
+        },
+        {
+          "id": 2000873,
+          "name": "booru v3",
+          "baseModel": "Illustrious",
+          "triggers": [
+            "<lora:spitroast-v3-illustriousxl-lora-nochekaiser:1>, spitroast, standing, nipples, closed eyes, hetero, sweat, completely nude, multiple boys, penis, indoors, 2boys, sex, cum, pubic hair, cum in pussy, oral, trembling, fellatio, hand up, handjob, sex from behind, bent over, group sex, male pubic hair, spikes, hand on another's head, threesome, cum overflow, arm grab, mmf threesome, standing sex, spitroast, arm held back,"
+          ]
+        },
+        {
+          "id": 1941175,
+          "name": "booru v2",
+          "baseModel": "Illustrious",
+          "triggers": [
+            "<lora:spitroast-v2-illustriousxl-lora-nochekaiser:1>, spitroast, blush, thighhighs, legs up, nipples, ass, hetero, sweat, nude, censored, multiple boys, penis, solo focus, indoors, black thighhighs, 2boys, sex, tears, from side, vaginal, window, profile, nose blush, half-closed eyes, oral, plant, fellatio, curtains, sex from behind, bent over, all fours, group sex, couch, puffy nipples, out of frame, doggystyle, threesome, arched back, arm grab, mmf threesome, double penetration, torso grab, lifting person, arm held back,"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1336016,
+      "name": "Spitroast/Foot on head | Group sex/Sex pose | Concept version | Anima/Illustrious/NoobAI",
+      "type": "LORA",
+      "nsfw": true,
+      "nsfwLevel": 60,
+      "downloads": 7699,
+      "baseModel": "Anima",
+      "versionId": 3052169,
+      "versionName": "Anima",
+      "triggers": [
+        "prone bone",
+        "on stomach",
+        "defeat",
+        "humiliation",
+        "implied sex",
+        "interspecies",
+        "group sex",
+        "irrumatio",
+        "spitroast",
+        "cheek bulge"
+      ],
+      "sizeKB": 135413.8359374999,
+      "tags": [
+        "implied sex",
+        "spitroast",
+        "on stomach",
+        "interspecies",
+        "group sex",
+        "smaller dominant",
+        "foot on another's face",
+        "defeat",
+        "concept"
+      ],
+      "url": "https://civitai.com/models/1336016",
+      "all_versions": [
+        {
+          "id": 3052169,
+          "name": "Anima",
+          "baseModel": "Anima",
+          "triggers": [
+            "prone bone",
+            "on stomach",
+            "defeat",
+            "humiliation",
+            "implied sex",
+            "interspecies",
+            "group sex",
+            "irrumatio",
+            "spitroast",
+            "cheek bulge",
+            "goblin",
+            "size difference",
+            "sex from behind",
+            "foot on head",
+            "foot on another's face",
+            "stealth sex",
+            "smaller dominant",
+            "fellatio"
+          ]
+        },
+        {
+          "id": 1508669,
+          "name": "Illustrious/NoobAI",
+          "baseModel": "Illustrious",
+          "triggers": [
+            "prone bone",
+            "on stomach",
+            "defeat",
+            "humiliation",
+            "implied sex",
+            "interspecies",
+            "group sex",
+            "irrumatio",
+            "spitroast",
+            "cheek bulge",
+            "goblin",
+            "size difference",
+            "sex from behind",
+            "foot on head",
+            "foot on another's face",
+            "stealth sex",
+            " smaller dominant",
+            "fellatio"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 538203,
+      "name": "Double Penetration | Goofy Ai",
+      "type": "LORA",
+      "nsfw": false,
+      "nsfwLevel": 16,
+      "downloads": 8630,
+      "baseModel": "Pony",
+      "versionId": 598315,
+      "versionName": "pony",
+      "triggers": [
+        "double penetration,group sex"
+      ],
+      "sizeKB": 83432.68359375,
+      "tags": [
+        "anime",
+        "girls",
+        "double penetration",
+        "concept",
+        "sexy",
+        "woman"
+      ],
+      "url": "https://civitai.com/models/538203",
+      "all_versions": [
+        {
+          "id": 598315,
+          "name": "pony",
+          "baseModel": "Pony",
+          "triggers": [
+            "double penetration,group sex"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 772112,
+      "name": "multiple penetration | poses | concept",
+      "type": "LORA",
+      "nsfw": false,
+      "nsfwLevel": 16,
+      "downloads": 1984,
+      "baseModel": "Pony",
+      "versionId": 863585,
+      "versionName": "v1.0",
+      "triggers": [
+        "multiple penetration,multiple penises,ass focus,looking back"
+      ],
+      "sizeKB": 223096.48046875,
+      "tags": [
+        "game character",
+        "woman",
+        "hentai",
+        "photorealistic",
+        "cartoon",
+        "anime",
+        "poses",
+        "lora",
+        "realistic",
+        "sexy"
+      ],
+      "url": "https://civitai.com/models/772112",
+      "all_versions": [
+        {
+          "id": 863585,
+          "name": "v1.0",
+          "baseModel": "Pony",
+          "triggers": [
+            "multiple penetration,multiple penises,ass focus,looking back"
+          ]
+        }
+      ]
+    }
+  ],
+  "searches": {
+    "pony_multi_pen": [
+      {
+        "id": 89125,
+        "name": "Multiple insertion / penetration",
+        "type": "LORA",
+        "nsfw": true,
+        "nsfwLevel": 60,
+        "downloads": 36410,
+        "baseModel": "Pony",
+        "versionId": 812378,
+        "versionName": "v0.2-pony",
+        "triggers": [
+          "multiple penetrations",
+          "multiple insertions",
+          "anal object insertion",
+          "vaginal object insertion"
+        ],
+        "sizeKB": 56113.03515625,
+        "tags": [
+          "sex toy",
+          "dildo",
+          "tentacles",
+          "hentai",
+          "sex",
+          "concept",
+          "object insertion",
+          "anal",
+          "anime",
+          "vaginal"
+        ],
+        "url": "https://civitai.com/models/89125"
+      },
+      {
+        "id": 938371,
+        "name": "Multiple Penetration - Pony",
+        "type": "LORA",
+        "nsfw": true,
+        "nsfwLevel": 60,
+        "downloads": 6782,
+        "baseModel": "Pony",
+        "versionId": 1226251,
+        "versionName": "Double Anal - Chrismix",
+        "triggers": [
+          "double anal",
+          "double penetration",
+          "penis",
+          "mmf threesome",
+          "anal"
+        ],
+        "sizeKB": 223101.82421875,
+        "tags": [
+          "concept",
+          "dvp",
+          "triple penetration",
+          "double penetration",
+          "dap"
+        ],
+        "url": "https://civitai.com/models/938371"
+      },
+      {
+        "id": 472306,
+        "name": "Multiple Vaginal / Multiple Penetration - Tentacles | Concept LoRA | SDXL Pony",
+        "type": "LORA",
+        "nsfw": false,
+        "nsfwLevel": 16,
+        "downloads": 3619,
+        "baseModel": "Pony",
+        "versionId": 525424,
+        "versionName": "V1",
+        "triggers": [
+          "multiple penetration",
+          "double penetration",
+          "multiple insertions"
+        ],
+        "sizeKB": 111771.79296875,
+        "tags": [
+          "concept",
+          "anime"
+        ],
+        "url": "https://civitai.com/models/472306"
+      },
+      {
+        "id": 772112,
+        "name": "multiple penetration | poses | concept",
+        "type": "LORA",
+        "nsfw": false,
+        "nsfwLevel": 16,
+        "downloads": 1984,
+        "baseModel": "Pony",
+        "versionId": 863585,
+        "versionName": "v1.0",
+        "triggers": [
+          "multiple penetration,multiple penises,ass focus,looking back"
+        ],
+        "sizeKB": 223096.48046875,
+        "tags": [
+          "game character",
+          "woman",
+          "hentai",
+          "photorealistic",
+          "cartoon",
+          "anime",
+          "poses",
+          "lora",
+          "realistic",
+          "sexy"
+        ],
+        "url": "https://civitai.com/models/772112"
+      },
+      {
+        "id": 1609499,
+        "name": "Multiple penetrations",
+        "type": "LORA",
+        "nsfw": true,
+        "nsfwLevel": 60,
+        "downloads": 443,
+        "baseModel": "Pony",
+        "versionId": 1821415,
+        "versionName": "Multiple penetrations",
+        "triggers": [
+          "Multiple penetrations, double anal, DAP, double vaginal, DP, "
+        ],
+        "sizeKB": 445792.19140625,
+        "tags": [
+          "gang bang",
+          "style",
+          "double anal",
+          "group sex",
+          "double penetration"
+        ],
+        "url": "https://civitai.com/models/1609499"
+      },
+      {
+        "id": 584990,
+        "name": "Pixel ART, Multiple penetration",
+        "type": "LORA",
+        "nsfw": true,
+        "nsfwLevel": 60,
+        "downloads": 203,
+        "baseModel": "Pony",
+        "versionId": 652750,
+        "versionName": "V1",
+        "triggers": [
+          "pixel art"
+        ],
+        "sizeKB": 223107.86328125,
+        "tags": [
+          "anime",
+          "sexy",
+          "concept",
+          "anal",
+          "dildo",
+          "woman",
+          "hentai",
+          "huge cock",
+          "anal destruction"
+        ],
+        "url": "https://civitai.com/models/584990"
+      },
+      {
+        "id": 1087745,
+        "name": "Double Penetration, Ass focus (concept)",
+        "type": "LORA",
+        "nsfw": false,
+        "nsfwLevel": 16,
+        "downloads": 2656,
+        "baseModel": "Pony",
+        "versionId": 1221544,
+        "versionName": "v1.0",
+        "triggers": [
+          "multiple boys, group sex, 1girl, penis, sex, anal, mmf threesome, hetero, ass, threesome, multiple penises, nude, 2boys, testicles, uncensored, double penetration, pussy, vaginal, completely nude, erection, anus, solo focus, from behind, looking at viewer, cowgirl position, ass focus"
+        ],
+        "sizeKB": 223100.21484375,
+        "tags": [
+          "nsfw",
+          "pose",
+          "double pentration",
+          "ass focus",
+          "concept"
+        ],
+        "url": "https://civitai.com/models/1087745"
+      },
+      {
+        "id": 1381267,
+        "name": "Triple Penetration from behind (Concept)",
+        "type": "LORA",
+        "nsfw": false,
+        "nsfwLevel": 16,
+        "downloads": 910,
+        "baseModel": "Pony",
+        "versionId": 1560763,
+        "versionName": "V1",
+        "triggers": [
+          "Triple Penetration",
+          "Triple Penetration, 1girl sex multiple boys, anal, group sex, double penetration, multiple penises, hetero, mmf threesome, ass, threesome, 2boys, vaginal, uncensored, testicles, sex, from behind, pussy, solo focus, 3 penises, double vaginal"
+        ],
+        "sizeKB": 223100.02734375,
+        "tags": [
+          "concept",
+          "nsfw",
+          "triple penetration"
+        ],
+        "url": "https://civitai.com/models/1381267"
+      },
+      {
+        "id": 609865,
+        "name": "Multi Penetration - XL",
+        "type": "LORA",
+        "nsfw": true,
+        "nsfwLevel": 60,
+        "downloads": 3112,
+        "baseModel": "Pony",
+        "versionId": 681697,
+        "versionName": "Triple Penetration",
+        "triggers": [
+          "Triple Penetration",
+          "Gangbang",
+          "Quadruple Penetration",
+          "Double Vaginal",
+          "Double Anal"
+        ],
+        "sizeKB": 15522.1181640625,
+        "tags": [
+          "quadruple penetration",
+          "concept",
+          "gangbang",
+          "triple penetration",
+          "double vaginal",
+          "double anal"
+        ],
+        "url": "https://civitai.com/models/609865"
+      }
+    ],
+    "pony_dp": [
+      {
+        "id": 482827,
+        "name": "Double Penetration LoRa | PonyXL & Illustrious",
+        "type": "LORA",
+        "nsfw": true,
+        "nsfwLevel": 60,
+        "downloads": 33010,
+        "baseModel": "Pony",
+        "versionId": 602078,
+        "versionName": "Pony v3",
+        "triggers": [
+          "1girl, 2boys, 2penises, double penetration, anal, vaginal, mmf threesome, group sex"
+        ],
+        "sizeKB": 223185.36328125,
+        "tags": [
+          "concepts",
+          "anime",
+          "nsfw",
+          "woman",
+          "concept"
+        ],
+        "url": "https://civitai.com/models/482827"
+      },
+      {
+        "id": 538203,
+        "name": "Double Penetration | Goofy Ai",
+        "type": "LORA",
+        "nsfw": false,
+        "nsfwLevel": 16,
+        "downloads": 8630,
+        "baseModel": "Pony",
+        "versionId": 598315,
+        "versionName": "pony",
+        "triggers": [
+          "double penetration,group sex"
+        ],
+        "sizeKB": 83432.68359375,
+        "tags": [
+          "anime",
+          "girls",
+          "double penetration",
+          "concept",
+          "sexy",
+          "woman"
+        ],
+        "url": "https://civitai.com/models/538203"
+      },
+      {
+        "id": 471630,
+        "name": "Double penetration from below",
+        "type": "LORA",
+        "nsfw": false,
+        "nsfwLevel": 16,
+        "downloads": 7065,
+        "baseModel": "Pony",
+        "versionId": 524686,
+        "versionName": "v1.0",
+        "triggers": [
+          "dpnfbl",
+          "double penetration"
+        ],
+        "sizeKB": 111753.58203125,
+        "tags": [
+          "girls",
+          "concept",
+          "sexy"
+        ],
+        "url": "https://civitai.com/models/471630"
+      },
+      {
+        "id": 1087745,
+        "name": "Double Penetration, Ass focus (concept)",
+        "type": "LORA",
+        "nsfw": false,
+        "nsfwLevel": 16,
+        "downloads": 2656,
+        "baseModel": "Pony",
+        "versionId": 1221544,
+        "versionName": "v1.0",
+        "triggers": [
+          "multiple boys, group sex, 1girl, penis, sex, anal, mmf threesome, hetero, ass, threesome, multiple penises, nude, 2boys, testicles, uncensored, double penetration, pussy, vaginal, completely nude, erection, anus, solo focus, from behind, looking at viewer, cowgirl position, ass focus"
+        ],
+        "sizeKB": 223100.21484375,
+        "tags": [
+          "nsfw",
+          "pose",
+          "double pentration",
+          "ass focus",
+          "concept"
+        ],
+        "url": "https://civitai.com/models/1087745"
+      },
+      {
+        "id": 1018918,
+        "name": "Double Penetration front view",
+        "type": "LORA",
+        "nsfw": true,
+        "nsfwLevel": 60,
+        "downloads": 2105,
+        "baseModel": "Pony",
+        "versionId": 1142485,
+        "versionName": "v1.0",
+        "triggers": [
+          "group sex, penis, hetero, multiple boys, threesome, mmf threesome, 1girl, multiple penises, testicles, sex, anal, 2boys, nude, double penetration, uncensored, looking at viewer, vaginal, lying, pussy, erection, on back"
+        ],
+        "sizeKB": 223099.87890625,
+        "tags": [
+          "concept",
+          "nsfw",
+          "double penetration"
+        ],
+        "url": "https://civitai.com/models/1018918"
+      },
+      {
+        "id": 1198324,
+        "name": "Double Penetration for Pony and Illustious",
+        "type": "LORA",
+        "nsfw": true,
+        "nsfwLevel": 60,
+        "downloads": 2056,
+        "baseModel": "Pony",
+        "versionId": 1349373,
+        "versionName": "PonyXL V1",
+        "triggers": [],
+        "sizeKB": 223101.05078125,
+        "tags": [
+          "double penetrations",
+          "concept"
+        ],
+        "url": "https://civitai.com/models/1198324"
+      },
+      {
+        "id": 1046685,
+        "name": "Double Penetration solo using fruit as dildo (concept)",
+        "type": "LORA",
+        "nsfw": true,
+        "nsfwLevel": 60,
+        "downloads": 1118,
+        "baseModel": "Pony",
+        "versionId": 1174375,
+        "versionName": "v1.0",
+        "triggers": [
+          "1girl, solo, object insertion, pussy, vaginal, vaginal object insertion, spread legs, masturbation, anus, ass, female masturbation, food, anal, cucumber, legs up, double penetration, anal object insertion, sex toy, banana, holding food, vegetable, fruit, looking at viewer, from below, clitoris"
+        ],
+        "sizeKB": 223100.19140625,
+        "tags": [
+          "vegetable",
+          "fruit",
+          "concept",
+          "nsfw",
+          "sex",
+          "double penetration",
+          "solo",
+          "woman"
+        ],
+        "url": "https://civitai.com/models/1046685"
+      }
+    ],
+    "pony_dap": [
+      {
+        "id": 941143,
+        "name": "Double Anal | Goofy Ai",
+        "type": "LORA",
+        "nsfw": false,
+        "nsfwLevel": 16,
+        "downloads": 7235,
+        "baseModel": "Pony",
+        "versionId": 1053600,
+        "versionName": "v1.0",
+        "triggers": [
+          "double anal, threesome,group sex,gangbang"
+        ],
+        "sizeKB": 111746.87890625,
+        "tags": [
+          "woman",
+          "lora",
+          "anal",
+          "sexy",
+          "double anal",
+          "concept",
+          "anime",
+          "girls"
+        ],
+        "url": "https://civitai.com/models/941143"
+      },
+      {
+        "id": 514506,
+        "name": "Double Anal",
+        "type": "LORA",
+        "nsfw": true,
+        "nsfwLevel": 60,
+        "downloads": 3800,
+        "baseModel": "Pony",
+        "versionId": 571782,
+        "versionName": "v1.0",
+        "triggers": [
+          "double anal"
+        ],
+        "sizeKB": 223104.71484375,
+        "tags": [
+          "concept"
+        ],
+        "url": "https://civitai.com/models/514506"
+      },
+      {
+        "id": 555140,
+        "name": "Double Anal Insertion LoRa | PonyXL",
+        "type": "LORA",
+        "nsfw": true,
+        "nsfwLevel": 28,
+        "downloads": 2325,
+        "baseModel": "Pony",
+        "versionId": 617832,
+        "versionName": "V1",
+        "triggers": [
+          "double anal"
+        ],
+        "sizeKB": 223134.33984375,
+        "tags": [
+          "concept",
+          "anal",
+          "anime",
+          "woman",
+          "sexy",
+          "girls"
+        ],
+        "url": "https://civitai.com/models/555140"
+      },
+      {
+        "id": 1185033,
+        "name": "Double anal, DAP, concept, LoRA, PonyXL | IllustriousXL",
+        "type": "LORA",
+        "nsfw": true,
+        "nsfwLevel": 60,
+        "downloads": 2687,
+        "baseModel": "Pony",
+        "versionId": 1333896,
+        "versionName": "v1.0, Pony",
+        "triggers": [
+          "NM_DAP, double anal, 2boys, multiple boys, sex, penis, mmf threesome, anal, group sex, multiple penises, threesome, anus, uncensored, pussy, anal, testicles, "
+        ],
+        "sizeKB": 223106.01171875,
+        "tags": [
+          "pose",
+          "sexy",
+          "double anal",
+          "dap",
+          "concept",
+          "nsfw",
+          "anal"
+        ],
+        "url": "https://civitai.com/models/1185033"
+      },
+      {
+        "id": 696974,
+        "name": "Double anal  All 4s - Pony - LORA \ud83d\udc51",
+        "type": "LORA",
+        "nsfw": true,
+        "nsfwLevel": 60,
+        "downloads": 2181,
+        "baseModel": "Pony",
+        "versionId": 981469,
+        "versionName": "PONY v3.0",
+        "triggers": [
+          "dapAllfourQuiron",
+          "double anal"
+        ],
+        "sizeKB": 223109.84765625,
+        "tags": [
+          "concept",
+          "sdxl 1,0",
+          "double penetration",
+          "dap",
+          "nsfw",
+          "lora",
+          "realistic",
+          "double anal",
+          "pony",
+          "hardcore"
+        ],
+        "url": "https://civitai.com/models/696974"
+      },
+      {
+        "id": 706320,
+        "name": "Double anal  front, DAP - Pony - LORA \ud83d\udc51",
+        "type": "LORA",
+        "nsfw": true,
+        "nsfwLevel": 28,
+        "downloads": 1715,
+        "baseModel": "Pony",
+        "versionId": 790068,
+        "versionName": "v1.0",
+        "triggers": [
+          "dapfrontQuiron",
+          "doubleAnalQuiron",
+          "multiple penises",
+          "anal"
+        ],
+        "sizeKB": 223115.06640625,
+        "tags": [
+          "concept",
+          "nsfw",
+          "hardcore",
+          "anal",
+          "porn",
+          "double anal",
+          "dap"
+        ],
+        "url": "https://civitai.com/models/706320"
+      },
+      {
+        "id": 608684,
+        "name": "standing anal double penetration | pose | concept",
+        "type": "LORA",
+        "nsfw": false,
+        "nsfwLevel": 16,
+        "downloads": 1626,
+        "baseModel": "Pony",
+        "versionId": 680419,
+        "versionName": "pony_v1.0",
+        "triggers": [
+          "mmf_threesome"
+        ],
+        "sizeKB": 223100.76953125,
+        "tags": [
+          "woman",
+          "game character",
+          "video game",
+          "poses",
+          "realistic",
+          "photorealistic",
+          "anime",
+          "lora",
+          "girls",
+          "sexy"
+        ],
+        "url": "https://civitai.com/models/608684"
+      }
+    ],
+    "pony_spit": [
+      {
+        "id": 649869,
+        "name": "Spitroast Pov (missionary/doggystyle) 1.0",
+        "type": "LORA",
+        "nsfw": true,
+        "nsfwLevel": 60,
+        "downloads": 7214,
+        "baseModel": "Pony",
+        "versionId": 727070,
+        "versionName": "Spitroast Pov combined",
+        "triggers": [
+          "Spitroast doggystyle, viewpoint sex, on all fours, sex from behind, sex, fellatio, spitroast, multiple penises, butt on show, pussy, ",
+          "Spitroast doggystyle, viewpoint sex, on all fours, sex from behind, sex, fellatio, spitroast, multiple penises, butt on show",
+          "Spitroast Missionary, viewpoint sex, lying down, on back, legs spread, sex, fellatio, spitroast, multiple penises, breast, pussy, anus on show, vaginal,",
+          "Spitroast Missionary, viewpoint sex, lying down, legs spread, sex, fellatio, spitroast, multiple penises, breast, pussy, (face upside down:1.3), ",
+          "Spitroast doggystyle,",
+          "Spitroast Missionary,",
+          "viewpoint sex,",
+          "viewpoint fellatio,",
+          "mmf threesome,",
+          "fellatio,"
+        ],
+        "sizeKB": 223105.45703125,
+        "tags": [
+          "concept",
+          "anime",
+          "spitroast",
+          "woman",
+          "fellatio",
+          "missionary",
+          "lora",
+          "sexy",
+          "doggystyle",
+          "nsfw"
+        ],
+        "url": "https://civitai.com/models/649869"
+      },
+      {
+        "id": 564684,
+        "name": "Spitroast - Concept",
+        "type": "LORA",
+        "nsfw": true,
+        "nsfwLevel": 60,
+        "downloads": 4986,
+        "baseModel": "Pony",
+        "versionId": 629323,
+        "versionName": "booru",
+        "triggers": [
+          "<lora:spitroast-ponyxl-lora-nochekaiser:1>, spitroast, double penetration, mmf threesome, group sex, threesome, fellatio, oral, sex, sex from behind, vaginal, doggystyle,"
+        ],
+        "sizeKB": 223249.73828125,
+        "tags": [
+          "anime",
+          "concept"
+        ],
+        "url": "https://civitai.com/models/564684"
+      },
+      {
+        "id": 354102,
+        "name": "Spitroast - Concept",
+        "type": "LORA",
+        "nsfw": false,
+        "nsfwLevel": 16,
+        "downloads": 4400,
+        "baseModel": "Pony",
+        "versionId": 395970,
+        "versionName": "Spitroast (Pony)",
+        "triggers": [
+          "spitroast"
+        ],
+        "sizeKB": 167444.97265625,
+        "tags": [
+          "spitroast",
+          "sex",
+          "concepts",
+          "concept"
+        ],
+        "url": "https://civitai.com/models/354102"
+      },
+      {
+        "id": 418347,
+        "name": "Spitroast (With Kiss) [Pony]",
+        "type": "LORA",
+        "nsfw": true,
+        "nsfwLevel": 60,
+        "downloads": 2967,
+        "baseModel": "Pony",
+        "versionId": 466067,
+        "versionName": "Spitroast (With Kiss) [Pony]",
+        "triggers": [
+          "spitroast kiss",
+          "spitroast",
+          "kiss",
+          "anal",
+          "fellatio"
+        ],
+        "sizeKB": 223102.40234375,
+        "tags": [
+          "spitroast",
+          "poses",
+          "spitroast kiss",
+          "hentai",
+          "futa"
+        ],
+        "url": "https://civitai.com/models/418347"
+      }
+    ],
+    "pony_gang": [
+      {
+        "id": 482233,
+        "name": "Gangbang/Group Sex Slider - Pony / Illustrious",
+        "type": "LORA",
+        "nsfw": true,
+        "nsfwLevel": 60,
+        "downloads": 28482,
+        "baseModel": "Pony",
+        "versionId": 536311,
+        "versionName": "Pony",
+        "triggers": [],
+        "sizeKB": 8583.08203125,
+        "tags": [
+          "concept",
+          "gangbang"
+        ],
+        "url": "https://civitai.com/models/482233"
+      },
+      {
+        "id": 849473,
+        "name": "Gangbang Blowjob | Bukkake | Cum everywhere",
+        "type": "LORA",
+        "nsfw": true,
+        "nsfwLevel": 60,
+        "downloads": 6089,
+        "baseModel": "Pony",
+        "versionId": 950416,
+        "versionName": "V1",
+        "triggers": [
+          "cumbukkbang"
+        ],
+        "sizeKB": 223100.06640625,
+        "tags": [
+          "cum everywhere",
+          "blowjob",
+          "cum",
+          "lora",
+          "anime",
+          "girls",
+          "gangbang",
+          "sexy",
+          "concept",
+          "bukkake"
+        ],
+        "url": "https://civitai.com/models/849473"
+      },
+      {
+        "id": 954791,
+        "name": "Gangbang | Multiple men | Orgy",
+        "type": "LORA",
+        "nsfw": true,
+        "nsfwLevel": 60,
+        "downloads": 4499,
+        "baseModel": "Pony",
+        "versionId": 1068982,
+        "versionName": "V1",
+        "triggers": [
+          "Palibanger"
+        ],
+        "sizeKB": 223101.20703125,
+        "tags": [
+          "concept"
+        ],
+        "url": "https://civitai.com/models/954791"
+      },
+      {
+        "id": 1689143,
+        "name": "airtight  gangbang - XL",
+        "type": "LORA",
+        "nsfw": true,
+        "nsfwLevel": 60,
+        "downloads": 4469,
+        "baseModel": "Pony",
+        "versionId": 1971237,
+        "versionName": "Pony v2.0",
+        "triggers": [
+          "gangbang, group sex, triple_penetration,  airtight, from behind, oral, anal, vaginal, oral sex, fellatio,",
+          "multiple men, multiple_penises, penis, huge cock, thick cock, testicles,"
+        ],
+        "sizeKB": 445808.01953125,
+        "tags": [
+          "airtight",
+          "poses",
+          "group",
+          "oral",
+          "dp",
+          "multiple men",
+          "porn",
+          "woman",
+          "groupsex",
+          "multiple penises,"
+        ],
+        "url": "https://civitai.com/models/1689143"
+      },
+      {
+        "id": 975026,
+        "name": "Gangbang (many girls and boys)",
+        "type": "LORA",
+        "nsfw": true,
+        "nsfwLevel": 60,
+        "downloads": 2975,
+        "baseModel": "Pony",
+        "versionId": 1091846,
+        "versionName": "V1",
+        "triggers": [
+          "group sex,sex,multiple boys,multiple girls,faceless males,intercourse with boys,bukkake,cum on breasts,cum on face,vaginal"
+        ],
+        "sizeKB": 278774.07421875,
+        "tags": [
+          "concept",
+          "hentai",
+          "sexy",
+          "girls",
+          "porn",
+          "anime",
+          "sex"
+        ],
+        "url": "https://civitai.com/models/975026"
+      },
+      {
+        "id": 759050,
+        "name": "Gangbang Girls",
+        "type": "LORA",
+        "nsfw": true,
+        "nsfwLevel": 60,
+        "downloads": 2864,
+        "baseModel": "Pony",
+        "versionId": 848739,
+        "versionName": "v1.0",
+        "triggers": [
+          "1girl,group sex,penis,on back,multiple boys,pussy,spread legs,vaginal,fellatio,6+boys,cum in pussy"
+        ],
+        "sizeKB": 223110.74609375,
+        "tags": [
+          "concept",
+          "multiple men",
+          "gangbang",
+          "woman"
+        ],
+        "url": "https://civitai.com/models/759050"
+      },
+      {
+        "id": 2147780,
+        "name": "Gangbang Line \u2014 A Line of Guys Waiting to Fuck a Girl",
+        "type": "LORA",
+        "nsfw": true,
+        "nsfwLevel": 60,
+        "downloads": 1710,
+        "baseModel": "Pony",
+        "versionId": 2429251,
+        "versionName": "Pony",
+        "triggers": [
+          "GangBangLine, Line of Men, "
+        ],
+        "sizeKB": 223101.44140625,
+        "tags": [
+          "concept",
+          "porn",
+          "sex",
+          "group sex",
+          "gangbang"
+        ],
+        "url": "https://civitai.com/models/2147780"
+      },
+      {
+        "id": 965353,
+        "name": "Gangbangs and Creampies",
+        "type": "LORA",
+        "nsfw": true,
+        "nsfwLevel": 60,
+        "downloads": 1743,
+        "baseModel": "Pony",
+        "versionId": 1080835,
+        "versionName": "v1.0",
+        "triggers": [
+          "1girl,pussy,anal,cum in pussy,cumdrip,vaginal,pussy juice,gangbang,3boys,sex,spitroast,doggystyle,multiple_boys,penis,6boys,"
+        ],
+        "sizeKB": 223111.16015625,
+        "tags": [
+          "multiple men",
+          "creampie",
+          "concept",
+          "gangbang"
+        ],
+        "url": "https://civitai.com/models/965353"
+      }
+    ],
+    "pony_tp": [
+      {
+        "id": 768956,
+        "name": "triple penetration | poses | concept",
+        "type": "LORA",
+        "nsfw": false,
+        "nsfwLevel": 16,
+        "downloads": 1563,
+        "baseModel": "Pony",
+        "versionId": 860039,
+        "versionName": "v1.0",
+        "triggers": [
+          "3boys,vaginal,anal,triple penetration"
+        ],
+        "sizeKB": 223096.72265625,
+        "tags": [
+          "anime",
+          "video game",
+          "hentai",
+          "realistic",
+          "woman",
+          "cartoon",
+          "poses",
+          "game character",
+          "sexy",
+          "photorealistic"
+        ],
+        "url": "https://civitai.com/models/768956"
+      },
+      {
+        "id": 1381267,
+        "name": "Triple Penetration from behind (Concept)",
+        "type": "LORA",
+        "nsfw": false,
+        "nsfwLevel": 16,
+        "downloads": 910,
+        "baseModel": "Pony",
+        "versionId": 1560763,
+        "versionName": "V1",
+        "triggers": [
+          "Triple Penetration",
+          "Triple Penetration, 1girl sex multiple boys, anal, group sex, double penetration, multiple penises, hetero, mmf threesome, ass, threesome, 2boys, vaginal, uncensored, testicles, sex, from behind, pussy, solo focus, 3 penises, double vaginal"
+        ],
+        "sizeKB": 223100.02734375,
+        "tags": [
+          "concept",
+          "nsfw",
+          "triple penetration"
+        ],
+        "url": "https://civitai.com/models/1381267"
+      },
+      {
+        "id": 1381240,
+        "name": "Triple Penetration (Concept)",
+        "type": "LORA",
+        "nsfw": false,
+        "nsfwLevel": 16,
+        "downloads": 433,
+        "baseModel": "Pony",
+        "versionId": 1560732,
+        "versionName": "V1",
+        "triggers": [
+          "Triple Penetration",
+          "Triple penetration, 1girl, penis, breasts, hetero, group sex, multiple boys, nipples, sex, completely nude, testicles, vaginal, nude, multiple penises, uncensored, anal, double penetration, pussy, gangbang, solo focus, 3boys, spread legs, double vaginal, 3 penises"
+        ],
+        "sizeKB": 223100.14453125,
+        "tags": [
+          "gangbang",
+          "concept",
+          "nsfw",
+          "woman",
+          "sex"
+        ],
+        "url": "https://civitai.com/models/1381240"
+      },
+      {
+        "id": 1367521,
+        "name": "Triple Penetration Anal & Vaginal",
+        "type": "LORA",
+        "nsfw": true,
+        "nsfwLevel": 60,
+        "downloads": 86,
+        "baseModel": "Pony",
+        "versionId": 1544960,
+        "versionName": "V1",
+        "triggers": [],
+        "sizeKB": 223109.41796875,
+        "tags": [
+          "concept"
+        ],
+        "url": "https://civitai.com/models/1367521"
+      },
+      {
+        "id": 609055,
+        "name": "Double / Triple Penetration - Pony",
+        "type": "LORA",
+        "nsfw": true,
+        "nsfwLevel": 60,
+        "downloads": 5256,
+        "baseModel": "Pony",
+        "versionId": 680790,
+        "versionName": "V1",
+        "triggers": [
+          "D0U813",
+          "Double Anal",
+          "Anal",
+          "double penetration",
+          "1girl"
+        ],
+        "sizeKB": 223100.79296875,
+        "tags": [
+          "man",
+          "anal",
+          "hardcore",
+          "double anal",
+          "double penetration",
+          "concept"
+        ],
+        "url": "https://civitai.com/models/609055"
+      },
+      {
+        "id": 609865,
+        "name": "Multi Penetration - XL",
+        "type": "LORA",
+        "nsfw": true,
+        "nsfwLevel": 60,
+        "downloads": 3112,
+        "baseModel": "Pony",
+        "versionId": 681697,
+        "versionName": "Triple Penetration",
+        "triggers": [
+          "Triple Penetration",
+          "Gangbang",
+          "Quadruple Penetration",
+          "Double Vaginal",
+          "Double Anal"
+        ],
+        "sizeKB": 15522.1181640625,
+        "tags": [
+          "quadruple penetration",
+          "concept",
+          "gangbang",
+          "triple penetration",
+          "double vaginal",
+          "double anal"
+        ],
+        "url": "https://civitai.com/models/609865"
+      },
+      {
+        "id": 938371,
+        "name": "Multiple Penetration - Pony",
+        "type": "LORA",
+        "nsfw": true,
+        "nsfwLevel": 60,
+        "downloads": 6782,
+        "baseModel": "Pony",
+        "versionId": 1226251,
+        "versionName": "Double Anal - Chrismix",
+        "triggers": [
+          "double anal",
+          "double penetration",
+          "penis",
+          "mmf threesome",
+          "anal"
+        ],
+        "sizeKB": 223101.82421875,
+        "tags": [
+          "concept",
+          "dvp",
+          "triple penetration",
+          "double penetration",
+          "dap"
+        ],
+        "url": "https://civitai.com/models/938371"
+      },
+      {
+        "id": 1157165,
+        "name": "\u4e09\u7a74\u633f\u5165\u3068\u65ad\u9762\u56f3",
+        "type": "LORA",
+        "nsfw": true,
+        "nsfwLevel": 60,
+        "downloads": 1422,
+        "baseModel": "Pony",
+        "versionId": 1301504,
+        "versionName": "v1.0",
+        "triggers": [
+          "triple penetration, double penetration in cross-section, gangbang sex, vaginal penis, penis in anal, fellatio"
+        ],
+        "sizeKB": 111770.90234375,
+        "tags": [
+          "concept",
+          "triple penetration",
+          "cross section"
+        ],
+        "url": "https://civitai.com/models/1157165"
+      },
+      {
+        "id": 1689143,
+        "name": "airtight  gangbang - XL",
+        "type": "LORA",
+        "nsfw": true,
+        "nsfwLevel": 60,
+        "downloads": 4469,
+        "baseModel": "Pony",
+        "versionId": 1971237,
+        "versionName": "Pony v2.0",
+        "triggers": [
+          "gangbang, group sex, triple_penetration,  airtight, from behind, oral, anal, vaginal, oral sex, fellatio,",
+          "multiple men, multiple_penises, penis, huge cock, thick cock, testicles,"
+        ],
+        "sizeKB": 445808.01953125,
+        "tags": [
+          "airtight",
+          "poses",
+          "group",
+          "oral",
+          "dp",
+          "multiple men",
+          "porn",
+          "woman",
+          "groupsex",
+          "multiple penises,"
+        ],
+        "url": "https://civitai.com/models/1689143"
+      },
+      {
+        "id": 575593,
+        "name": "HENTAI Gangbang/Group Sex Gemuodou (Gemuo) PONY / IL XL | \u4e71\u4ea4\u8f2a\u59e6 \u3052\u3080\u304a\u5802 (\u3052\u3080\u304a)",
+        "type": "LORA",
+        "nsfw": true,
+        "nsfwLevel": 60,
+        "downloads": 13944,
+        "baseModel": "Pony",
+        "versionId": 641732,
+        "versionName": "Gemuo_Pony_v1.0",
+        "triggers": [
+          "gangbang, group sex, handjob, oral, fellatio, 6+boys, 6+penis, triple penetration, double penetration, crying, cum string, cumdrip, facial, pussy, anal, ass, close-up, vomiting  cum"
+        ],
+        "sizeKB": 111760.76953125,
+        "tags": [
+          "vagina",
+          "anime",
+          "anal",
+          "blowjob",
+          "sex",
+          "hentai",
+          "gangbang",
+          "porn",
+          "concept",
+          "group sex"
+        ],
+        "url": "https://civitai.com/models/575593"
+      }
+    ],
+    "il_dp": [
+      {
+        "id": 482827,
+        "name": "Double Penetration LoRa | PonyXL & Illustrious",
+        "type": "LORA",
+        "nsfw": true,
+        "nsfwLevel": 60,
+        "downloads": 33010,
+        "baseModel": "Illustrious",
+        "versionId": 1295238,
+        "versionName": "Illustrious v1",
+        "triggers": [
+          "doublepen, vaginal, anal"
+        ],
+        "sizeKB": 223165.72265625,
+        "tags": [
+          "concepts",
+          "anime",
+          "nsfw",
+          "woman",
+          "concept"
+        ],
+        "url": "https://civitai.com/models/482827"
+      },
+      {
+        "id": 471630,
+        "name": "Double penetration from below",
+        "type": "LORA",
+        "nsfw": false,
+        "nsfwLevel": 16,
+        "downloads": 7065,
+        "baseModel": "Illustrious",
+        "versionId": 1290714,
+        "versionName": "IL_v0.012",
+        "triggers": [
+          "dpnfbl, double penetration"
+        ],
+        "sizeKB": 107356.3203125,
+        "tags": [
+          "girls",
+          "concept",
+          "sexy"
+        ],
+        "url": "https://civitai.com/models/471630"
+      },
+      {
+        "id": 2033429,
+        "name": "double penetrations -doggystyle-",
+        "type": "LORA",
+        "nsfw": true,
+        "nsfwLevel": 60,
+        "downloads": 4111,
+        "baseModel": "Illustrious",
+        "versionId": 2301374,
+        "versionName": "v1.0",
+        "triggers": [
+          "1girl,2boys,group sex,vaginal sex, anal sex,  3p_sex_doggy , breast press,  double penetration, multiple penises, sideboob, mmf threesome, sex from behind,",
+          "nipples sucking,",
+          "pussy focus,"
+        ],
+        "sizeKB": 223103.72265625,
+        "tags": [
+          "concept",
+          "doggystyle",
+          "group sex",
+          "gangbang"
+        ],
+        "url": "https://civitai.com/models/2033429"
+      },
+      {
+        "id": 2028227,
+        "name": "double penetrations -missionary style-",
+        "type": "LORA",
+        "nsfw": true,
+        "nsfwLevel": 60,
+        "downloads": 3613,
+        "baseModel": "Illustrious",
+        "versionId": 2295454,
+        "versionName": "v1.0",
+        "triggers": [
+          "1girl, 2boys, 3p_sex_missionary, mmf threesome, multiple boys, multiple penises, spread legs,vaginal sex,anal sex,boy lying, girl lying on boy, spread legs, double penetrations,<lora:3p_sex_missionary:0.7>"
+        ],
+        "sizeKB": 223102.87890625,
+        "tags": [
+          "concept"
+        ],
+        "url": "https://civitai.com/models/2028227"
+      },
+      {
+        "id": 2353626,
+        "name": "Double Penetration - Concept",
+        "type": "LORA",
+        "nsfw": true,
+        "nsfwLevel": 60,
+        "downloads": 1745,
+        "baseModel": "Illustrious",
+        "versionId": 2647171,
+        "versionName": "booru",
+        "triggers": [
+          "<lora:double-penetration-illustriousxl-lora-nochekaiser:1>, double penetration, blush, open mouth, nipples, ass, hetero, nude, penis, pussy, solo focus, looking back, sex, cum, vaginal, completely nude, uncensored, anus, cum in pussy, testicles, group sex, anal, threesome, arm grab, mmf threesome, double penetration, hand on own ass,"
+        ],
+        "sizeKB": 223106.38671875,
+        "tags": [
+          "concept"
+        ],
+        "url": "https://civitai.com/models/2353626"
+      },
+      {
+        "id": 2213910,
+        "name": "Double Penetration full nelson (SDXL/Illustrious)",
+        "type": "LORA",
+        "nsfw": true,
+        "nsfwLevel": 60,
+        "downloads": 1927,
+        "baseModel": "Illustrious",
+        "versionId": 2492954,
+        "versionName": "Illustrious v1.0",
+        "triggers": [
+          "n3lson_dp, full nelson double penetration,",
+          "legs up , head grab, vaginal sex, anal sex, double penetration, vaginal, anal, threesome, penises, two penises, folded,"
+        ],
+        "sizeKB": 223100.03515625,
+        "tags": [
+          "porn",
+          "full nelson",
+          "double penetration",
+          "concept"
+        ],
+        "url": "https://civitai.com/models/2213910"
+      },
+      {
+        "id": 1642619,
+        "name": "Double Penetration, Ass focus (Illustrious concept)",
+        "type": "LORA",
+        "nsfw": false,
+        "nsfwLevel": 16,
+        "downloads": 1579,
+        "baseModel": "Illustrious",
+        "versionId": 1859238,
+        "versionName": "V1",
+        "triggers": [
+          "1girl, group sex, sex, threesome, anal, multiple boys, mmf threesome, 2boys, penis, double penetration, hetero, testicles, ass, nude, multiple penises, uncensored, vaginal, completely nude, solo focus, pussy, looking back, straddling, looking at viewer, anus, cowgirl position"
+        ],
+        "sizeKB": 223099.94921875,
+        "tags": [
+          "nsfw",
+          "double penetration",
+          "butt",
+          "concept"
+        ],
+        "url": "https://civitai.com/models/1642619"
+      },
+      {
+        "id": 1198324,
+        "name": "Double Penetration for Pony and Illustious",
+        "type": "LORA",
+        "nsfw": true,
+        "nsfwLevel": 60,
+        "downloads": 2056,
+        "baseModel": "Illustrious",
+        "versionId": 1349372,
+        "versionName": "IL V1",
+        "triggers": [],
+        "sizeKB": 223101.05859375,
+        "tags": [
+          "double penetrations",
+          "concept"
+        ],
+        "url": "https://civitai.com/models/1198324"
+      },
+      {
+        "id": 1642967,
+        "name": "Double Penetration Multi-View (Illustrious)",
+        "type": "LORA",
+        "nsfw": false,
+        "nsfwLevel": 16,
+        "downloads": 1027,
+        "baseModel": "Illustrious",
+        "versionId": 1859630,
+        "versionName": "V1",
+        "triggers": [
+          "MultiviewDP, solo focus, 2boys, pussy, testicles, uncensored, cum in pussy, completely nude, cum in ass, multiple view, gangbang, threesome, mmf threesome, open mouth, nude, ass, vaginal, penis, multiple penises, hetero, cum, facial, cum on body, cum on hair, sex, group sex, anal, multiple boys, double penetration, 1girl"
+        ],
+        "sizeKB": 223100.07421875,
+        "tags": [
+          "concept",
+          "double penetration",
+          "nsfw"
+        ],
+        "url": "https://civitai.com/models/1642967"
+      },
+      {
+        "id": 1957859,
+        "name": "Double Penetration - Male Double Anal",
+        "type": "LORA",
+        "nsfw": true,
+        "nsfwLevel": 60,
+        "downloads": 729,
+        "baseModel": "Illustrious",
+        "versionId": 2216076,
+        "versionName": "\ud83e\uddd1\ud83c\udffb\ud83c\udf46\ud83d\udc66\ud83c\udffc\ud83c\udf51\ud83c\udf46\ud83d\udc66\ud83c\udffd",
+        "triggers": [
+          "double-penetration",
+          "Group focus, sexy, Bara, anal sex, double anal penetration, dynamic sex pose, sex from behind, cuddling, double anal, double-penetration,",
+          "3boys, different boys, different hair colors, different clothes,",
+          "legs up, knees bent, being held up,"
+        ],
+        "sizeKB": 223102.99609375,
+        "tags": [
+          "poses"
+        ],
+        "url": "https://civitai.com/models/1957859"
+      }
+    ],
+    "il_dap": [
+      {
+        "id": 1185033,
+        "name": "Double anal, DAP, concept, LoRA, PonyXL | IllustriousXL",
+        "type": "LORA",
+        "nsfw": true,
+        "nsfwLevel": 60,
+        "downloads": 2687,
+        "baseModel": "Illustrious",
+        "versionId": 2352793,
+        "versionName": "v2.0, Illustrious",
+        "triggers": [
+          "NM_DAP, double anal,"
+        ],
+        "sizeKB": 223112.48828125,
+        "tags": [
+          "pose",
+          "sexy",
+          "double anal",
+          "dap",
+          "concept",
+          "nsfw",
+          "anal"
+        ],
+        "url": "https://civitai.com/models/1185033"
+      },
+      {
+        "id": 1348933,
+        "name": "Double Anal (DAP) - Real  Diffusion - Illustrious -  LORA \ud83d\udc51",
+        "type": "LORA",
+        "nsfw": true,
+        "nsfwLevel": 60,
+        "downloads": 956,
+        "baseModel": "Illustrious",
+        "versionId": 1523625,
+        "versionName": "v1.0",
+        "triggers": [
+          "DapFrontQuiron",
+          "DapCowgirlQuiron",
+          "DapAllFourQuiron",
+          "double penetration anal",
+          "anal",
+          "mmf threesome",
+          "multiple penises",
+          "multiple boys",
+          "group sex"
+        ],
+        "sizeKB": 223117.59765625,
+        "tags": [
+          "3some",
+          "anal",
+          "xxx",
+          "porn",
+          "nsfw",
+          "concept",
+          "hardcore",
+          "double anal",
+          "realistic",
+          "dap"
+        ],
+        "url": "https://civitai.com/models/1348933"
+      },
+      {
+        "id": 2012060,
+        "name": "TG Rear DAP - Double Anal Penetration Transgender",
+        "type": "LORA",
+        "nsfw": true,
+        "nsfwLevel": 60,
+        "downloads": 837,
+        "baseModel": "Illustrious",
+        "versionId": 2375333,
+        "versionName": "Illustrious",
+        "triggers": [
+          "TGRearDap"
+        ],
+        "sizeKB": 223102.75390625,
+        "tags": [
+          "concept",
+          "double anal",
+          "trans",
+          "transgender",
+          "porn",
+          "anal"
+        ],
+        "url": "https://civitai.com/models/2012060"
+      },
+      {
+        "id": 938371,
+        "name": "Multiple Penetration - Pony",
+        "type": "LORA",
+        "nsfw": true,
+        "nsfwLevel": 60,
+        "downloads": 6782,
+        "baseModel": "Illustrious",
+        "versionId": 1260728,
+        "versionName": "Double Anal - Illustrious",
+        "triggers": [
+          "anal",
+          "double anal",
+          "d0u88l3"
+        ],
+        "sizeKB": 223101.92578125,
+        "tags": [
+          "concept",
+          "dvp",
+          "triple penetration",
+          "double penetration",
+          "dap"
+        ],
+        "url": "https://civitai.com/models/938371"
+      },
+      {
+        "id": 1843103,
+        "name": "GGG toon gay DAP suspended",
+        "type": "LORA",
+        "nsfw": true,
+        "nsfwLevel": 60,
+        "downloads": 189,
+        "baseModel": "Illustrious",
+        "versionId": 2323969,
+        "versionName": "v1.0",
+        "triggers": [],
+        "sizeKB": 223099.25390625,
+        "tags": [
+          "concept"
+        ],
+        "url": "https://civitai.com/models/1843103"
+      },
+      {
+        "id": 1833080,
+        "name": "GGG toon gay DAP",
+        "type": "LORA",
+        "nsfw": true,
+        "nsfwLevel": 60,
+        "downloads": 195,
+        "baseModel": "Illustrious",
+        "versionId": 2074585,
+        "versionName": "Illustrious v1.0",
+        "triggers": [],
+        "sizeKB": 278772.12109375,
+        "tags": [
+          "concept"
+        ],
+        "url": "https://civitai.com/models/1833080"
+      }
+    ],
+    "il_spit": [
+      {
+        "id": 1442763,
+        "name": "Spitroast - Concept - COMMISSION",
+        "type": "LORA",
+        "nsfw": true,
+        "nsfwLevel": 60,
+        "downloads": 18907,
+        "baseModel": "Illustrious",
+        "versionId": 2705832,
+        "versionName": "booru v7",
+        "triggers": [
+          "<lora:spitroast-v7-illustriousxl-lora-nochekaiser:1>, spitroast, blush, standing, nipples, hetero, sweat, uncensored, penis, sex, from side, vaginal, testicles, oral, trembling, fellatio, motion lines, sex from behind, group sex, hand on another's head, cum in mouth, threesome, nipple stimulation, nipple tweak, mmf threesome, standing sex, double penetration, irrumatio, deepthroat, completely nude,"
+        ],
+        "sizeKB": 223114.90234375,
+        "tags": [
+          "concept"
+        ],
+        "url": "https://civitai.com/models/1442763"
+      },
+      {
+        "id": 1336016,
+        "name": "Spitroast/Foot on head | Group sex/Sex pose | Concept version | Anima/Illustrious/NoobAI",
+        "type": "LORA",
+        "nsfw": true,
+        "nsfwLevel": 60,
+        "downloads": 7699,
+        "baseModel": "Illustrious",
+        "versionId": 1508669,
+        "versionName": "Illustrious/NoobAI",
+        "triggers": [
+          "prone bone",
+          "on stomach",
+          "defeat",
+          "humiliation",
+          "implied sex",
+          "interspecies",
+          "group sex",
+          "irrumatio",
+          "spitroast",
+          "cheek bulge"
+        ],
+        "sizeKB": 223108.52734375,
+        "tags": [
+          "implied sex",
+          "spitroast",
+          "on stomach",
+          "interspecies",
+          "group sex",
+          "smaller dominant",
+          "foot on another's face",
+          "defeat",
+          "concept"
+        ],
+        "url": "https://civitai.com/models/1336016"
+      },
+      {
+        "id": 1383577,
+        "name": "Spitroast Pose Variations Pack | Shrekman Hentai Loras",
+        "type": "LORA",
+        "nsfw": true,
+        "nsfwLevel": 60,
+        "downloads": 12407,
+        "baseModel": "Illustrious",
+        "versionId": 2539427,
+        "versionName": "DanglingLegsV1.5IL",
+        "triggers": [
+          "DLSRV1, spitroast, dangling legs, dangling, dangling, suspension, mmf threesome, group sex, threesome, spitroast, sex, oraljob, 2boys, 1girl,"
+        ],
+        "sizeKB": 223101.62109375,
+        "tags": [
+          "porn",
+          "spit roast",
+          "cum",
+          "hentai",
+          "cum zone",
+          "sex",
+          "concept",
+          "porno",
+          "rough sex",
+          "oraljob"
+        ],
+        "url": "https://civitai.com/models/1383577"
+      },
+      {
+        "id": 1452056,
+        "name": "Spitroast / Deepthroat Facing POV : \u6b63\u9762\u8996\u70b9\u304b\u3089\u306e\u4e32\u523a\u3057\u30bb\u30c3\u30af\u30b9/\u30d5\u30a7\u30e9\u30c1\u30aa \u30da\u30cb\u30b9\u8996\u70b9",
+        "type": "LORA",
+        "nsfw": true,
+        "nsfwLevel": 60,
+        "downloads": 5310,
+        "baseModel": "Illustrious",
+        "versionId": 1703057,
+        "versionName": "v0.90 Bend Knees",
+        "triggers": [
+          " facing_spitroast, mmf threesome, all fours, breasts"
+        ],
+        "sizeKB": 111753.62890625,
+        "tags": [
+          "nsfw",
+          "concept"
+        ],
+        "url": "https://civitai.com/models/1452056"
+      },
+      {
+        "id": 1472540,
+        "name": "Spitroast Facing Ass Side POV : \u5f8c\u65b9\u8996\u70b9\u304b\u3089\u306e\u4e32\u523a\u3057\u30bb\u30c3\u30af\u30b9",
+        "type": "LORA",
+        "nsfw": true,
+        "nsfwLevel": 60,
+        "downloads": 2315,
+        "baseModel": "Illustrious",
+        "versionId": 1665599,
+        "versionName": "v0.91",
+        "triggers": [
+          "spitroast_rever5e, mmf threesome",
+          "spitroast_rever5e, mmf threesome, looking back, fellatio, vaginal, ass, ",
+          "spitroast_rever5e, mmf threesome, looking back, fellatio, vaginal, butt plug, { star shaped plug,| heart shaped plug, | blue gem plug} "
+        ],
+        "sizeKB": 111752.87109375,
+        "tags": [
+          "concept",
+          "nsfw"
+        ],
+        "url": "https://civitai.com/models/1472540"
+      },
+      {
+        "id": 1171476,
+        "name": "Another Spit Roast [Illustrious]",
+        "type": "LORA",
+        "nsfw": true,
+        "nsfwLevel": 60,
+        "downloads": 1535,
+        "baseModel": "Illustrious",
+        "versionId": 1318038,
+        "versionName": "V1",
+        "triggers": [
+          "Spit roast, mmf threesome, 2boys, 1girl"
+        ],
+        "sizeKB": 223115.88671875,
+        "tags": [
+          "concept",
+          "spitroast",
+          "sex",
+          "nsfw",
+          "position"
+        ],
+        "url": "https://civitai.com/models/1171476"
+      },
+      {
+        "id": 1690175,
+        "name": "Spitroast - Suspended",
+        "type": "LORA",
+        "nsfw": false,
+        "nsfwLevel": 16,
+        "downloads": 1314,
+        "baseModel": "Illustrious",
+        "versionId": 1912836,
+        "versionName": "V1",
+        "triggers": [
+          "SuSSR",
+          "Suspended Spitroasst"
+        ],
+        "sizeKB": 223108.62109375,
+        "tags": [
+          "concept",
+          "spit roast"
+        ],
+        "url": "https://civitai.com/models/1690175"
+      },
+      {
+        "id": 1605441,
+        "name": "Spitroast - Concept",
+        "type": "LORA",
+        "nsfw": true,
+        "nsfwLevel": 60,
+        "downloads": 967,
+        "baseModel": "Illustrious",
+        "versionId": 1816761,
+        "versionName": "v1.0",
+        "triggers": [
+          "_Spitroast_"
+        ],
+        "sizeKB": 223103.83984375,
+        "tags": [
+          "anime",
+          "concept"
+        ],
+        "url": "https://civitai.com/models/1605441"
+      },
+      {
+        "id": 2344998,
+        "name": "\u9b8e\u306e\u5869\u713c\u304d / spitroast",
+        "type": "LORA",
+        "nsfw": true,
+        "nsfwLevel": 60,
+        "downloads": 944,
+        "baseModel": "Illustrious",
+        "versionId": 2637687,
+        "versionName": "V1",
+        "triggers": [
+          "spitroast,lifting person,suspension,",
+          "spitroast,straight-on,"
+        ],
+        "sizeKB": 111754.12890625,
+        "tags": [
+          "concept"
+        ],
+        "url": "https://civitai.com/models/2344998"
+      },
+      {
+        "id": 2341112,
+        "name": "Spitroast (Pussy Focus)",
+        "type": "LORA",
+        "nsfw": true,
+        "nsfwLevel": 60,
+        "downloads": 460,
+        "baseModel": "Illustrious",
+        "versionId": 2633302,
+        "versionName": "V1",
+        "triggers": [
+          "Pussy_Focus_Spitroast",
+          "1girl, 2boys, group sex, mmf threesome, sex, spitroast, vaginal sex, choking, implied fellation, pussy focus, grabbing another's legs, head back,"
+        ],
+        "sizeKB": 223099.21484375,
+        "tags": [
+          "concept",
+          "spitroast",
+          "oral",
+          "vaginal sex",
+          "lora",
+          "pose",
+          "threesome",
+          "gangbang",
+          "group sex",
+          "fellatio"
+        ],
+        "url": "https://civitai.com/models/2341112"
+      },
+      {
+        "id": 2582649,
+        "name": "Spitroast (Threesome)",
+        "type": "LORA",
+        "nsfw": true,
+        "nsfwLevel": 60,
+        "downloads": 393,
+        "baseModel": "Illustrious",
+        "versionId": 2901453,
+        "versionName": "V1",
+        "triggers": [
+          "spitroast",
+          "threesome"
+        ],
+        "sizeKB": 223111.94921875,
+        "tags": [
+          "concept",
+          "spitroast",
+          "oral sex",
+          "fellatio",
+          "threesome",
+          "from behind"
+        ],
+        "url": "https://civitai.com/models/2582649"
+      }
+    ],
+    "sdxl_dp": [
+      {
+        "id": 2213910,
+        "name": "Double Penetration full nelson (SDXL/Illustrious)",
+        "type": "LORA",
+        "nsfw": true,
+        "nsfwLevel": 60,
+        "downloads": 1927,
+        "baseModel": "SDXL 1.0",
+        "versionId": 2492542,
+        "versionName": "v1.0",
+        "triggers": [
+          "n3lson_dp,",
+          "full nelson double penetration, legs up , head grab, vaginal sex, anal sex, double penetration, vaginal, anal, threesome, penises, two penises, folded,"
+        ],
+        "sizeKB": 223100.03515625,
+        "tags": [
+          "porn",
+          "full nelson",
+          "double penetration",
+          "concept"
+        ],
+        "url": "https://civitai.com/models/2213910"
+      }
+    ],
+    "sdxl_gang": [
+      {
+        "id": 361752,
+        "name": "Gangbang Blowjob | SDXL",
+        "type": "LORA",
+        "nsfw": true,
+        "nsfwLevel": 60,
+        "downloads": 8847,
+        "baseModel": "SDXL 1.0",
+        "versionId": 404249,
+        "versionName": "v1.0",
+        "triggers": [
+          "bwc gangbang",
+          "bbc gangbang"
+        ],
+        "sizeKB": 166574.890625,
+        "tags": [
+          "concept",
+          "realism",
+          "photo",
+          "woman",
+          "sex",
+          "blowjob",
+          "gangbang",
+          "blowbang"
+        ],
+        "url": "https://civitai.com/models/361752"
+      },
+      {
+        "id": 1523721,
+        "name": "gang bang collection",
+        "type": "LORA",
+        "nsfw": true,
+        "nsfwLevel": 60,
+        "downloads": 3371,
+        "baseModel": "SDXL 1.0",
+        "versionId": 1725017,
+        "versionName": "surrendered by cocks_V1",
+        "triggers": [
+          "UZ_surrend, surrendered by cocks, multiple boys, gangbang, group sex"
+        ],
+        "sizeKB": 445793.58203125,
+        "tags": [
+          "concept"
+        ],
+        "url": "https://civitai.com/models/1523721"
+      }
+    ],
+    "pony_ckpt": [
+      {
+        "id": 1031307,
+        "name": "PornMaster-Pro \u8272\u60c5\u5927\u5e08 - Pony",
+        "type": "Checkpoint",
+        "nsfw": true,
+        "nsfwLevel": 60,
+        "downloads": 19361,
+        "baseModel": "Pony",
+        "versionId": 2532925,
+        "versionName": "Realism-V1",
+        "triggers": [],
+        "sizeKB": 6938817.2265625,
+        "tags": [
+          "vagina",
+          "sexy",
+          "gay",
+          "pregnant",
+          "person",
+          "man",
+          "photography",
+          "science fiction",
+          "asian",
+          "reddit"
+        ],
+        "url": "https://civitai.com/models/1031307"
+      },
+      {
+        "id": 1031310,
+        "name": "PornMaster-Pro \u8272\u60c5\u5927\u5e08 - Asian-pony-V1-VAE",
+        "type": "Checkpoint",
+        "nsfw": true,
+        "nsfwLevel": 60,
+        "downloads": 7789,
+        "baseModel": "Pony",
+        "versionId": 983223,
+        "versionName": "Asian-pony-V1-VAE",
+        "triggers": [],
+        "sizeKB": 6938817.3984375,
+        "tags": [
+          "man",
+          "portraits",
+          "photography",
+          "hardcore",
+          "sex",
+          "person",
+          "asian",
+          "nudes",
+          "science fiction",
+          "fantasy"
+        ],
+        "url": "https://civitai.com/models/1031310"
+      }
+    ],
+    "il_ckpt": [
+      {
+        "id": 974693,
+        "name": "Realism Illustrious By Stable Yogi",
+        "type": "Checkpoint",
+        "nsfw": false,
+        "nsfwLevel": 31,
+        "downloads": 342061,
+        "baseModel": "Illustrious",
+        "versionId": 2831949,
+        "versionName": "v5.5 FP16",
+        "triggers": [
+          "99bsy99,"
+        ],
+        "sizeKB": 6775430.625,
+        "tags": [
+          "anime",
+          "photorealistic",
+          "base model",
+          "woman",
+          "girls",
+          "male",
+          "realistic",
+          "illustriousxl"
+        ],
+        "url": "https://civitai.com/models/974693"
+      },
+      {
+        "id": 1478309,
+        "name": "RealismHarem+VAE",
+        "type": "Checkpoint",
+        "nsfw": true,
+        "nsfwLevel": 60,
+        "downloads": 4751,
+        "baseModel": "Illustrious",
+        "versionId": 1672156,
+        "versionName": "v1.0",
+        "triggers": [],
+        "sizeKB": 6775430.8125,
+        "tags": [
+          "natural skin",
+          "human realism",
+          "realistic face",
+          "realistic anatomy",
+          "realistic",
+          "ultrarealistic",
+          "woman",
+          "high resolution",
+          "base model",
+          "photorealistic"
+        ],
+        "url": "https://civitai.com/models/1478309"
+      },
+      {
+        "id": 1465843,
+        "name": "Realism Fusion | Illustrious | Realistic",
+        "type": "Checkpoint",
+        "nsfw": false,
+        "nsfwLevel": 31,
+        "downloads": 1294,
+        "baseModel": "Illustrious",
+        "versionId": 1657832,
+        "versionName": "v1.0",
+        "triggers": [],
+        "sizeKB": 6775430.353515625,
+        "tags": [
+          "realism",
+          "relaidtic",
+          "man",
+          "base model",
+          "woman",
+          "photo"
+        ],
+        "url": "https://civitai.com/models/1465843"
+      }
+    ],
+    "sdxl_ckpt": [
+      {
+        "id": 139565,
+        "name": "Realistic Stock Photo",
+        "type": "Checkpoint",
+        "nsfw": false,
+        "nsfwLevel": 7,
+        "downloads": 88986,
+        "baseModel": "SDXL 1.0",
+        "versionId": 294470,
+        "versionName": "v2.0",
+        "triggers": [],
+        "sizeKB": 6775443.595703125,
+        "tags": [
+          "base model",
+          "realistic",
+          "realism",
+          "photorealistic"
+        ],
+        "url": "https://civitai.com/models/139565"
+      },
+      {
+        "id": 136669,
+        "name": "SDXL Yamer's Realism! - Realistic/Anime/3D",
+        "type": "Checkpoint",
+        "nsfw": false,
+        "nsfwLevel": 31,
+        "downloads": 13627,
+        "baseModel": "SDXL 1.0",
+        "versionId": 233197,
+        "versionName": "Version 3",
+        "triggers": [],
+        "sizeKB": 6775430.353515625,
+        "tags": [
+          "3d",
+          "photo",
+          "raw photo",
+          "anime",
+          "sdxl 1,0",
+          "real",
+          "cute",
+          "women",
+          "detail",
+          "realism"
+        ],
+        "url": "https://civitai.com/models/136669"
+      },
+      {
+        "id": 133118,
+        "name": "Realistic-Digital-Genius-SDXL",
+        "type": "Checkpoint",
+        "nsfw": false,
+        "nsfwLevel": 7,
+        "downloads": 9665,
+        "baseModel": "SDXL 1.0",
+        "versionId": 187992,
+        "versionName": "v4.0",
+        "triggers": [],
+        "sizeKB": 6775430.353515625,
+        "tags": [
+          "photorealistic",
+          "cinema",
+          "female",
+          "photographic",
+          "photography",
+          "reality",
+          "portraits",
+          "real",
+          "realistic",
+          "girls"
+        ],
+        "url": "https://civitai.com/models/133118"
+      },
+      {
+        "id": 1242233,
+        "name": "Realistic Lust [XL]",
+        "type": "Checkpoint",
+        "nsfw": false,
+        "nsfwLevel": 29,
+        "downloads": 9505,
+        "baseModel": "SDXL 1.0",
+        "versionId": 1949894,
+        "versionName": "v1.0",
+        "triggers": [],
+        "sizeKB": 6775430.8203125,
+        "tags": [
+          "base model"
+        ],
+        "url": "https://civitai.com/models/1242233"
+      },
+      {
+        "id": 136220,
+        "name": "Realistic Fantasy Mix SDXL",
+        "type": "Checkpoint",
+        "nsfw": false,
+        "nsfwLevel": 15,
+        "downloads": 5731,
+        "baseModel": "SDXL 1.0",
+        "versionId": 485830,
+        "versionName": "v3.0",
+        "triggers": [],
+        "sizeKB": 6938823.00390625,
+        "tags": [
+          "landscape",
+          "fantasy",
+          "base model",
+          "semi-realism",
+          "woman"
+        ],
+        "url": "https://civitai.com/models/136220"
+      }
+    ]
+  }
+}

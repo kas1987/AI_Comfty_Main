@@ -1,0 +1,689 @@
+{
+  "created_at": "2026-10-02T23:22:33",
+  "suite": "pony_eth_breast_sweep",
+  "catalog": "D:\\.000_AI\\.70_NSFW_Pipeline\\scripts\\nsfw_pony_eth_breast_sweep.json",
+  "expected_jobs": 84,
+  "job_count": 84,
+  "checkpoints": [
+    "pony_v23",
+    "pony_ultra"
+  ],
+  "excluded": {
+    "biglove": "User rejected recent biglove group-matrix look (2026-10-03)"
+  },
+  "jobs": [
+    {
+      "ckpt_slug": "pony_v23",
+      "act_id": "T2_Cowgirl",
+      "eth": "east_euro_blonde",
+      "arm": "bare",
+      "seed": 42042,
+      "prefix": "NSFW/Tests/PonyEthBreastSweep/pony_v23/T2_Cowgirl/bare_east_euro_blonde"
+    },
+    {
+      "ckpt_slug": "pony_v23",
+      "act_id": "T2_Cowgirl",
+      "eth": "east_euro_blonde",
+      "arm": "tattoo",
+      "seed": 42043,
+      "prefix": "NSFW/Tests/PonyEthBreastSweep/pony_v23/T2_Cowgirl/tattoo_east_euro_blonde"
+    },
+    {
+      "ckpt_slug": "pony_v23",
+      "act_id": "T3_HeavyFacial",
+      "eth": "east_euro_blonde",
+      "arm": "bare",
+      "seed": 42042,
+      "prefix": "NSFW/Tests/PonyEthBreastSweep/pony_v23/T3_HeavyFacial/bare_east_euro_blonde"
+    },
+    {
+      "ckpt_slug": "pony_v23",
+      "act_id": "T3_HeavyFacial",
+      "eth": "east_euro_blonde",
+      "arm": "tattoo",
+      "seed": 42043,
+      "prefix": "NSFW/Tests/PonyEthBreastSweep/pony_v23/T3_HeavyFacial/tattoo_east_euro_blonde"
+    },
+    {
+      "ckpt_slug": "pony_v23",
+      "act_id": "T2_Cowgirl",
+      "eth": "east_euro_brunette",
+      "arm": "bare",
+      "seed": 42042,
+      "prefix": "NSFW/Tests/PonyEthBreastSweep/pony_v23/T2_Cowgirl/bare_east_euro_brunette"
+    },
+    {
+      "ckpt_slug": "pony_v23",
+      "act_id": "T3_HeavyFacial",
+      "eth": "east_euro_brunette",
+      "arm": "bare",
+      "seed": 42042,
+      "prefix": "NSFW/Tests/PonyEthBreastSweep/pony_v23/T3_HeavyFacial/bare_east_euro_brunette"
+    },
+    {
+      "ckpt_slug": "pony_v23",
+      "act_id": "T2_Cowgirl",
+      "eth": "nordic_blonde",
+      "arm": "bare",
+      "seed": 42042,
+      "prefix": "NSFW/Tests/PonyEthBreastSweep/pony_v23/T2_Cowgirl/bare_nordic_blonde"
+    },
+    {
+      "ckpt_slug": "pony_v23",
+      "act_id": "T3_HeavyFacial",
+      "eth": "nordic_blonde",
+      "arm": "bare",
+      "seed": 42042,
+      "prefix": "NSFW/Tests/PonyEthBreastSweep/pony_v23/T3_HeavyFacial/bare_nordic_blonde"
+    },
+    {
+      "ckpt_slug": "pony_v23",
+      "act_id": "T2_Cowgirl",
+      "eth": "mediterranean_brunette",
+      "arm": "bare",
+      "seed": 42042,
+      "prefix": "NSFW/Tests/PonyEthBreastSweep/pony_v23/T2_Cowgirl/bare_mediterranean_brunette"
+    },
+    {
+      "ckpt_slug": "pony_v23",
+      "act_id": "T2_Cowgirl",
+      "eth": "mediterranean_brunette",
+      "arm": "tattoo",
+      "seed": 42043,
+      "prefix": "NSFW/Tests/PonyEthBreastSweep/pony_v23/T2_Cowgirl/tattoo_mediterranean_brunette"
+    },
+    {
+      "ckpt_slug": "pony_v23",
+      "act_id": "T3_HeavyFacial",
+      "eth": "mediterranean_brunette",
+      "arm": "bare",
+      "seed": 42042,
+      "prefix": "NSFW/Tests/PonyEthBreastSweep/pony_v23/T3_HeavyFacial/bare_mediterranean_brunette"
+    },
+    {
+      "ckpt_slug": "pony_v23",
+      "act_id": "T3_HeavyFacial",
+      "eth": "mediterranean_brunette",
+      "arm": "tattoo",
+      "seed": 42043,
+      "prefix": "NSFW/Tests/PonyEthBreastSweep/pony_v23/T3_HeavyFacial/tattoo_mediterranean_brunette"
+    },
+    {
+      "ckpt_slug": "pony_v23",
+      "act_id": "T2_Cowgirl",
+      "eth": "latina_curvy",
+      "arm": "bare",
+      "seed": 42042,
+      "prefix": "NSFW/Tests/PonyEthBreastSweep/pony_v23/T2_Cowgirl/bare_latina_curvy"
+    },
+    {
+      "ckpt_slug": "pony_v23",
+      "act_id": "T2_Cowgirl",
+      "eth": "latina_curvy",
+      "arm": "tattoo",
+      "seed": 42043,
+      "prefix": "NSFW/Tests/PonyEthBreastSweep/pony_v23/T2_Cowgirl/tattoo_latina_curvy"
+    },
+    {
+      "ckpt_slug": "pony_v23",
+      "act_id": "T3_HeavyFacial",
+      "eth": "latina_curvy",
+      "arm": "bare",
+      "seed": 42042,
+      "prefix": "NSFW/Tests/PonyEthBreastSweep/pony_v23/T3_HeavyFacial/bare_latina_curvy"
+    },
+    {
+      "ckpt_slug": "pony_v23",
+      "act_id": "T3_HeavyFacial",
+      "eth": "latina_curvy",
+      "arm": "tattoo",
+      "seed": 42043,
+      "prefix": "NSFW/Tests/PonyEthBreastSweep/pony_v23/T3_HeavyFacial/tattoo_latina_curvy"
+    },
+    {
+      "ckpt_slug": "pony_v23",
+      "act_id": "T2_Cowgirl",
+      "eth": "latina_athletic",
+      "arm": "bare",
+      "seed": 42042,
+      "prefix": "NSFW/Tests/PonyEthBreastSweep/pony_v23/T2_Cowgirl/bare_latina_athletic"
+    },
+    {
+      "ckpt_slug": "pony_v23",
+      "act_id": "T3_HeavyFacial",
+      "eth": "latina_athletic",
+      "arm": "bare",
+      "seed": 42042,
+      "prefix": "NSFW/Tests/PonyEthBreastSweep/pony_v23/T3_HeavyFacial/bare_latina_athletic"
+    },
+    {
+      "ckpt_slug": "pony_v23",
+      "act_id": "T2_Cowgirl",
+      "eth": "brazilian_bronze",
+      "arm": "bare",
+      "seed": 42042,
+      "prefix": "NSFW/Tests/PonyEthBreastSweep/pony_v23/T2_Cowgirl/bare_brazilian_bronze"
+    },
+    {
+      "ckpt_slug": "pony_v23",
+      "act_id": "T2_Cowgirl",
+      "eth": "brazilian_bronze",
+      "arm": "tattoo",
+      "seed": 42043,
+      "prefix": "NSFW/Tests/PonyEthBreastSweep/pony_v23/T2_Cowgirl/tattoo_brazilian_bronze"
+    },
+    {
+      "ckpt_slug": "pony_v23",
+      "act_id": "T3_HeavyFacial",
+      "eth": "brazilian_bronze",
+      "arm": "bare",
+      "seed": 42042,
+      "prefix": "NSFW/Tests/PonyEthBreastSweep/pony_v23/T3_HeavyFacial/bare_brazilian_bronze"
+    },
+    {
+      "ckpt_slug": "pony_v23",
+      "act_id": "T3_HeavyFacial",
+      "eth": "brazilian_bronze",
+      "arm": "tattoo",
+      "seed": 42043,
+      "prefix": "NSFW/Tests/PonyEthBreastSweep/pony_v23/T3_HeavyFacial/tattoo_brazilian_bronze"
+    },
+    {
+      "ckpt_slug": "pony_v23",
+      "act_id": "T2_Cowgirl",
+      "eth": "american_tan",
+      "arm": "bare",
+      "seed": 42042,
+      "prefix": "NSFW/Tests/PonyEthBreastSweep/pony_v23/T2_Cowgirl/bare_american_tan"
+    },
+    {
+      "ckpt_slug": "pony_v23",
+      "act_id": "T3_HeavyFacial",
+      "eth": "american_tan",
+      "arm": "bare",
+      "seed": 42042,
+      "prefix": "NSFW/Tests/PonyEthBreastSweep/pony_v23/T3_HeavyFacial/bare_american_tan"
+    },
+    {
+      "ckpt_slug": "pony_v23",
+      "act_id": "T2_Cowgirl",
+      "eth": "american_black",
+      "arm": "bare",
+      "seed": 42042,
+      "prefix": "NSFW/Tests/PonyEthBreastSweep/pony_v23/T2_Cowgirl/bare_american_black"
+    },
+    {
+      "ckpt_slug": "pony_v23",
+      "act_id": "T2_Cowgirl",
+      "eth": "american_black",
+      "arm": "tattoo",
+      "seed": 42043,
+      "prefix": "NSFW/Tests/PonyEthBreastSweep/pony_v23/T2_Cowgirl/tattoo_american_black"
+    },
+    {
+      "ckpt_slug": "pony_v23",
+      "act_id": "T3_HeavyFacial",
+      "eth": "american_black",
+      "arm": "bare",
+      "seed": 42042,
+      "prefix": "NSFW/Tests/PonyEthBreastSweep/pony_v23/T3_HeavyFacial/bare_american_black"
+    },
+    {
+      "ckpt_slug": "pony_v23",
+      "act_id": "T3_HeavyFacial",
+      "eth": "american_black",
+      "arm": "tattoo",
+      "seed": 42043,
+      "prefix": "NSFW/Tests/PonyEthBreastSweep/pony_v23/T3_HeavyFacial/tattoo_american_black"
+    },
+    {
+      "ckpt_slug": "pony_v23",
+      "act_id": "T2_Cowgirl",
+      "eth": "mixed_bw",
+      "arm": "bare",
+      "seed": 42042,
+      "prefix": "NSFW/Tests/PonyEthBreastSweep/pony_v23/T2_Cowgirl/bare_mixed_bw"
+    },
+    {
+      "ckpt_slug": "pony_v23",
+      "act_id": "T3_HeavyFacial",
+      "eth": "mixed_bw",
+      "arm": "bare",
+      "seed": 42042,
+      "prefix": "NSFW/Tests/PonyEthBreastSweep/pony_v23/T3_HeavyFacial/bare_mixed_bw"
+    },
+    {
+      "ckpt_slug": "pony_v23",
+      "act_id": "T2_Cowgirl",
+      "eth": "japanese",
+      "arm": "bare",
+      "seed": 42042,
+      "prefix": "NSFW/Tests/PonyEthBreastSweep/pony_v23/T2_Cowgirl/bare_japanese"
+    },
+    {
+      "ckpt_slug": "pony_v23",
+      "act_id": "T2_Cowgirl",
+      "eth": "japanese",
+      "arm": "tattoo",
+      "seed": 42043,
+      "prefix": "NSFW/Tests/PonyEthBreastSweep/pony_v23/T2_Cowgirl/tattoo_japanese"
+    },
+    {
+      "ckpt_slug": "pony_v23",
+      "act_id": "T3_HeavyFacial",
+      "eth": "japanese",
+      "arm": "bare",
+      "seed": 42042,
+      "prefix": "NSFW/Tests/PonyEthBreastSweep/pony_v23/T3_HeavyFacial/bare_japanese"
+    },
+    {
+      "ckpt_slug": "pony_v23",
+      "act_id": "T3_HeavyFacial",
+      "eth": "japanese",
+      "arm": "tattoo",
+      "seed": 42043,
+      "prefix": "NSFW/Tests/PonyEthBreastSweep/pony_v23/T3_HeavyFacial/tattoo_japanese"
+    },
+    {
+      "ckpt_slug": "pony_v23",
+      "act_id": "T2_Cowgirl",
+      "eth": "korean",
+      "arm": "bare",
+      "seed": 42042,
+      "prefix": "NSFW/Tests/PonyEthBreastSweep/pony_v23/T2_Cowgirl/bare_korean"
+    },
+    {
+      "ckpt_slug": "pony_v23",
+      "act_id": "T3_HeavyFacial",
+      "eth": "korean",
+      "arm": "bare",
+      "seed": 42042,
+      "prefix": "NSFW/Tests/PonyEthBreastSweep/pony_v23/T3_HeavyFacial/bare_korean"
+    },
+    {
+      "ckpt_slug": "pony_v23",
+      "act_id": "T2_Cowgirl",
+      "eth": "indian_medium",
+      "arm": "bare",
+      "seed": 42042,
+      "prefix": "NSFW/Tests/PonyEthBreastSweep/pony_v23/T2_Cowgirl/bare_indian_medium"
+    },
+    {
+      "ckpt_slug": "pony_v23",
+      "act_id": "T3_HeavyFacial",
+      "eth": "indian_medium",
+      "arm": "bare",
+      "seed": 42042,
+      "prefix": "NSFW/Tests/PonyEthBreastSweep/pony_v23/T3_HeavyFacial/bare_indian_medium"
+    },
+    {
+      "ckpt_slug": "pony_v23",
+      "act_id": "T2_Cowgirl",
+      "eth": "middle_eastern",
+      "arm": "bare",
+      "seed": 42042,
+      "prefix": "NSFW/Tests/PonyEthBreastSweep/pony_v23/T2_Cowgirl/bare_middle_eastern"
+    },
+    {
+      "ckpt_slug": "pony_v23",
+      "act_id": "T3_HeavyFacial",
+      "eth": "middle_eastern",
+      "arm": "bare",
+      "seed": 42042,
+      "prefix": "NSFW/Tests/PonyEthBreastSweep/pony_v23/T3_HeavyFacial/bare_middle_eastern"
+    },
+    {
+      "ckpt_slug": "pony_v23",
+      "act_id": "T2_Cowgirl",
+      "eth": "southeast_asian",
+      "arm": "bare",
+      "seed": 42042,
+      "prefix": "NSFW/Tests/PonyEthBreastSweep/pony_v23/T2_Cowgirl/bare_southeast_asian"
+    },
+    {
+      "ckpt_slug": "pony_v23",
+      "act_id": "T3_HeavyFacial",
+      "eth": "southeast_asian",
+      "arm": "bare",
+      "seed": 42042,
+      "prefix": "NSFW/Tests/PonyEthBreastSweep/pony_v23/T3_HeavyFacial/bare_southeast_asian"
+    },
+    {
+      "ckpt_slug": "pony_ultra",
+      "act_id": "T2_Cowgirl",
+      "eth": "east_euro_blonde",
+      "arm": "bare",
+      "seed": 42042,
+      "prefix": "NSFW/Tests/PonyEthBreastSweep/pony_ultra/T2_Cowgirl/bare_east_euro_blonde"
+    },
+    {
+      "ckpt_slug": "pony_ultra",
+      "act_id": "T2_Cowgirl",
+      "eth": "east_euro_blonde",
+      "arm": "tattoo",
+      "seed": 42043,
+      "prefix": "NSFW/Tests/PonyEthBreastSweep/pony_ultra/T2_Cowgirl/tattoo_east_euro_blonde"
+    },
+    {
+      "ckpt_slug": "pony_ultra",
+      "act_id": "T3_HeavyFacial",
+      "eth": "east_euro_blonde",
+      "arm": "bare",
+      "seed": 42042,
+      "prefix": "NSFW/Tests/PonyEthBreastSweep/pony_ultra/T3_HeavyFacial/bare_east_euro_blonde"
+    },
+    {
+      "ckpt_slug": "pony_ultra",
+      "act_id": "T3_HeavyFacial",
+      "eth": "east_euro_blonde",
+      "arm": "tattoo",
+      "seed": 42043,
+      "prefix": "NSFW/Tests/PonyEthBreastSweep/pony_ultra/T3_HeavyFacial/tattoo_east_euro_blonde"
+    },
+    {
+      "ckpt_slug": "pony_ultra",
+      "act_id": "T2_Cowgirl",
+      "eth": "east_euro_brunette",
+      "arm": "bare",
+      "seed": 42042,
+      "prefix": "NSFW/Tests/PonyEthBreastSweep/pony_ultra/T2_Cowgirl/bare_east_euro_brunette"
+    },
+    {
+      "ckpt_slug": "pony_ultra",
+      "act_id": "T3_HeavyFacial",
+      "eth": "east_euro_brunette",
+      "arm": "bare",
+      "seed": 42042,
+      "prefix": "NSFW/Tests/PonyEthBreastSweep/pony_ultra/T3_HeavyFacial/bare_east_euro_brunette"
+    },
+    {
+      "ckpt_slug": "pony_ultra",
+      "act_id": "T2_Cowgirl",
+      "eth": "nordic_blonde",
+      "arm": "bare",
+      "seed": 42042,
+      "prefix": "NSFW/Tests/PonyEthBreastSweep/pony_ultra/T2_Cowgirl/bare_nordic_blonde"
+    },
+    {
+      "ckpt_slug": "pony_ultra",
+      "act_id": "T3_HeavyFacial",
+      "eth": "nordic_blonde",
+      "arm": "bare",
+      "seed": 42042,
+      "prefix": "NSFW/Tests/PonyEthBreastSweep/pony_ultra/T3_HeavyFacial/bare_nordic_blonde"
+    },
+    {
+      "ckpt_slug": "pony_ultra",
+      "act_id": "T2_Cowgirl",
+      "eth": "mediterranean_brunette",
+      "arm": "bare",
+      "seed": 42042,
+      "prefix": "NSFW/Tests/PonyEthBreastSweep/pony_ultra/T2_Cowgirl/bare_mediterranean_brunette"
+    },
+    {
+      "ckpt_slug": "pony_ultra",
+      "act_id": "T2_Cowgirl",
+      "eth": "mediterranean_brunette",
+      "arm": "tattoo",
+      "seed": 42043,
+      "prefix": "NSFW/Tests/PonyEthBreastSweep/pony_ultra/T2_Cowgirl/tattoo_mediterranean_brunette"
+    },
+    {
+      "ckpt_slug": "pony_ultra",
+      "act_id": "T3_HeavyFacial",
+      "eth": "mediterranean_brunette",
+      "arm": "bare",
+      "seed": 42042,
+      "prefix": "NSFW/Tests/PonyEthBreastSweep/pony_ultra/T3_HeavyFacial/bare_mediterranean_brunette"
+    },
+    {
+      "ckpt_slug": "pony_ultra",
+      "act_id": "T3_HeavyFacial",
+      "eth": "mediterranean_brunette",
+      "arm": "tattoo",
+      "seed": 42043,
+      "prefix": "NSFW/Tests/PonyEthBreastSweep/pony_ultra/T3_HeavyFacial/tattoo_mediterranean_brunette"
+    },
+    {
+      "ckpt_slug": "pony_ultra",
+      "act_id": "T2_Cowgirl",
+      "eth": "latina_curvy",
+      "arm": "bare",
+      "seed": 42042,
+      "prefix": "NSFW/Tests/PonyEthBreastSweep/pony_ultra/T2_Cowgirl/bare_latina_curvy"
+    },
+    {
+      "ckpt_slug": "pony_ultra",
+      "act_id": "T2_Cowgirl",
+      "eth": "latina_curvy",
+      "arm": "tattoo",
+      "seed": 42043,
+      "prefix": "NSFW/Tests/PonyEthBreastSweep/pony_ultra/T2_Cowgirl/tattoo_latina_curvy"
+    },
+    {
+      "ckpt_slug": "pony_ultra",
+      "act_id": "T3_HeavyFacial",
+      "eth": "latina_curvy",
+      "arm": "bare",
+      "seed": 42042,
+      "prefix": "NSFW/Tests/PonyEthBreastSweep/pony_ultra/T3_HeavyFacial/bare_latina_curvy"
+    },
+    {
+      "ckpt_slug": "pony_ultra",
+      "act_id": "T3_HeavyFacial",
+      "eth": "latina_curvy",
+      "arm": "tattoo",
+      "seed": 42043,
+      "prefix": "NSFW/Tests/PonyEthBreastSweep/pony_ultra/T3_HeavyFacial/tattoo_latina_curvy"
+    },
+    {
+      "ckpt_slug": "pony_ultra",
+      "act_id": "T2_Cowgirl",
+      "eth": "latina_athletic",
+      "arm": "bare",
+      "seed": 42042,
+      "prefix": "NSFW/Tests/PonyEthBreastSweep/pony_ultra/T2_Cowgirl/bare_latina_athletic"
+    },
+    {
+      "ckpt_slug": "pony_ultra",
+      "act_id": "T3_HeavyFacial",
+      "eth": "latina_athletic",
+      "arm": "bare",
+      "seed": 42042,
+      "prefix": "NSFW/Tests/PonyEthBreastSweep/pony_ultra/T3_HeavyFacial/bare_latina_athletic"
+    },
+    {
+      "ckpt_slug": "pony_ultra",
+      "act_id": "T2_Cowgirl",
+      "eth": "brazilian_bronze",
+      "arm": "bare",
+      "seed": 42042,
+      "prefix": "NSFW/Tests/PonyEthBreastSweep/pony_ultra/T2_Cowgirl/bare_brazilian_bronze"
+    },
+    {
+      "ckpt_slug": "pony_ultra",
+      "act_id": "T2_Cowgirl",
+      "eth": "brazilian_bronze",
+      "arm": "tattoo",
+      "seed": 42043,
+      "prefix": "NSFW/Tests/PonyEthBreastSweep/pony_ultra/T2_Cowgirl/tattoo_brazilian_bronze"
+    },
+    {
+      "ckpt_slug": "pony_ultra",
+      "act_id": "T3_HeavyFacial",
+      "eth": "brazilian_bronze",
+      "arm": "bare",
+      "seed": 42042,
+      "prefix": "NSFW/Tests/PonyEthBreastSweep/pony_ultra/T3_HeavyFacial/bare_brazilian_bronze"
+    },
+    {
+      "ckpt_slug": "pony_ultra",
+      "act_id": "T3_HeavyFacial",
+      "eth": "brazilian_bronze",
+      "arm": "tattoo",
+      "seed": 42043,
+      "prefix": "NSFW/Tests/PonyEthBreastSweep/pony_ultra/T3_HeavyFacial/tattoo_brazilian_bronze"
+    },
+    {
+      "ckpt_slug": "pony_ultra",
+      "act_id": "T2_Cowgirl",
+      "eth": "american_tan",
+      "arm": "bare",
+      "seed": 42042,
+      "prefix": "NSFW/Tests/PonyEthBreastSweep/pony_ultra/T2_Cowgirl/bare_american_tan"
+    },
+    {
+      "ckpt_slug": "pony_ultra",
+      "act_id": "T3_HeavyFacial",
+      "eth": "american_tan",
+      "arm": "bare",
+      "seed": 42042,
+      "prefix": "NSFW/Tests/PonyEthBreastSweep/pony_ultra/T3_HeavyFacial/bare_american_tan"
+    },
+    {
+      "ckpt_slug": "pony_ultra",
+      "act_id": "T2_Cowgirl",
+      "eth": "american_black",
+      "arm": "bare",
+      "seed": 42042,
+      "prefix": "NSFW/Tests/PonyEthBreastSweep/pony_ultra/T2_Cowgirl/bare_american_black"
+    },
+    {
+      "ckpt_slug": "pony_ultra",
+      "act_id": "T2_Cowgirl",
+      "eth": "american_black",
+      "arm": "tattoo",
+      "seed": 42043,
+      "prefix": "NSFW/Tests/PonyEthBreastSweep/pony_ultra/T2_Cowgirl/tattoo_american_black"
+    },
+    {
+      "ckpt_slug": "pony_ultra",
+      "act_id": "T3_HeavyFacial",
+      "eth": "american_black",
+      "arm": "bare",
+      "seed": 42042,
+      "prefix": "NSFW/Tests/PonyEthBreastSweep/pony_ultra/T3_HeavyFacial/bare_american_black"
+    },
+    {
+      "ckpt_slug": "pony_ultra",
+      "act_id": "T3_HeavyFacial",
+      "eth": "american_black",
+      "arm": "tattoo",
+      "seed": 42043,
+      "prefix": "NSFW/Tests/PonyEthBreastSweep/pony_ultra/T3_HeavyFacial/tattoo_american_black"
+    },
+    {
+      "ckpt_slug": "pony_ultra",
+      "act_id": "T2_Cowgirl",
+      "eth": "mixed_bw",
+      "arm": "bare",
+      "seed": 42042,
+      "prefix": "NSFW/Tests/PonyEthBreastSweep/pony_ultra/T2_Cowgirl/bare_mixed_bw"
+    },
+    {
+      "ckpt_slug": "pony_ultra",
+      "act_id": "T3_HeavyFacial",
+      "eth": "mixed_bw",
+      "arm": "bare",
+      "seed": 42042,
+      "prefix": "NSFW/Tests/PonyEthBreastSweep/pony_ultra/T3_HeavyFacial/bare_mixed_bw"
+    },
+    {
+      "ckpt_slug": "pony_ultra",
+      "act_id": "T2_Cowgirl",
+      "eth": "japanese",
+      "arm": "bare",
+      "seed": 42042,
+      "prefix": "NSFW/Tests/PonyEthBreastSweep/pony_ultra/T2_Cowgirl/bare_japanese"
+    },
+    {
+      "ckpt_slug": "pony_ultra",
+      "act_id": "T2_Cowgirl",
+      "eth": "japanese",
+      "arm": "tattoo",
+      "seed": 42043,
+      "prefix": "NSFW/Tests/PonyEthBreastSweep/pony_ultra/T2_Cowgirl/tattoo_japanese"
+    },
+    {
+      "ckpt_slug": "pony_ultra",
+      "act_id": "T3_HeavyFacial",
+      "eth": "japanese",
+      "arm": "bare",
+      "seed": 42042,
+      "prefix": "NSFW/Tests/PonyEthBreastSweep/pony_ultra/T3_HeavyFacial/bare_japanese"
+    },
+    {
+      "ckpt_slug": "pony_ultra",
+      "act_id": "T3_HeavyFacial",
+      "eth": "japanese",
+      "arm": "tattoo",
+      "seed": 42043,
+      "prefix": "NSFW/Tests/PonyEthBreastSweep/pony_ultra/T3_HeavyFacial/tattoo_japanese"
+    },
+    {
+      "ckpt_slug": "pony_ultra",
+      "act_id": "T2_Cowgirl",
+      "eth": "korean",
+      "arm": "bare",
+      "seed": 42042,
+      "prefix": "NSFW/Tests/PonyEthBreastSweep/pony_ultra/T2_Cowgirl/bare_korean"
+    },
+    {
+      "ckpt_slug": "pony_ultra",
+      "act_id": "T3_HeavyFacial",
+      "eth": "korean",
+      "arm": "bare",
+      "seed": 42042,
+      "prefix": "NSFW/Tests/PonyEthBreastSweep/pony_ultra/T3_HeavyFacial/bare_korean"
+    },
+    {
+      "ckpt_slug": "pony_ultra",
+      "act_id": "T2_Cowgirl",
+      "eth": "indian_medium",
+      "arm": "bare",
+      "seed": 42042,
+      "prefix": "NSFW/Tests/PonyEthBreastSweep/pony_ultra/T2_Cowgirl/bare_indian_medium"
+    },
+    {
+      "ckpt_slug": "pony_ultra",
+      "act_id": "T3_HeavyFacial",
+      "eth": "indian_medium",
+      "arm": "bare",
+      "seed": 42042,
+      "prefix": "NSFW/Tests/PonyEthBreastSweep/pony_ultra/T3_HeavyFacial/bare_indian_medium"
+    },
+    {
+      "ckpt_slug": "pony_ultra",
+      "act_id": "T2_Cowgirl",
+      "eth": "middle_eastern",
+      "arm": "bare",
+      "seed": 42042,
+      "prefix": "NSFW/Tests/PonyEthBreastSweep/pony_ultra/T2_Cowgirl/bare_middle_eastern"
+    },
+    {
+      "ckpt_slug": "pony_ultra",
+      "act_id": "T3_HeavyFacial",
+      "eth": "middle_eastern",
+      "arm": "bare",
+      "seed": 42042,
+      "prefix": "NSFW/Tests/PonyEthBreastSweep/pony_ultra/T3_HeavyFacial/bare_middle_eastern"
+    },
+    {
+      "ckpt_slug": "pony_ultra",
+      "act_id": "T2_Cowgirl",
+      "eth": "southeast_asian",
+      "arm": "bare",
+      "seed": 42042,
+      "prefix": "NSFW/Tests/PonyEthBreastSweep/pony_ultra/T2_Cowgirl/bare_southeast_asian"
+    },
+    {
+      "ckpt_slug": "pony_ultra",
+      "act_id": "T3_HeavyFacial",
+      "eth": "southeast_asian",
+      "arm": "bare",
+      "seed": 42042,
+      "prefix": "NSFW/Tests/PonyEthBreastSweep/pony_ultra/T3_HeavyFacial/bare_southeast_asian"
+    }
+  ],
+  "queued": 84
+}

@@ -1,0 +1,92 @@
+
+# D:\.000_AI — governance + pipeline code only (no weights, media, or caches in git)
+
+# Nested / heavyweight trees (separate repos or local-only)
+ComfyUI-Art/
+ComfyUI-Art-Dev/
+Models/
+tools/
+HuggingFace/
+LMStudio/
+Ollama/
+TTS/
+voice-vault/web/node_modules/
+voice-vault/node_modules/
+
+# Atlas raw assets (lives on persona repo / 12_ATLAS when used)
+12_ATLAS/
+
+# Junction mirror of .70_NSFW_Pipeline (do not double-track)
+.90_Pipeline/
+
+# Manual analysis corpora (local evidence / matrices — not harness git)
+.75_Manual_Analysis/
+.70_NSFW_Pipeline/manual_analysis/
+
+# Raster assets (taxonomy matrices, gallery refs — stay on disk only)
+**/*.jpg
+**/*.jpeg
+**/*.png
+**/*.webp
+**/*.gif
+**/*.bmp
+**/*.tiff
+
+# Generated outputs (canonical live: D:\.000_AI_Studio_Lib\media)
+.20_Matrix_Seeds/
+.01_OUT/
+
+# Local archives, backups, quarantine
+archive/
+backups/
+.git.bak-*/
+
+# Model weights (never commit)
+*.safetensors
+*.ckpt
+*.gguf
+*.pt
+*.pth
+*.onnx
+*.bin
+
+# DBs and secrets
+*.db
+*.sqlite
+.beads-credential-key
+.dolt/
+.80_DBs/
+
+# Taxonomy internal image corpus (root + pipeline mirrors)
+.01_Taxonomy/_internal/
+**/.01_Taxonomy/_internal/
+**/_internal/Taxonomy images/
+
+# Python / Node / test cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+node_modules/
+*.egg-info/
+
+# Ephemeral agent / tool snapshots (large JSON, joblibs)
+.agents/state/
+scripts/artifacts/
+
+# Logs & local editor state (optional; keep .cursor/rules if added explicitly)
+*.log
+.claude/
+.cline/
+.clinerules/
+.vscode/
+
+# Root hygiene
+/_tmp_*
+/.scratch_*.py
+/__pycache__/
+
+# Art Dev (also listed above)
+ComfyUI-Art-Dev/

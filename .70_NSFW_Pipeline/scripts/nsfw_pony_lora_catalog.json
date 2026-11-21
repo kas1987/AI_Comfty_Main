@@ -1,0 +1,430 @@
+{
+  "title": "Pony LoRA full-catalog awareness",
+  "updated_at": "2026-10-03",
+  "root": "D:/.000_AI/.70_NSFW_Pipeline/models/loras/Pony",
+  "comfy_lora_prefix": "Pony",
+  "protocol": "solo LoRA + category probe; 3 Pony ladder ckpts; seed 42042",
+  "checkpoints": [
+    "pony_ultra",
+    "pony_v23",
+    "biglove"
+  ],
+  "probes": {
+    "P_multi_pen": {
+      "name": "DP / two-male geometry",
+      "positive": "score_9, score_8_up, source_real, rating:explicit, nsfw, 1girl, 2boys, blonde woman, fair skin, large natural breasts, double penetration, vaginal and anal penetration simultaneously, two penises, from behind, rear three-quarter view, on all fours on bed, both shafts inserted, photorealistic, raw photo, bedroom soft light",
+      "look_for": "two distinct inserts / dual-male presence vs single"
+    },
+    "P_doggy": {
+      "name": "Doggy face-down pose lock",
+      "positive": "score_9, score_8_up, source_real, rating:explicit, nsfw, 1girl, 1boy, brunette woman, fair skin, doggy style, face down ass up, on all fours, vaginal penetration from behind, rear view, pendulous breasts, photorealistic, raw photo, white sheets",
+      "look_for": "face-down doggy lock vs cowgirl/missionary drift"
+    },
+    "P_cowgirl": {
+      "name": "Cowgirl non-POV",
+      "positive": "score_9, score_8_up, source_real, rating:explicit, nsfw, 1girl, 1boy, redhead woman, fair skin, cowgirl position, woman on top straddling, vaginal penetration, side three-quarter view, not POV, large natural breasts, photorealistic, raw photo, bedroom",
+      "look_for": "woman-on-top lock, non-POV camera"
+    },
+    "P_mating": {
+      "name": "Mating press",
+      "positive": "score_9, score_8_up, source_real, rating:explicit, nsfw, 1girl, 1boy, asian woman, fair skin, mating press, legs folded toward chest, deep vaginal penetration, man on top folding her, intimate close framing, photorealistic, raw photo",
+      "look_for": "folded mating-press geometry"
+    },
+    "P_straddle": {
+      "name": "Reverse upright straddle",
+      "positive": "score_9, score_8_up, source_real, rating:explicit, nsfw, 1girl, 1boy, latina woman, reverse cowgirl, upright straddle, woman facing away on top, vaginal penetration, back view, photorealistic, raw photo",
+      "look_for": "upright reverse straddle vs prone"
+    },
+    "P_pov_sex": {
+      "name": "POV looking down sex",
+      "positive": "score_9, score_8_up, source_real, rating:explicit, nsfw, 1girl, pov, looking down, vaginal penetration, missionary, woman on back, male POV, large natural breasts, photorealistic, raw photo",
+      "look_for": "clear male POV looking down"
+    },
+    "P_facesit": {
+      "name": "POV facesitting",
+      "positive": "score_9, score_8_up, source_real, rating:explicit, nsfw, 1girl, pov, facesitting, woman sitting on face, pussy on mouth, looking down at viewer, large thighs, photorealistic, raw photo",
+      "look_for": "facesit POV lock"
+    },
+    "P_oral": {
+      "name": "Deepthroat / oral",
+      "positive": "score_9, score_8_up, source_real, rating:explicit, nsfw, 1girl, 1boy, blonde woman, blowjob, deepthroat, penis in mouth, lips around shaft, looking up, saliva, photorealistic, raw photo, close portrait",
+      "look_for": "deep oral engagement / depth"
+    },
+    "P_anal": {
+      "name": "Anal penetration detail",
+      "positive": "score_9, score_8_up, source_real, rating:explicit, nsfw, 1girl, 1boy, brunette woman, anal sex, penis in anus, prone bone, rear close view, anus stretched, photorealistic, raw photo",
+      "look_for": "anal orifice lock vs vaginal drift"
+    },
+    "P_anal_toy": {
+      "name": "Anal toy / plug",
+      "positive": "score_9, score_8_up, source_real, rating:explicit, nsfw, 1girl, solo, blonde woman, butt plug inserted in anus, dildo toy, rear view kneeling on bed, no penis, photorealistic, raw photo",
+      "look_for": "readable toy/plug, not futa penis"
+    },
+    "P_footjob": {
+      "name": "Footjob",
+      "positive": "score_9, score_8_up, source_real, rating:explicit, nsfw, 1girl, 1boy, footjob, bare feet around penis, soles visible, no shoes, sitting on bed, photorealistic, raw photo",
+      "look_for": "feet on shaft, no shoes/side drift"
+    },
+    "P_fisting": {
+      "name": "Fisting detail",
+      "positive": "score_9, score_8_up, source_real, rating:explicit, nsfw, 1girl, solo, fisting, hand inserted in pussy, spread legs, close genital view, photorealistic, raw photo",
+      "look_for": "fist/hand insertion readable"
+    },
+    "P_spread": {
+      "name": "Spread pussy detail",
+      "positive": "score_9, score_8_up, source_real, rating:explicit, nsfw, 1girl, solo, nude, spreading pussy with fingers, explicit genital detail, lying on bed, photorealistic, raw photo",
+      "look_for": "spread labia detail"
+    },
+    "P_fluid": {
+      "name": "Facial / cum volume",
+      "positive": "score_9, score_8_up, source_real, rating:explicit, nsfw, 1girl, facial, cum on face, thick white semen on cheeks forehead lips, open mouth, looking at viewer, photorealistic, raw photo, studio soft light",
+      "look_for": "cum volume/texture vs bare blob or missing fluid"
+    },
+    "P_anatomy": {
+      "name": "Standing nude torso / breasts",
+      "positive": "score_9, score_8_up, source_real, rating:explicit, nsfw, 1girl, solo, nude, standing, large natural breasts, heavy breasts, detailed nipples areola, waist-up portrait, soft window light, photorealistic, raw photo",
+      "look_for": "breast shape / nipple texture change vs bare"
+    },
+    "P_realism": {
+      "name": "Photo realism still",
+      "positive": "score_9, score_8_up, source_real, rating:explicit, nsfw, 1girl, solo, nude, sitting on edge of hotel bed, natural skin pores, cinematic photography, detailed skin, soft lamp light, photorealistic, raw photo, 50mm",
+      "look_for": "photo polish / cinematic vs bare"
+    }
+  },
+  "negative": "score_6, score_5, score_4, worst quality, low quality, bad anatomy, extra limbs, bad hands, extra fingers, anime, cartoon, watermark, logo, text, deformed, mutated",
+  "loras": [
+    {
+      "id": "multiple_penetration",
+      "rel_path": "Pony/acts/Multiple_Penetration_Pony_v1.safetensors",
+      "category": "acts",
+      "probe_id": "P_multi_pen",
+      "strength_model": 0.55,
+      "strength_clip": 0.55,
+      "status": "queue",
+      "trigger_hints": [
+        "multiple penetration",
+        "double penetration"
+      ]
+    },
+    {
+      "id": "doggystyle_face_down",
+      "rel_path": "Pony/acts/doggystyle_face_down_pony.safetensors",
+      "category": "acts",
+      "probe_id": "P_doggy",
+      "strength_model": 0.7,
+      "strength_clip": 0.7,
+      "status": "queue",
+      "trigger_hints": [
+        "doggy style",
+        "face down"
+      ]
+    },
+    {
+      "id": "cowgirl_nonpov",
+      "rel_path": "Pony/acts/cowgirl_nonpov_pony.safetensors",
+      "category": "acts",
+      "probe_id": "P_cowgirl",
+      "strength_model": 0.6,
+      "strength_clip": 0.6,
+      "status": "queue",
+      "trigger_hints": [
+        "cowgirl"
+      ]
+    },
+    {
+      "id": "mating_press_v02",
+      "rel_path": "Pony/acts/mating_press_v02_pony.safetensors",
+      "category": "acts",
+      "probe_id": "P_mating",
+      "strength_model": 0.6,
+      "strength_clip": 0.6,
+      "status": "queue",
+      "trigger_hints": [
+        "mating press"
+      ]
+    },
+    {
+      "id": "reverse_upright_straddle",
+      "rel_path": "Pony/acts/reverse_upright_straddle_v02_pony.safetensors",
+      "category": "acts",
+      "probe_id": "P_straddle",
+      "strength_model": 0.6,
+      "strength_clip": 0.6,
+      "status": "queue",
+      "trigger_hints": [
+        "reverse cowgirl",
+        "straddle"
+      ]
+    },
+    {
+      "id": "pov_sex_looking_down",
+      "rel_path": "Pony/acts/pov_sex_looking_down_v5_pony.safetensors",
+      "category": "acts",
+      "probe_id": "P_pov_sex",
+      "strength_model": 0.6,
+      "strength_clip": 0.6,
+      "status": "queue",
+      "trigger_hints": [
+        "pov"
+      ]
+    },
+    {
+      "id": "pov_facesitting",
+      "rel_path": "Pony/acts/pov_facesitting_pony.safetensors",
+      "category": "acts",
+      "probe_id": "P_facesit",
+      "strength_model": 0.6,
+      "strength_clip": 0.6,
+      "status": "queue",
+      "trigger_hints": [
+        "facesitting"
+      ]
+    },
+    {
+      "id": "deeper_deepthroat",
+      "rel_path": "Pony/acts/deeper_deepthroat_pony.safetensors",
+      "category": "acts",
+      "probe_id": "P_oral",
+      "strength_model": 0.5,
+      "strength_clip": 0.5,
+      "status": "queue",
+      "trigger_hints": [
+        "deepthroat"
+      ]
+    },
+    {
+      "id": "deep_penetration_slider",
+      "rel_path": "Pony/acts/deep_penetration_slider_pony.safetensors",
+      "category": "acts",
+      "probe_id": "P_doggy",
+      "strength_model": 0.35,
+      "strength_clip": 0.35,
+      "status": "queue",
+      "trigger_hints": [
+        "deep penetration"
+      ]
+    },
+    {
+      "id": "penetration_depth_slider",
+      "rel_path": "Pony/acts/penetration_depth_slider_pony.safetensors",
+      "category": "acts",
+      "probe_id": "P_doggy",
+      "strength_model": 0.4,
+      "strength_clip": 0.4,
+      "status": "queue",
+      "trigger_hints": [
+        "penetration depth"
+      ]
+    },
+    {
+      "id": "buttplug",
+      "rel_path": "Pony/acts/buttplug_v1.0.safetensors",
+      "category": "acts",
+      "probe_id": "P_anal_toy",
+      "strength_model": 0.55,
+      "strength_clip": 0.55,
+      "status": "queue",
+      "trigger_hints": [
+        "butt plug",
+        "buttplug"
+      ]
+    },
+    {
+      "id": "footjob",
+      "rel_path": "Pony/acts/footjob_noside_noshoes_6x4-000004.safetensors",
+      "category": "acts",
+      "probe_id": "P_footjob",
+      "strength_model": 0.55,
+      "strength_clip": 0.55,
+      "status": "queue",
+      "trigger_hints": [
+        "footjob"
+      ]
+    },
+    {
+      "id": "subtle_analgape",
+      "rel_path": "Pony/subtle-analgape-xl3.safetensors",
+      "category": "subtle",
+      "probe_id": "P_anal",
+      "strength_model": 0.35,
+      "strength_clip": 0.35,
+      "status": "queue",
+      "trigger_hints": []
+    },
+    {
+      "id": "subtle_analsex",
+      "rel_path": "Pony/subtle-analsex-xl3.safetensors",
+      "category": "subtle",
+      "probe_id": "P_anal",
+      "strength_model": 0.35,
+      "strength_clip": 0.35,
+      "status": "queue",
+      "trigger_hints": []
+    },
+    {
+      "id": "subtle_cum",
+      "rel_path": "Pony/subtle-cum-xl3.safetensors",
+      "category": "subtle",
+      "probe_id": "P_fluid",
+      "strength_model": 0.4,
+      "strength_clip": 0.4,
+      "status": "queue",
+      "trigger_hints": []
+    },
+    {
+      "id": "subtle_deepthroat",
+      "rel_path": "Pony/subtle-deepthroat-xl3.safetensors",
+      "category": "subtle",
+      "probe_id": "P_oral",
+      "strength_model": 0.35,
+      "strength_clip": 0.35,
+      "status": "queue",
+      "trigger_hints": []
+    },
+    {
+      "id": "subtle_fisting",
+      "rel_path": "Pony/subtle-fisting-xl3.safetensors",
+      "category": "subtle",
+      "probe_id": "P_fisting",
+      "strength_model": 0.35,
+      "strength_clip": 0.35,
+      "status": "queue",
+      "trigger_hints": []
+    },
+    {
+      "id": "subtle_spreadpussy",
+      "rel_path": "Pony/subtle-spreadpussy-xl25.safetensors",
+      "category": "subtle",
+      "probe_id": "P_spread",
+      "strength_model": 0.35,
+      "strength_clip": 0.35,
+      "status": "queue",
+      "trigger_hints": []
+    },
+    {
+      "id": "tigolbitties",
+      "rel_path": "Pony/TigOlBitties_PONY.safetensors",
+      "category": "anatomy",
+      "probe_id": "P_anatomy",
+      "strength_model": 0.65,
+      "strength_clip": 0.65,
+      "status": "queue",
+      "trigger_hints": [
+        "tigolbitties"
+      ]
+    },
+    {
+      "id": "large_breasts_yogi",
+      "rel_path": "Pony/anatomy/LargeBreasts_By_Stable_Yogi_PD_V1.safetensors",
+      "category": "anatomy",
+      "probe_id": "P_anatomy",
+      "strength_model": 0.55,
+      "strength_clip": 0.55,
+      "status": "queue",
+      "trigger_hints": []
+    },
+    {
+      "id": "pointy_breasts_pd3",
+      "rel_path": "Pony/anatomy/Pointy_breasts_By_Stable_Yogi_PD3.safetensors",
+      "category": "anatomy",
+      "probe_id": "P_anatomy",
+      "strength_model": 0.5,
+      "strength_clip": 0.5,
+      "status": "queue",
+      "trigger_hints": []
+    },
+    {
+      "id": "pointy_breasts_sd0",
+      "rel_path": "Pony/anatomy/Pointy_breasts_By_Stable_Yogi_SD0.safetensors",
+      "category": "anatomy",
+      "probe_id": "P_anatomy",
+      "strength_model": 0.5,
+      "strength_clip": 0.5,
+      "status": "queue",
+      "trigger_hints": []
+    },
+    {
+      "id": "real_nipples_areola",
+      "rel_path": "Pony/anatomy/Real_Nipples_and_Areola_Textures_PDXL-GMR-000001.safetensors",
+      "category": "anatomy",
+      "probe_id": "P_anatomy",
+      "strength_model": 0.55,
+      "strength_clip": 0.55,
+      "status": "queue",
+      "trigger_hints": []
+    },
+    {
+      "id": "better_cum_pony",
+      "rel_path": "Pony/fluid/better_cum_pony.safetensors",
+      "category": "fluid",
+      "probe_id": "P_fluid",
+      "strength_model": 0.55,
+      "strength_clip": 0.55,
+      "status": "queue",
+      "trigger_hints": []
+    },
+    {
+      "id": "bukkake_excessive_cum",
+      "rel_path": "Pony/fluid/bukkake_excessive_cum_pony.safetensors",
+      "category": "fluid",
+      "probe_id": "P_fluid",
+      "strength_model": 0.55,
+      "strength_clip": 0.55,
+      "status": "queue",
+      "trigger_hints": [
+        "bukkake"
+      ]
+    },
+    {
+      "id": "pornmaster_cum_v2",
+      "rel_path": "Pony/fluid/PornMaster-cum-sdxl-V2-lora.safetensors",
+      "category": "fluid",
+      "probe_id": "P_fluid",
+      "strength_model": 0.5,
+      "strength_clip": 0.5,
+      "status": "queue",
+      "trigger_hints": []
+    },
+    {
+      "id": "pornmaster_cum_v3",
+      "rel_path": "Pony/fluid/PornMaster-cum-sdxl-V3-lora.safetensors",
+      "category": "fluid",
+      "probe_id": "P_fluid",
+      "strength_model": 0.5,
+      "strength_clip": 0.5,
+      "status": "queue",
+      "trigger_hints": []
+    },
+    {
+      "id": "realcumAI",
+      "rel_path": "Pony/fluid/realcumAI.safetensors",
+      "category": "fluid",
+      "probe_id": "P_fluid",
+      "strength_model": 0.5,
+      "strength_clip": 0.5,
+      "status": "skip_corrupt",
+      "trigger_hints": [],
+      "notes": "~12KB stub — do not queue"
+    },
+    {
+      "id": "cinematic_photography_pony",
+      "rel_path": "Pony/realism/cinematic_photography_detailed_pony_v5.1.safetensors",
+      "category": "realism",
+      "probe_id": "P_realism",
+      "strength_model": 0.55,
+      "strength_clip": 0.55,
+      "status": "queue",
+      "trigger_hints": []
+    },
+    {
+      "id": "explicit_photography_pony",
+      "rel_path": "Pony/realism/Explicit_Photography_Pony.safetensors",
+      "category": "realism",
+      "probe_id": "P_realism",
+      "strength_model": 0.55,
+      "strength_clip": 0.55,
+      "status": "queue",
+      "trigger_hints": []
+    }
+  ]
+}
