@@ -18,7 +18,8 @@ This surface follows `CHROMATIC_TREES.md` for workstation layout. Governance hub
 Central AI asset store and generation pipeline. All ComfyUI models, scripts, and databases live here.
 
 **ComfyUI landing page:** [`COMFYUI_HUB.md`](COMFYUI_HUB.md) — read first for runtime vs git harness roles.  
-**Git control plane:** `E:\.12_ComftyUI-Harness\comfyui-harness-workflows` (`REPO-COMFY`).
+**This repo’s git plane:** [`docs/GIT.md`](docs/GIT.md) — governance-only; hooks at `.githooks/` (`core.hooksPath` set locally).  
+**Harness workflow git (sibling):** `E:\.12_ComftyUI-Harness\comfyui-harness-workflows` (`REPO-COMFY`).
 
 **Work recall (Screenpipe):** When resuming or explaining past work on this surface, use `.cursor/rules/screenpipe-recall.mdc` and `C:\Users\kas41\docs\SCREENPIPE_OPS.md` (capture must be on for *new* evidence).
 
