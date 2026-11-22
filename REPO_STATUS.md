@@ -21,13 +21,16 @@
 
 ## Current generation stack (2026-11-22)
 
-| Role | Host | Where |
-|---|---|---|
-| Primary image host | **Krea-2** — NSFW + Official, as NVFP / GGUF / INT | `Models\diffusion_models\Krea-2\` |
-| Secondary realism | **Z-Image Turbo** | `Models\diffusion_models\Z-Image\` |
-| Angle / pose | Flux2-Klein 9B + 4B | `Models\diffusion_models\Flux2-Klein\` |
-| LoRAs | 155 weights, 36.86 GB | `Models\loras\Krea2\{.01_NSFW,archetype,characters,style}` |
-| Audio | minimax-music3 | `Models\diffusion_models\minimax-music3\` |
+| Role | Host | Where | Weights / GB |
+|---|---|---|---|
+| Primary image host | **Krea-2** — NSFW + Official, as GGUF / INT4 / NVFP4 | `Models\diffusion_models\Krea-2\` | 17 / 127.38 |
+| Secondary realism | **Z-Image Turbo** (INT8) | `Models\diffusion_models\Z-Image\` | 1 / 5.78 |
+| Angle / pose | Flux2-Klein 9B + 4B | `Models\diffusion_models\Flux2-Klein\` | 2 / 10.33 |
+| LoRAs | four shelves — `.01_NSFW`, `archetype`, `characters`, `style` | `Models\loras\Krea2\` | 155 / 36.86 |
+| Audio | minimax-music3 | `Models\diffusion_models\minimax-music3\` | 1 / 2.33 |
+
+Measured 2026-11-22. The per-file table, with quantisation, is [`MODEL_HOSTS.md`](MODEL_HOSTS.md).
+`Models\diffusion_models\Qwen-Image\` exists but holds **zero** weights.
 
 **Retired:** the entire SDXL / Pony / CyberRealistic family — 244 files, 39.03 GB, purged 2026-11-22
 after a verified quarantine round-trip. Wan i2v/t2v retired 2026-10-28. Nothing in the repo runs
@@ -40,6 +43,9 @@ turbo with `er_sde` or euler + `simple`, 8–10 steps, 2–2.5 MP; SNOFS and Rea
 ## Verification
 
 ```bash
+# Knowledge plane (doc/JSON/link/host-citation gates; also runs in CI)
+python D:/.000_AI/scripts/check_knowledge.py
+
 # Art library + Models mirror
 python D:/.000_AI/ComfyUI-Art/scripts/checkpoint_library.py query --status active
 python D:/.000_AI/Models/refresh_model_index.py

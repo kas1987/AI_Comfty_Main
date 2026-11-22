@@ -21,7 +21,7 @@ file listed them and they do not exist.
 | `voice-vault/` | Voice pipeline package (`voice_vault/`, tests, `stages/`) |
 | `TTS/` | TTS assets, voices, venv |
 | `.00_Starter_BATs/` | Start/stop launchers for each runtime |
-| `09_REGISTRY/` | Asset-ingestion registry — `asset-root-contract.yaml` and stage reports, written by `scripts/asset_*.py` |
+| `09_REGISTRY/` | Asset-ingestion registry write root for `scripts/asset_*.py`. **Currently empty** — it expects `asset-root-contract.yaml`, which does not exist yet (open item; the scripts `mkdir` this folder then fail on the missing contract) |
 | `archive/` | Retired assets and their manifests (`retired_2026-11-22/`) |
 | `backups/` | Dated DB and ComfyUI snapshots |
 | `docs/` | Git plane and ADRs |
@@ -40,14 +40,20 @@ file listed them and they do not exist.
 ## Critical Rules
 
 ### Checkpoint routing
-- **Live image host: Krea-2.** Weights in `Models\diffusion_models\Krea-2\` (NSFW / Official,
-  as NVFP / GGUF / INT quantizations); LoRAs in `Models\loras\Krea2\`. Per-archetype host
-  choice is owned by `Models\CHECKPOINT_MASTER.md`.
-- **Secondary realism: Z-Image Turbo** (`Models\diffusion_models\Z-Image\`). Cross-checked
-  against Krea as the other photo option; no LoRAs on the shelf yet.
+
+`MODEL_HOSTS.md` is the tracked host table (weights, quantisations, counts) and is the versioned
+answer; `Models/CHECKPOINT_MASTER.md` remains the deeper lane policy inside the git-ignored tree.
+
+- **Live image host: Krea-2** — `Models\diffusion_models\Krea-2\NSFW\` and
+  `Models\diffusion_models\Krea-2\Official\`, as GGUF / INT4 / NVFP4 (17 weights, 127.38 GB).
+  LoRAs in `Models\loras\Krea2\` (155 weights, 36.86 GB, split `.01_NSFW` / `archetype` /
+  `characters` / `style`).
+- **Secondary realism: Z-Image Turbo** (`Models\diffusion_models\Z-Image\`, a single INT8 weight).
+  Cross-checked against Krea as the other photo option; the Krea LoRA shelf does not apply to it.
 - **Flux2-Klein 9B/4B** is the angle/pose model, not the photo pick.
-- **SDXL / Pony / CyberRealistic: PURGED 2026-11-22.** PR23 (`ponyRealism_V23`), CRP
-  (`CyberRealisticPony_V16`), BSY XL, and BSY Pony no longer exist. Inventory only:
+- `Models\diffusion_models\Qwen-Image\` holds **zero** weights — a placeholder, not a lane.
+- **SDXL / Pony / CyberRealistic: purged 2026-11-22.** PR23 (`ponyRealism_V23`), CRP
+  (`CyberRealisticPony_V16`), BSY XL and BSY Pony no longer exist. Inventory only:
   `archive\retired_2026-11-22\MANIFEST.csv`. Never reference them in a new workflow.
 - SDXL is now a *reference* generation only — the 2026-08→10 community threads rank it
   behind Krea 2 and Z-Image for new photoreal work
@@ -102,6 +108,10 @@ Retired one-off analyzers and queue experiments are kept under
   and in every case the `.70_NSFW_Pipeline` copy is the newer one — it carries `sys.path`
   bootstrapping and drops the old dual-write into `miga.db run_scores`. Treat
   `.70_NSFW_Pipeline/scripts/` as authoritative and root `scripts/` as stale for those four.
+- **Root `scripts/act_sweep.py` is not even importable.** It runs `import miga_client as miga`, but
+  `miga_client.py` exists nowhere in the tree — only a stale `scripts/__pycache__/miga_client*.pyc`
+  survives. The `.70_NSFW_Pipeline` copy carries no such import. Verified 2026-11-22; this is why 11
+  harness tests fail when they import the root copy (quarantined in `ci/pytest_quarantine.txt`).
 - **`review_hub_db` points at a directory that has never existed.** Both
   `scripts/pipeline_config.yaml` and `.70_NSFW_Pipeline/scripts/pipeline_config.yaml` set it to an
   `AI_REVIEW_HUB\db\image_review_scores.sqlite` path, but no `AI_REVIEW_HUB/` directory exists on
@@ -114,6 +124,19 @@ Retired one-off analyzers and queue experiments are kept under
   `wan_output_monitor.py` are still present although Wan was retired 2026-10-28 and its weights
   are gone (`Models/CHECKPOINT_MASTER.md`).
 
+
+## Knowledge gate (CI)
+
+Tracked docs are validated, not merely trusted:
+
+```bash
+python scripts/check_knowledge.py   # JSON/YAML parse, relative links, host citations, retired tokens
+python scripts/check_pytest.py      # harness suite, with a known-failure quarantine
+```
+
+CI runs both plus a tracked-bytes hygiene check — see [`docs/CI.md`](docs/CI.md). The host-citation
+rule is the one that matters: any `Models\...` path in a routing document must be declared in
+`MODEL_HOSTS.md`, so a stale checkpoint reference fails the build instead of a session.
 
 ## Beads Issue Tracker
 

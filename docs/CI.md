@@ -1,0 +1,77 @@
+# CI — what is gated, and what is not
+
+This repo is a **governance and scripts plane** on a Windows workstation: it tracks documents,
+contracts and code, and deliberately does not track weights, media or the ComfyUI checkouts. That
+shape decides what CI can honestly assert.
+
+CI exists here for one reason: `TECH_ASSETS.md` §10 records four incidents where a tracked document
+told a session to use a checkpoint that had been deleted. The cost was not a failed build — it was a
+wasted session building prompts against weights that could not load. Diffs on prose are cheap to
+review and easy to get wrong; these gates make the mechanical part automatic.
+
+| Workflow | Gate | Local equivalent |
+|---|---|---|
+| [`knowledge.yml`](../.github/workflows/knowledge.yml) | JSON/JSONL/YAML parse, `PROJECT_INDEX` shape, relative links, host citations, retired-host tokens | `python scripts/check_knowledge.py` |
+| [`tests.yml`](../.github/workflows/tests.yml) | `.70_NSFW_Pipeline/comfyui_harness` suite against a known-failure quarantine | `python scripts/check_pytest.py` |
+| [`hygiene.yml`](../.github/workflows/hygiene.yml) | no tracked weights/DBs, nothing over 5 MB, no conflict markers, UTF-8 docs | `python scripts/check_hygiene.py` |
+
+All three run on `windows-latest` with Python 3.11. Windows is not incidental: the harness asserts
+Windows paths (`Path(r"D:\.000_AI_Studio_Lib\media")`), and this pipeline is Windows + NVIDIA by
+design. They trigger on `push` to `main`, `Main`, `chore/**`, `feat/**` and `fix/**`, on every pull
+request, and on manual dispatch.
+
+## The gate that matters: host citations
+
+`scripts/check_knowledge.py` reads `MODEL_HOSTS.md` for every declared `Models\...` path, then
+requires that any such path cited in `AGENTS.md`, `CLAUDE.md`, `REPO_STATUS.md` or `COMFYUI_HUB.md`
+resolves — against the filesystem on a workstation, or against tracked-or-declared paths in a bare
+clone. Writing a workflow note that names a checkpoint nobody has fails the build.
+
+It also refuses to let a purged family return unqualified: a line mentioning `ponyRealism_V23`,
+`CyberRealisticPony`, `cyberrealisticXL` or `BSY_` must also say *purged*, *retired*, *gone*,
+*never* or similar. The retirement is allowed to be discussed; it is not allowed to be offered again.
+
+## Two environments, deliberately
+
+A bare clone has no `Models/`, no `ComfyUI-Art/`, no `.80_DBs/`. Every check therefore declares which
+world it is judging:
+
+* **workstation** — real checkout on `D:\.000_AI`. Path claims are checked against disk.
+* **ci** — bare clone (`--ci`). A cited path must be tracked or declared in `MODEL_HOSTS.md`.
+
+Anything that cannot be checked in the bare clone is reported as skipped, never as passed. A green
+CI run is a statement about *documents*, not about weights.
+
+## What CI cannot check
+
+Being explicit here matters more than the checks themselves:
+
+* **Whether a weight exists.** `Models/` is git-ignored; only a workstation run sees it.
+* **Whether a host still generates**. No GPU, no ComfyUI, no queueing in CI.
+* **Whether a document is true.** Only internally consistent, and consistent with declared paths.
+* **Line endings.** `.gitattributes` normalises on commit; a one-off `git add --renormalize .` sweep
+  is still outstanding (see `docs/D_DRIVE_CLEANUP_BACKLOG.md`).
+* **Junction aliases.** `.01_Taxonomy/` is reachable as both `.01_Taxonomy/` and
+  `.70_NSFW_Pipeline/.01_Taxonomy/`, so it is tracked at two depths and no single relative link can
+  satisfy both. The link checker reports those as *junction-aliased* rather than failing them.
+
+## The test quarantine
+
+Fourteen harness tests fail today, all for reasons recorded in `CLAUDE.md` → *Known drift*. Eleven
+import the stale root `scripts/act_sweep.py`, which imports a `miga_client` module that no longer
+exists anywhere in the tree (only a `.pyc` survives).
+
+They are named individually in [`ci/pytest_quarantine.txt`](../ci/pytest_quarantine.txt) rather than
+skipped, because both failure modes are gated:
+
+* a failure **not** in the file fails the build;
+* an entry that **now passes** also fails the build, so the list cannot quietly become a lie.
+
+Regenerate after a deliberate change with `python scripts/check_pytest.py --record`.
+
+## Adding a check
+
+1. Write it in `scripts/check_*.py` so it runs locally first — CI is not the only consumer.
+2. Make it exit non-zero on error and print `ok`/`!!`/`XX` lines, matching the existing three.
+3. Add a workflow step, or extend an existing workflow rather than adding a fourth one.
+4. Add the script to the table above.

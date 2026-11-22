@@ -2,7 +2,7 @@
 
 Research notes moved from the NSFW pipeline workspace into the ComfyUI Studio Library on 2026-10-13. The Lab owns training procedure and dataset research; this collection holds general ComfyUI, prompting, checkpoint, camera, and pipeline findings. The old pipeline path remains a junction for compatibility.
 
-Current session and pack map: [DEV_PACKS.md](../DEV_PACKS.md).
+Current session and pack map: the `DEV_PACKS.md` pointer this line used to carry is gone — the file never existed in git history, so the reference was removed rather than retargeted.
 
 ## Notes
 

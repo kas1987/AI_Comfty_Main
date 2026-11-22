@@ -25,6 +25,8 @@
     "agent_rules": "AGENTS.md",
     "entry_file": "CLAUDE.md",
     "runtime_hub_readme": "COMFYUI_HUB.md",
+    "model_hosts": "MODEL_HOSTS.md",
+    "ci_gate": "docs/CI.md",
     "comfyui_harness_governance": "e:/.12_ComftyUI-Harness/comfyui-harness-workflows/AGENTS.md",
     "comfyui_integration_map": "e:/.12_ComftyUI-Harness/comfyui-harness-workflows/COMFYUI_INTEGRATION_MAP.md"
   }

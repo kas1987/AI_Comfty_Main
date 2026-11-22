@@ -1,6 +1,13 @@
 # Character LoRA — Kohya ops
 
-W1–W6 gallery waves are **archived**. A character LoRA is a small keeper set and one caption line per image, trained on **CRP v18**.
+W1–W6 gallery waves are **archived**. A character LoRA is a small keeper set and one caption line per image.
+
+> **Host note, 2026-11-22 — this page was written for CRP v18 / Pony.** That family was purged on
+> 2026-11-22 (244 files, 39.03 GB) and `Models\loras\Pony\` no longer exists, so every `Pony\...`
+> checkpoint name and output path below is **historical**. The dataset half of this page — keeper
+> set, caption line, export layout — is host-agnostic and still current. Krea-2 is the live host
+> (`MODEL_HOSTS.md`), but **no character-LoRA training run has been validated on it yet**, so the
+> CRP settings here are not a Krea-2 template.
 
 ## Path
 
@@ -65,7 +72,10 @@ Default source: Atlas `media/images/stages/55_User_Reviewed/`. Also merges hub `
 
 Live SoT: [`.70_NSFW_Pipeline/CONTEXT.md`](../CONTEXT.md) § Screening Triad · [`FINDINGS_INDEX.md`](../FINDINGS_INDEX.md) · cookbooks [`checkpoints/INDEX.md`](../manual_analysis/cookbooks/checkpoints/INDEX.md).
 
-| Role | Checkpoint |
+> **Retired host table.** The rows below name the Pony hosts that the 2026-10 training passes used.
+> They are kept as the record of those runs; the live host list is `MODEL_HOSTS.md`.
+
+| Role (retired) | Checkpoint (historical) |
 |---|---|
 | **Default gen + train** | `Pony\cyberrealisticPony_v180Coreshift_pruned_fp16.safetensors` (CRP v18) |
 | Loop workhorse / compare | `Pony\cyberrealisticPony_v170.safetensors` (CRP v17) |
@@ -74,14 +84,14 @@ Live SoT: [`.70_NSFW_Pipeline/CONTEXT.md`](../CONTEXT.md) § Screening Triad · 
 
 Train on the host you will load in Comfy for that persona. LoRAs do not travel cleanly across merges. Do not default char LoRA train to PR23/ULTRA.
 
-## Train in Kohya GUI (Pony character)
+## Train in Kohya GUI (character — retired host, see banner)
 
 1. Open **LoRA** tab (not DreamBooth).
-2. **Load** preset: [presets/pony_char_prodigy.json](presets/pony_char_prodigy.json) (or the slug preset when one exists).
+2. **Load** preset: the Pony-era `presets/pony_char_prodigy.json` went with the host — it never existed in git history, so there is nothing to retarget. Start from a fresh Kohya preset and record it beside the run.
 3. Set:
    - **Pretrained model:** CRP v18 path above (or `--pretrained` override recorded in the manifest)
    - **Image folder:** `...\char_lora_datasets\{slug}\{run_id}\img` (parent of the repeats folder)
-   - **Output dir:** `D:\.000_AI\Models\loras\Pony\characters\{slug}`
+   - **Output dir:** `D:\.000_AI\Models\loras\Krea2\characters\{slug}` (was `Models\loras\Pony\...`, which is gone)
    - **Output name:** `{slug}_char_v1`
 4. Start training only when asked. Save every epoch; pick by sample images.
 5. Inference in ComfyUI-Art on the **same** host ckpt: `LoraLoader` — Character strength ~0.7–0.9.

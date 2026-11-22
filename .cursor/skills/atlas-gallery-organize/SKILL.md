@@ -11,6 +11,6 @@ description: >-
 
 Canonical skill (single source of truth):
 
-**[`.agents/skills/atlas-gallery-organize/SKILL.md`](../../.agents/skills/atlas-gallery-organize/SKILL.md)**
+**[`.agents/skills/atlas-gallery-organize/SKILL.md`](../../../.agents/skills/atlas-gallery-organize/SKILL.md)**
 
-Read that file and follow it. CLI detail: [cli.md](../../.agents/skills/atlas-gallery-organize/cli.md).
+Read that file and follow it. CLI detail: [cli.md](../../../.agents/skills/atlas-gallery-organize/cli.md).

@@ -100,7 +100,7 @@ Production generation remains on ComfyUI-Art at port 8188. Images go to `D:\.000
 
 ## Checkpoints across the unified ComfyUI pipeline
 
-Start at [`Models/CHECKPOINT_MASTER.md`](Models/CHECKPOINT_MASTER.md) for the shared installed inventory and lane views. `.70_NSFW_Pipeline` is the NSFW specialist sub-pipeline; mastering its most difficult workflows sets the overall capability bar. Keep evidence attributed to each lane and rubric.
+Start at [`Models/CHECKPOINT_MASTER.md`](Models/CHECKPOINT_MASTER.md) for the shared installed inventory and lane views. That file is inside the git-ignored `Models/` tree, so the **versioned** host table — every live weight, its quantisation, and the retired families — is [`MODEL_HOSTS.md`](MODEL_HOSTS.md); read that one when you need to name a checkpoint. `.70_NSFW_Pipeline` is the NSFW specialist sub-pipeline; mastering its most difficult workflows sets the overall capability bar. Keep evidence attributed to each lane and rubric.
 
 ## Test loop
 

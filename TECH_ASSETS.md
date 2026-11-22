@@ -587,13 +587,46 @@ references in `PROJECT_INDEX.json`, `CHROMATIC_TREES.md`, and
 `.agents/governance/portfolio-bridge.json`. The `E:` drive carries `.02_chromatic-harness-v2` but none
 of the numbered CFS trees those files name, so repointing the family is its own decision.
 
----
+### Fifth pass — 2026-11-22: knowledge moved under CI, and the host table versioned
 
-*Generated 2026-11-22. Numbers are measurements, not estimates; the only estimates are
+The four passes above removed weights and scripts. This one attacks the mechanism that made them
+necessary: nothing checked the documents, so `AGENTS.md` could route a session at a purged checkpoint
+for weeks and no build failed.
+
+**The gap.** The authoritative host list is `Models/CHECKPOINT_MASTER.md` — inside a git-ignored
+tree. So the SDXL→Krea-2 cutover changed the owner file and *nothing in git*, which is how items 1–4
+of §10 survived review. A host table that is not versioned cannot be reviewed.
+
+**The fix.** [`MODEL_HOSTS.md`](MODEL_HOSTS.md) is now the tracked host table: all 17 Krea-2 weights
+at their real nested paths and quantisations, Z-Image (1), Flux2-Klein (2), minimax-music3 (1), the
+155-weight / 36.86 GB LoRA shelf, and the retired families. `AGENTS.md`, `CLAUDE.md`,
+`REPO_STATUS.md` and `COMFYUI_HUB.md` now carry one-line summaries plus a pointer instead of their own
+restatements — three of them previously disagreed about where the Krea-2 bases lived.
+
+| Measurement | Value |
+|---|---|
+| Krea-2 weights on disk | **17**, 127.38 GB — `NSFW\` + `Official\`, as GGUF / INT4 / NVFP4 |
+| `Qwen-Image\` | **0 weights** — a placeholder with a staged VAE; named in no doc before this pass |
+| LoRA shelf | 155 weights / 36.86 GB (44 / 1 / 84 / 26 across the four shelves) |
+| Host paths declared in `MODEL_HOSTS.md` | 21 |
+| Dead relative links found and fixed | 7, including 3 in `.01_Taxonomy/README.md` left over from moving it to the root |
+| Third-party deps for the harness suite | `requests` and `Pillow` only — `cv2` is pipeline-only |
+
+Also corrected while measuring: `char_lora/README.md` was an entire CRP v18 / Pony training guide
+pointing at a `Models\loras\Pony\` output path that no longer exists, and `CLAUDE.md` described
+`09_REGISTRY/` as holding `asset-root-contract.yaml` when that file exists nowhere on `D:`.
+
+Three gates now run in CI and locally ([`docs/CI.md`](docs/CI.md)): `check_knowledge.py` (parse,
+links, host citations, retired tokens), `check_pytest.py` (282 harness tests green against a 14-entry
+quarantine), `check_hygiene.py` (weights, size ceiling, conflict markers). The hygiene gate found
+three tracked SQLite `-shm` sidecars on its first run.
+
+---
 marked "≈". §14 records the owner-confirmed deletions in four passes — 244 files / 39.03 GB of
 SDXL/Pony weights, 235 files / 1.479 GB of SAM 2.1 + salvage, 45 retired SDXL-era pipeline
 scripts, and one stale 1.3 KB worktree map folded into `PROJECT_INDEX.json` — plus the
-quarantine round-trip that made the first one auditable.*
+quarantine round-trip that made the first one auditable, plus a fifth pass that moved the tracked
+knowledge plane under CI.*
 
 
 

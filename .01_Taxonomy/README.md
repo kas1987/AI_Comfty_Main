@@ -77,9 +77,9 @@ image observations are retained as historical records.
 
 ## Related
 
-- Pipeline Atlas integration: [`../ATLAS.md`](../ATLAS.md)
-- Pipeline README: [`../README.md`](../README.md)
-- Compat script: [`../scripts/taxonomy_compat_check.py`](../scripts/taxonomy_compat_check.py)
+- Pipeline Atlas integration: [`../.70_NSFW_Pipeline/ATLAS.md`](../.70_NSFW_Pipeline/ATLAS.md)
+- Pipeline README: [`../.70_NSFW_Pipeline/README.md`](../.70_NSFW_Pipeline/README.md)
+- Compat script: [`../.70_NSFW_Pipeline/scripts/taxonomy_compat_check.py`](../.70_NSFW_Pipeline/scripts/taxonomy_compat_check.py)
 - VLM → Micro tags → PromptRecipe dry-run (provisional; not Score Evidence): [`../../Models/vision_language/VLM_STACK.md`](../../Models/vision_language/VLM_STACK.md) § VLM → Taxonomy → PromptRecipe · `../comfyui_harness/tag_map.py` · `../scripts/vlm_recipe_dryrun.py`
 
 **Last aligned:** 2026-10-02  

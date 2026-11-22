@@ -23,7 +23,7 @@ Specialist generation, review, and training workflows that use the shared ComfyU
 | Character LoRA training | [LoRA Lab training guide](../../.000_AI_LoRA_Lab/docs/training/README.md) |
 | Local training data | `D:\.000_AI_LoRA_Lab\data\training\` (ignored media); workflow starts at [Lab training guide](../../.000_AI_LoRA_Lab/docs/training/README.md) |
 | ComfyUI Hub and reviewer | [`comfyui_harness/`](comfyui_harness/) and [`tools/matrix-reviewer/`](tools/matrix-reviewer/) |
-| Historical outputs | [`archive/`](archive/) — retained outputs, not live generation targets |
+| Historical outputs | [`../archive/`](../archive/) — retained outputs, not live generation targets |
 
 ## Routine checks
 

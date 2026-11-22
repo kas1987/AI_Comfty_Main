@@ -19,7 +19,9 @@ Central AI asset store and generation pipeline. All ComfyUI models, scripts, and
 
 **ComfyUI landing page:** [`COMFYUI_HUB.md`](COMFYUI_HUB.md) — read first for runtime vs git harness roles.  
 **Asset inventory:** [`TECH_ASSETS.md`](TECH_ASSETS.md) — measured 2026-11-22; folder-by-folder live/dead verdicts, hardlink-aware space accounting, retirement tiers.  
+**Model hosts:** [`MODEL_HOSTS.md`](MODEL_HOSTS.md) — the *tracked* Krea-2 host table (weights, quantisations, LoRA shelf, retired families).  
 **This repo’s git plane:** [`docs/GIT.md`](docs/GIT.md) — governance-only; hooks at `.githooks/` (`core.hooksPath` set locally).  
+**Knowledge gate:** [`docs/CI.md`](docs/CI.md) — `python scripts/check_knowledge.py` locally, GitHub Actions on push.  
 **Harness workflow git (sibling):** `E:\.12_ComftyUI-Harness\comfyui-harness-workflows` (`REPO-COMFY`).
 
 **Work recall (Screenpipe):** When resuming or explaining past work on this surface, use `.cursor/rules/screenpipe-recall.mdc` and `C:\Users\kas41\docs\SCREENPIPE_OPS.md` (capture must be on for *new* evidence).
@@ -36,14 +38,21 @@ Central AI asset store and generation pipeline. All ComfyUI models, scripts, and
 ## Critical Rules
 
 ### Checkpoint routing
-- **SDXL / Pony / CyberRealistic family: PURGED 2026-11-22.** All 244 files (39.03 GB) were
-  deleted from `Models\` after a verified quarantine round-trip; only an inventory survives at
-  `archive\retired_2026-11-22\MANIFEST.csv`. Never reference `ponyRealism_V23`,
-  `CyberRealisticPony_*`, `cyberrealisticXL_*`, BSY XL or BSY Pony — none of them exist any more.
-- **Live image host: Krea-2.** Base weights live in `Models\diffusion_models\` (`krea2*`,
-  `FinePorn_V6.1`, `museByStableYogi_v40`); LoRAs live in `Models\loras\Krea2\`.
-  `Models\CHECKPOINT_MASTER.md` owns per-archetype host choice, and
-  `Models\PIPELINE_CHECKPOINTS.json` is a generated mirror of it, not a source.
+
+**Read `MODEL_HOSTS.md` before choosing a checkpoint.** It is the tracked host table: all 17 Krea-2
+weights at their real paths, the LoRA shelf counts, and the retired families. Do not restate it here.
+
+- **Live image host: Krea-2** — `Models\diffusion_models\Krea-2\NSFW\` and
+  `Models\diffusion_models\Krea-2\Official\`, shipped as GGUF / INT4 / NVFP4. LoRAs:
+  `Models\loras\Krea2\` (155 weights, 36.86 GB).
+- **Secondary realism: Z-Image Turbo** (`Models\diffusion_models\Z-Image\`). **Angle / pose:**
+  Flux2-Klein 9B + 4B. `Models\diffusion_models\Qwen-Image\` is an empty placeholder — zero weights.
+- Deep lane policy stays in `Models/CHECKPOINT_MASTER.md`; `Models/PIPELINE_CHECKPOINTS.json` is a
+  generated mirror of the Art library, never a source.
+- **SDXL / Pony / CyberRealistic family: purged 2026-11-22.** All 244 files (39.03 GB) were deleted
+  from `Models\` after a verified quarantine round-trip; inventory only at
+  `archive\retired_2026-11-22\MANIFEST.csv`. **Never** reference `ponyRealism_V23`,
+  `CyberRealisticPony_*`, `cyberrealisticXL_*`, BSY XL or BSY Pony — all are gone, not merely idle.
 - LoRA discovery is dynamic (LoRA Manager), so a LoRA's absence from a saved workflow is
   **not** evidence that it is unused.
 

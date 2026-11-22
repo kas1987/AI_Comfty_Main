@@ -59,6 +59,11 @@ backups/
 .dolt/
 .80_DBs/
 
+# Transient SQLite companions (regenerated on open; never commit)
+*.db-shm
+*.db-wal
+*.db-journal
+
 # Taxonomy internal image corpus (root + pipeline mirrors)
 .01_Taxonomy/_internal/
 **/.01_Taxonomy/_internal/
