@@ -1,6 +1,6 @@
 # NSFW Pipeline ownership and migration register
 
-Updated: 2026-10-24. `.70_NSFW_Pipeline` is the physical and canonical Pipeline home. The unnumbered `NSFW_Pipeline` junction was removed. `.90_Pipeline` remains a compatibility junction straight to `.70_NSFW_Pipeline`. New links use `.70_NSFW_Pipeline` only.
+Updated: 2026-11-22. `.70_NSFW_Pipeline` is the physical and canonical Pipeline home. The unnumbered `NSFW_Pipeline` junction was removed 2026-10-24. The `.90_Pipeline` compatibility alias was **retired 2026-11-22**, so `.70_NSFW_Pipeline` is now the only name. New links use `.70_NSFW_Pipeline` only.
 
 ## Canonical homes
 
@@ -20,7 +20,7 @@ Updated: 2026-10-24. `.70_NSFW_Pipeline` is the physical and canonical Pipeline 
 
 - Keep active: `scripts/`, `comfyui_harness/`, `tests/`, `library/`, `tools/prompt-scoring/`, and pipeline operating docs.
 - Reversible archive: 125 `_tmp*` scripts are in `archive/oneoff-scratch-scripts_2026-10-13/` with a restore list.
-- Active scripts, launch settings, workspace files, and operational references were migrated to `.70_NSFW_Pipeline`. The unnumbered `NSFW_Pipeline` junction was removed on 2026-10-24. `.90_Pipeline` remains, retargeted straight at `.70_NSFW_Pipeline`.
+- Active scripts, launch settings, workspace files, and operational references were migrated to `.70_NSFW_Pipeline`. The unnumbered `NSFW_Pipeline` junction was removed on 2026-10-24. The `.90_Pipeline` alias junction was retired on 2026-11-22, leaving `.70_NSFW_Pipeline` as the single name.
 - Current physical root has no `models/`, `output/`, or `logs/` directories. Earlier inventory notes about those folders were stale.
 - No bulky duplicate Pipeline tree is present.
 - `tools/matrix-reviewer` is a compatibility junction to root `D:\.000_AI\tools` (canonical path: `D:\.000_AI\tools\matrix-reviewer`); taxonomy, DB, and manual-analysis paths are also junctions to their canonical homes.
@@ -31,7 +31,7 @@ The former DB and performer-index files were not recovered; the user authorized 
 
 ## Migration completed so far
 
-- Moved the physical pipeline root from `.90_Pipeline/` to `.70_NSFW_Pipeline/`. `.90_Pipeline` stays as a compatibility junction. `NSFW_Pipeline` was removed on 2026-10-24.
+- Moved the physical pipeline root from `.90_Pipeline/` to `.70_NSFW_Pipeline/`; `NSFW_Pipeline` was removed on 2026-10-24 and the `.90_Pipeline` alias junction on 2026-11-22.
 - Moved Micro taxonomy to `.01_Taxonomy/` and created the compatibility junction.
 - Moved general research to the Studio Library, performer-index folder to the `.80_DBs` destination, and Matrix Reviewer to root `tools/`; installed compatibility junctions.
 - Updated the canonical DB helper to `.80_DBs/pipeline/` and adjusted selected owner docs and launch guidance.

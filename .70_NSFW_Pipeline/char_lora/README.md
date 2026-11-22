@@ -27,7 +27,7 @@ Policy and rationale: [`../agents/research/2026-10-12-lora-caption-first-pass.md
 4. Export. An existing `.txt` is copied. A keeper with no sidecar gets `{trigger}, 1girl` only.
 
 ```text
-cd D:\.000_AI\.90_Pipeline
+cd D:\.000_AI\.70_NSFW_Pipeline
 python scripts/export_char_lora_dataset.py --slug kira_queen
 ```
 
@@ -63,7 +63,7 @@ Default source: Atlas `media/images/stages/55_User_Reviewed/`. Also merges hub `
 
 ## Pipeline hosts (Women / NSFW — Screening Triad)
 
-Live SoT: [`.90_Pipeline/CONTEXT.md`](../CONTEXT.md) § Screening Triad · [`FINDINGS_INDEX.md`](../FINDINGS_INDEX.md) · cookbooks [`checkpoints/INDEX.md`](../manual_analysis/cookbooks/checkpoints/INDEX.md).
+Live SoT: [`.70_NSFW_Pipeline/CONTEXT.md`](../CONTEXT.md) § Screening Triad · [`FINDINGS_INDEX.md`](../FINDINGS_INDEX.md) · cookbooks [`checkpoints/INDEX.md`](../manual_analysis/cookbooks/checkpoints/INDEX.md).
 
 | Role | Checkpoint |
 |---|---|

@@ -44,7 +44,7 @@ It supersedes the four competing model catalogs by pointing at whichever is auth
 | `TTS/` | 4.9 GB | **Live.** `.venv` is 4.91 GB of the 5.03 GB. |
 | `voice-vault/` | 778 MB | **Live.** Nested project with own gitignore; keep split per `D_DRIVE_CLEANUP_BACKLOG.md`. |
 | `.70_NSFW_Pipeline/` | 35.8 MB | **Live.** Active docs (`AGENTS.md`, `CONTEXT.md`, `DATA_RELIANCE.md` all 2026-11-22). |
-| `.90_Pipeline/` | — | **Junction → `.70_NSFW_Pipeline`.** Valid and resolvable. Intentional alias; never track it (`.gitignore` line 20). |
+| `.90_Pipeline/` | — | **Retired 2026-11-22.** Was a junction → `.70_NSFW_Pipeline`; the alias is gone (0 bytes, 0 GB). Ignore rule kept as a double-tracking guard (§14). |
 | `.01_Taxonomy/` | 715.9 MB | **Live, hardlink-mirrored.** 628 reference images in `_internal/Taxonomy images` (2026-03). The `.70_NSFW_Pipeline/.01_Taxonomy` copy is the *same inodes* — deletes free nothing. |
 | `.75_Manual_Analysis/` | 25.4 MB | **Frozen evidence.** 1,232 files, mirror of `.70_NSFW_Pipeline/manual_analysis`. Untouched since 2026-10-29. |
 | `.20_Matrix_Seeds/_OUT/` | 3.5 MB | **Historical.** Already declared so in `REPO_STATUS.md`. Workflows here still cite SDXL/Pony. |
@@ -282,7 +282,7 @@ the catalogs were historical snapshots of an install deleted on 2026-10-07. Inve
 
 Other leftovers found:
 
-- `.90_Pipeline/` — junction, intentional, already gitignored. Fine.
+- `.90_Pipeline/` — alias junction **retired 2026-11-22** (0 bytes); `.70_NSFW_Pipeline` is the only name now. See `archive/retired_2026-11-22/ALIAS_90_PIPELINE_2026-11-22.md`.
 - `Ollama/` — 18 blobs, no meaningful manifests, last touched 2026-08-11. Empty shell.
 - `Models/_archive/2026-10-15/MANIFEST.txt` — describes 90.51 GB that is no longer there.
 - `.20_Matrix_Seeds/_OUT/` — 179 historical matrix outputs; already flagged in the backlog.
@@ -381,7 +381,6 @@ every project's runtime for a reinstall that costs more time than the space save
 ## 12. Do not touch
 
 - `archive/` — provenance layer, including the 11,661 B retirement bundle.
-- `.90_Pipeline/` — valid junction; removing it breaks scripts that use the alias.
 - `ComfyUI-Art/` and `ComfyUI-Art-Dev/` — separate git checkouts, parent-ignored.
 - `Models/loras/Krea2/` (36.86 GB, 155 weights) — the live shelf. Zero saved-workflow refs
   does **not** mean unused; the LoRA Manager picks dynamically.

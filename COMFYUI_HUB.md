@@ -142,4 +142,4 @@ Weights for the NSFW lane live in shared `Models/`. Restart ComfyUI-Art after ch
 | Governance hub | `E:\.12_ComftyUI-Harness\comfyui-harness-workflows` |
 
 
-**Pipeline path:** `D:\.000_AI\.70_NSFW_Pipeline` is the only code home. Do not use `D:\.000_AI\NSFW_Pipeline`; that unnumbered junction was removed on 2026-10-24. `.90_Pipeline` is a compatibility junction straight to `.70_NSFW_Pipeline`. Taxonomy and databases live at `.01_Taxonomy/` and `.80_DBs/pipeline/`.
+**Pipeline path:** `D:\.000_AI\.70_NSFW_Pipeline` is the only code home. Do not use `D:\.000_AI\NSFW_Pipeline`; that unnumbered junction was removed on 2026-10-24. The `.90_Pipeline` compatibility alias was **retired 2026-11-22**; `.70_NSFW_Pipeline` is the only name. Taxonomy and databases live at `.01_Taxonomy/` and `.80_DBs/pipeline/`.

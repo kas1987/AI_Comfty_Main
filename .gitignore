@@ -16,7 +16,9 @@ voice-vault/node_modules/
 # Atlas raw assets (lives on persona repo / 12_ATLAS when used)
 12_ATLAS/
 
-# Junction mirror of .70_NSFW_Pipeline (do not double-track)
+# Retired 2026-11-22: the .90_Pipeline alias junction was removed (see
+# archive/retired_2026-11-22/ALIAS_90_PIPELINE_2026-11-22.md). Rule kept so a
+# recreated junction can never be double-tracked.
 .90_Pipeline/
 
 # Manual analysis corpora (local evidence / matrices — not harness git)

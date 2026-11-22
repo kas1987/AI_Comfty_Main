@@ -2,7 +2,7 @@
 
 ## Current state
 
-The active code is under `D:\.000_AI\.70_NSFW_Pipeline`. Do not use `D:\.000_AI\NSFW_Pipeline`; that junction was removed on 2026-10-24. `D:\.000_AI\.90_Pipeline` is a compatibility junction straight to `.70_NSFW_Pipeline`. Micro taxonomy is at `D:\.000_AI\.01_Taxonomy`; operational database home is `D:\.000_AI\.80_DBs\pipeline`; research notes are in the Studio Library; performer indexes are intended at `D:\.000_AI\.80_DBs\pipeline\indexes`.
+The active code is under `D:\.000_AI\.70_NSFW_Pipeline`. Do not use `D:\.000_AI\NSFW_Pipeline`; that junction was removed on 2026-10-24. `D:\.000_AI\.90_Pipeline` was a compatibility junction straight to `.70_NSFW_Pipeline`; it was **retired 2026-11-22**, so the pipeline is reachable only as `.70_NSFW_Pipeline`. Micro taxonomy is at `D:\.000_AI\.01_Taxonomy`; operational database home is `D:\.000_AI\.80_DBs\pipeline`; research notes are in the Studio Library; performer indexes are intended at `D:\.000_AI\.80_DBs\pipeline\indexes`.
 
 ## Data discrepancy
 
@@ -24,6 +24,6 @@ Integrity checks (`PRAGMA quick_check`) returned `ok` for all eight current Pipe
 
 ## Cleanup state
 
-The pipeline code move, taxonomy move, research move, Matrix Reviewer move, and 125 scratch-script archive remain in place. At the time of this record, `.90_Pipeline` and the child compatibility junctions remained. Active references were subsequently migrated. The physical code home is `.70_NSFW_Pipeline`. `.90_Pipeline` remains a compatibility junction straight to it. The unnumbered `NSFW_Pipeline` junction was removed on 2026-10-24.
+The pipeline code move, taxonomy move, research move, Matrix Reviewer move, and 125 scratch-script archive remain in place. At the time of this record, `.90_Pipeline` and the child compatibility junctions remained. Active references were subsequently migrated. The physical code home is `.70_NSFW_Pipeline`. The unnumbered `NSFW_Pipeline` junction was removed on 2026-10-24 and the `.90_Pipeline` alias junction on 2026-11-22, leaving `.70_NSFW_Pipeline` as the only name.
 
 Completed 2026-10-13 (fresh-start cleanup): generated dependency/cache directories purged (`.pytest_cache`, `comfyui_harness/__pycache__`, `comfyui_harness/.pytest_cache`, `scripts/__pycache__`, Matrix Reviewer `node_modules` — reinstall with `npm install` only if the Vite dev server is needed again; the built `dist` is untouched). Legacy empty `models/` and `output/` slots removed (junction targets in `Models/` verified intact; fallback image roots in `serve_nsfw_scoreboard.py` / `vlm_score_nsfw.py` repointed to the Studio migration archive). `logs/` retired to `archive/runlogs_retired_2026-10-03/` (13 files, all 2026-10-03).

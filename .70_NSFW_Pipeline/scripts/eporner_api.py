@@ -13,16 +13,16 @@ sources. yt-dlp 2026.08.19 fails on the watch page (``Unable to extract hash``)
 because that hash now lives on the embed document.
 
 Finished files land at:
-  E:\\Atlas_Vids\\profiles\\Active\\{slug}\\sources\\video\\source\\
+  E:\\.40_Library\\Atlas_Vids\\profiles\\Active\\{slug}\\sources\\video\\source\\
   EPORNER.COM - [{id}] {title} ({height}).mp4
 
 Search notes land at:
-  E:\\Atlas_Vids\\profiles\\Active\\{slug}\\sources\\video\\eporner_index.json
+  E:\\.40_Library\\Atlas_Vids\\profiles\\Active\\{slug}\\sources\\video\\eporner_index.json
 
 Profile folders live in Active or Non-Active. A folder still sitting on
 profiles\\{slug} is resolved there too.
 
-Usage (from D:\\.000_AI\\.90_Pipeline):
+Usage (from D:\\.000_AI\\.70_NSFW_Pipeline):
   python scripts/eporner_api.py search --query "Kira Queen" --per-page 5
   python scripts/eporner_api.py id 19KqDrvdxOF
   python scripts/eporner_api.py download --slug kira_queen --id 19KqDrvdxOF
@@ -45,7 +45,7 @@ from pathlib import Path
 
 API_ROOT = "https://www.eporner.com/api/v2/video"
 SITE = "https://www.eporner.com"
-PROFILES = Path(r"E:\Atlas_Vids\profiles")
+PROFILES = Path(r"E:\.40_Library\Atlas_Vids\profiles")
 UA = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
     "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
@@ -680,7 +680,7 @@ def build_parser() -> argparse.ArgumentParser:
     id_p.set_defaults(func=cmd_id)
 
     dl = sub.add_parser("download", help="Save MP4s under a profile")
-    dl.add_argument("--slug", required=True, help="Folder name under E:\\Atlas_Vids\\profiles")
+    dl.add_argument("--slug", required=True, help="Folder name under the Atlas profiles root")
     dl.add_argument("--query", help="Search text. Defaults to the slug with spaces.")
     dl.add_argument("--id", dest="video_id", help="Download this id only")
     dl.add_argument("--limit", type=int, default=5)

@@ -18,7 +18,7 @@ This tree is the **runtime hub**; git tracks **governance + pipeline code only**
 
 - `Models/`, checkpoints, `*.safetensors`, `*.ckpt`, `*.db`
 - `ComfyUI-Art/` (nested product repo with its own `.git`)
-- Junction duplicate `.90_Pipeline/`
+- `.90_Pipeline/` (alias junction **retired 2026-11-22**; ignore rule retained as a re-creation guard)
 - Manual analysis corpora (`.75_Manual_Analysis/`, `manual_analysis/` matrices)
 - Raster under ignored paths (see root `.gitignore`)
 
