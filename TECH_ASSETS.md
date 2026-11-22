@@ -249,7 +249,7 @@ from 2026-04 are the only record of how the SDXL/Pony prompts were built, and th
 | `tools/kohya_ss` | 83 | Vendored upstream docs — all timestamped 2026-10-12 |
 | `.01_Taxonomy/_internal` | 76 | 2026-01 → 2026-03, taxonomy `PR23` reference notes |
 | `Models/vision_language` | 46 | Model cards, 2026-11-21 |
-| `.agents/learnings` + `rpi` + `council` + `plans` | 63 | **All 2026-03/05** — superseded session logs |
+| `.agents/learnings` + `rpi` + `council` + `plans` | 66 | **All 2026-03/05** — superseded session logs. **Quarantined 2026-11-22** (§14) |
 | `archive/legacy_ComfyUI_salvage` | 10 | Salvage notes from the 2026-10-13 refactor |
 
 ### Four competing model catalogs
@@ -261,8 +261,8 @@ This is the real documentation debt. Several files claim authority over the same
 | `Models/PIPELINE_CHECKPOINTS.json` | 2026-10-28 | **Authoritative for roles** — `active: []` |
 | `ComfyUI-Art/library/checkpoints.json` + `loras.json` | 2026-10-28 | **Canonical findings** (says so itself) |
 | `Models/MODEL_INDEX.json` | **2026-11-22** | Freshest per-file disk truth (92 KB) |
-| `Models/MODEL_CATALOG.json` | 2026-10-28 | Stale 243 KB mirror |
-| `Models/ARCHIVE_REVIEW_2026-10.md` | 2026-10-14 | Says "in progress"; contradicts disk (§10) |
+| `Models/MODEL_CATALOG.json` | 2026-10-28 | Stale 243 KB mirror — **quarantined 2026-11-22** (§14) |
+| `Models/ARCHIVE_REVIEW_2026-10.md` | 2026-10-14 | Says "in progress"; contradicts disk (§10) — **quarantined 2026-11-22** (§14) |
 | `Models/_archive/2026-10-15/MANIFEST.txt` | 2026-10-15 | Claims 9 checkpoints / 90.51 GB; 1 file remains |
 
 **Rule to adopt:** `PIPELINE_CHECKPOINTS.json` decides *roles*; `MODEL_INDEX.json` decides
@@ -329,19 +329,19 @@ New-Item -ItemType Directory -Path $Q -Force | Out-Null
 
 1. ~~Rewrite `AGENTS.md` checkpoint routing to the live Krea-2 shelf; drop PR23 / CRP / BSY XL claims.~~ — **done 2026-11-22 (§14)**
 2. ~~Mark `Models/ARCHIVE_REVIEW_2026-10.md` closed / superseded by `PIPELINE_CHECKPOINTS.json`.~~ — **done 2026-11-22 (§14)**
-3. Fix the git claims in `PROJECT_INDEX.json` and `REPO_STATUS.md`.
+3. ~~Fix the git claims in `PROJECT_INDEX.json` and `REPO_STATUS.md`.~~ — **done 2026-11-22** (remote recorded; `main` now tracks `origin/chore/governance-baseline`)
 4. Remove the malformed `.gitignore` tail line.
 
 ### Tier 1 — reversible moves, no pipeline impact (≈3 GB)
 
 | Item | Size | Sketch |
 |---|---:|---|
-| `.agents/{learnings,rpi,council,plans}` 2026-03/05 logs | < 1 MB | `robocopy ".agents\learnings" "$Q\.agents\learnings" /MOVE /E` |
-| `ARCHIVE_REVIEW_2026-10.md`, `MODEL_CATALOG.json`, `MODEL_RATIONALIZATION_BASELINE_2026-03-23.md` | 250 KB | → `$Q\models-docs\` |
-| `.20_Matrix_Seeds/_OUT/` (179 files) | 3.5 MB | → `$Q\matrix_out\` |
-| `.80_DBs/*.bak` (5 backups from 2026-10-05) | 15 MB | → `$Q\db-baks\` |
-| `Ollama/` | 11 KB | → `$Q\ollama\`, then re-point launcher |
-| `HuggingFace/` minus `models--openai--whisper-small` | ≈2.8 GB | **verify every `HF_HOME` first** |
+| `.agents/{learnings,rpi,council,plans}` 2026-03/05 logs | 172 KB | **EXECUTED 2026-11-22** — 66 tracked files → `$Q\.agents\`, committed (`f90e003`) |
+| `ARCHIVE_REVIEW_2026-10.md`, `MODEL_CATALOG.json`, `MODEL_RATIONALIZATION_BASELINE_2026-03-23.md` | 251 KB | **EXECUTED 2026-11-22** → `$Q\models-docs\` |
+| `.20_Matrix_Seeds/_OUT/` (179 files) | 3.5 MB | **NOT MOVED** — `LEGACY_MATRIX_OUT` is a live constant at `.70_NSFW_Pipeline/scripts/db_paths.py:23`, imported by the pipeline |
+| `.80_DBs/*.bak` | 7.22 MB (4 files, not 5/15 MB) | **EXECUTED 2026-11-22** → `$Q\.80_DBs\` |
+| `Ollama/` | 11 KB | **SKIPPED** — it is the live `OLLAMA_MODELS` root, not a stale copy |
+| `HuggingFace/` | 4.80 GB reclaimed | **EXECUTED 2026-11-22** — deleted `models--OpenMOSS-Team--MOSS-Audio-Tokenizer-v2` (4.31 GB of unrecoverable `.incomplete` partials) + orphan blob, manifest `archive/retired_2026-11-22/HF_PRUNE_2026-11-22.csv` |
 
 ### Tier 2 — reversible moves, one confirmation each (≈40 GB)
 
@@ -349,19 +349,31 @@ New-Item -ItemType Directory -Path $Q -Force | Out-Null
 |---|---:|---|
 | ~~Pony/SDXL **checkpoints** (3)~~ | ~~19.38 GB~~ | **EXECUTED 2026-11-22** → quarantine. All 3 verified single-linked, so a purge frees the full 19.38 GB (§14). |
 | ~~Pony/SDXL **LoRAs** (77 weights)~~ | ~~19.64 GB~~ | **EXECUTED 2026-11-22** → quarantine. All 77 verified single-linked. Note this is 19.64 GB, not the 18.96 GB of *unreferenced* weights — the 0.68 GB still cited by workflows moved too. `catalog.json` deliberately left stale (§14). |
-| `qwen-tts` ×3 redundant `speech_tokenizer` | 1.91 GB | Confirm Qwen3-TTS loads all three model dirs. |
+| `qwen-tts` ×3 `speech_tokenizer` | **1.906 GB — EXECUTED 2026-11-22** (hardlinked, not deleted) | **Premise was wrong: these are not redundant.** `comfyui-gguf-loader/nodes/qwen_tts.py:418,672` raise if a model dir lacks `speech_tokenizer/`, the `qwen-tts` package resolves `speech_tokenizer/config.json` *relative to the model path*, and `smoke_qwen_tts.py:176` is a regression test asserting that failure. Deleting would have broken inference. All 4 payloads proved byte-identical (`836B7B35…1258`), so they were hardlinked to the standalone `Qwen3-TTS-Tokenizer-12Hz` copy: links 1→4, every path and check intact, 1.906 GB freed. Manifest `archive/retired_2026-11-22/QWEN_TTS_DEDUPE_2026-11-22.csv`. |
 | `ComfyUI-Art-Dev/.venv` | 5.77 GB | **Do not delete** — audio lane and `sam2` are live. Only vendored dedupe is sane. |
 
 ### Tier 3 — rebuild-based (≈42 GB, slowest, most disruptive)
 
-The 10 virtualenvs. Reclaim per-project only, after confirming a lockfile or
-`pyproject.toml` reproduces the env. Safest first: `ComfyUI-Art/.venv` (5.89 GB) and
-`.venv-prompt-scoring` (261 MB).
+The 10 virtualenvs (≈42.3 GB). Reclaim per-project only, after confirming a lockfile or
+`pyproject.toml` reproduces the env.
+
+**DECLINED 2026-11-22 — none are dead.** Newest file inside every venv (best available use
+proxy): `ComfyUI-Art` and `voice-vault` **2026-11-22 (same day)**, `ComfyUI-Art-Dev`
+2026-11-20, `audio8`/`moss-tts` 2026-11-19, `seed-vc`/`TTS`/`speaker_diarization`
+2026-11-01→03, `face_analysis` 2026-10-15, `kohya_ss` 2026-10-12 (oldest). All ten were
+touched within six weeks. This is live working state, not garbage — deleting it breaks
+every project's runtime for a reinstall that costs more time than the space saves.
+`.venv-prompt-scoring` was separately confirmed load-bearing (see `PROMPT_TOOLS.md`).
 
 ### Tier 4 — irreversible, owner decision
 
-- `git gc --prune=now` on `.git`: 3,052 loose objects / 728 MB, of which 1,073 / 16.7 MB are
-  reachable → **≈711 MB reclaimable**, and not undoable.
+- ~~`git gc --prune=now` on `.git`~~ — **EXECUTED 2026-11-22**: 3,071 loose objects / 728 MB,
+  of which **1,967 blobs + 12 trees were unreachable** (orphaned by the ADR-0001 fresh
+  baseline). Result: `.git` went 743.3 MB / 3,132 files → **17.9 MB / 62 files**, 1,092
+  reachable objects packed to 2.59 MiB, **731.2 MB freed** (free-space delta 1151.318 →
+  1152.032 GB). Safe because all reachable history was already pushed and there were no
+  stashes; `git fsck` returns clean afterwards. The three `C:` codex worktrees and
+  `refs/codex/*` survived intact.
 
 ---
 
