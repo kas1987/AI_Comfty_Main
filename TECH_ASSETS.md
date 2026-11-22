@@ -4,7 +4,7 @@
 |-------|-------|
 | **Measured** | 2026-11-22 |
 | **Method** | Full recursive walk of `D:\.000_AI` (524,422 files), file-ID + boundary-hash dedupe, path-resolution of every model reference in every saved workflow |
-| **Status** | Inventory + verdicts, then **executed 2026-11-22**: the SDXL/Pony/CyberRealistic family (244 files, 39.03 GB) was moved to `D:\_QUARANTINE_2026-11-22\` (§14). Nothing has been deleted. |
+| **Status** | Inventory + verdicts, then **executed and purged 2026-11-22**: the SDXL/Pony/CyberRealistic family (244 files, 39.03 GB) was quarantined, then permanently deleted on explicit owner confirmation — **39.03 GB actually freed** (§14). Inventory retained in `archive/retired_2026-11-22/`. |
 | **Companions** | [`REPO_STATUS.md`](REPO_STATUS.md), [`docs/GIT.md`](docs/GIT.md), [`docs/D_DRIVE_CLEANUP_BACKLOG.md`](docs/D_DRIVE_CLEANUP_BACKLOG.md), [`Models/STORAGE.md`](Models/STORAGE.md) |
 
 This page answers one question per folder: **is this live, dead, or a leftover from a refactor?**
@@ -312,22 +312,23 @@ Items **6–7** (git claims in `REPO_STATUS.md` / `PROJECT_INDEX.json`) remain o
 
 ---
 
-## 11. Retirement plan — quarantine, never delete
+## 11. Retirement plan — quarantine first, delete only on confirmation
 
 Doctrine from `docs/D_DRIVE_CLEANUP_BACKLOG.md`: *"Reversible slices only until explicitly
 approved for destructive git/media work."* Only Tier 4 below cannot be undone.
 
-One quarantine root keeps every move auditable:
+One quarantine root keeps every move auditable. **This is the recipe that was used for §14**;
+that root has since been purged, so any further retirement needs a fresh dated root:
 
 ```powershell
-$Q = 'D:\_QUARANTINE_2026-11-22'
+$Q = 'D:\_QUARANTINE_<date>'
 New-Item -ItemType Directory -Path $Q -Force | Out-Null
 ```
 
 ### Tier 0 — free, documentation only
 
-1. Rewrite `AGENTS.md` checkpoint routing to the live Krea-2 shelf; drop PR23 / CRP / BSY XL claims.
-2. Mark `Models/ARCHIVE_REVIEW_2026-10.md` closed / superseded by `PIPELINE_CHECKPOINTS.json`.
+1. ~~Rewrite `AGENTS.md` checkpoint routing to the live Krea-2 shelf; drop PR23 / CRP / BSY XL claims.~~ — **done 2026-11-22 (§14)**
+2. ~~Mark `Models/ARCHIVE_REVIEW_2026-10.md` closed / superseded by `PIPELINE_CHECKPOINTS.json`.~~ — **done 2026-11-22 (§14)**
 3. Fix the git claims in `PROJECT_INDEX.json` and `REPO_STATUS.md`.
 4. Remove the malformed `.gitignore` tail line.
 
@@ -399,15 +400,16 @@ by size or hash. Size-only duplicate lists are candidates, never findings.
 ## 14. Executed retirement — 2026-11-22
 
 Owner instruction: *"we can delete all SDXL, Pony, Cyber etc models, LORAs, resources."*
-Executed as a **same-volume quarantine move**, so every byte is still recoverable.
+Executed in two phases: a same-volume **quarantine** move, then — after the pre-flight below and
+an explicit confirmation — an irreversible **purge**.
 
-| Shelf moved | Files | Size | Now at |
+| Shelf retired | Files | Size | Outcome |
 |---|---:|---:|---|
-| `Models/checkpoints/Pony` | 4 | 12.92 GB | `D:\_QUARANTINE_2026-11-22\Models\checkpoints\Pony` |
-| `Models/checkpoints/SDXL` | 2 | 6.46 GB | `…\checkpoints\SDXL` |
-| `Models/loras/Pony` | 182 | 15.86 GB | `…\loras\Pony` |
-| `Models/loras/SDXL` | 56 | 3.79 GB | `…\loras\SDXL` |
-| **Total** | **244** | **39.03 GB** | |
+| `Models/checkpoints/Pony` | 4 | 12.92 GB | **purged** |
+| `Models/checkpoints/SDXL` | 2 | 6.46 GB | **purged** |
+| `Models/loras/Pony` | 182 | 15.86 GB | **purged** |
+| `Models/loras/SDXL` | 56 | 3.79 GB | **purged** |
+| **Total** | **244** | **39.03 GB** | **freed** |
 
 The 3 checkpoint weights were `cyberrealisticPony_v170`, `cyberrealisticPony_v180Coreshift_pruned_fp16`
 and `cyberrealisticXL_v100`; the LoRA tail was 77 weights across the Pony shelves
@@ -425,17 +427,21 @@ SDXL shelves (`style`, `anatomy`, `archetype`, `fluid`, `acts`). `checkpoints` n
 | Duplicate copies in `ComfyUI-Art[,-Dev]/models` | **None** — placeholder directories only (1 file, 0 GB each) |
 | `PIPELINE_CHECKPOINTS.json` | Already `"active": []` → no pipeline routing breaks |
 
-### Disk freed: **0 GB — and that is the honest number**
+### Disk freed: **39.03 GB, measured**
 
-`D:` free space read **1,105.58 GB before and after**. A rename inside one volume releases no
-clusters. **The 39.03 GB is reclaimed only when the quarantine is purged:**
+| Point | `D:` free |
+|---|---:|
+| Before the quarantine move | 1,105.58 GB |
+| After the quarantine move (rename — released nothing) | 1,105.58 GB |
+| After the purge | **1,144.61 GB** |
 
-```powershell
-Remove-Item -LiteralPath 'D:\_QUARANTINE_2026-11-22' -Recurse -Force   # irreversible, not run
-```
+The rename moved 39.03 GB and freed **zero**; the matching bytes released only at purge. That
+sequence is the point worth keeping: *a quarantine on the same volume is a safety net, not a
+space saving.*
 
-Restore instructions and a 244-row per-file manifest (path, size, mtime) live in
-`D:\_QUARANTINE_2026-11-22\RESTORE.md` and `MANIFEST.csv`.
+What survives: `archive/retired_2026-11-22/` holds `MANIFEST.csv` (244 rows: original path, size,
+mtime) and `RESTORE.md`. The bytes are gone, so restoring now means re-downloading from upstream —
+the manifest is both the audit trail and the shopping list.
 
 ### Follow-ups this created
 
@@ -452,7 +458,7 @@ Restore instructions and a 244-row per-file manifest (path, size, mtime) live in
 ---
 
 *Generated 2026-11-22. Numbers are measurements, not estimates; the only estimates are
-marked "≈". No file was deleted while producing this page — §14 records the one deliberate
-move, to a reversible quarantine.*
+marked "≈". §14 records the one deliberate, owner-confirmed deletion — 244 files, 39.03 GB —
+plus the quarantine round-trip that made it auditable.*
 
 

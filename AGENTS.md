@@ -36,10 +36,10 @@ Central AI asset store and generation pipeline. All ComfyUI models, scripts, and
 ## Critical Rules
 
 ### Checkpoint routing
-- **SDXL / Pony / CyberRealistic family: RETIRED 2026-11-22.** All 244 files (39.03 GB) were
-  moved out of `Models\` to `D:\_QUARANTINE_2026-11-22\`; see its `RESTORE.md`. Never reference
-  `ponyRealism_V23`, `CyberRealisticPony_*`, `cyberrealisticXL_*`, BSY XL or BSY Pony — none
-  of them exist on the shared tree any more.
+- **SDXL / Pony / CyberRealistic family: PURGED 2026-11-22.** All 244 files (39.03 GB) were
+  deleted from `Models\` after a verified quarantine round-trip; only an inventory survives at
+  `archive\retired_2026-11-22\MANIFEST.csv`. Never reference `ponyRealism_V23`,
+  `CyberRealisticPony_*`, `cyberrealisticXL_*`, BSY XL or BSY Pony — none of them exist any more.
 - **Live image host: Krea-2.** Base weights live in `Models\diffusion_models\` (`krea2*`,
   `FinePorn_V6.1`, `museByStableYogi_v40`); LoRAs live in `Models\loras\Krea2\`.
   `Models\CHECKPOINT_MASTER.md` owns per-archetype host choice, and
