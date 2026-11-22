@@ -1,0 +1,398 @@
+# TECH ASSETS — `D:\.000_AI`
+
+| Field | Value |
+|-------|-------|
+| **Measured** | 2026-11-22 |
+| **Method** | Full recursive walk of `D:\.000_AI` (524,422 files), file-ID + boundary-hash dedupe, path-resolution of every model reference in every saved workflow |
+| **Status** | Inventory + verdicts. **No file has been moved or deleted.** |
+| **Companions** | [`REPO_STATUS.md`](REPO_STATUS.md), [`docs/GIT.md`](docs/GIT.md), [`docs/D_DRIVE_CLEANUP_BACKLOG.md`](docs/D_DRIVE_CLEANUP_BACKLOG.md), [`Models/STORAGE.md`](Models/STORAGE.md) |
+
+This page answers one question per folder: **is this live, dead, or a leftover from a refactor?**
+It supersedes the four competing model catalogs by pointing at whichever is authoritative.
+
+---
+
+## 1. Headline numbers
+
+| Measure | Value |
+|---|---:|
+| Logical size, whole hub | **501.7 GB** |
+| Logical size, excluding `.git` | 501.0 GB |
+| Files, excluding `.git` | 521,311 |
+| **Physical** size, files ≥ 10 MB (96.7% of bytes) | **444.5 GB** |
+| Hardlink shadow in that population | **40.6 GB** |
+| `Models/` | 397.3 GiB / 208,389 files |
+| Python virtualenvs (10 roots) | **42.0 GB** |
+| In-tree raster images | 6.56 GB |
+
+> **The most important number here is the shadow.** 40.6 GB of what looks like duplicate
+> model data is *hardlinks*, not copies. Deleting one name frees **nothing**.
+> See §5 — this invalidates a ranked item in the existing cleanup backlog.
+
+---
+
+## 2. Folder-by-folder verdict
+
+| Folder | Size | Verdict |
+|---|---:|---|
+| `Models/` | 397 GiB | **Live.** Single shared weight library; `is_default: true` in `extra_model_paths.yaml`. Trim the Pony/SDXL tail only (§4). |
+| `ComfyUI-Art/` | 14.1 GB | **Live.** Production Art checkout, branch `artwork`, HEAD `3f61f74c` (2026-11-20). Its own git repo, parent-ignored. |
+| `ComfyUI-Art-Dev/` | 7.3 GB | **Live but redundant.** Audio/video lane; owns `sam2` (1.49 GB) that production does not list. Its `.venv` is a **second full copy** of the same torch stack (§5). |
+| `tools/kohya_ss/` | 9.2 GB | **Live.** Trainer. 8.76 GB of it is `.venv`. |
+| `LMStudio/` | 58.6 GB | **Alias, not storage.** 46 GB is hardlinked into `Models/`. Only ~13.7 GB (`HauhauCS`, `lmstudio-community`) is unique. |
+| `HuggingFace/` | 7.8 GB | **Recreatable cache.** Contains a real 499 MB duplicate of a `Models/` file. |
+| `TTS/` | 4.9 GB | **Live.** `.venv` is 4.91 GB of the 5.03 GB. |
+| `voice-vault/` | 778 MB | **Live.** Nested project with own gitignore; keep split per `D_DRIVE_CLEANUP_BACKLOG.md`. |
+| `.70_NSFW_Pipeline/` | 35.8 MB | **Live.** Active docs (`AGENTS.md`, `CONTEXT.md`, `DATA_RELIANCE.md` all 2026-11-22). |
+| `.90_Pipeline/` | — | **Junction → `.70_NSFW_Pipeline`.** Valid and resolvable. Intentional alias; never track it (`.gitignore` line 20). |
+| `.01_Taxonomy/` | 715.9 MB | **Live, hardlink-mirrored.** 628 reference images in `_internal/Taxonomy images` (2026-03). The `.70_NSFW_Pipeline/.01_Taxonomy` copy is the *same inodes* — deletes free nothing. |
+| `.75_Manual_Analysis/` | 25.4 MB | **Frozen evidence.** 1,232 files, mirror of `.70_NSFW_Pipeline/manual_analysis`. Untouched since 2026-10-29. |
+| `.20_Matrix_Seeds/_OUT/` | 3.5 MB | **Historical.** Already declared so in `REPO_STATUS.md`. Workflows here still cite SDXL/Pony. |
+| `.80_DBs/` | 36.8 MB | **Live but bloated.** 4 `run_index` backups + 1 `seed_library` backup from 2026-10-05. |
+| `.agents/` | 10.7 MB | **Mixed.** `state/` 10.4 MB (gitignored); 166 stale markdown files from 2026-03/05 across `learnings/`, `rpi/`, `council/`, `plans/`. |
+| `archive/` | 24.8 MB | **Keep — it is the provenance layer.** Holds the 11,661 B retirement bundle and `legacy_ComfyUI_salvage` (§9). |
+| `backups/` | 23.2 MB | **Keep.** Session-end `models.db` + LoRA Manager UI. |
+| `Ollama/` | 11 KB | **Empty shell.** 18 blobs, no manifests of substance. Safe to relocate. |
+| `09_REGISTRY/` | 1.3 KB | **Live.** One worktree map. |
+| `docs/` | 2.4 KB | **Live.** |
+
+---
+
+## 3. What is actually live: the dependency set
+
+Every saved workflow (538 JSON files, 20.1 MB) contains **98 distinct model references**.
+Resolving those against `Models/` (probing `checkpoints/`, `loras/`, `diffusion_models/`,
+`text_encoders/`, `vae/`, `controlnet/`, …) gives:
+
+| Result | Count |
+|---|---:|
+| References that resolve to a real file | **22** |
+| References that resolve to nothing | 76 |
+
+The live set is small and modern: Krea-2 (5 diffusion variants), Qwen3.5/Qwen3-VL text
+encoders, Flux2-Klein (4B fp8 + 9B Q5), `z_image_turbo_int8_convrot`, two upscalers,
+plus 3 legacy Pony LoRAs (§4).
+
+**The other 76 are broken refs, not missing work.** They point at families that were
+moved out of the shelf (`wan2.1`, `h3`, `ltx`, `trellis`, `ernie`, `ming`, `flux3`,
+`illustrious`, `sdxl`). A workflow citing them cannot queue as-is.
+
+> **Evidence limit — read this before retiring anything.** A model absent from a saved
+> workflow is **not** proven unused. The live lane picks LoRAs dynamically through
+> `lora-manager-ui-dev` (`catalog.json`, 209 KB, written 2026-11-22 16:09), which lists
+> 1,037 Krea hits vs 296 Pony / 93 SDXL. Workflow evidence proves *reference*, never
+> *runtime use*. This is why §11 quarantines instead of deletes.
+
+---
+
+## 4. The SDXL / Pony tail — 39.03 GB
+
+The old families still occupy real disk:
+
+| Location | Weight files | GB |
+|---|---:|---:|
+| `Models/checkpoints/Pony/` | 2 | 12.92 |
+| `Models/checkpoints/SDXL/` | 1 | 6.46 |
+| `Models/loras/Pony/` | 59 | 15.85 |
+| `Models/loras/SDXL/` | 18 | 3.79 |
+| **Total** | **81** | **39.03** |
+
+Of those 81, exactly **3 files (0.68 GB) are reachable from a saved workflow**:
+
+- `loras/Pony/realism/Realism_Lora_By_Stable_Yogi_Pony_V2.safetensors` (42 MB)
+- `loras/Pony/realism/Realistic_Photography_for_Pony_DIffusion.safetensors` (218 MB)
+- `loras/Pony/skin/Super_Skin_Detailer_By_Stable_Yogi_PD0_V1.safetensors` (435 MB)
+
+**78 files / 38.35 GB are unreferenced**, including all three checkpoints
+(`cyberrealisticPony_v170`, `cyberrealisticPony_v180Coreshift_pruned_fp16`,
+`cyberrealisticXL_v100`).
+
+Notably the three checkpoints are *not* copies of each other — v180-Coreshift and
+`cyberrealisticXL_v100` are both 6,616.6 MB but have different file IDs and different
+boundary hashes. Neither is a `Z-Image/SDXL/` file, so workflows written against
+`Z-Image\SDXL\cyberrealisticXL_v100` are broken by folder layout alone.
+
+### The catalog already agrees these are dead
+
+`Models/PIPELINE_CHECKPOINTS.json` (2026-10-28) has **`"active": []`** and lists all 13
+legacy checkpoints under `archived_from_art`, including
+`pony_v23` — *"Weight deleted 2026-10-28. Pony Realism left the shelf."*
+
+**But `AGENTS.md` still declares the opposite** — see §10. That is the most consequential
+finding in this document: the agent read-order instructs the default checkpoint to be a
+file deleted 25 days ago.
+
+---
+
+## 5. Duplicates: the hardlink truth
+
+80 groups of files ≥ 10 MB share a length **and** a boundary hash (first + last 1 MB).
+**13 of those groups are hardlinks — one file with two names.**
+
+| Apparent duplication | 54.2 GB |
+|---|---:|
+| Of which hardlink shadow (frees nothing) | **40.6 GB** |
+| **True copies (reclaimable)** | **≈ 13.6 GB** |
+
+The 13 hardlink clusters are all `LMStudio/local/**` ↔ `Models/**` — 12 GGUF/mmproj pairs
+plus `face_analysis/repos/DECA/data/deca_model.tar` ↔ `weights/deca/deca_model.tar`.
+`fsutil hardlink list` confirms 2 links each, so **`LMStudio/local` is a view of `Models`,
+not a second copy of it.**
+
+Named true duplicates worth acting on:
+
+| Item | Redundant |
+|---|---:|
+| `qwen-tts/…/speech_tokenizer/model.safetensors` — identical in 4 directories | 1.91 GB |
+| `ComfyUI-Art/.venv` vs `ComfyUI-Art-Dev/.venv` torch + cudnn DLLs (distinct file IDs) | ≈ 5.5 GB |
+| `HuggingFace/blobs/44d8…` = `Models/moss-tts/MOSS-Audio-Tokenizer-v2/model-00003-of-00003` | 0.50 GB |
+| `Models/_archive/2026-10-15/…Qwen3-VL…Q4_K_M.gguf` (hardlink to LMStudio) | 0.00 — alias |
+
+Also verified **not** duplicates, contrary to same-size appearances: all Krea-2 LoRAs
+(218 MB is an architectural constant, not content), and Pony v170/v180 vs SDXL v100.
+
+An earlier pass in this session reported "95.48 GB reclaimable" from size-grouping alone.
+That figure was wrong twice (Int32 overflow dropped all files > 2 GB; then hardlinks were
+counted as duplicates). Treat size-only dupes as candidates, never as findings.
+
+---
+
+## 6. Python environments — 42.0 GB, 10 roots
+
+| Env root | GB | Files |
+|---|---:|---:|
+| `tools/kohya_ss/.venv` | 8.76 | 55,677 |
+| `ComfyUI-Art/.venv` | 5.89 | 91,634 |
+| `ComfyUI-Art-Dev/.venv` | 5.77 | 87,390 |
+| `Models/seed-vc/.venv` | 5.12 | 44,635 |
+| `TTS/.venv` | 4.91 | 29,526 |
+| `Models/moss-tts/.venv` | 3.71 | 22,968 |
+| `Models/face_analysis/.venv` | 3.12 | 64,412 |
+| `Models/audio8/.venv` | 3.03 | 22,101 |
+| `Models/speaker_diarization/.venv` | 1.12 | 41,084 |
+| `voice-vault/.venv` | 0.60 | 17,242 |
+
+Plus `ComfyUI-Art/.venv-prompt-scoring` (261 MB).
+
+**All 42 GB is rebuildable** from lockfiles/pyprojects and is the largest *safe* reclaim
+in the tree — but it is also the most disruptive to rebuild, and venvs under `Models/`
+are load-bearing for the audio lanes. Reclaim only after confirming each project has a
+pinned dependency set. Nothing here is stale-by-date: every env shows activity in 2026-10/11.
+
+---
+
+## 7. Images — there is almost nothing to clean
+
+The "old SDXL/Pony images" concern does not hold for this tree. Total raster: **6.56 GB**.
+
+| Location | Files | MB | Why it exists |
+|---|---:|---:|---|
+| `Models/loras/**` | 1,320 | 4,156 | LoRA `.preview.jpg` + `author/` source photos (Krea-2 `RLY_Thot` characters) |
+| `.01_Taxonomy/_internal` | 628 | 715 | Taxonomy reference corpus, 2026-03, hardlink-mirrored |
+| `ComfyUI-Art/.venv` + `-Dev/.venv` | 2,279 | 1,063 | package assets (icons, sample data) |
+| `ComfyUI-Art/custom_nodes` | 310 | 168 | node previews |
+| `Models/face_analysis` | 550 | 167 | detector test fixtures |
+| `ComfyUI-Art/user` | 594 | 115 | workflow thumbnails (2025-03 → 2026-11) |
+
+Generated media is **not here**. `extra_model_paths.yaml` sends outputs to
+`D:\.000_AI_Studio_Lib\media\.01_StudioShoot`; `ComfyUI-Art/output` holds 1 empty file,
+and `archive/legacy_ComfyUI_salvage/extra_model_paths.yaml` still points at the retired
+`.01_OUT`. Deleting images in this tree would destroy LoRA provenance, not free space.
+
+---
+
+## 8. Workflows — 538 saved, 20.1 MB
+
+`ComfyUI-Art/user/default/workflows/`. Growth is sharply bimodal — a 2026-04 SDXL/Pony
+wave and a 2026-10 Krea-2 wave:
+
+| Month | Files | | Month | Files |
+|---|---:|---|---|---:|
+| 2025-12 | 8 | | 2026-06 | 17 |
+| 2026-01 | 5 | | 2026-07 | 12 |
+| 2026-02 | 33 | | 2026-08 | 21 |
+| 2026-03 | 39 | | 2026-09 | 44 |
+| 2026-04 | **87** | | 2026-10 | **212** |
+| 2026-05 | 39 | | 2026-11 | 21 |
+
+Classified by the model families they cite:
+
+| Family | Files | Newest | All refs resolve | Zero resolve |
+|---|---:|---|---:|---:|
+| No model ref | 346 | 2026-11-22 | — | — |
+| Unclassified | 61 | 2026-10-10 | 7 | 28 |
+| FLUX | 58 | 2026-10-19 | 35 | 0 |
+| KREA2 | 27 | 2026-11-22 | 25 | 0 |
+| VIDEO | 20 | 2026-10-07 | 0 | 20 |
+| SDXL | 14 | 2026-10-15 | 6 | 1 |
+| PONY | 6 | 2026-04-28 | 0 | 2 |
+| ZIMAGE | 6 | 2026-10-18 | 0 | 3 |
+
+**Krea-2 is the only fully healthy family** (25 of 27 runnable). `VIDEO` (20) is entirely
+broken — every `wan*`/`h3`/`ltx` weight is gone. The 346 "no model ref" files are
+utility/subgraph/template workflows and are not evidence of anything.
+
+Retirement guidance: workflow JSON is 20 MB total. **Do not bulk-delete.** The 87 files
+from 2026-04 are the only record of how the SDXL/Pony prompts were built, and they cost
+~3 MB. Move, do not remove.
+
+---
+
+## 9. Documentation sprawl and refactor leftovers
+
+**840 markdown files, 4.5 MB, of which 166 were last touched before 2026-10-01.**
+
+| Cluster | Count | State |
+|---|---:|---|
+| `.75_Manual_Analysis/matrices` | 219 | Frozen 2026-10-03 → 10-29 |
+| `.75_Manual_Analysis/cookbooks` | 105 | **Active** (2026-11-22) |
+| `tools/kohya_ss` | 83 | Vendored upstream docs — all timestamped 2026-10-12 |
+| `.01_Taxonomy/_internal` | 76 | 2026-01 → 2026-03, taxonomy `PR23` reference notes |
+| `Models/vision_language` | 46 | Model cards, 2026-11-21 |
+| `.agents/learnings` + `rpi` + `council` + `plans` | 63 | **All 2026-03/05** — superseded session logs |
+| `archive/legacy_ComfyUI_salvage` | 10 | Salvage notes from the 2026-10-13 refactor |
+
+### Four competing model catalogs
+
+This is the real documentation debt. Several files claim authority over the same question:
+
+| File | Updated | Role today |
+|---|---|---|
+| `Models/PIPELINE_CHECKPOINTS.json` | 2026-10-28 | **Authoritative for roles** — `active: []` |
+| `ComfyUI-Art/library/checkpoints.json` + `loras.json` | 2026-10-28 | **Canonical findings** (says so itself) |
+| `Models/MODEL_INDEX.json` | **2026-11-22** | Freshest per-file disk truth (92 KB) |
+| `Models/MODEL_CATALOG.json` | 2026-10-28 | Stale 243 KB mirror |
+| `Models/ARCHIVE_REVIEW_2026-10.md` | 2026-10-14 | Says "in progress"; contradicts disk (§10) |
+| `Models/_archive/2026-10-15/MANIFEST.txt` | 2026-10-15 | Claims 9 checkpoints / 90.51 GB; 1 file remains |
+
+**Rule to adopt:** `PIPELINE_CHECKPOINTS.json` decides *roles*; `MODEL_INDEX.json` decides
+*what is on disk*; `MODEL_CATALOG.json` and `ARCHIVE_REVIEW_2026-10.md` are history and
+should be marked as such or moved to `archive/`.
+
+### Leftover scaffolding from the 2026-10-13 refactor
+
+`archive/legacy_ComfyUI_salvage/` (231 files, 24.5 MB) — **worth keeping and worth reading
+once**: `MODEL_AUDIT.json` (17 KB), `CUSTOM_NODES_CATALOG.json`, `DEPENDENCY_MATRIX.json`,
+`nodes_manifest.yaml`, `art_output_filelist.csv` (172 KB, full output inventory of the old
+install), plus `01_Workflows/`, `ops-scripts/`, `workflows_root_2026-10-13/`. It is the
+migration map for "where did the old install's workflows go", and several of its files
+still duplicate live paths (`GameArt/Tests/Semi/S01_PonyRealism_V23.json` exists in both
+salvage and the live tree).
+
+Other leftovers found:
+
+- `.90_Pipeline/` — junction, intentional, already gitignored. Fine.
+- `Ollama/` — 18 blobs, no meaningful manifests, last touched 2026-08-11. Empty shell.
+- `Models/_archive/2026-10-15/MANIFEST.txt` — describes 90.51 GB that is no longer there.
+- `.20_Matrix_Seeds/_OUT/` — 179 historical matrix outputs; already flagged in the backlog.
+- `ComfyUI-Art*/tests/execution/extra_model_paths.yaml` — empty test stubs, harmless.
+- Root `.gitignore` ends with a malformed pattern line (`D:\ `). Cosmetic; remove.
+
+---
+
+## 10. Governance contradictions found (highest priority — these mislead agents)
+
+| # | Claim | Reality |
+|---|---|---|
+| **1** | `AGENTS.md` §Checkpoint routing: *"**PR23 (`ponyRealism_V23`) is the DEFAULT** for all archetypes — replaces Uber entirely"* | `ponyRealism_V23.safetensors` **does not exist anywhere on disk**. Deleted 2026-10-28 per `PIPELINE_CHECKPOINTS.json`. Only a workflow *named* after it survives. |
+| **2** | `AGENTS.md`: *"CRP (`CyberRealisticPony_V16`)"* as a routing option | `.01_Best/CyberRealisticPony_V16.0_FP16.safetensors` absent. Remaining Pony checkpoints are v17 / v18. |
+| **3** | `AGENTS.md`: *"BSY XL only for explicit F/G+ cup content"* | None of the BSY XL / Ultra BSY weights that workflows cite exist on disk. |
+| **4** | `AGENTS.md`: gives `.01_Best\CyberRealisticPony_V16.0_FP16.safetensors` as the path-format example | The example path is a file that no longer exists — the most-copied string in the doc is dead. |
+| **5** | `Models/ARCHIVE_REVIEW_2026-10.md`: "Status: in progress", lists 9 installed checkpoints (Illustrious ×4, Pony ×4, SDXL ×1) | `Models/checkpoints` holds **4 weights**: Pony ×2, SDXL ×1, `stableaudio3` ×1. The Illustrious family is entirely gone. |
+| **6** | `REPO_STATUS.md`: *"Git — Fresh `main` since 2026-11-21"* | Default branch is now `chore/governance-baseline`. `Main` persists only as the retired 9-file sidecar snapshot. |
+| **7** | `PROJECT_INDEX.json`: `"github": null`, *"not a canonical git repo"* | Remote exists: `github.com/kas1987/AI_Comfty_Main`, 742 blobs on the default branch. |
+
+Items 1–4 are why a fresh agent session will build prompts against checkpoints that cannot
+load. `AGENTS.md` needs its Checkpoint-routing block rewritten against the Krea-2 shelf, and
+`ARCHIVE_REVIEW_2026-10.md` needs closing out. Items 6–7 are already queued for correction.
+
+---
+
+## 11. Retirement plan — quarantine, never delete
+
+Doctrine from `docs/D_DRIVE_CLEANUP_BACKLOG.md`: *"Reversible slices only until explicitly
+approved for destructive git/media work."* Only Tier 4 below cannot be undone.
+
+One quarantine root keeps every move auditable:
+
+```powershell
+$Q = 'D:\_QUARANTINE_2026-11-22'
+New-Item -ItemType Directory -Path $Q -Force | Out-Null
+```
+
+### Tier 0 — free, documentation only
+
+1. Rewrite `AGENTS.md` checkpoint routing to the live Krea-2 shelf; drop PR23 / CRP / BSY XL claims.
+2. Mark `Models/ARCHIVE_REVIEW_2026-10.md` closed / superseded by `PIPELINE_CHECKPOINTS.json`.
+3. Fix the git claims in `PROJECT_INDEX.json` and `REPO_STATUS.md`.
+4. Remove the malformed `.gitignore` tail line.
+
+### Tier 1 — reversible moves, no pipeline impact (≈3 GB)
+
+| Item | Size | Sketch |
+|---|---:|---|
+| `.agents/{learnings,rpi,council,plans}` 2026-03/05 logs | < 1 MB | `robocopy ".agents\learnings" "$Q\.agents\learnings" /MOVE /E` |
+| `ARCHIVE_REVIEW_2026-10.md`, `MODEL_CATALOG.json`, `MODEL_RATIONALIZATION_BASELINE_2026-03-23.md` | 250 KB | → `$Q\models-docs\` |
+| `.20_Matrix_Seeds/_OUT/` (179 files) | 3.5 MB | → `$Q\matrix_out\` |
+| `.80_DBs/*.bak` (5 backups from 2026-10-05) | 15 MB | → `$Q\db-baks\` |
+| `Ollama/` | 11 KB | → `$Q\ollama\`, then re-point launcher |
+| `HuggingFace/` minus `models--openai--whisper-small` | ≈2.8 GB | **verify every `HF_HOME` first** |
+
+### Tier 2 — reversible moves, one confirmation each (≈40 GB)
+
+| Item | Size | Gate before moving |
+|---|---:|---|
+| Pony/SDXL **checkpoints** (3) | 19.38 GB | `PIPELINE_CHECKPOINTS.json` says `active: []` and no workflow resolves them. Strongest candidate in the tree. |
+| Pony/SDXL **LoRAs** (78 unreferenced) | 18.96 GB | Check `lora-manager-ui-dev/catalog.json` first — 296 Pony hits mean some are still surfaced in the UI. Move `author/` previews with them. |
+| `qwen-tts` ×3 redundant `speech_tokenizer` | 1.91 GB | Confirm Qwen3-TTS loads all three model dirs. |
+| `ComfyUI-Art-Dev/.venv` | 5.77 GB | **Do not delete** — audio lane and `sam2` are live. Only vendored dedupe is sane. |
+
+### Tier 3 — rebuild-based (≈42 GB, slowest, most disruptive)
+
+The 10 virtualenvs. Reclaim per-project only, after confirming a lockfile or
+`pyproject.toml` reproduces the env. Safest first: `ComfyUI-Art/.venv` (5.89 GB) and
+`.venv-prompt-scoring` (261 MB).
+
+### Tier 4 — irreversible, owner decision
+
+- `git gc --prune=now` on `.git`: 3,052 loose objects / 728 MB, of which 1,073 / 16.7 MB are
+  reachable → **≈711 MB reclaimable**, and not undoable.
+
+---
+
+## 12. Do not touch
+
+- `archive/` — provenance layer, including the 11,661 B retirement bundle.
+- `.90_Pipeline/` — valid junction; removing it breaks scripts that use the alias.
+- `ComfyUI-Art/` and `ComfyUI-Art-Dev/` — separate git checkouts, parent-ignored.
+- `Models/loras/Krea2/` (36.86 GB, 155 weights) — the live shelf. Zero saved-workflow refs
+  does **not** mean unused; the LoRA Manager picks dynamically.
+- `Models/loras/**/author/` and `.preview.jpg` — 4.1 GB, but unique LoRA provenance.
+- `.01_Taxonomy/_internal` — hardlink-mirrored; moving one side frees nothing and risks the mirror.
+- `.70_NSFW_Pipeline/` docs — actively maintained (`DATA_RELIANCE.md` 2026-11-22).
+
+---
+
+## 13. How to re-verify any number here
+
+```powershell
+# hardlink-aware check: if this prints 2 paths, deleting one frees nothing
+fsutil hardlink list 'D:\.000_AI\LMStudio\local\Qwen3-VL-8B-NSFW-Caption-V4.5\Qwen3-VL-8B-NSFW-Caption-V4.5.Q5_K_M.gguf'
+
+# physical vs logical for the heavy population
+$root='D:\.000_AI'
+$f = Get-ChildItem $root -Recurse -File -Force -EA 0 |
+     Where-Object { $_.FullName -notlike "$root\.git\*" -and $_.Length -ge 10MB }
+"logical GB: {0:N1}" -f (($f | Measure-Object Length -Sum).Sum/1GB)
+# then group by fsutil file queryfileid and sum one file per ID for physical
+```
+
+**The check that would have prevented the 95 GB error:** group by file ID *before* grouping
+by size or hash. Size-only duplicate lists are candidates, never findings.
+
+---
+
+*Generated 2026-11-22. Numbers are measurements, not estimates; the only estimates are
+marked "≈". Nothing in this tree was moved or deleted while producing it.*
+
+
