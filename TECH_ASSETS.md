@@ -517,9 +517,11 @@ Manifests: `archive/retired_2026-11-22/SAM2_WEIGHTS_2026-11-22.csv` (4 rows) and
 
 ### Third pass — 2026-11-22: SDXL-era pipeline scripts
 
-The weights were purged in the pass above, but **66 scripts that drive them** were still sitting
-in `.70_NSFW_Pipeline/scripts/`. 45 were deleted (`git rm`, so recoverable from history);
-one untracked 1.26 MB `_comfy_restart.log` was removed from the same directory.
+The weights were purged in the pass above, but the scripts that drive them were still sitting in
+`.70_NSFW_Pipeline/scripts/`. **136** of that directory's `~240` Python files had zero references
+anywhere. Filtering those to retired-stack targets and `_` helpers left **65** candidates; **20**
+were kept because archived `GRADES.md` / `INDEX.md` cite them as provenance, so **45 were deleted**
+(`git rm`, recoverable from history). One untracked 1.26 MB `_comfy_restart.log` went with them.
 
 | Basis for deletion | Result |
 |---|---|
