@@ -53,7 +53,7 @@ It supersedes the four competing model catalogs by pointing at whichever is auth
 | `archive/` | 0.54 MB | **Keep — it is the provenance layer.** 78 files: the 11,661 B retirement bundle plus the 2026-11-22 retirement manifests. `legacy_ComfyUI_salvage` (231 files, 24.5 MB) **purged 2026-11-22** (§14). |
 | `backups/` | 23.2 MB | **Keep.** Session-end `models.db` + LoRA Manager UI. |
 | `Ollama/` | 11 KB | **Empty shell.** 18 blobs, no manifests of substance. Safe to relocate. |
-| `09_REGISTRY/` | 1.3 KB | **Live.** One worktree map. |
+| `09_REGISTRY/` | 0 KB | **Reserved.** Empty on disk; created on demand by `scripts/asset_root_scan.py`. Its lone worktree map was folded into `PROJECT_INDEX.json` and removed (§14, fourth pass). |
 | `docs/` | 2.4 KB | **Live.** |
 
 ---
@@ -552,11 +552,48 @@ Deliberately **not** touched in this pass: the 47 zero-reference scripts with no
 signal (`REVIEW` bucket — mostly scraper/frame utilities whose liveness is unproven either way),
 and the `_`-helpers still cited by archived matrix provenance.
 
+### Fourth pass — 2026-11-22: lone worktree map folded into `PROJECT_INDEX.json`
+
+`09_REGISTRY/` held exactly one file — `09.03_WORKTREE_MAPS/09.03.01_WORKTREE_MAP.json`, 1.3 KB,
+added in `1234449` ("governance-only git baseline") and never revised. Nothing read it: `key_paths`,
+`allowDirectories`, and `meta_scopes_ref` appear nowhere outside the file itself. Its path map was
+also already duplicated by `db_paths.py` — the file the backlog calls the single seam — with no
+import between them, and its `chromatic_folder_system` block repeated the one in `PROJECT_INDEX.json`.
+
+It was about half wrong, too.
+
+| Section | Claimed | Measured 2026-11-22 |
+|---|---|---|
+| `key_paths` (filesystem half) | 11 paths | **5 absent** — `workflows`, `.01_OUT`, `.01_Taxonomy/Taxonomy images`, `training`, `review_hub_db` |
+| `allowDirectories` | 26 dirs | **14 absent** |
+| `parent_standard_ref` | `e:/.00_Chromatic_Systems/CHROMATIC_TREES.md` | the `E:` drive is live (118 GB) but has no `.00_Chromatic_Systems`; the standard is local at `CHROMATIC_TREES.md` |
+| `meta_scopes_ref` | `e:/.00_Chromatic_Systems/09_REGISTRY/meta-scopes.json` | no counterpart on `E:` or `D:` |
+| `review_hub_db` | `D:/.000_AI/AI_REVIEW_HUB/…` | **contradicts** `db_paths.REVIEW_HUB_DB` (`.70_NSFW_Pipeline/AI_REVIEW_HUB/…`); neither exists |
+
+`allowDirectories` was the only unique content. It was resynced to the 12 directories that actually
+exist and carried into `PROJECT_INDEX.json`; the 14 dropped names are recorded in
+`allowDirectories_note` rather than silently discarded. The JSON itself was removed (`git rm`,
+recoverable).
+
+**The `09_REGISTRY/` folder was kept.** Three scripts resolve `ROOT = Path(__file__).parents[1]` to
+`D:\.000_AI` and write `09_REGISTRY/09.01_ASSET_INGESTION/` under `mkdir(parents=True, exist_ok=True)`
+— `scripts/asset_root_scan.py`, `scripts/asset_ingest_pipeline.py`, and
+`scripts/workflow_lineage_engine.py`. It is a designated write target and stays empty until the first
+scan runs. (`png_metadata_normalize.py` writes a *separate* `.70_NSFW_Pipeline/09_REGISTRY/`.) None
+of the three can complete yet: `asset-root-contract.yaml` exists nowhere on `D:`.
+
+Deliberately **not** touched: the stale `e:/.00_Chromatic_Systems` and `e:/.12_ComftyUI-Harness`
+references in `PROJECT_INDEX.json`, `CHROMATIC_TREES.md`, and
+`.agents/governance/portfolio-bridge.json`. The `E:` drive carries `.02_chromatic-harness-v2` but none
+of the numbered CFS trees those files name, so repointing the family is its own decision.
+
 ---
 
 *Generated 2026-11-22. Numbers are measurements, not estimates; the only estimates are
-marked "≈". §14 records the owner-confirmed deletions in three passes — 244 files / 39.03 GB of
-SDXL/Pony weights, 235 files / 1.479 GB of SAM 2.1 + salvage, and 45 retired SDXL-era pipeline
-scripts — plus the quarantine round-trip that made the first one auditable.*
+marked "≈". §14 records the owner-confirmed deletions in four passes — 244 files / 39.03 GB of
+SDXL/Pony weights, 235 files / 1.479 GB of SAM 2.1 + salvage, 45 retired SDXL-era pipeline
+scripts, and one stale 1.3 KB worktree map folded into `PROJECT_INDEX.json` — plus the
+quarantine round-trip that made the first one auditable.*
+
 
 

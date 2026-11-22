@@ -7,7 +7,7 @@ This tree is the **runtime hub**; git tracks **governance + pipeline code only**
 | Track | Examples |
 |-------|----------|
 | Hub docs | `AGENTS.md`, `COMFYUI_HUB.md`, `REPO_STATUS.md` |
-| Registry | `09_REGISTRY/`, `PROJECT_INDEX.json` |
+| Registry | `PROJECT_INDEX.json`, `09_REGISTRY/` asset-ingestion contracts and reports |
 | Pipeline code | `.70_NSFW_Pipeline/scripts/`, `comfyui_harness/` |
 | Starters | `.00_Starter_BATs/` |
 | Taxonomy contracts | `.01_Taxonomy/contracts/*.json` (not `_internal/` images) |

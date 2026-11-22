@@ -21,7 +21,7 @@ file listed them and they do not exist.
 | `voice-vault/` | Voice pipeline package (`voice_vault/`, tests, `stages/`) |
 | `TTS/` | TTS assets, voices, venv |
 | `.00_Starter_BATs/` | Start/stop launchers for each runtime |
-| `09_REGISTRY/` | Governance registry and worktree maps |
+| `09_REGISTRY/` | Asset-ingestion registry — `asset-root-contract.yaml` and stage reports, written by `scripts/asset_*.py` |
 | `archive/` | Retired assets and their manifests (`retired_2026-11-22/`) |
 | `backups/` | Dated DB and ComfyUI snapshots |
 | `docs/` | Git plane and ADRs |

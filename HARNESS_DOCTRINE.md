@@ -10,7 +10,7 @@ Local-first canonical storage for models, ComfyUI-Art runtime, scripts, and gene
 
 ## Material coverage
 
-Ingestion scans, lineage, and Atlas contracts before archive expansion. Governance via `09_REGISTRY/` and PM harness validators.
+Ingestion scans, lineage, and Atlas contracts before archive expansion. Governance via `PROJECT_INDEX.json`, the `09_REGISTRY/` asset contracts, and PM harness validators.
 
 GameArt checkpoint **findings** (lanes, challenge scores) are local under `ComfyUI-Art/library/` and mirrored to `Models/PIPELINE_CHECKPOINTS.json` — expand via challenge batches, not quarantine CSV guesses.
 

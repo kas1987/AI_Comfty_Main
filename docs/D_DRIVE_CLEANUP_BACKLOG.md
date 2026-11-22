@@ -6,13 +6,14 @@ From portfolio path unification + explore subagent survey. **Reversible slices o
 
 - Unified `scripts/db_paths.py` + `comfyui_harness.paths` (single seam); tests `comfyui_harness/tests/test_portfolio_paths.py`
 - Root `D:\.000_AI` scratch quarantine (`archive/root_scratch_2026-11-21/`)
+- Registry: `09_REGISTRY/09.03_WORKTREE_MAPS/09.03.01_WORKTREE_MAP.json` folded into `PROJECT_INDEX.json` (`allowDirectories` resynced, 14 absent entries dropped) and removed — 2026-11-22
 
 ## Ranked next slices
 
 | # | Slice | Leverage | Risk |
 |---|--------|----------|------|
 | 1 | **Git pack diet** on `D:\.000_AI` (~245 GB `size-pack`) | Huge disk + agent context | Hard — needs `git filter-repo` plan + backup |
-| 2 | **Path registry refresh** — `09_REGISTRY/WORKTREE_MAP`, `Studio_Lib/README`, PerfectLab cookbook paths | Stops ghost paths | Low — docs/JSON only |
+| 2 | **Path registry tail** — `Studio_Lib/README`, PerfectLab cookbook paths (worktree map done 2026-11-22) | Stops ghost paths | Low — docs only |
 | 3 | **Runtime cache relocation** — `LMStudio/`, `HuggingFace/`, `Ollama/` off hub root → `D:\DevTools\Cache` + junctions | ~70 GB off code tree | Medium — env + launcher updates |
 | 4 | **Legacy `.20_Matrix_Seeds\_OUT`** (179 files) → Studio archive quarantine | One output seam | Low — move, don't delete |
 | 5 | **Model catalog reconcile** — `refresh_model_index.py` + drop stale `.01_Best` refs | Routing accuracy | Low |
