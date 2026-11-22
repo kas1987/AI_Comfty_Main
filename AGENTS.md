@@ -70,10 +70,14 @@ Always `grep VERSION` before setting any version constant — version constants 
 
 ## Key Scripts
 
+Repo-level utilities in `scripts/`; pipeline scripts in `.70_NSFW_Pipeline/scripts/`. These two
+trees are not mirrors — four scripts are forked and the pipeline copy is newer (see `CLAUDE.md`
+→ "Known drift").
+
 - `audit_models.py` — model audit
-- `export_db_snapshot.py` — DB snapshot export
 - `check_paths.py` — tree drift check
-- `dedup_slugs.py` — deduplication
+- `dedup_slugs.py` / `deduplicate_slugs.py` — deduplication (two variants, both present)
+- `export_db_snapshot.py` — **does not exist**; listed in older revisions only
 
 <!-- BEGIN BEADS INTEGRATION v:1 profile:minimal hash:ca08a54f -->
 ## Beads Issue Tracker

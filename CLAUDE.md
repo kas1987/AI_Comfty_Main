@@ -4,18 +4,29 @@ Central AI asset store and generation pipeline. All ComfyUI models, scripts, and
 
 ## Directory Map
 
+Verified 2026-11-22 against the actual tree. There is no `ComfyUI/`, `workflows/`,
+`scratch/`, `training/`, `comfyui-exports/`, or `.01_OUT/` at root — earlier revisions of this
+file listed them and they do not exist.
+
 | Directory | Purpose |
 |---|---|
-| `Models/` | Canonical model storage (checkpoints, LoRAs, VAEs, etc.) — mapped via `ComfyUI/extra_model_paths.yaml` |
-| `ComfyUI/` | ComfyUI install — output at `ComfyUI/output/`, inputs at `ComfyUI/input/` |
-| `scripts/` | All pipeline Python scripts (70+ files) |
-| `scratch/` | Loose analysis files, transcripts, one-off JSON exports |
-| `workflows/` | ComfyUI workflow files (`text2img/`, `img2img/`, `upscale/`, `saved/`) |
-| `comfyui-exports/` | Per-character ComfyUI prompt exports (`*.comfyui.prompt.json`) |
-| `.01_OUT/` | Organized output archive (live output goes to `ComfyUI/output/`) |
+| `Models/` | Shared weight library, `is_default: true` in `extra_model_paths.yaml`. Hosts are `diffusion_models/` (Krea-2, Flux2-Klein, Z-Image) and `loras/Krea2/` |
+| `ComfyUI-Art/` | **Canonical runtime** — live outputs, `user/default/workflows/`, and `library/` findings (checkpoints.json, loras.json) |
+| `ComfyUI-Art-Dev/` | Second runtime, kept separate. Retirement still undecided |
+| `.70_NSFW_Pipeline/` | NSFW sub-pipeline: 240 scripts, challenge matrices, cookbooks, harness |
+| `.75_Manual_Analysis/` | Per-character cookbooks and analysis prose |
+| `.01_Taxonomy/` | Canonical taxonomy JSON plus `contracts/` |
+| `.80_DBs/` | Hub-level DBs: `run_index.db`, `seed_library.db`, `voice_vault.db` |
+| `scripts/` | Repo-level utility scripts (29 top-level `.py`) — **not** the pipeline scripts |
+| `voice-vault/` | Voice pipeline package (`voice_vault/`, tests, `stages/`) |
+| `TTS/` | TTS assets, voices, venv |
+| `.00_Starter_BATs/` | Start/stop launchers for each runtime |
+| `09_REGISTRY/` | Governance registry and worktree maps |
+| `archive/` | Retired assets and their manifests (`retired_2026-11-22/`) |
 | `backups/` | Dated DB and ComfyUI snapshots |
-| `training/` | LoRA/DreamBooth training data |
-| `TTS/` | TTS audio assets |
+| `docs/` | Git plane and ADRs |
+| `HuggingFace/`, `LMStudio/`, `Ollama/` | Local inference runtime caches |
+| `logs/` | Intentionally empty, git-ignored |
 
 ## Key Paths
 
@@ -29,14 +40,21 @@ Central AI asset store and generation pipeline. All ComfyUI models, scripts, and
 ## Critical Rules
 
 ### Checkpoint routing
-- **PR23 (`ponyRealism_V23`) is the DEFAULT** for all archetypes — replaces Uber entirely
-- **BSY XL** only for explicit F/G+ cup content; cannot produce D cup
-- **CRP (`CyberRealisticPony_V16`)** for specific ethnicity/LoRA work
-- **PMP** for MENA/Latin archetypes
-- BSY Pony v60: RETIRED
+- **Live image host: Krea-2.** Weights in `Models\diffusion_models\Krea-2\` (NSFW / Official,
+  as NVFP / GGUF / INT quantizations); LoRAs in `Models\loras\Krea2\`. Per-archetype host
+  choice is owned by `Models\CHECKPOINT_MASTER.md`.
+- **Secondary realism: Z-Image Turbo** (`Models\diffusion_models\Z-Image\`). Cross-checked
+  against Krea as the other photo option; no LoRAs on the shelf yet.
+- **Flux2-Klein 9B/4B** is the angle/pose model, not the photo pick.
+- **SDXL / Pony / CyberRealistic: PURGED 2026-11-22.** PR23 (`ponyRealism_V23`), CRP
+  (`CyberRealisticPony_V16`), BSY XL, and BSY Pony no longer exist. Inventory only:
+  `archive\retired_2026-11-22\MANIFEST.csv`. Never reference them in a new workflow.
+- SDXL is now a *reference* generation only — the 2026-08→10 community threads rank it
+  behind Krea 2 and Z-Image for new photoreal work
+  (`.70_NSFW_Pipeline/agents/research/2026-11-22-photoreal-nsfw-checkpoints.md`).
 
 ### ComfyUI path format
-Use **single backslash** in checkpoint names: `.01_Best\CyberRealisticPony_V16.0_FP16.safetensors`
+Use **single backslash** in weight paths: `Krea2\characters\<lora>.safetensors`
 Double backslash causes HTTP 400 errors in ComfyUI API.
 
 ### Python scripts
@@ -48,24 +66,55 @@ Always `grep VERSION` before setting any version constant — version constants 
 
 ## Known Gotchas
 
-- `validate_gold_seeds.py` is **CRP-only** — PMP archetypes need separate validation (hardcoded checkpoint in script)
+- `validate_gold_seeds.py` is **CRP-only**, and CRP was retired 2026-11-22 — it cannot validate
+  anything against the current Krea-2 host
 - Overlay JSONs have **no checkpoint field** — routing lives in SKILL.md and findings docs only
 - `Colombian + genital vocab` = near-guaranteed sex act contamination; full NEG block required
 - `"hood"` near genital context fires as hooded garment; use `VCH piercing, curved barbell piercing` only
-- PR23 side/rear/doggy poses fire outdoor prior — add outdoor NEG tokens explicitly
+- *(historical, kept for the lesson)* PR23 side/rear/doggy poses fired an outdoor prior — the
+  NEG-token habit carries over to Krea-2, but PR23 itself is retired
 
-## Key Scripts (all in `scripts/`)
+## Key Scripts
 
-- `audit_models.py` — model audit
-- `build_generation_db.py` — DB construction
-- `ethnicity_sweep.py` — ethnicity batch sweep
-- `act_sweep.py` — act/scene batch sweep
-- `run_batch.py` — generic batch runner
-- `sweep_batches.py` — sweep batch orchestration
-- Retired one-off analyzers and queue experiments are kept outside the active script path under `archive/legacy_pipeline_scripts_2026-10-19/`.
+Repo-level utilities live in `scripts/`; pipeline scripts live in `.70_NSFW_Pipeline/scripts/`.
+The two trees are **not** mirrors — see "Known drift" below.
+
+| Script | Location | Purpose |
+|---|---|---|
+| `audit_models.py` | `scripts/` | Model audit |
+| `check_paths.py` | `scripts/` | Tree drift check |
+| `dedup_slugs.py` / `deduplicate_slugs.py` | `scripts/` | Deduplication (two variants, both present) |
+| `build_generation_db.py` | `.70_NSFW_Pipeline/scripts/` | DB construction |
+| `ethnicity_sweep.py` | `.70_NSFW_Pipeline/scripts/` | Ethnicity batch sweep |
+| `run_batch.py` | `.70_NSFW_Pipeline/scripts/` | Generic batch runner |
+| `act_sweep.py` | both (forked) | Act/scene batch sweep |
+| `sweep_batches.py` | `scripts/` | Sweep batch orchestration |
+
+Retired one-off analyzers and queue experiments are kept under
+`archive/legacy_pipeline_scripts_2026-10-19/`.
 
 
-<!-- BEGIN BEADS INTEGRATION v:1 profile:minimal hash:ca08a54f -->
+## Known drift (verified 2026-11-22)
+
+- **Four pipeline scripts are forked** between `scripts/` and `.70_NSFW_Pipeline/scripts/`.
+  `correlation_engine.py`, `feature_extractor.py`, `gen_insight_mcp.py`, `gen_intelligence_db.py`
+  are byte-identical. `act_sweep.py`, `insight_daemon.py`, `pipeline.py`, `scorer.py` **differ**,
+  and in every case the `.70_NSFW_Pipeline` copy is the newer one — it carries `sys.path`
+  bootstrapping and drops the old dual-write into `miga.db run_scores`. Treat
+  `.70_NSFW_Pipeline/scripts/` as authoritative and root `scripts/` as stale for those four.
+- **`review_hub_db` points at a directory that has never existed.** Both
+  `scripts/pipeline_config.yaml` and `.70_NSFW_Pipeline/scripts/pipeline_config.yaml` set it to an
+  `AI_REVIEW_HUB\db\image_review_scores.sqlite` path, but no `AI_REVIEW_HUB/` directory exists on
+  either root and `db_paths.py` defines only the constant, with no `mkdir`. `sqlite3.connect()`
+  creates the file but not its parent, so the first write fails. `FINDINGS_INDEX.md` already
+  classes `AI_REVIEW_HUB/` as "LEGACY / IGNORE FOR PICKS", so the config is pointing at a
+  deprecated home.
+- **`export_db_snapshot.py` does not exist** anywhere in the tree, though older docs list it.
+- **Wan scripts survive retirement.** `scripts/wan_enhanced_motion_batch.py` and
+  `wan_output_monitor.py` are still present although Wan was retired 2026-10-28 and its weights
+  are gone (`Models/CHECKPOINT_MASTER.md`).
+
+
 ## Beads Issue Tracker
 
 This project uses **bd (beads)** for issue tracking. Run `bd prime` to see full workflow context and commands.

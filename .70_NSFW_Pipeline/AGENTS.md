@@ -116,7 +116,7 @@ One axis per exercise. Runs carry `metadata.exercise_id`. Edges start as `propos
 - New sweeps use `GenerationRun` + `PromptRecipe` + `Seed` (with a role); don't add another hand-built KSampler graph, `http_json` helper, bare `SEED = ...`, or pasted NEG constants.
 - Prefer `run_record.record_for_insight` over new PNG extractors; write scores through `score_evidence.record_evidence`.
 - Generated files stay under `D:\.000_AI_Studio_Lib\media`. Live images go to `media\.01_StudioShoot` (see `comfyui_harness/paths.py` / `scripts/db_paths.MATRIX_SEEDS_OUT`). Voice, music, and lipsync go to `media\.02_Audio` (`COMFY_AUDIO_OUT`). Keep image lanes under `GameArt/` and `NSFW/`. `.20_Matrix_Seeds/_OUT/` PNGs were deleted 2026-10-28; `archive/.01_OUT/` is history only. Written grades stay in `.75_Manual_Analysis`.
-- **PNG retention:** recipes + `GRADES.md` are SoT; most matrix sessions are disposable. Policy + cleanup: [`manual_analysis/RETENTION.md`](manual_analysis/RETENTION.md) · `python scripts/matrix_out_cleanup.py`. Exemplars: `D:\.000_AI\.20_Matrix_Seeds\keepers\`.
+- **PNG retention:** recipes + `GRADES.md` are SoT; most matrix sessions are disposable. Policy + cleanup: [`manual_analysis/RETENTION.md`](manual_analysis/RETENTION.md) · `python scripts/matrix_out_cleanup.py`. The old `.20_Matrix_Seeds\keepers\` exemplar tree **no longer exists** — keep exemplars under the live media root or re-derive them from a grade record.
 - **Board HTML review:** `python scripts/matrix_board_review.py --matrix …/MATRIX.json --open` → http://127.0.0.1:8792/ (Prompts · Image Matrix · Grades tabs).
 - Subject identity is owned by `D:\.101_Persona_Metadata_Atlas`; generation tags by `.01_Taxonomy/` (+ `contracts/`); run history by the DBs in `db/`; Seed Library + Run Index at `D:\.000_AI\.80_DBs\` (`seed_library.db`, `run_index.db`). Don't create sibling `.db` files; use `scripts/db_paths.py`.
 - Run `python scripts/taxonomy_compat_check.py` before queueing or committing score changes.
@@ -134,4 +134,4 @@ Use [`Models/CHECKPOINT_MASTER.md`](../Models/CHECKPOINT_MASTER.md) as the unifi
 - PR23 side / rear / doggy views drift outdoors; add an outdoor negative.
 
 ### Pipeline reference media owner
-- Reusable source/reference images live in `D:\.000_AI_Studio_Lib\media\reference-library\pipeline`; ``.70_NSFW_Pipeline` owns the index scripts; operational stores live in `.80_DBs\pipeline`. Use `scripts/reference_media_paths.py`; do not recreate media under `agents/results/`.
+- The 2026-10-13 migration record is historical: its 4,976 reference files are currently **unrecovered**. Treat the corresponding `reference_frames.db` and `scene_taxonomy.db` reference indexes as dead for operational use; preserve surviving rows as historical evidence and do not re-index or repoint them. See `D:\.000_AI_Studio_Lib\metadata\catalog\PIPELINE_REFERENCE_MEDIA_MIGRATION_2026-10-13.md` for the bounded search record. Do not recreate media under `agents/results/`.

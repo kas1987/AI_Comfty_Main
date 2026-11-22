@@ -13,15 +13,35 @@ A set of Generation Runs that share a session name and vary along declared axes 
 _Avoid_: batch, matrix, session (the session name only tags a Sweep)
 
 **Score Evidence**:
-A recorded image assessment with evaluator/source, criteria, model or tool version, and revision. Historical human-origin records remain attributed as historical evidence. At present, neither VLM output nor a local scorer is accepted for new visual claims; run/configuration evidence alone cannot establish image appearance. A score alone does not certify a golden seed.
-_Avoid_: unversioned visual judgments; calling preference ranking a quality score
+A recorded image assessment with evaluator/source, criteria, model or tool version, and revision. Historical human-origin records remain attributed as historical evidence. A Meter is a file measurement, not a visual claim. A Checklist is not Score Evidence. Only a human Grade is new Score Evidence. Run or configuration evidence alone cannot establish image appearance. A score alone does not certify a golden seed.
+_Avoid_: unversioned visual judgments; calling preference ranking a quality score; treating a Meter or a Rank as a Grade
+
+**Sheet**:
+One comparison of the same shots across one or more render columns, each shot paired to an author still. One column may be the baseline. A Sheet does not mix prompt regimes.
+_Avoid_: XY as a name for any grid; ranking across Sheets
+
+**Meter**:
+A measurement of a file: face cosine, layout distance, luminance, clipping, saturation, or sharpness. Citable as a fact about that file.
+_Avoid_: calling a Meter a score; a VLM supplying a Meter
+
+**Checklist**:
+A vision model's pass or fail on visible items for one cell of a Sheet. Never Score Evidence.
+_Avoid_: treating Checklist notes as appearance facts
+
+**Rank**:
+An ordering of columns by Meters inside one Sheet. Not a Grade.
+_Avoid_: ranking across Sheets; calling a Rank quality
+
+**Grade**:
+Score Evidence written by a person. It may cite Meters and may disagree with a Rank. A tool must not write a Grade.
+_Avoid_: auto-promoting a Rank; a Checklist standing in as a Grade
 
 **Atlas Target-Fit Review**:
 A Score Evidence assessment of a completed image against the Atlas/Aurora/Checkpoint snapshot pinned to that same Generation Run. Evidence stores the snapshot hash and output path in `run_scores.artifacts`; it assesses the rendered image and does not revise Atlas facts. No human review, VLM, or local scorer is an accepted new evaluator at present, so new target-fit image claims remain unevaluated.
 _Avoid_: scoring face identity without reference images; rewriting the pinned target; treating a visual estimate as a measured body metric
 
 **Matrix Seeds Out**:
-The live ComfyUI image output root at `D:\.000_AI_Studio_Lib\media\.01_StudioShoot`. `.20_Matrix_Seeds/_OUT/` and `archive/.01_OUT/` are history only. Keeper exemplars live under `.20_Matrix_Seeds/keepers/`. Retention policy: `manual_analysis/RETENTION.md` — delete superseded matrix sessions after grade; do not archive every board.
+The live ComfyUI image output root at `D:\.000_AI_Studio_Lib\media\.01_StudioShoot`. `.20_Matrix_Seeds/_OUT/` and `archive/.01_OUT/` are history only. The old `.20_Matrix_Seeds/keepers/` exemplar tree no longer exists and nothing recreates it; `.20_Matrix_Seeds/char_lora_datasets/` remains the char-LoRA export root and reappears on export. Retention policy: `manual_analysis/RETENTION.md` — delete superseded matrix sessions after grade; do not archive every board.
 _Avoid_: ComfyUI-Art/output (retired as the live root); treating every PNG as permanent evidence
 
 **Prompt Recipe**:

@@ -1,0 +1,3 @@
+# Meters are file facts; only a human Grade is Score Evidence
+
+A still Sheet reports buffalo_l cosine, layout distance, and pixel meters beside an optional vision checklist, then orders the columns. Treating that order as a likeness claim would make a local scorer into Score Evidence, which the glossary forbids. The alternative was to refuse every number, including the cosine. We split them instead. A Meter is a fact about a file and may be cited. A Checklist is never Score Evidence. A Rank only orders Meters inside one Sheet. A person writes the Grade, and that Grade may disagree with the Rank, as when a covered mouth makes a cosine a weak read of identity.

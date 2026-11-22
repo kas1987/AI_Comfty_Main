@@ -285,23 +285,42 @@ Other leftovers found:
 - `.90_Pipeline/` — alias junction **retired 2026-11-22** (0 bytes); `.70_NSFW_Pipeline` is the only name now. See `archive/retired_2026-11-22/ALIAS_90_PIPELINE_2026-11-22.md`.
 - `Ollama/` — 18 blobs, no meaningful manifests, last touched 2026-08-11. Empty shell.
 - `Models/_archive/2026-10-15/MANIFEST.txt` — describes 90.51 GB that is no longer there.
-- `.20_Matrix_Seeds/_OUT/` — 179 historical matrix outputs; already flagged in the backlog.
+- `.20_Matrix_Seeds/_OUT/` — **gone**; those 179 historical matrix PNGs were deleted 2026-10-28. Only the `char_lora_datasets/` sibling is still a live code path.
 - `ComfyUI-Art*/tests/execution/extra_model_paths.yaml` — empty test stubs, harmless.
-- Root `.gitignore` ends with a malformed pattern line (`D:\ `). Cosmetic; remove.
+- ~~Root `.gitignore` ends with a malformed pattern line (`D:\ `)~~ — **fixed**; the file now ends with `ComfyUI-Art-Dev/`.
 
 ---
 
 ## 10. Governance contradictions found (highest priority — these mislead agents)
 
-| # | Claim | Reality |
-|---|---|---|
-| **1** | `AGENTS.md` §Checkpoint routing: *"**PR23 (`ponyRealism_V23`) is the DEFAULT** for all archetypes — replaces Uber entirely"* | `ponyRealism_V23.safetensors` **does not exist anywhere on disk**. Deleted 2026-10-28 per `PIPELINE_CHECKPOINTS.json`. Only a workflow *named* after it survives. |
-| **2** | `AGENTS.md`: *"CRP (`CyberRealisticPony_V16`)"* as a routing option | `.01_Best/CyberRealisticPony_V16.0_FP16.safetensors` absent. Remaining Pony checkpoints are v17 / v18. |
-| **3** | `AGENTS.md`: *"BSY XL only for explicit F/G+ cup content"* | None of the BSY XL / Ultra BSY weights that workflows cite exist on disk. |
-| **4** | `AGENTS.md`: gives `.01_Best\CyberRealisticPony_V16.0_FP16.safetensors` as the path-format example | The example path is a file that no longer exists — the most-copied string in the doc is dead. |
-| **5** | `Models/ARCHIVE_REVIEW_2026-10.md`: "Status: in progress", lists 9 installed checkpoints (Illustrious ×4, Pony ×4, SDXL ×1) | `Models/checkpoints` holds **4 weights**: Pony ×2, SDXL ×1, `stableaudio3` ×1. The Illustrious family is entirely gone. |
-| **6** | `REPO_STATUS.md`: *"Git — Fresh `main` since 2026-11-21"* | Default branch is now `chore/governance-baseline`. `Main` persists only as the retired 9-file sidecar snapshot. |
-| **7** | `PROJECT_INDEX.json`: `"github": null`, *"not a canonical git repo"* | Remote exists: `github.com/kas1987/AI_Comfty_Main`, 742 blobs on the default branch. |
+Found 2026-11-22. **Six of seven were corrected the same day**; the table is kept as a record so
+the same claims are not reintroduced.
+
+| # | Claim (as found) | Reality at measurement | Status |
+|---|---|---|---|
+| 1 | `AGENTS.md`: *"**PR23 (`ponyRealism_V23`) is the DEFAULT**"* | `ponyRealism_V23.safetensors` did not exist anywhere on disk | **Resolved** — AGENTS.md and CLAUDE.md now lead with Krea-2 |
+| 2 | `AGENTS.md`: *"CRP (`CyberRealisticPony_V16`)"* as a routing option | `.01_Best/CyberRealisticPony_V16.0_FP16.safetensors` absent | **Resolved** — CRP named only as purged |
+| 3 | `AGENTS.md`: *"BSY XL only for explicit F/G+ cup content"* | No BSY XL / Ultra BSY weights existed on disk | **Resolved** |
+| 4 | `AGENTS.md`: `.01_Best\CyberRealisticPony_V16.0_FP16.safetensors` as the path-format example | The example pointed at a deleted file | **Resolved** — example is now a Krea-2 GGUF |
+| 5 | `Models/ARCHIVE_REVIEW_2026-10.md`: "Status: in progress", lists 9 installed checkpoints | `Models/checkpoints` now holds **one weight**: `stableaudio3` (8.59 GB); Illustrious, Pony and SDXL are all gone | **Moved** — file now lives at `D:\_QUARANTINE_2026-11-22_tier1\models-docs\` |
+| 6 | `REPO_STATUS.md`: *"Git — Fresh `main` since 2026-11-21"* | Default branch is `chore/governance-baseline`; `origin/main` and an unrelated `origin/Main` lineage also exist | **Resolved** — `REPO_STATUS.md` now states all three |
+| 7 | `PROJECT_INDEX.json`: `"github": null`, *"not a canonical git repo"* | Remote is set to `github.com/kas1987/AI_Comfty_Main` | **Resolved** |
+
+Still open after this pass (all verified 2026-11-22):
+
+- **Four pipeline scripts are forked** between `scripts/` and `.70_NSFW_Pipeline/scripts/`:
+  `act_sweep.py`, `insight_daemon.py`, `pipeline.py`, `scorer.py`. The pipeline copy is newer in
+  every case; the root copy is stale. `correlation_engine.py`, `feature_extractor.py`,
+  `gen_insight_mcp.py` and `gen_intelligence_db.py` are byte-identical.
+- **`review_hub_db` targets a directory that has never existed.** Both `pipeline_config.yaml`
+  files point at `AI_REVIEW_HUB\db\image_review_scores.sqlite`, but no `AI_REVIEW_HUB/` exists on
+  either root, `db_paths.py` only defines the constant, and `FINDINGS_INDEX.md` already classes
+  `AI_REVIEW_HUB/` as "LEGACY / IGNORE FOR PICKS". `sqlite3.connect()` creates the file but not
+  its parent, so the first write fails.
+- **`scripts/dedup_slugs.py` and `scripts/deduplicate_slugs.py` both exist and differ** — pick one
+  or document the split.
+- **Wan scripts outlived their model.** `scripts/wan_enhanced_motion_batch.py` and
+  `wan_output_monitor.py` remain although Wan was retired 2026-10-28 and the weights are gone.
 
 Items 1–4 are why a fresh agent session will build prompts against checkpoints that cannot
 load. `AGENTS.md` needs its Checkpoint-routing block rewritten against the Krea-2 shelf, and

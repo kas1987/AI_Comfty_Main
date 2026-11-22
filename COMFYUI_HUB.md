@@ -22,7 +22,13 @@ That starts **Hub** (`:8791`), **ensures ComfyUI-Art** (`:8188`), opens **Runs**
 | **LoRA Manager** | `.00_Starter_BATs\Start_Lora_Manager_Headless.bat` | Plugin on Art `:8188` when Art is up. Standalone manager `:8192` only when no plugin answers. Slug catalog for the router, LM Studio, and other local models: `GET http://127.0.0.1:8191/catalog.json` |
 | **Matrix Seeding Hub** | http://127.0.0.1:8791 | `cd .70_NSFW_Pipeline && python scripts/matrix_seed_hub.py serve` | Cockpit: exercises, LoRAs, Runs composer, Ensure Comfy, `/media` |
 | **Matrix Reviewer** | http://127.0.0.1:8791/reviewer/ | Hub serves `dist`; or `cd tools/matrix-reviewer && npm run dev` → `:5179` | Hero filmstrip + family×facet matrix (talks to Hub only) |
-| **Kohya_ss** (char LoRA train) | http://127.0.0.1:7860 | `.00_Starter_BATs\Start_Kohya.bat` | Character LoRA training; datasets → `D:\.000_AI_LoRA_Lab\data\training\`; weights → `Models/loras/Pony/characters/` — ops: [`../.000_AI_LoRA_Lab/docs/training/`](../.000_AI_LoRA_Lab/docs/training/) |
+| **Kohya_ss** (char LoRA train) | http://127.0.0.1:7860 | `.00_Starter_BATs\Start_Kohya.bat` | Character LoRA training; datasets → `D:\.000_AI_LoRA_Lab\data\training\`; weights → `Models/loras/Krea2/characters/` — ops: [`../.000_AI_LoRA_Lab/docs/training/`](../.000_AI_LoRA_Lab/docs/training/) |
+
+> **SDXL-era caveat (2026-11-22):** the character-LoRA caption method in
+> `.70_NSFW_Pipeline/agents/research/2026-10-12-lora-caption-first-pass.md` was researched against
+> **Pony / SDXL** bases, which are now purged. The `Krea2/characters/` shelf holds 84 weights
+> (17.88 GB) but no local Krea-2 training run has been validated, so treat that note as
+> historical until a Krea-2 pass is recorded.
 
 Typical order if starting by hand: **Hub first** → click **Ensure Comfy** (or run the Art bat) → **Open Reviewer**. You do not need Vite when `npm run build` has been run once in `tools/matrix-reviewer`.
 
@@ -66,7 +72,7 @@ Stop Art before Audio, and Audio before Art. This 4070 runs one of them. Art Dev
 
 **XTTS v2** is not a Comfy custom node. It lives in [`TTS/`](TTS/README.md) (`Start_XTTS.bat`, its own venv) and writes a WAV. Stop that server, then open the audio launcher and Load Audio into LatentSync.
 
-**Image whitelist (2026-10-28):** `Start_ComfyUI_Art.bat` enables `--disable-all-custom-nodes` with an explicit list: ComfyUI-GGUF (molbal fork — loads Krea 2 / Klein GGUFs), ComfyUI-Pixaroma (EP38 automation nodes), ComfyUI-KJNodes (precautionary), StudioShoot (Krea 2 / SDXL photoshoot prompts), plus the prior image set. SesquiLSR (Krea 2 still upscale; Wan 2.1 latent layout only, not a video model). cg-use-everywhere and ComfyUI_essentials are on the list for the RLY August 2026 photorealism graph (`Anything Everywhere`, `ImageCASharpening+`). `ComfyMathExpression` and `RebatchImages` are ComfyUI core (v0.46.1) — no packs needed. Pixaroma EP38 workflows: `ComfyUI-Art/user/default/workflows/Pixaroma_Ep38/`. Studio Shoot workflows: `ComfyUI-Art/user/default/workflows/StudioShoot/`.
+**Image whitelist (2026-10-28):** `Start_ComfyUI_Art.bat` enables `--disable-all-custom-nodes` with an explicit list: ComfyUI-GGUF (molbal fork — loads Krea 2 / Klein GGUFs), ComfyUI-Pixaroma (EP38 automation nodes), ComfyUI-KJNodes (precautionary), StudioShoot (Krea 2 photoshoot prompts — 2 of its 6 files still cite a purged SDXL/Pony host and will not queue as-is), plus the prior image set. SesquiLSR (Krea 2 still upscale; Wan 2.1 latent layout only, not a video model). cg-use-everywhere and ComfyUI_essentials are on the list for the RLY August 2026 photorealism graph (`Anything Everywhere`, `ImageCASharpening+`). `ComfyMathExpression` and `RebatchImages` are ComfyUI core (v0.46.1) — no packs needed. Pixaroma EP38 workflows: `ComfyUI-Art/user/default/workflows/Pixaroma_Ep38/`. Studio Shoot workflows: `ComfyUI-Art/user/default/workflows/StudioShoot/`.
 
 **Audio whitelist:** `Start_ComfyUI_Audio.bat` loads ComfyUI-Pixaroma (lyrics and caption nodes), ComfyUI-Qwen-TTS, ComfyUI-PixaromaAudioShims, ComfyUI-LatentSyncWrapper, and ComfyUI-DeepExtract. Stable Audio 3 and MiniMax Music 3 are core nodes, so they appear in this session without a pack name on the list. Hub **Ensure Comfy** still starts the image whitelist on `:8188` only.
 
@@ -105,7 +111,8 @@ queue_{suite}_challenges.py  →  serve_scoreboard.py --suite {suite}
 
 Suites: `realism` | `semi` | `game`. Seed `42042`, 896×1152, challenges C01–C10. Scripts are in `ComfyUI-Art/scripts/`.
 
-Checkpoint widget names use a single backslash: `Pony\ponyRealism_V23ULTRA.safetensors`.
+Checkpoint widget names use a single backslash, relative to `Models\diffusion_models\`:
+`Krea-2\NSFW\GGUF\krea2Sickrealism_v40.gguf`.
 
 Prompt wording experiments, held-out seed comparisons and the local review page: [Prompt benchmark](ComfyUI-Art/library/PROMPT_BENCHMARK.md).
 
