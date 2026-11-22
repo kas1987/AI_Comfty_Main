@@ -229,17 +229,56 @@ def check_surface(rep: Report, tracked: list[str]) -> None:
         print(f"  ok  surface     {rel} keys and {len(sot)} source_of_truth entries")
 
 
-def gitignored_roots() -> set[str]:
-    """Top-level trees that are expected to be absent in a bare clone."""
-    roots: set[str] = set()
+def gitignored_roots() -> list[str]:
+    """Directory prefixes that are expected to be absent in a bare clone.
+
+    Nested patterns matter: ``.gitignore`` lists both ``tools/`` and
+    ``.70_NSFW_Pipeline/manual_analysis/``, and matching only the first path segment would let
+    links into the nested tree be reported as broken on a runner where it simply is not checked out.
+    """
+    roots: list[str] = []
     text = read_text(".gitignore") or ""
     for line in text.splitlines():
         line = line.strip()
         if not line or line.startswith("#") or line.startswith("!"):
             continue
-        if line.endswith("/") and "*" not in line and not line.startswith("**"):
-            roots.add(line.rstrip("/"))
+        if "*" in line or line.startswith("**"):
+            continue
+        if line.endswith("/"):
+            prefix = line.strip("/")
+            if prefix:
+                roots.append(prefix)
     return roots
+
+
+def is_gitignored(repo_posix: str, roots: list[str]) -> bool:
+    return any(repo_posix == r or repo_posix.startswith(r + "/") for r in roots)
+
+
+def duplicate_tracked_paths() -> set[str]:
+    """Tracked paths whose blob is committed at more than one location.
+
+    ``.01_Taxonomy/`` is a junction on the workstation, so the same content is committed as both
+    ``.01_Taxonomy/x`` and ``.70_NSFW_Pipeline/.01_Taxonomy/x``. In a clone those are two ordinary
+    files at different depths, and no single relative link can be correct from both. Links inside
+    such a file are surfaced as advisory instead of failing a build on a contradiction the author
+    cannot resolve.
+    """
+    raw = git("ls-files", "-s")
+    if not raw:
+        return set()
+    by_hash: dict[str, list[str]] = {}
+    path_hash: dict[str, str] = {}
+    for line in raw.splitlines():
+        meta, _, path = line.partition("\t")
+        parts = meta.split()
+        if len(parts) < 2 or not path:
+            continue
+        blob = parts[1]
+        by_hash.setdefault(blob, []).append(path)
+        path_hash[path] = blob
+    dup_hashes = {h for h, paths in by_hash.items() if len(paths) > 1}
+    return {p for p, h in path_hash.items() if h in dup_hashes}
 
 
 def check_links(rep: Report, tracked: list[str], workstation: bool) -> None:
@@ -251,19 +290,19 @@ def check_links(rep: Report, tracked: list[str], workstation: bool) -> None:
             tracked_dirs.add("/".join(parts[:i]))
 
     ignored = gitignored_roots()
+    dup_paths = duplicate_tracked_paths()
     docs = [f for f in tracked if f.lower().endswith(".md")]
-    checked = dead = external = absent = aliased = 0
+    checked = dead = external = absent = aliased = unversioned = 0
 
     for rel in docs:
         text = read_text(rel)
         if text is None:
             continue
         doc_dir = (REPO_ROOT / rel).parent
-        # A tracked path that traverses a junction (.01_Taxonomy is reachable as both
-        # `.01_Taxonomy/` and `.70_NSFW_Pipeline/.01_Taxonomy/`) is tracked at two depths, so no
-        # single relative link can satisfy both views. Judge those links without failing the build.
-        real = (REPO_ROOT / rel).resolve()
-        aliased_doc = real != Path(os.path.normpath(REPO_ROOT / rel))
+        # Same content committed at two depths (junction on the workstation, two real files in a
+        # clone) means no single relative link can be right for both. Keep it advisory.
+        junction_aliased = (REPO_ROOT / rel).resolve() != Path(os.path.normpath(REPO_ROOT / rel))
+        aliased_doc = junction_aliased or rel in dup_paths
 
         for raw in LINK_RE.findall(text):
             target = raw.strip()
@@ -291,27 +330,33 @@ def check_links(rep: Report, tracked: list[str], workstation: bool) -> None:
             repo_posix = inside.as_posix()
             if repo_posix in tracked_set or repo_posix in tracked_dirs:
                 continue
-            if candidate.exists():
-                if not workstation:
-                    absent += 1
+            # A bare clone contains tracked paths and nothing else, so --ci does not accept a file
+            # merely because it happens to be on this disk. That makes the flag a real rehearsal.
+            if workstation and candidate.exists():
                 continue
 
-            # Not tracked and not on disk here.
-            head = repo_posix.split("/")[0]
-            if head in ignored and not workstation:
-                absent += 1
-                continue
+            # From here the path is not part of the committed tree.
             if aliased_doc:
                 aliased += 1
                 continue
+            if is_gitignored(repo_posix, ignored):
+                absent += 1
+                continue
+            if not workstation:
+                parent = repo_posix.rsplit("/", 1)[0] if "/" in repo_posix else ""
+                if parent and parent not in tracked_dirs:
+                    # Sits in a tree this repo does not version; a clone cannot tell "deleted"
+                    # from "never committed", so it is advisory rather than a failure.
+                    unversioned += 1
+                    continue
             dead += 1
             rep.error("links", f"{rel}: broken relative link -> {target}")
 
     if not dead:
         rep.passed += 1
         note = (
-            f", {absent} behind git-ignored trees, {aliased} junction-aliased, "
-            f"{external} external/absolute"
+            f", {absent} in git-ignored trees, {aliased} duplicated/aliased, "
+            f"{unversioned} unversioned, {external} external"
         )
         print(f"  ok  links       {checked} relative links across {len(docs)} markdown files{note}")
 

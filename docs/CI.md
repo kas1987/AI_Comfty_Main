@@ -37,7 +37,10 @@ A bare clone has no `Models/`, no `ComfyUI-Art/`, no `.80_DBs/`. Every check the
 world it is judging:
 
 * **workstation** — real checkout on `D:\.000_AI`. Path claims are checked against disk.
-* **ci** — bare clone (`--ci`). A cited path must be tracked or declared in `MODEL_HOSTS.md`.
+* **ci** — bare clone (`--ci`). Only *committed* paths count: a file is not accepted merely because
+  it happens to exist on the machine running the check, so `--ci` is a genuine rehearsal of the
+  runner's verdict. A cited path must be tracked, declared in `MODEL_HOSTS.md`, inside a tree
+  `.gitignore` excludes, or inside a tree this repo does not version (the last two are advisory).
 
 Anything that cannot be checked in the bare clone is reported as skipped, never as passed. A green
 CI run is a statement about *documents*, not about weights.
@@ -51,9 +54,11 @@ Being explicit here matters more than the checks themselves:
 * **Whether a document is true.** Only internally consistent, and consistent with declared paths.
 * **Line endings.** `.gitattributes` normalises on commit; a one-off `git add --renormalize .` sweep
   is still outstanding (see `docs/D_DRIVE_CLEANUP_BACKLOG.md`).
-* **Junction aliases.** `.01_Taxonomy/` is reachable as both `.01_Taxonomy/` and
-  `.70_NSFW_Pipeline/.01_Taxonomy/`, so it is tracked at two depths and no single relative link can
-  satisfy both. The link checker reports those as *junction-aliased* rather than failing them.
+* **Junction aliases.** `.01_Taxonomy/` is reachable on the workstation as both `.01_Taxonomy/` and
+  `.70_NSFW_Pipeline/.01_Taxonomy/`, so the same content is committed at two depths — and in a clone
+  those are two independent files. No single relative link can be correct from both, so the checker
+  detects duplicated blobs and reports their internal links as advisory instead of failing a build on
+  a contradiction nobody can resolve. Removing the duplicate from git would be the real fix.
 
 ## The test quarantine
 
