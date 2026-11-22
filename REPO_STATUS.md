@@ -2,12 +2,13 @@
 
 | Field | Value |
 |-------|-------|
-| **Status** | `ACTIVE` / **LOCAL_ONLY** |
+| **Status** | `ACTIVE` / **PUBLISHED** |
 | **Registry ID** | `REPO-AI-ASSETS` |
 | **Role** | Canonical ComfyUI-Art runtime, shared Models, GameArt library (not a git product repo) |
 | **Local path** | `d:/.000_AI` |
-| **Updated** | 2026-11-21 |
-| **Git** | Fresh `main` since 2026-11-21 — see [`docs/GIT.md`](docs/GIT.md), ADR [`docs/adr/0001-fresh-git-baseline.md`](docs/adr/0001-fresh-git-baseline.md) |
+| **Updated** | 2026-11-22 |
+| **Git** | Local `main`; the remote track is `origin/chore/governance-baseline` (not `main`) — fast-forward only — see [`docs/GIT.md`](docs/GIT.md), ADR [`docs/adr/0001-fresh-git-baseline.md`](docs/adr/0001-fresh-git-baseline.md) |
+| **Remote** | `https://github.com/kas1987/AI_Comfty_Main.git` |
 
 ## Rules
 

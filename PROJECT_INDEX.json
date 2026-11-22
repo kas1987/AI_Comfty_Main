@@ -3,18 +3,18 @@
   "repo_id": "SURFACE-000-AI",
   "role": "runtime-hub",
   "parent_epic": "EPIC-COMFY-008",
-  "github": null,
+  "github": "https://github.com/kas1987/AI_Comfty_Main.git",
   "portfolio_registry": "e:/.10_AI-project-management-harness/ai-project-management-harness/08_GOVERNANCE/PORTFOLIO_REGISTRY.yaml",
   "control_plane": "e:/.10_AI-project-management-harness/ai-project-management-harness",
   "project": "000 AI — Central AI asset store, ComfyUI runtime, generation pipeline, models DB",
   "version": "1.0.0",
   "status": "active",
-  "updated_at": "2026-10-19",
+  "updated_at": "2026-11-22",
   "surface_kind": "workstation",
   "chromatic_folder_system": {
     "parent_standard_ref": "e:/.00_Chromatic_Systems/CHROMATIC_TREES.md",
     "compliance": "partial",
-    "notes": "Local workstation surface — not a canonical git repo. Governance hub is e:/.12_ComftyUI-Harness."
+    "notes": "Local workstation surface with a git remote (see 'github'); governance and scripts only, no model weights. Governance hub is e:/.12_ComftyUI-Harness."
   },
   "source_of_truth": {
     "agent_rules": "AGENTS.md",
