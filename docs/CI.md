@@ -60,19 +60,37 @@ Being explicit here matters more than the checks themselves:
   detects duplicated blobs and reports their internal links as advisory instead of failing a build on
   a contradiction nobody can resolve. Removing the duplicate from git would be the real fix.
 
-## The test quarantine
+## The test quarantine — two lists, because there are two worlds
 
-Fourteen harness tests fail today, all for reasons recorded in `CLAUDE.md` → *Known drift*. Eleven
-import the stale root `scripts/act_sweep.py`, which imports a `miga_client` module that no longer
-exists anywhere in the tree (only a `.pyc` survives).
+The suite is **workstation-coupled**: it reads `.75_Manual_Analysis/`, `manual_analysis/`, the live
+taxonomy catalog and Hub assets, none of which are committed. So the same commit legitimately fails a
+different number of tests in each environment, and one list would be wrong in one of them.
 
-They are named individually in [`ci/pytest_quarantine.txt`](../ci/pytest_quarantine.txt) rather than
-skipped, because both failure modes are gated:
+| File | Environment | Failures |
+|---|---|---:|
+| [`ci/pytest_quarantine.txt`](../ci/pytest_quarantine.txt) | workstation (`Models/` present) | 14 |
+| [`ci/pytest_quarantine.cloned.txt`](../ci/pytest_quarantine.cloned.txt) | bare clone (CI) | 43 |
 
-* a failure **not** in the file fails the build;
-* an entry that **now passes** also fails the build, so the list cannot quietly become a lie.
+The 14 workstation failures come from `CLAUDE.md` → *Known drift*: eleven import the stale root
+`scripts/act_sweep.py`, which imports a `miga_client` module that no longer exists anywhere in the
+tree (only a `.pyc` survives). The 29 additional clone failures are the data-dependent tests above —
+measured on a runner, not guessed.
 
-Regenerate after a deliberate change with `python scripts/check_pytest.py --record`.
+Failures are named individually rather than skipped, because both directions are gated:
+
+* a failure **not** in the active file fails the build;
+* an entry that **now passes** also fails the build, so a list cannot quietly become a lie.
+
+`--env auto` (the default) picks the list from whether `Models/` exists. Regenerate after a
+deliberate change:
+
+```bash
+python scripts/check_pytest.py --record                       # workstation list
+python scripts/check_pytest.py --record --env clone            # clone list (run it on a clone)
+```
+
+The honest summary: CI enforces 253 of 296 harness tests. A green run does not mean the other 43 are
+fine — it means they failed the way this file says they fail.
 
 ## Adding a check
 

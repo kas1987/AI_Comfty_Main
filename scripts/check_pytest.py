@@ -24,31 +24,53 @@ import sys
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-QUARANTINE = REPO_ROOT / "ci" / "pytest_quarantine.txt"
+QUARANTINE_DIR = REPO_ROOT / "ci"
 DEFAULT_TARGET = ".70_NSFW_Pipeline/comfyui_harness/tests"
 
+HEADER = """# Known harness failures, one pytest node id per line.
+# Regenerate with: python scripts/check_pytest.py --record
+# An entry that starts passing fails the gate, so remove it when it is fixed.
+"""
 
-def read_quarantine() -> list[str]:
-    if not QUARANTINE.exists():
+HEADER_WS = """# Why these fail: most import the stale root scripts/act_sweep.py, which imports a
+# miga_client module that no longer exists (CLAUDE.md -> Known drift).
+"""
+
+HEADER_CLONE = """# Why these also fail in CI: the suite reads corpora this repo does not version
+# (.75_Manual_Analysis/, manual_analysis/, the live taxonomy catalog, Hub assets). Those
+# trees are git-ignored, so a bare clone has no data for them. This file is measured on a
+# runner, not guessed — see docs/CI.md.
+#
+"""
+
+
+def detect_env(explicit: str) -> str:
+    """A workstation has the git-ignored trees; a clone does not."""
+    if explicit in ("workstation", "clone"):
+        return explicit
+    return "workstation" if (REPO_ROOT / "Models").is_dir() else "clone"
+
+
+def quarantine_path(env: str) -> Path:
+    name = "pytest_quarantine.txt" if env == "workstation" else "pytest_quarantine.cloned.txt"
+    return QUARANTINE_DIR / name
+
+
+def read_quarantine(path: Path) -> list[str]:
+    if not path.exists():
         return []
     entries = []
-    for line in QUARANTINE.read_text(encoding="utf-8").splitlines():
+    for line in path.read_text(encoding="utf-8").splitlines():
         line = line.strip()
         if line and not line.startswith("#"):
             entries.append(line)
     return entries
 
 
-def write_quarantine(entries: list[str]) -> None:
-    QUARANTINE.parent.mkdir(parents=True, exist_ok=True)
-    header = (
-        "# Known harness failures, one pytest node id per line.\n"
-        "# Regenerate with: python scripts/check_pytest.py --record\n"
-        "# An entry that starts passing fails the gate, so remove it when it is fixed.\n"
-        "# Owner note: most of these import the stale root scripts/act_sweep.py, which\n"
-        "# imports a miga_client module that no longer exists (CLAUDE.md -> Known drift).\n"
-    )
-    QUARANTINE.write_text(header + "\n".join(entries) + "\n", encoding="utf-8")
+def write_quarantine(path: Path, entries: list[str], env: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    header = HEADER + (HEADER_WS if env == "workstation" else HEADER_CLONE)
+    path.write_text(header + "\n".join(entries) + "\n", encoding="utf-8")
 
 
 def run_pytest(target: str) -> tuple[int, list[str], str]:
@@ -77,11 +99,15 @@ def run_pytest(target: str) -> tuple[int, list[str], str]:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Gate the harness suite against a failure quarantine.")
     parser.add_argument("--target", default=DEFAULT_TARGET, help="pytest target (default: harness tests)")
+    parser.add_argument("--env", default="auto", choices=["auto", "workstation", "clone"])
     parser.add_argument("--record", action="store_true", help="rewrite the quarantine from this run")
     parser.add_argument("--allow-stale", action="store_true", help="do not fail on entries that now pass")
     args = parser.parse_args(argv)
 
-    print(f"pytest gate — {args.target}")
+    env = detect_env(args.env)
+    path = quarantine_path(env)
+    print(f"pytest gate — {args.target} ({env})")
+
     code, failures, output = run_pytest(args.target)
     tail = [ln for ln in output.splitlines() if "passed" in ln or "failed" in ln or "error" in ln]
     if tail:
@@ -92,11 +118,11 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     if args.record:
-        write_quarantine(sorted(failures))
-        print(f"  recorded {len(failures)} known failure(s) -> {QUARANTINE.relative_to(REPO_ROOT)}")
+        write_quarantine(path, sorted(failures), env)
+        print(f"  recorded {len(failures)} known failure(s) -> {path.relative_to(REPO_ROOT)}")
         return 0
 
-    known = set(read_quarantine())
+    known = set(read_quarantine(path))
     observed = set(failures)
 
     unexpected = sorted(observed - known)

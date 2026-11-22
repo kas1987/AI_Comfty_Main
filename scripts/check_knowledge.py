@@ -125,6 +125,15 @@ def tracked_files() -> list[str]:
 
 
 def read_text(rel: str) -> str | None:
+    """Read a file's *committed* content, falling back to disk.
+
+    Reading the working tree made the local gate disagree with CI: a doc that was already fixed on
+    disk but not yet committed passed here and failed on the runner. Judging the index keeps the two
+    honest, which is the whole point of a gate.
+    """
+    out = git("show", f":{rel}")
+    if out:
+        return out
     try:
         return (REPO_ROOT / rel).read_text(encoding="utf-8-sig")
     except (OSError, UnicodeDecodeError):
