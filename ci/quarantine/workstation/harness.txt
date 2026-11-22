@@ -1,8 +1,9 @@
-# Known harness failures, one pytest node id per line.
-# Regenerate with: python scripts/check_pytest.py --record
-# An entry that starts passing fails the gate, so remove it when it is fixed.
-# Why these fail: most import the stale root scripts/act_sweep.py, which imports a
-# miga_client module that no longer exists (CLAUDE.md -> Known drift).
+# Known failures for the 'harness' suite (.70_NSFW_Pipeline/comfyui_harness/tests) on this workstation, which has the git-ignored corpora some tests read.
+# One pytest node id per line. Measured, never guessed.
+# Regenerate with: python scripts/check_pytest.py --record --env workstation
+# An entry that starts passing fails the gate, so delete it once it is fixed.
+# Collection errors are never recorded here: an unimportable suite always fails the build.
+#
 .70_NSFW_Pipeline/comfyui_harness/tests/test_atlas_source_probe.py::test_write_intake_omits_teaching_case_table
 .70_NSFW_Pipeline/comfyui_harness/tests/test_export_char_lora_dataset.py::test_export_caption_is_trigger_and_class
 .70_NSFW_Pipeline/comfyui_harness/tests/test_export_char_lora_dataset.py::test_export_copies_sidecar_caption

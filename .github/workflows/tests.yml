@@ -1,9 +1,14 @@
 name: tests
 
-# The ComfyUI harness suite runs without weights, a GPU or a live ComfyUI server, which makes it the
-# only part of this repo that CI can actually execute. Fourteen failures are known and named one by
-# one in ci/pytest_quarantine.txt; a new failure — or a quarantined test that starts passing — fails
-# this job. See docs/CI.md.
+# Four suites can run without weights, a GPU or a live ComfyUI server, and all four are gated here:
+#   harness            .70_NSFW_Pipeline/comfyui_harness/tests
+#   pipeline-scripts   .70_NSFW_Pipeline/scripts/tests
+#   root-scripts       scripts/tests
+#   voice-vault        voice-vault/tests
+# Gating only the harness suite is how ~100 passing tests sat unexecuted while the build showed a
+# tick. Known failures are named one by one under ci/quarantine/<env>/<suite>.txt: a new failure, or
+# an entry that starts passing, fails this job. A collection error is never quarantinable. See
+# docs/CI.md.
 
 on:
   push:
@@ -19,8 +24,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  harness:
-    name: harness suite (quarantine-gated)
+  suites:
+    name: test suites (quarantine-gated)
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
@@ -29,10 +34,11 @@ jobs:
         with:
           python-version: "3.11"
 
-      # requests and Pillow are imported at module scope by the harness; cv2 is only used by
-      # pipeline scripts that the suite does not import.
+      # Pinned so a green build means the same thing next month. cv2 is pipeline-only and not
+      # imported by any suite; the pinned set is measured, not guessed — see requirements-ci.txt.
       - name: Install test dependencies
-        run: python -m pip install --disable-pip-version-check pytest requests pillow
+        run: python -m pip install --disable-pip-version-check -r requirements-ci.txt
 
       - name: Run the gate
         run: python scripts/check_pytest.py
+

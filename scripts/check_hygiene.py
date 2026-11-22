@@ -1,13 +1,18 @@
 #!/usr/bin/env python3
 """Tracked-bytes hygiene gate, mirroring .githooks/pre-commit so the rule holds for pushed commits.
 
-``.githooks/pre-commit`` only guards the machine that has ``core.hooksPath`` set — which is a local
-git config, not something a clone inherits. This script runs the same checks in CI:
+``.githooks/pre-commit`` only guards the machine that has ``core.hooksPath`` set, which is a local
+git config rather than something a clone inherits. This script runs the same checks in CI:
 
 * no model weights, databases or archives are tracked;
 * no tracked file exceeds the 5 MB ceiling the hook enforces;
 * no unresolved merge-conflict markers in tracked text;
-* every tracked Markdown file decodes as UTF-8.
+* every tracked Markdown/text file decodes as UTF-8.
+
+Content is read from the git index (``git cat-file --batch`` on ``:<path>`` revisions), never from
+the working tree. That distinction is the whole point: a file already corrected on disk but not yet
+committed must still be reported, otherwise the gate agrees with the workstation and disagrees with
+the commit it claims to judge. ``scripts/check_knowledge.py`` reads the index the same way.
 
 Usage:
     python scripts/check_hygiene.py
@@ -59,6 +64,43 @@ def tracked_files() -> list[str]:
     return [p for p in out.stdout.split("\0") if p]
 
 
+def read_index_blobs(paths: list[str]) -> dict[str, bytes | None]:
+    """Return {path: committed bytes} for the index, in one git process.
+
+    A path whose blob is missing (deleted in the index, or an unmerged stage) maps to None.
+    """
+    if not paths:
+        return {}
+    payload = "\n".join(f":{p}" for p in paths).encode("utf-8", "surrogateescape")
+    proc = subprocess.run(
+        ["git", "-C", str(REPO_ROOT), "cat-file", "--batch"],
+        input=payload,
+        capture_output=True,
+        check=False,
+    )
+    data = proc.stdout
+    blobs: dict[str, bytes | None] = {}
+    pos = 0
+    for path in paths:
+        nl = data.find(b"\n", pos)
+        if nl < 0:
+            blobs[path] = None
+            continue
+        head = data[pos:nl].split(b" ")
+        pos = nl + 1
+        if len(head) < 3 or head[1] in (b"missing", b"ambiguous"):
+            blobs[path] = None
+            continue
+        try:
+            size = int(head[2])
+        except ValueError:
+            blobs[path] = None
+            continue
+        blobs[path] = data[pos : pos + size]
+        pos += size + 1  # each object's payload is followed by a newline
+    return blobs
+
+
 def main() -> int:
     tracked = tracked_files()
     if not tracked:
@@ -67,10 +109,17 @@ def main() -> int:
 
     errors: list[str] = []
     warnings: list[str] = []
+    checked = 0
+
+    text_paths = [
+        rel
+        for rel in tracked
+        if Path(rel).suffix.lower() not in FORBIDDEN_EXT | SIDECAR_EXT | BINARY_EXT
+    ]
+    blobs = read_index_blobs(text_paths)
 
     for rel in tracked:
-        path = REPO_ROOT / rel
-        suffix = path.suffix.lower()
+        suffix = Path(rel).suffix.lower()
 
         if suffix in FORBIDDEN_EXT:
             errors.append(f"forbidden tracked file type {suffix}: {rel}")
@@ -79,25 +128,24 @@ def main() -> int:
             warnings.append(f"transient SQLite sidecar tracked: {rel} (git rm --cached it)")
             continue
 
-        try:
-            size = path.stat().st_size
-        except OSError:
-            errors.append(f"tracked file is missing from the working tree: {rel}")
-            continue
-        if size > MAX_KB * 1024:
-            errors.append(f"tracked file exceeds {MAX_KB} KB ({size // 1024} KB): {rel}")
+        raw = blobs.get(rel)
+        if raw is None:
+            errors.append(f"tracked path has no blob in the index: {rel}")
             continue
 
+        if len(raw) > MAX_KB * 1024:
+            errors.append(f"tracked file exceeds {MAX_KB} KB ({len(raw) // 1024} KB): {rel}")
+            continue
         if suffix in BINARY_EXT:
             continue
+
         try:
-            text = path.read_text(encoding="utf-8-sig")
+            text = raw.decode("utf-8-sig")
         except UnicodeDecodeError:
             errors.append(f"tracked text file is not valid UTF-8: {rel}")
             continue
-        except OSError:
-            continue
 
+        checked += 1
         for lineno, line in enumerate(text.splitlines(), 1):
             if line.startswith(CONFLICT_MARKERS):
                 errors.append(f"merge-conflict marker at {rel}:{lineno}")
@@ -111,7 +159,7 @@ def main() -> int:
     if errors:
         print(f"FAILED — {len(errors)} hygiene error(s) across {len(tracked)} tracked files")
         return 1
-    print(f"PASSED — {len(tracked)} tracked files, no forbidden types, sizes or conflict markers")
+    print(f"PASSED — {len(tracked)} tracked files, {checked} text files decoded from the index")
     if warnings:
         print(f"         {len(warnings)} warning(s) above are clean-ups, not failures")
     return 0

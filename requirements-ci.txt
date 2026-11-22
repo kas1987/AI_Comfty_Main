@@ -1,0 +1,42 @@
+# Exact dependency set the CI test job installs, pinned so that a green build means the same thing
+# next month as it does today. Measured on windows-latest with Python 3.11 — see docs/CI.md.
+#
+# Installed by .github/workflows/tests.yml. To reproduce CI locally:
+#     python -m pip install -r requirements-ci.txt
+#
+# Grouped by the suite that needs each package (scripts/check_pytest.py knows the mapping):
+#
+# Pins are load-bearing, not decoration:
+#
+# * setuptools must stay BELOW 81. librosa (used by voice-vault) imports `pkg_resources`, which
+#   setuptools removed in 81. With a newer setuptools, four voice-vault tests fail with a
+#   ModuleNotFoundError that looks like a code bug. Verified in a clean venv: 80.9.0 ships
+#   pkg_resources, 82.0.1 does not.
+# * beautifulsoup4 + cloudscraper are imported at module scope by the scraper scripts that
+#   .70_NSFW_Pipeline/scripts/tests imports — those scripts raise SystemExit on a missing
+#   dependency, which pytest reports as INTERNALERROR rather than a readable failure.
+# * jsonschema is imported lazily by media_image_review; one harness test exercises that path.
+
+# test runner
+pytest==9.2.0
+setuptools==80.9.0
+
+
+# harness suite
+requests==2.34.2
+Pillow==13.0.0
+jsonschema==4.26.0
+
+# root-scripts suite
+PyYAML==6.0.4
+
+# .70 pipeline-scripts suite
+numpy==2.4.6
+cloudscraper==1.2.71
+beautifulsoup4==4.15.0
+
+# voice-vault suite
+soundfile==0.14.0
+librosa==0.11.0
+fastapi==0.165.0
+httpx==0.28.1

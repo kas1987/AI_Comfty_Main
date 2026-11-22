@@ -1,0 +1,6 @@
+# Known failures for the 'root-scripts' suite (scripts/tests) on this workstation, which has the git-ignored corpora some tests read.
+# One pytest node id per line. Measured, never guessed.
+# Regenerate with: python scripts/check_pytest.py --record --env workstation
+# An entry that starts passing fails the gate, so delete it once it is fixed.
+# Collection errors are never recorded here: an unimportable suite always fails the build.
+#
