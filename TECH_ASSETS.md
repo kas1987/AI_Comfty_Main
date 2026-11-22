@@ -4,7 +4,7 @@
 |-------|-------|
 | **Measured** | 2026-11-22 |
 | **Method** | Full recursive walk of `D:\.000_AI` (524,422 files), file-ID + boundary-hash dedupe, path-resolution of every model reference in every saved workflow |
-| **Status** | Inventory + verdicts. **No file has been moved or deleted.** |
+| **Status** | Inventory + verdicts, then **executed 2026-11-22**: the SDXL/Pony/CyberRealistic family (244 files, 39.03 GB) was moved to `D:\_QUARANTINE_2026-11-22\` (§14). Nothing has been deleted. |
 | **Companions** | [`REPO_STATUS.md`](REPO_STATUS.md), [`docs/GIT.md`](docs/GIT.md), [`docs/D_DRIVE_CLEANUP_BACKLOG.md`](docs/D_DRIVE_CLEANUP_BACKLOG.md), [`Models/STORAGE.md`](Models/STORAGE.md) |
 
 This page answers one question per folder: **is this live, dead, or a leftover from a refactor?**
@@ -35,7 +35,7 @@ It supersedes the four competing model catalogs by pointing at whichever is auth
 
 | Folder | Size | Verdict |
 |---|---:|---|
-| `Models/` | 397 GiB | **Live.** Single shared weight library; `is_default: true` in `extra_model_paths.yaml`. Trim the Pony/SDXL tail only (§4). |
+| `Models/` | 397 GiB → **358 GiB** | **Live.** Single shared weight library; `is_default: true` in `extra_model_paths.yaml`. The Pony/SDXL tail is **retired and quarantined** (§14). |
 | `ComfyUI-Art/` | 14.1 GB | **Live.** Production Art checkout, branch `artwork`, HEAD `3f61f74c` (2026-11-20). Its own git repo, parent-ignored. |
 | `ComfyUI-Art-Dev/` | 7.3 GB | **Live but redundant.** Audio/video lane; owns `sam2` (1.49 GB) that production does not list. Its `.venv` is a **second full copy** of the same torch stack (§5). |
 | `tools/kohya_ss/` | 9.2 GB | **Live.** Trainer. 8.76 GB of it is `.venv`. |
@@ -306,6 +306,10 @@ Items 1–4 are why a fresh agent session will build prompts against checkpoints
 load. `AGENTS.md` needs its Checkpoint-routing block rewritten against the Krea-2 shelf, and
 `ARCHIVE_REVIEW_2026-10.md` needs closing out. Items 6–7 are already queued for correction.
 
+**Status 2026-11-22:** items **1–5 are now closed** by the retirement in §14 — routing and the
+path-format example were rewritten against Krea-2, and `ARCHIVE_REVIEW_2026-10.md` was closed.
+Items **6–7** (git claims in `REPO_STATUS.md` / `PROJECT_INDEX.json`) remain open.
+
 ---
 
 ## 11. Retirement plan — quarantine, never delete
@@ -342,8 +346,8 @@ New-Item -ItemType Directory -Path $Q -Force | Out-Null
 
 | Item | Size | Gate before moving |
 |---|---:|---|
-| Pony/SDXL **checkpoints** (3) | 19.38 GB | `PIPELINE_CHECKPOINTS.json` says `active: []` and no workflow resolves them. Strongest candidate in the tree. |
-| Pony/SDXL **LoRAs** (78 unreferenced) | 18.96 GB | Check `lora-manager-ui-dev/catalog.json` first — 296 Pony hits mean some are still surfaced in the UI. Move `author/` previews with them. |
+| ~~Pony/SDXL **checkpoints** (3)~~ | ~~19.38 GB~~ | **EXECUTED 2026-11-22** → quarantine. All 3 verified single-linked, so a purge frees the full 19.38 GB (§14). |
+| ~~Pony/SDXL **LoRAs** (77 weights)~~ | ~~19.64 GB~~ | **EXECUTED 2026-11-22** → quarantine. All 77 verified single-linked. Note this is 19.64 GB, not the 18.96 GB of *unreferenced* weights — the 0.68 GB still cited by workflows moved too. `catalog.json` deliberately left stale (§14). |
 | `qwen-tts` ×3 redundant `speech_tokenizer` | 1.91 GB | Confirm Qwen3-TTS loads all three model dirs. |
 | `ComfyUI-Art-Dev/.venv` | 5.77 GB | **Do not delete** — audio lane and `sam2` are live. Only vendored dedupe is sane. |
 
@@ -392,7 +396,63 @@ by size or hash. Size-only duplicate lists are candidates, never findings.
 
 ---
 
+## 14. Executed retirement — 2026-11-22
+
+Owner instruction: *"we can delete all SDXL, Pony, Cyber etc models, LORAs, resources."*
+Executed as a **same-volume quarantine move**, so every byte is still recoverable.
+
+| Shelf moved | Files | Size | Now at |
+|---|---:|---:|---|
+| `Models/checkpoints/Pony` | 4 | 12.92 GB | `D:\_QUARANTINE_2026-11-22\Models\checkpoints\Pony` |
+| `Models/checkpoints/SDXL` | 2 | 6.46 GB | `…\checkpoints\SDXL` |
+| `Models/loras/Pony` | 182 | 15.86 GB | `…\loras\Pony` |
+| `Models/loras/SDXL` | 56 | 3.79 GB | `…\loras\SDXL` |
+| **Total** | **244** | **39.03 GB** | |
+
+The 3 checkpoint weights were `cyberrealisticPony_v170`, `cyberrealisticPony_v180Coreshift_pruned_fp16`
+and `cyberrealisticXL_v100`; the LoRA tail was 77 weights across the Pony shelves
+(`realism`, `style`, `skin`, `anatomy`, `archetype`, `fluid`, `characters`, `acts`) and the
+SDXL shelves (`style`, `anatomy`, `archetype`, `fluid`, `acts`). `checkpoints` now holds only
+`stableaudio3`; `loras` holds only `Krea2`.
+
+### Pre-flight that made this safe
+
+| Check | Result |
+|---|---|
+| Hardlinks on the 3 checkpoints | **1 name each** → a purge frees the full 19.38 GB |
+| Hardlinks on all 77 LoRA weights | **0 multi-linked** → a purge frees the full 19.64 GB |
+| SDXL/Pony VAE, ControlNet, embedding, CLIP, patch | **None exist** — those shelves are pure Flux/Qwen/Krea |
+| Duplicate copies in `ComfyUI-Art[,-Dev]/models` | **None** — placeholder directories only (1 file, 0 GB each) |
+| `PIPELINE_CHECKPOINTS.json` | Already `"active": []` → no pipeline routing breaks |
+
+### Disk freed: **0 GB — and that is the honest number**
+
+`D:` free space read **1,105.58 GB before and after**. A rename inside one volume releases no
+clusters. **The 39.03 GB is reclaimed only when the quarantine is purged:**
+
+```powershell
+Remove-Item -LiteralPath 'D:\_QUARANTINE_2026-11-22' -Recurse -Force   # irreversible, not run
+```
+
+Restore instructions and a 244-row per-file manifest (path, size, mtime) live in
+`D:\_QUARANTINE_2026-11-22\RESTORE.md` and `MANIFEST.csv`.
+
+### Follow-ups this created
+
+| Item | State |
+|---|---|
+| `AGENTS.md` checkpoint routing | **Fixed** — dead PR23 / CRP / BSY XL defaults *and* the dead path-format example replaced by Krea-2 routing (**§10 items 1–4 closed**) |
+| `Models/CHECKPOINT_MASTER.md` | **Fixed** — tombstone on the retired shelves |
+| `Models/LORA_ORGANIZATION.md` | **Fixed** — its "182 total" *was* the Pony shelf; superseded banner added |
+| `Models/ARCHIVE_REVIEW_2026-10.md` | **Closed** — was "in progress" since 2026-10 |
+| `lora-manager-ui-dev/catalog.json` | **Stale on purpose** — still lists 296 Pony / 93 SDXL entries; regenerate or prune before trusting the UI |
+| `Models/MODEL_INDEX.json`, `checkpoint_cards.sqlite` | Stale — `python Models/refresh_model_index.py` |
+| Saved workflows | 98 distinct refs, 22 previously resolved → **19** now resolve; the 3 that pointed here are absent |
+
+---
+
 *Generated 2026-11-22. Numbers are measurements, not estimates; the only estimates are
-marked "≈". Nothing in this tree was moved or deleted while producing it.*
+marked "≈". No file was deleted while producing this page — §14 records the one deliberate
+move, to a reversible quarantine.*
 
 

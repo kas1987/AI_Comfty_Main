@@ -36,14 +36,19 @@ Central AI asset store and generation pipeline. All ComfyUI models, scripts, and
 ## Critical Rules
 
 ### Checkpoint routing
-- **PR23 (`ponyRealism_V23`) is the DEFAULT** for all archetypes — replaces Uber entirely
-- **BSY XL** only for explicit F/G+ cup content; cannot produce D cup
-- **CRP (`CyberRealisticPony_V16`)** for specific ethnicity/LoRA work
-- **PMP** for MENA/Latin archetypes
-- BSY Pony v60: RETIRED
+- **SDXL / Pony / CyberRealistic family: RETIRED 2026-11-22.** All 244 files (39.03 GB) were
+  moved out of `Models\` to `D:\_QUARANTINE_2026-11-22\`; see its `RESTORE.md`. Never reference
+  `ponyRealism_V23`, `CyberRealisticPony_*`, `cyberrealisticXL_*`, BSY XL or BSY Pony — none
+  of them exist on the shared tree any more.
+- **Live image host: Krea-2.** Base weights live in `Models\diffusion_models\` (`krea2*`,
+  `FinePorn_V6.1`, `museByStableYogi_v40`); LoRAs live in `Models\loras\Krea2\`.
+  `Models\CHECKPOINT_MASTER.md` owns per-archetype host choice, and
+  `Models\PIPELINE_CHECKPOINTS.json` is a generated mirror of it, not a source.
+- LoRA discovery is dynamic (LoRA Manager), so a LoRA's absence from a saved workflow is
+  **not** evidence that it is unused.
 
 ### ComfyUI path format
-Use **single backslash** in checkpoint names: `.01_Best\CyberRealisticPony_V16.0_FP16.safetensors`
+Use **single backslash** in weight paths: `Krea2\realism\<lora>.safetensors`
 Double backslash causes HTTP 400 errors in ComfyUI API.
 
 ### Python scripts
@@ -55,11 +60,13 @@ Always `grep VERSION` before setting any version constant — version constants 
 
 ## Known Gotchas
 
-- `validate_gold_seeds.py` is **CRP-only** — PMP archetypes need separate validation (hardcoded checkpoint in script)
+- `validate_gold_seeds.py` is **CRP-only**, and CRP was retired 2026-11-22 — it can no
+  longer validate anything against the current Krea-2 host
 - Overlay JSONs have **no checkpoint field** — routing lives in SKILL.md and findings docs only
 - `Colombian + genital vocab` = near-guaranteed sex act contamination; full NEG block required
 - `"hood"` near genital context fires as hooded garment; use `VCH piercing, curved barbell piercing` only
-- PR23 side/rear/doggy poses fire outdoor prior — add outdoor NEG tokens explicitly
+- *(historical, kept for the lesson)* PR23 side/rear/doggy poses fired an outdoor prior — the
+  NEG-token habit carries over to Krea-2, but PR23 itself is retired
 
 ## Key Scripts
 
