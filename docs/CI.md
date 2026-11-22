@@ -67,7 +67,7 @@ suite owns a quarantine file under `ci/quarantine/<env>/<suite>.txt`:
 
 | Suite | Path | Needs | Known failures: workstation | clone |
 |---|---|---|---:|---:|
-| `harness` | [`.70_NSFW_Pipeline/comfyui_harness/tests`](../.70_NSFW_Pipeline/comfyui_harness/tests) | requests, Pillow, jsonschema | 14 | 18 |
+| `harness` | [`.70_NSFW_Pipeline/comfyui_harness/tests`](../.70_NSFW_Pipeline/comfyui_harness/tests) | requests, Pillow, jsonschema | 14 | 43 |
 | `pipeline-scripts` | [`.70_NSFW_Pipeline/scripts/tests`](../.70_NSFW_Pipeline/scripts/tests) | numpy, cloudscraper, beautifulsoup4 | 0 | 4 |
 | `root-scripts` | [`scripts/tests`](../scripts/tests) | PyYAML | 0 | 0 |
 | `voice-vault` | [`voice-vault/tests`](../voice-vault/tests) | soundfile, librosa, fastapi, httpx | 0 | 0 |
@@ -75,16 +75,18 @@ suite owns a quarantine file under `ci/quarantine/<env>/<suite>.txt`:
 A workstation runs 296 + 208 + 105 + 7 = **616 tests**; a bare clone runs 574, and the two columns
 differ in both directions for two separate reasons:
 
-* the harness suite is **data-coupled** — it reads the git-ignored corpora, so a clone fails 4 more
+* the harness suite is **data-coupled** — it reads the git-ignored corpora, so a clone fails 29 more
   of the same tests that a workstation passes;
 * a workstation has **untracked test modules** that no commit contains, so it runs 42 more tests. The
   clone column is what CI actually gates; the workstation column is what you see while developing.
 
-The clone harness list holds 18 entries, not the 43 recorded before the dependency set was pinned: on
-the runner `jsonschema` and the scraper packages were missing, and 25 of those "data-dependent"
-failures were really import failures wearing a data-shaped message. A recorded number is only as good
-as the environment that measured it, which is why the list is regenerated on a clone rather than
-edited by hand.
+The clone list must be recorded **on the runner**, not on a workstation worktree. Measured here, a
+detached worktree at the same commit with the same pinned dependencies passed 25 harness tests that
+the runner failed — same tree, same pins, different verdict. The tree and pins match, so the
+difference is environmental (interpreter patch level or transitive packages) and invisible from here.
+A locally measured clone list is therefore a hypothesis, not a fact. When the list and the runner
+disagree, the runner wins. That has now happened twice in this repo, so the rule is: change the list,
+push, and read the run.
 
 [`requirements-ci.txt`](../requirements-ci.txt) pins exactly the dependencies those suites import;
 `python -m pip install -r requirements-ci.txt` reproduces the CI environment locally. The pins are

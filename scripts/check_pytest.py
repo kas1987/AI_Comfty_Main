@@ -116,7 +116,7 @@ def parse_nodes(output: str) -> tuple[list[str], list[str]]:
 
 def run_suite(suite: str) -> tuple[int, list[str], list[str], str]:
     target = SUITES[suite][0]
-    cmd = [sys.executable, "-m", "pytest", target, "-q", "--tb=no", "-p", "no:cacheprovider"]
+    cmd = [sys.executable, "-m", "pytest", target, "-q", "--tb=short", "-p", "no:cacheprovider"]
     proc = subprocess.run(
         cmd,
         cwd=str(REPO_ROOT),
@@ -189,6 +189,11 @@ def gate_suite(suite: str, env: str, record: bool, allow_stale: bool) -> bool:
         if "ModuleNotFoundError" in output or "Missing dependency" in output:
             print("  hint: a dependency is missing — run: python -m pip install -r requirements-ci.txt")
         print(f"  FAILED — {'; '.join(problems)}")
+        # A node id alone is not a diagnosis: print the tail of pytest's own output so the CI log
+        # explains the failure without a second round trip.
+        print("  --- pytest output (tail) ---")
+        for line in [ln for ln in output.splitlines() if ln.strip()][-120:]:
+            print(f"  | {line}")
         return False
 
     print(f"  PASSED — {len(observed)} quarantined failure(s), no new ones")

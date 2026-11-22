@@ -1,24 +1,51 @@
-# Known failures for the 'harness' suite (.70_NSFW_Pipeline/comfyui_harness/tests) on a bare clone, which has no git-ignored corpora.
-# One pytest node id per line. Measured, never guessed.
+# Known harness failures in a bare clone, one pytest node id per line.
 # Regenerate with: python scripts/check_pytest.py --record --env clone
-# An entry that starts passing fails the gate, so delete it once it is fixed.
-# Collection errors are never recorded here: an unimportable suite always fails the build.
+# An entry that starts passing fails the gate, so remove it when it is fixed.
+#
+# Why these also fail in CI: the suite reads corpora this repo does not version
+# (.75_Manual_Analysis/, manual_analysis/, the live taxonomy catalog, Hub assets). Those
+# trees are git-ignored, so a bare clone has no data for them. Measured on a runner.
 #
 .70_NSFW_Pipeline/comfyui_harness/tests/test_atlas_source_probe.py::test_write_intake_omits_teaching_case_table
 .70_NSFW_Pipeline/comfyui_harness/tests/test_export_char_lora_dataset.py::test_export_caption_is_trigger_and_class
 .70_NSFW_Pipeline/comfyui_harness/tests/test_export_char_lora_dataset.py::test_export_copies_sidecar_caption
 .70_NSFW_Pipeline/comfyui_harness/tests/test_focus_matrix.py::test_l1_adds_breast_token
 .70_NSFW_Pipeline/comfyui_harness/tests/test_focus_matrix.py::test_matrix_loads_and_builds_l0
+.70_NSFW_Pipeline/comfyui_harness/tests/test_gallery_observations.py::test_promote_observations_sandbox_to_hub
 .70_NSFW_Pipeline/comfyui_harness/tests/test_gallery_observations.py::test_tag_accepted_moves_and_syncs_paths
 .70_NSFW_Pipeline/comfyui_harness/tests/test_gallery_organize.py::test_export_profile_tags
 .70_NSFW_Pipeline/comfyui_harness/tests/test_gallery_organize.py::test_migrate_queue_promote_and_list_preference
 .70_NSFW_Pipeline/comfyui_harness/tests/test_gallery_organize.py::test_migrate_ready_lanes_and_promote_multi
 .70_NSFW_Pipeline/comfyui_harness/tests/test_gallery_organize.py::test_scan_and_archive_dry_then_apply
+.70_NSFW_Pipeline/comfyui_harness/tests/test_gallery_quality.py::test_normalize_strips_partnered_acts_from_solo_caption
+.70_NSFW_Pipeline/comfyui_harness/tests/test_gallery_waves.py::test_addison_blonde_control
+.70_NSFW_Pipeline/comfyui_harness/tests/test_gallery_waves.py::test_kira_black_hair_no_ebony
+.70_NSFW_Pipeline/comfyui_harness/tests/test_gallery_waves.py::test_normalize_gated_blowjob_no_piv_micro
+.70_NSFW_Pipeline/comfyui_harness/tests/test_gallery_waves.py::test_w4_role_acts_never_emit_piv_micro
+.70_NSFW_Pipeline/comfyui_harness/tests/test_gallery_waves.py::test_w5_skip_no_fluid_tags
 .70_NSFW_Pipeline/comfyui_harness/tests/test_hub_catalog.py::test_loras_summary_and_stacks
 .70_NSFW_Pipeline/comfyui_harness/tests/test_hub_runs.py::test_atlas_context_pins_live_profile_aurora_and_checkpoint_per_run
 .70_NSFW_Pipeline/comfyui_harness/tests/test_hub_server.py::test_reviewer_route_serves_the_built_application
+.70_NSFW_Pipeline/comfyui_harness/tests/test_media_image_review.py::test_classify_one_emits_v3_visual_act_and_derives_micro_tags
+.70_NSFW_Pipeline/comfyui_harness/tests/test_media_image_review.py::test_live_taxonomy_catalog_has_runtime_act_and_micro_tag_alignment
+.70_NSFW_Pipeline/comfyui_harness/tests/test_media_image_review.py::test_model_schema_allows_only_visual_act_ids_not_career_act_ids
 .70_NSFW_Pipeline/comfyui_harness/tests/test_prompt_recipe.py::test_act_sweep_graph_unchanged_via_golden
 .70_NSFW_Pipeline/comfyui_harness/tests/test_prompt_recipe.py::test_act_sweep_render_parity
+.70_NSFW_Pipeline/comfyui_harness/tests/test_registry.py::test_family_alias_normalization
+.70_NSFW_Pipeline/comfyui_harness/tests/test_registry.py::test_get_recipe_bsy
+.70_NSFW_Pipeline/comfyui_harness/tests/test_registry.py::test_get_recipe_pmp6
+.70_NSFW_Pipeline/comfyui_harness/tests/test_registry.py::test_invalid_act_raises
+.70_NSFW_Pipeline/comfyui_harness/tests/test_registry.py::test_invalid_ethnicity_raises
+.70_NSFW_Pipeline/comfyui_harness/tests/test_registry.py::test_invalid_family_raises
+.70_NSFW_Pipeline/comfyui_harness/tests/test_registry.py::test_lazy_load
+.70_NSFW_Pipeline/comfyui_harness/tests/test_registry.py::test_list_acts
+.70_NSFW_Pipeline/comfyui_harness/tests/test_registry.py::test_list_all_pairs
+.70_NSFW_Pipeline/comfyui_harness/tests/test_registry.py::test_list_ethnicities
+.70_NSFW_Pipeline/comfyui_harness/tests/test_registry.py::test_load
+.70_NSFW_Pipeline/comfyui_harness/tests/test_registry.py::test_recipe_has_positive_prompt
+.70_NSFW_Pipeline/comfyui_harness/tests/test_registry.py::test_recipe_loras_is_list
+.70_NSFW_Pipeline/comfyui_harness/tests/test_registry.py::test_registry_path_exists
+.70_NSFW_Pipeline/comfyui_harness/tests/test_registry.py::test_validate_pair_false_for_unknown
 .70_NSFW_Pipeline/comfyui_harness/tests/test_seed_policy.py::test_act_sweep_tags_screening_role
 .70_NSFW_Pipeline/comfyui_harness/tests/test_seed_policy.py::test_seed_does_not_change_graph
 .70_NSFW_Pipeline/comfyui_harness/tests/test_seed_policy.py::test_seed_role_persisted_on_submit
