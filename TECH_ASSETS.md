@@ -515,10 +515,46 @@ Manifests: `archive/retired_2026-11-22/SAM2_WEIGHTS_2026-11-22.csv` (4 rows) and
 `LEGACY_COMFYUI_SALVAGE_2026-11-22.csv` (231 rows), both SHA-256. `archive/` is gitignored
 (`.gitignore:40`), so these are on-disk audit records, same as `MANIFEST.csv`.
 
+### Third pass — 2026-11-22: SDXL-era pipeline scripts
+
+The weights were purged in the pass above, but **66 scripts that drive them** were still sitting
+in `.70_NSFW_Pipeline/scripts/`. 45 were deleted (`git rm`, so recoverable from history);
+one untracked 1.26 MB `_comfy_restart.log` was removed from the same directory.
+
+| Basis for deletion | Result |
+|---|---|
+| Target checkpoints still on disk | Illustrious, SkinLock, PMP6, CyberXL, BigLove → **0 files**; "pony" matches were the *Pony language* pygments lexer inside venvs, plus 2 probe JSONs |
+| Referenced by any other file | **0 of 45** across 17,213 text files (tracked + untracked) |
+| Uncommitted local edits | **0** — all clean at HEAD before removal |
+| Any twin in root `scripts/` | none, so no fork direction to resolve |
+| Last modified | all ≤ 2026-10-17 |
+
+**Three traps that a naive "grep for the filename and delete the zero-hit scripts" purge would
+have walked into.** All three were caught before deletion:
+
+1. **Zero references does not mean dead.** 23 scripts in that directory have *zero* textual
+   references and are **live, manually-invoked CLIs** — `still_act.py`, `still_review.py`,
+   `semen_probe.py`, `video_audio_pass.py` were all edited 2026-11-19→22. Reference counting
+   alone would have deleted the primary tool of the current pipeline. Mtime ≥ 2026-11-01 is now
+   a keep-rule.
+2. **`git grep` cannot see untracked files.** `manual_analysis/` and `.75_Manual_Analysis/` are
+   wholly untracked, and they are exactly where `GRADES.md` / `INDEX.md` cite the script that
+   produced each human-graded matrix. 17 candidates were **cited provenance** under ADR-0003 and
+   were kept; only a filesystem-wide scan found them.
+3. **The repo already has a tombstone convention.** `video_retired.py` / `refuse_video()` guards
+   5 scripts (`nsfw_wan_batch.py`, `pipeline_matrix.py`, `k3nk_queue_helper.py`,
+   `lora_reference_batch.py`, `reference_metadata.py`). Those are inert and self-documenting, so
+   they were **left alone** rather than deleted over a documented 2026-10-28 decision.
+
+Deliberately **not** touched in this pass: the 47 zero-reference scripts with no retired-stack
+signal (`REVIEW` bucket — mostly scraper/frame utilities whose liveness is unproven either way),
+and the `_`-helpers still cited by archived matrix provenance.
+
 ---
 
 *Generated 2026-11-22. Numbers are measurements, not estimates; the only estimates are
-marked "≈". §14 records the one deliberate, owner-confirmed deletion — 244 files, 39.03 GB —
-plus the quarantine round-trip that made it auditable.*
+marked "≈". §14 records the owner-confirmed deletions in three passes — 244 files / 39.03 GB of
+SDXL/Pony weights, 235 files / 1.479 GB of SAM 2.1 + salvage, and 45 retired SDXL-era pipeline
+scripts — plus the quarantine round-trip that made the first one auditable.*
 
 
