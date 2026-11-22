@@ -7,6 +7,6 @@ This repository has one ComfyUI code checkout: D:\.000_AI\ComfyUI-Art.
 - Voice, music, and lipsync: D:\.000_AI\.00_Starter_BATs\Start_ComfyUI_Audio.bat (port 8187, audio whitelist, output D:\.000_AI_Studio_Lib\media\.02_Audio).
 - Studio from the starter folder: D:\.000_AI\.00_Starter_BATs\Start_ComfyUI_Studio.bat calls the Studio launcher below.
 - Studio capture profile: D:\.000_AI_Studio_Lib\launchers\Start_ComfyUI_Studio.bat (port 8190; same checkout; output D:\.000_AI_Studio_Lib\media\.02_StudioOutbox).
-- Retired PowerShell operations scripts were moved to D:\.000_AI\archive\legacy_ComfyUI_salvage\ops-scripts\ because they target the removed C:\.00_SynergyHub tree.
+- Retired PowerShell operations scripts (17 files targeting the removed C:\.00_SynergyHub tree) were deleted 2026-11-22 along with `archive/legacy_ComfyUI_salvage/`. Inventory: D:\.000_AI\archive\retired_2026-11-22\LEGACY_COMFYUI_SALVAGE_2026-11-22.csv.
 
-Do not use the archived scripts to install nodes, start services, or manage this runtime.
+Nothing in this repository targets C:\.00_SynergyHub any more. Manage this runtime only through the launchers above.

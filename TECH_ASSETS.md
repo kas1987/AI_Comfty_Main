@@ -37,7 +37,7 @@ It supersedes the four competing model catalogs by pointing at whichever is auth
 |---|---:|---|
 | `Models/` | 397 GiB → **358 GiB** | **Live.** Single shared weight library; `is_default: true` in `extra_model_paths.yaml`. The Pony/SDXL tail is **retired and quarantined** (§14). |
 | `ComfyUI-Art/` | 14.1 GB | **Live.** Production Art checkout, branch `artwork`, HEAD `3f61f74c` (2026-11-20). Its own git repo, parent-ignored. |
-| `ComfyUI-Art-Dev/` | 7.3 GB | **Live but redundant.** Audio/video lane; owns `sam2` (1.49 GB) that production does not list. Its `.venv` is a **second full copy** of the same torch stack (§5). |
+| `ComfyUI-Art-Dev/` | 5.88 GB | **Live but redundant.** Newest-tag test rig (`:8189`) and the Art Dev audio lane (`:8186`); holds **0 saved workflows of its own**. `sam2` (1.49 GB) **retired 2026-11-22** (§14). Its `.venv` is a **second full copy** of the same torch stack (§5) and is now 98% of the folder. |
 | `tools/kohya_ss/` | 9.2 GB | **Live.** Trainer. 8.76 GB of it is `.venv`. |
 | `LMStudio/` | 58.6 GB | **Alias, not storage.** 46 GB is hardlinked into `Models/`. Only ~13.7 GB (`HauhauCS`, `lmstudio-community`) is unique. |
 | `HuggingFace/` | 7.8 GB | **Recreatable cache.** Contains a real 499 MB duplicate of a `Models/` file. |
@@ -50,7 +50,7 @@ It supersedes the four competing model catalogs by pointing at whichever is auth
 | `.20_Matrix_Seeds/_OUT/` | 3.5 MB | **Historical.** Already declared so in `REPO_STATUS.md`. Workflows here still cite SDXL/Pony. |
 | `.80_DBs/` | 36.8 MB | **Live but bloated.** 4 `run_index` backups + 1 `seed_library` backup from 2026-10-05. |
 | `.agents/` | 10.7 MB | **Mixed.** `state/` 10.4 MB (gitignored); 166 stale markdown files from 2026-03/05 across `learnings/`, `rpi/`, `council/`, `plans/`. |
-| `archive/` | 24.8 MB | **Keep — it is the provenance layer.** Holds the 11,661 B retirement bundle and `legacy_ComfyUI_salvage` (§9). |
+| `archive/` | 0.54 MB | **Keep — it is the provenance layer.** 78 files: the 11,661 B retirement bundle plus the 2026-11-22 retirement manifests. `legacy_ComfyUI_salvage` (231 files, 24.5 MB) **purged 2026-11-22** (§14). |
 | `backups/` | 23.2 MB | **Keep.** Session-end `models.db` + LoRA Manager UI. |
 | `Ollama/` | 11 KB | **Empty shell.** 18 blobs, no manifests of substance. Safe to relocate. |
 | `09_REGISTRY/` | 1.3 KB | **Live.** One worktree map. |
@@ -196,8 +196,8 @@ The "old SDXL/Pony images" concern does not hold for this tree. Total raster: **
 
 Generated media is **not here**. `extra_model_paths.yaml` sends outputs to
 `D:\.000_AI_Studio_Lib\media\.01_StudioShoot`; `ComfyUI-Art/output` holds 1 empty file,
-and `archive/legacy_ComfyUI_salvage/extra_model_paths.yaml` still points at the retired
-`.01_OUT`. Deleting images in this tree would destroy LoRA provenance, not free space.
+and the old `archive/legacy_ComfyUI_salvage/extra_model_paths.yaml` (purged 2026-11-22) pointed at
+the retired `.01_OUT`. Deleting images in this tree would destroy LoRA provenance, not free space.
 
 ---
 
@@ -250,7 +250,7 @@ from 2026-04 are the only record of how the SDXL/Pony prompts were built, and th
 | `.01_Taxonomy/_internal` | 76 | 2026-01 → 2026-03, taxonomy `PR23` reference notes |
 | `Models/vision_language` | 46 | Model cards, 2026-11-21 |
 | `.agents/learnings` + `rpi` + `council` + `plans` | 66 | **All 2026-03/05** — superseded session logs. **Quarantined 2026-11-22** (§14) |
-| `archive/legacy_ComfyUI_salvage` | 10 | Salvage notes from the 2026-10-13 refactor |
+| `archive/legacy_ComfyUI_salvage` | 0 | **Purged 2026-11-22** (§14); was 10 salvage notes from the 2026-10-13 refactor |
 
 ### Four competing model catalogs
 
@@ -271,13 +271,14 @@ should be marked as such or moved to `archive/`.
 
 ### Leftover scaffolding from the 2026-10-13 refactor
 
-`archive/legacy_ComfyUI_salvage/` (231 files, 24.5 MB) — **worth keeping and worth reading
-once**: `MODEL_AUDIT.json` (17 KB), `CUSTOM_NODES_CATALOG.json`, `DEPENDENCY_MATRIX.json`,
+`archive/legacy_ComfyUI_salvage/` (231 files, 24.5 MB) — **purged 2026-11-22** (§14). It held
+`MODEL_AUDIT.json` (17 KB), `CUSTOM_NODES_CATALOG.json`, `DEPENDENCY_MATRIX.json`,
 `nodes_manifest.yaml`, `art_output_filelist.csv` (172 KB, full output inventory of the old
-install), plus `01_Workflows/`, `ops-scripts/`, `workflows_root_2026-10-13/`. It is the
-migration map for "where did the old install's workflows go", and several of its files
-still duplicate live paths (`GameArt/Tests/Semi/S01_PonyRealism_V23.json` exists in both
-salvage and the live tree).
+install), plus `01_Workflows/`, `ops-scripts/`, `workflows_root_2026-10-13/`. Before deletion all
+50 files in `01_Workflows/` were hash-verified **byte-identical** to live copies under
+`ComfyUI-Art/user/default/workflows/_from_legacy/` (84 files), so no workflow content was lost;
+the catalogs were historical snapshots of an install deleted on 2026-10-07. Inventory:
+`archive/retired_2026-11-22/LEGACY_COMFYUI_SALVAGE_2026-11-22.csv` (231 SHA-256 rows).
 
 Other leftovers found:
 
@@ -350,7 +351,7 @@ New-Item -ItemType Directory -Path $Q -Force | Out-Null
 | ~~Pony/SDXL **checkpoints** (3)~~ | ~~19.38 GB~~ | **EXECUTED 2026-11-22** → quarantine. All 3 verified single-linked, so a purge frees the full 19.38 GB (§14). |
 | ~~Pony/SDXL **LoRAs** (77 weights)~~ | ~~19.64 GB~~ | **EXECUTED 2026-11-22** → quarantine. All 77 verified single-linked. Note this is 19.64 GB, not the 18.96 GB of *unreferenced* weights — the 0.68 GB still cited by workflows moved too. `catalog.json` deliberately left stale (§14). |
 | `qwen-tts` ×3 `speech_tokenizer` | **1.906 GB — EXECUTED 2026-11-22** (hardlinked, not deleted) | **Premise was wrong: these are not redundant.** `comfyui-gguf-loader/nodes/qwen_tts.py:418,672` raise if a model dir lacks `speech_tokenizer/`, the `qwen-tts` package resolves `speech_tokenizer/config.json` *relative to the model path*, and `smoke_qwen_tts.py:176` is a regression test asserting that failure. Deleting would have broken inference. All 4 payloads proved byte-identical (`836B7B35…1258`), so they were hardlinked to the standalone `Qwen3-TTS-Tokenizer-12Hz` copy: links 1→4, every path and check intact, 1.906 GB freed. Manifest `archive/retired_2026-11-22/QWEN_TTS_DEDUPE_2026-11-22.csv`. |
-| `ComfyUI-Art-Dev/.venv` | 5.77 GB | **Do not delete** — audio lane and `sam2` are live. Only vendored dedupe is sane. |
+| `ComfyUI-Art-Dev/.venv` | 5.77 GB | **Do not delete while Dev stays** — it is 98% of the folder and runs the `:8189` / `:8186` lanes. `sam2` is no longer a reason to keep Dev (retired 2026-11-22); retiring Dev itself is the only way to reclaim this. |
 
 ### Tier 3 — rebuild-based (≈42 GB, slowest, most disruptive)
 
@@ -466,6 +467,35 @@ the manifest is both the audit trail and the shopping list.
 | `lora-manager-ui-dev/catalog.json` | **Stale on purpose** — still lists 296 Pony / 93 SDXL entries; regenerate or prune before trusting the UI |
 | `Models/MODEL_INDEX.json`, `checkpoint_cards.sqlite` | Stale — `python Models/refresh_model_index.py` |
 | Saved workflows | 98 distinct refs, 22 previously resolved → **19** now resolve; the 3 that pointed here are absent |
+
+### Second pass — 2026-11-22: SAM 2.1 weights + legacy ComfyUI salvage
+
+| Retired | Files | Size | Basis | Outcome |
+|---|---:|---:|---|---|
+| `ComfyUI-Art-Dev/sam2/` (hiera tiny → large) | 4 | 1.45 GB | **0 of 618** saved workflows reference sam2; that worktree holds **0** saved workflows of its own; `Setup_ComfyUI_Art_Dev.ps1` already filtered the `sam2` requirement out of Impact-Pack's install | **deleted** |
+| `archive/legacy_ComfyUI_salvage/` | 231 | 0.024 GB | all **50** `01_Workflows` files hash-matched byte-identical to live copies in `ComfyUI-Art/user/default/workflows/_from_legacy/` (84 files) | **deleted** |
+| **Total** | **235** | **1.479 GB** | | **freed** |
+
+| Point | `D:` free |
+|---|---:|
+| Before | 1,152.03 GB |
+| After | **1,153.51 GB** |
+
+**The guard that mattered.** Both targets were scanned for reparse points before deletion.
+`legacy_ComfyUI_salvage` held 2 `HardLink` entries whose two names were both *inside* the tree
+(linkcount 2, no external owner) — unlinking freed the bytes and touched nothing outside.
+`ComfyUI-Art-Dev/models` is a **junction to `ComfyUI-Art/models`**, and 25 of its 28 `custom_nodes`
+are junctions into production, so a naive recursive delete of `ComfyUI-Art-Dev` would follow them
+and destroy production content. Dev itself was **left intact** at 5.88 GB (98% of it its own
+`.venv`); retiring it is a separate decision.
+
+**Re-creation guards closed.** The `art_dev_sam2` block was removed from
+`ComfyUI-Art-Dev/extra_model_paths.yaml` *and* from `Setup_ComfyUI_Art_Dev.ps1`, which used to
+append it on every run — editing only the yaml would have been undone by the next setup.
+
+Manifests: `archive/retired_2026-11-22/SAM2_WEIGHTS_2026-11-22.csv` (4 rows) and
+`LEGACY_COMFYUI_SALVAGE_2026-11-22.csv` (231 rows), both SHA-256. `archive/` is gitignored
+(`.gitignore:40`), so these are on-disk audit records, same as `MANIFEST.csv`.
 
 ---
 

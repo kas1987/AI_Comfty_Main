@@ -89,17 +89,9 @@ if (Test-Path $modelsLink) {
 
 $extraPaths = Join-Path $Dev "extra_model_paths.yaml"
 Copy-Item (Join-Path $Art "extra_model_paths.yaml") $extraPaths -Force
-$sam2Block = @"
-
-# SAM 2.1 checkpoints for Art Dev only. Production's extra_model_paths.yaml does not list this folder.
-art_dev_sam2:
-    base_path: D:/.000_AI/ComfyUI-Art-Dev/sam2
-    is_default: false
-    sams: .
-"@
-if ((Get-Content $extraPaths -Raw) -notmatch "art_dev_sam2:") {
-    Add-Content -Path $extraPaths -Value $sam2Block -Encoding utf8
-}
+# No sam2 path is appended here. The `art_dev_sam2` stanza and the SAM 2.1 checkpoints were retired
+# 2026-11-22: 0 of 618 saved workflows referenced them and this worktree had no saved workflows.
+# Inventory: archive/retired_2026-11-22/SAM2_WEIGHTS_2026-11-22.csv
 
 $userDefault = Join-Path $Dev "user\default"
 New-Item -ItemType Directory -Force -Path $userDefault | Out-Null
