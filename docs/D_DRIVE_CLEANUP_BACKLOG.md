@@ -8,6 +8,22 @@ From portfolio path unification + explore subagent survey. **Reversible slices o
 - Root `D:\.000_AI` scratch quarantine (`archive/root_scratch_2026-11-21/`)
 - Registry: `09_REGISTRY/09.03_WORKTREE_MAPS/09.03.01_WORKTREE_MAP.json` folded into `PROJECT_INDEX.json` (`allowDirectories` resynced, 14 absent entries dropped) and removed — 2026-11-22
 
+## Done — 2026-11-22 root tidy
+
+- **Root scratch cleared.** `_tmp_catalog_probe.py` and `_tmp_catalog_prune.py` → `archive/root_scratch_2026-11-22/` (rule 6). The repo root now holds tracked hub docs/config only; `git status` reports no root-level entry.
+- **`archive/` recreated and audited.** It did not exist on disk, though 18 citations across 8 tracked documents pointed into it — and `.gitignore` had never let git hold a copy, so there was nothing to restore. Audit, per-citation status, and the CI blind spot that hid it: [`ARCHIVE_PROVENANCE.md`](ARCHIVE_PROVENANCE.md).
+- **`D:\` root junk quarantined** → `D:\_QUARANTINE_2026-11-22_root-junk\` with a `MANIFEST.csv`. Three 0-byte strays (`.invalid`, `.noop`, `.placeholder`); the real filenames carry a **leading space**, so `D:\.invalid` never resolved even though `Get-ChildItem` listed it. Unreferenced in tracked docs and code.
+- **Root `.pytest_cache/` removed** — regenerable, and already gitignored.
+- **`logs/` added to `.gitignore`.** `CLAUDE.md` already described `logs/` as git-ignored; it was not.
+- **Stale citation fixed.** `REPO_STATUS.md` rule 6 pointed at `archive/root_scratch_2026-11-21/`, which does not exist; it now names `2026-11-22/` and links the audit.
+- **Out of scope, judged safe:** the `archive` *media* fallback is a different tree and is healthy — `ARCHIVE_OUT` (`D:\.000_AI_Studio_Lib\media\archive\pipeline_migration_2026-10-13\.01_OUT`) exists. Nothing reads the repo-root `archive/`.
+
+### Left deliberately
+
+- `D:\All CUI.code-workspace` (96 B) stays. Its `"path": "."` resolves to `D:\`, so relocating it changes its meaning; its second root `E:/Atlas_Vids` no longer exists, making it a deletion candidate only on owner approval.
+- The `D:\` sibling trees (`.000_AI_Studio_Lib`, `.000_AI_LoRA_Lab`, `.101…`, `.104…`, `.105…`, `DevTools`, `Environments`) are **not movable**. 23 relative links in tracked documents escape the repo into `D:\.000_AI_LoRA_Lab\docs\training\`; moving that tree breaks every one of them. See the ecosystem map below.
+
+
 ## Ranked next slices
 
 | # | Slice | Leverage | Risk |
@@ -18,6 +34,7 @@ From portfolio path unification + explore subagent survey. **Reversible slices o
 | 4 | **Legacy `.20_Matrix_Seeds\_OUT`** (179 files) → Studio archive quarantine | One output seam | Low — move, don't delete |
 | 5 | **Model catalog reconcile** — `refresh_model_index.py` + drop stale `.01_Best` refs | Routing accuracy | Low |
 | 6 | **Atlas quarantine** `D:\.101_...\ _quarantine` (~17 GB) | Space | Medium — DATA_RELIANCE review |
+| 7 | **Recover or retire the `retired_2026-11-22/` manifests** — 18 citations, 0 files on disk | Provenance integrity | Low — copy from a backup machine, or drop the citations ([`ARCHIVE_PROVENANCE.md`](ARCHIVE_PROVENANCE.md)) |
 
 ## Ecosystem map (keep split)
 

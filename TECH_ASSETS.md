@@ -50,7 +50,7 @@ It supersedes the four competing model catalogs by pointing at whichever is auth
 | `.20_Matrix_Seeds/_OUT/` | 3.5 MB | **Historical.** Already declared so in `REPO_STATUS.md`. Workflows here still cite SDXL/Pony. |
 | `.80_DBs/` | 36.8 MB | **Live but bloated.** 4 `run_index` backups + 1 `seed_library` backup from 2026-10-05. |
 | `.agents/` | 10.7 MB | **Mixed.** `state/` 10.4 MB (gitignored); 166 stale markdown files from 2026-03/05 across `learnings/`, `rpi/`, `council/`, `plans/`. |
-| `archive/` | 0.54 MB | **Keep — it is the provenance layer.** 78 files: the 11,661 B retirement bundle plus the 2026-11-22 retirement manifests. `legacy_ComfyUI_salvage` (231 files, 24.5 MB) **purged 2026-11-22** (§14). |
+| `archive/` | 0.54 MB | **Was the provenance layer — contents absent 2026-11-22.** The 78 files (11,661 B retirement bundle + the 2026-11-22 manifests) are not on disk and were never committed, because `.gitignore` excludes `archive/`. Only `root_scratch_2026-11-22/` is present now. Audit and per-citation status: [`docs/ARCHIVE_PROVENANCE.md`](docs/ARCHIVE_PROVENANCE.md). `legacy_ComfyUI_salvage` (231 files, 24.5 MB) **purged 2026-11-22** (§14). |
 | `backups/` | 23.2 MB | **Keep.** Session-end `models.db` + LoRA Manager UI. |
 | `Ollama/` | 11 KB | **Empty shell.** 18 blobs, no manifests of substance. Safe to relocate. |
 | `09_REGISTRY/` | 0 KB | **Reserved.** Empty on disk; created on demand by `scripts/asset_root_scan.py`. Its lone worktree map was folded into `PROJECT_INDEX.json` and removed (§14, fourth pass). |

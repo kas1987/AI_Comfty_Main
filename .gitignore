@@ -85,6 +85,7 @@ scripts/artifacts/
 
 # Logs & local editor state (optional; keep .cursor/rules if added explicitly)
 *.log
+logs/
 .claude/
 .cline/
 .clinerules/

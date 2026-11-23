@@ -22,7 +22,7 @@ file listed them and they do not exist.
 | `TTS/` | TTS assets, voices, venv |
 | `.00_Starter_BATs/` | Start/stop launchers for each runtime |
 | `09_REGISTRY/` | Asset-ingestion registry write root for `scripts/asset_*.py`. **Currently empty** — it expects `asset-root-contract.yaml`, which does not exist yet (open item; the scripts `mkdir` this folder then fail on the missing contract) |
-| `archive/` | Retired assets and their manifests (`retired_2026-11-22/`) |
+| `archive/` | Git-ignored retirement/provenance home. Holds only `root_scratch_2026-11-22/`; the `retired_2026-11-22/` manifests cited elsewhere were **absent on 2026-11-22** — audit in [`docs/ARCHIVE_PROVENANCE.md`](docs/ARCHIVE_PROVENANCE.md) |
 | `backups/` | Dated DB and ComfyUI snapshots |
 | `docs/` | Git plane and ADRs |
 | `HuggingFace/`, `LMStudio/`, `Ollama/` | Local inference runtime caches |
@@ -53,8 +53,9 @@ answer; `Models/CHECKPOINT_MASTER.md` remains the deeper lane policy inside the 
 - **Flux2-Klein 9B/4B** is the angle/pose model, not the photo pick.
 - `Models\diffusion_models\Qwen-Image\` holds **zero** weights — a placeholder, not a lane.
 - **SDXL / Pony / CyberRealistic: purged 2026-11-22.** PR23 (`ponyRealism_V23`), CRP
-  (`CyberRealisticPony_V16`), BSY XL and BSY Pony no longer exist. Inventory only:
-  `archive\retired_2026-11-22\MANIFEST.csv`. Never reference them in a new workflow.
+  (`CyberRealisticPony_V16`), BSY XL and BSY Pony no longer exist. The inventory was
+  `archive\retired_2026-11-22\MANIFEST.csv`, but that manifest is absent on disk
+  ([`docs/ARCHIVE_PROVENANCE.md`](docs/ARCHIVE_PROVENANCE.md)). Never reference them in a new workflow.
 - SDXL is now a *reference* generation only — the 2026-08→10 community threads rank it
   behind Krea 2 and Z-Image for new photoreal work
   (`.70_NSFW_Pipeline/agents/research/2026-11-22-photoreal-nsfw-checkpoints.md`).
