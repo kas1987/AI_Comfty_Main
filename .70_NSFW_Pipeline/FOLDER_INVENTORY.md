@@ -10,7 +10,7 @@ Updated: 2026-11-30. `.70_NSFW_Pipeline` is the physical and canonical Pipeline 
 | Micro taxonomy + Bridge contracts | `D:\.000_AI\.01_Taxonomy\` | `.70_NSFW_Pipeline/.01_Taxonomy` junction |
 | Pipeline SQLite stores | `D:\.000_AI\.80_DBs\pipeline\` | `.70_NSFW_Pipeline/db` junction; fresh schemas rebuilt |
 | Performer indexes / manifests | `D:\.000_AI\.80_DBs\pipeline\indexes\` | `.70_NSFW_Pipeline/agents/results` junction; target intentionally empty; historical source files were retired |
-| Mastery evidence, matrices, cookbooks, character cards | `D:\.000_AI\.75_Manual_Analysis\` | Existing `manual_analysis` junction |
+| Mastery evidence, matrices, cookbooks, character cards | `D:\.000_AI\.75_Manual_Analysis\` | Junction `manual_analysis`; policy [`docs/MANUAL_ANALYSIS_RELIANCE.md`](../docs/MANUAL_ANALYSIS_RELIANCE.md) |
 | General ComfyUI, prompting, checkpoint, and pipeline research | `D:\.000_AI_Studio_Lib\docs\comfyui\pipeline-research\` | `agents/research` junction; 18 notes moved |
 | Generated still keepers | `D:\.000_AI_Studio_Lib\media\curated\pipeline\` | Wan video was retired 2026-10-28; see `Models/VIDEO.md` |
 | Matrix Reviewer (retired 2026-11-28) | `D:\.000_AI\archive\retired_2026-11-28_matrix-reviewer\` | was `tools/matrix-reviewer` |

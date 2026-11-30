@@ -44,7 +44,7 @@ Hub and Manual tracks stay **separate** until you explicitly link them.
 | Track | Where | Reload |
 |---|---|---|
 | **Hub** (automated) | `miga.db` + `media/.01_StudioShoot/exercises/<id>/` | Hub Runs → **Open OUT folder** / **Copy workflow path**; or Load `*.workflow.json` (API format) |
-| **Manual** (your analysis) | [`.75_Manual_Analysis/`](.75_Manual_Analysis/README.md) (canonical home; compatibility link at `.70_NSFW_Pipeline/manual_analysis`) | Load Easy/Standard/Advanced from Comfy **Workflows → MatrixSeeding/** |
+| **Manual** (your analysis) | [`.75_Manual_Analysis/`](.75_Manual_Analysis/README.md) (canonical home; compatibility link at `.70_NSFW_Pipeline/manual_analysis`) · [`docs/MANUAL_ANALYSIS_RELIANCE.md`](docs/MANUAL_ANALYSIS_RELIANCE.md) | Matrix: `run_focus_matrix.py`; Comfy UI templates under **Workflows → MatrixSeeding/** |
 
 Export a Hub exercise into a review pack:
 
