@@ -1,0 +1,38 @@
+[
+  {
+    "from": "D:\\.000_AI\\Models\\text_encoders\\qwen_3_4b.safetensors",
+    "to": "D:\\.000_AI\\Models\\_archive\\2026-11-26_encoders\\text_encoders\\qwen_3_4b.safetensors",
+    "bytes": 8044982048,
+    "moved": "2026-11-26T20:39:22.0360044-05:00"
+  },
+  {
+    "from": "D:\\.000_AI\\Models\\text_encoders\\qwen_3_4b_fp8_mixed.safetensors",
+    "to": "D:\\.000_AI\\Models\\_archive\\2026-11-26_encoders\\text_encoders\\qwen_3_4b_fp8_mixed.safetensors",
+    "bytes": 5631994051,
+    "moved": "2026-11-26T20:39:22.0431559-05:00"
+  },
+  {
+    "from": "D:\\.000_AI\\Models\\text_encoders\\qwen3.5_4b_int8_convrot.safetensors",
+    "to": "D:\\.000_AI\\Models\\_archive\\2026-11-26_encoders\\text_encoders\\qwen3.5_4b_int8_convrot.safetensors",
+    "bytes": 5588607110,
+    "moved": "2026-11-26T20:39:22.0449355-05:00"
+  },
+  {
+    "from": "D:\\.000_AI\\Models\\text_encoders\\qwen_3_8b_fp8mixed.safetensors",
+    "to": "D:\\.000_AI\\Models\\_archive\\2026-11-26_encoders\\text_encoders\\qwen_3_8b_fp8mixed.safetensors",
+    "bytes": 8664848742,
+    "moved": "2026-11-26T20:39:22.0464203-05:00"
+  },
+  {
+    "from": "D:\\.000_AI\\Models\\text_encoders\\qwen3vl_8b_int8_convrot.safetensors",
+    "to": "D:\\.000_AI\\Models\\_archive\\2026-11-26_encoders\\text_encoders\\qwen3vl_8b_int8_convrot.safetensors",
+    "bytes": 9350798360,
+    "moved": "2026-11-26T20:39:22.0476868-05:00"
+  },
+  {
+    "from": "D:\\.000_AI\\Models\\_archive\\2026-10-15\\vision_language\\Qwen3-VL-8B-Instruct-abliterated-v2-GGUF\\Qwen3-VL-8B-Instruct-abliterated-v2.0.Q4_K_M.gguf",
+    "to": "D:\\.000_AI\\Models\\_archive\\2026-11-26_encoders\\vision_language\\Qwen3-VL-8B-Instruct-abliterated-v2.0.Q4_K_M.gguf",
+    "bytes": 5027785824,
+    "moved": "2026-11-26T20:39:22.0489697-05:00"
+  }
+]

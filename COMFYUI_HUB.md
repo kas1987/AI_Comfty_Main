@@ -62,12 +62,10 @@ Example pack from the eth kneel beach e2e: `manual_analysis/packs/eth_kneel_beac
 | Runtime | Start | Role |
 |---|---|---|
 | **ComfyUI-Art** | `.00_Starter_BATs\Start_ComfyUI_Art.bat` → `:8188` | Image session. Same checkout as Studio. Does not load voice, music, or lipsync packs |
-| **ComfyUI Art Dev** | `.00_Starter_BATs\Start_ComfyUI_Art_Dev.bat` → `:8189` | Test session on the latest stable ComfyUI tag. Does not replace `:8188` |
 | **ComfyUI Audio** | `.00_Starter_BATs\Start_ComfyUI_Audio.bat` → `:8187` | Voice, music, and lipsync on the production checkout. Output: `D:\.000_AI_Studio_Lib\media\.02_Audio`. Cookbooks: [`audio/VOICE.md`](.75_Manual_Analysis/cookbooks/audio/VOICE.md), [`audio/MUSIC.md`](.75_Manual_Analysis/cookbooks/audio/MUSIC.md), [`lipsync/RECIPE.md`](.75_Manual_Analysis/cookbooks/lipsync/RECIPE.md) |
-| **Art Dev Audio** | `.00_Starter_BATs\Start_ComfyUI_Art_Dev_Audio.bat` → `:8186` | Same audio whitelist on the Art Dev worktree. Character voice process lives in [`audio/VOICE.md`](.75_Manual_Analysis/cookbooks/audio/VOICE.md). Output: `media\.02_Audio\<Name>\` |
 | **Voice Vault** | `cd voice-vault && python -m voice_vault.api` (`127.0.0.1:8794`) and `cd voice-vault\web && npm run dev` → http://127.0.0.1:5180 | CPU clip ledger and register drift. Does not load Qwen or XTTS. DB: `.80_DBs/voice_vault.db` |
 
-Stop Art before Audio, and Audio before Art. This 4070 runs one of them. Art Dev images (`:8189`) and Art Dev Audio (`:8186`) each count as a session: run one of Art, Art Dev, Audio, or Art Dev Audio.
+Stop Art before Audio, and Audio before Art. This 4070 runs one ComfyUI session at a time (image `:8188` or audio `:8187`). **Art Dev (`:8189`/`:8186`) retired 2026-11-30** — [`docs/retired/2026-11-30_comfyui-art-dev.md`](docs/retired/2026-11-30_comfyui-art-dev.md).
 
 MOSS (speech, VL, and the image model) is a separate shelf from Krea 2. Findings and what is already on disk: `Models\moss\MOSS_PLAYBOOK.md`.
 
@@ -82,7 +80,7 @@ MOSS (speech, VL, and the image model) is a separate shelf from Krea 2. Findings
 
 Production code is one checkout: `ComfyUI-Art/` (branch `artwork`, currently v0.46.2). The Studio launcher is an isolated profile over this same checkout, not a second installation. Retired legacy workflows/settings lived in `archive/legacy_ComfyUI_salvage/` until it was purged on 2026-11-22. Its 50 workflow JSONs were hash-verified byte-identical to live copies under `user/default/workflows/_from_legacy/` first; inventory in `archive/retired_2026-11-22/`.
 
-**Art Dev** is the exception, and it is not a production install. `Setup_ComfyUI_Art_Dev.ps1` adds a detached git worktree at `ComfyUI-Art-Dev/` on the newest `v*` release tag (v0.46.2 as of 2026-11-23). It keeps the Art image whitelist, junctions the unchanged packs and `models/` back to the production tree, and checks out fresh upstream tips for ComfyUI-Impact-Pack, ComfyUI-Impact-Subpack, and rgthree-comfy. The dev process enables `--use-ck-attention` (Comfy Kitchen INT8 attention). Its user profile turns Nodes 2.0 off. PyTorch stays on the production CUDA 13 build (`2.14.1+cu130`); Comfy’s own requirements pin the newer frontend, Kitchen, and aimdo. Outputs go to `media\.01_StudioShoot\ArtDev`. Hub **Ensure Comfy** still starts `:8188` only. Re-run the setup script to refresh the worktree and those three packs. SAM 2.1 weights (`ComfyUI-Art-Dev/sam2/`, 1.46 GB) were retired 2026-11-22: 0 of the 618 saved workflows referenced them and this worktree had no saved workflows of its own (inventory `archive/retired_2026-11-22/SAM2_WEIGHTS_2026-11-22.csv`). The setup script no longer appends a `sams:` path, and it already filtered the `sam2` requirement out of Impact-Pack's install.
+**Art Dev worktree removed 2026-11-30** (~5.9 GB). Teardown: `scripts/teardown_comfy_art_dev.ps1`; recreate: `Setup_ComfyUI_Art_Dev.ps1` if a tag-upgrade experiment is needed again.
 
 Shared weights: `Models/` via `ComfyUI-Art/extra_model_paths.yaml`.  
 Generated files, every type, stay under `D:\.000_AI_Studio_Lib\media`. Images from Art and the Hub go to `media\.01_StudioShoot` (prefixes `GameArt/` and `NSFW/`). Voice, music, lipsync, and XTTS WAVs go to `media\.02_Audio`. Studio capture on `:8190` goes to `media\.02_StudioOutbox`.
@@ -134,6 +132,8 @@ Includes Hires latent refine, Face/Hand Detailer, ControlNet+Img2Img (Canny/Open
 | Refresh model inventory | `python Models/refresh_model_index.py` |
 | Back up `models.db` | `backup_db.ps1` |
 | HF hub cache policy / auth | [`docs/HF_CACHE.md`](docs/HF_CACHE.md) — keep `HuggingFace/token`; **never** cache `krea/Krea-2-Raw` |
+| Folder live vs purge | [`docs/FOLDER_HUB_AUDIT.md`](docs/FOLDER_HUB_AUDIT.md) — all top-level runtime trees |
+| Prune DB backups | `pwsh scripts/prune_backups.ps1` (keeps 2 newest + `lora-manager-ui`) |
 
 ## NSFW specialist sub-pipeline
 

@@ -29,3 +29,8 @@ if ($copied -eq 0) {
     exit 0
 }
 
+$prune = Join-Path $PSScriptRoot "scripts\prune_backups.ps1"
+if (Test-Path $prune) {
+    & $prune
+}
+

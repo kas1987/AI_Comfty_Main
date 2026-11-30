@@ -1,0 +1,27 @@
+---
+description: Top-level D:\.000_AI folder audit — what is live, cache, or retired; read before delete or hf/ollama pulls.
+globs:
+  - "archive/**"
+  - "backups/**"
+  - "ComfyUI-Art/**"
+  - "ComfyUI-Art-Dev/**"
+  - "Models/**"
+  - "HuggingFace/**"
+  - "LMStudio/**"
+  - "Ollama/**"
+  - "tools/**"
+  - "TTS/**"
+  - "voice-vault/**"
+alwaysApply: false
+---
+
+# Folder hub audit
+
+Before deleting or re-downloading anything under the hub root:
+
+1. Read [`docs/FOLDER_HUB_AUDIT.md`](../../docs/FOLDER_HUB_AUDIT.md).
+2. **`Models/`** — sole ComfyUI weight SoT; never duplicate full hosts into `HuggingFace/`.
+3. **`archive/`** — git-ignored retirement; indexes live in `docs/retired/`. OK to drop archive `node_modules/`; not OK to drop wave folders without doc update.
+4. **`backups/`** — run `pwsh scripts/prune_backups.ps1` instead of manual deletes.
+5. **`LMStudio/local/`** — often hardlinks to `Models/`; deleting one side may free **zero** bytes.
+6. **`Ollama/`** — live `OLLAMA_MODELS`; local Qwen used by pipeline scorers.

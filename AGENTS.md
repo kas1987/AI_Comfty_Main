@@ -21,6 +21,7 @@ Central AI asset store and generation pipeline. All ComfyUI models, scripts, and
 **Asset inventory:** [`TECH_ASSETS.md`](TECH_ASSETS.md) — measured 2026-11-22; folder-by-folder live/dead verdicts, hardlink-aware space accounting, retirement tiers.  
 **Model hosts:** [`MODEL_HOSTS.md`](MODEL_HOSTS.md) — the *tracked* Krea-2 host table (weights, quantisations, LoRA shelf, retired families).  
 **HF hub cache:** [`docs/HF_CACHE.md`](docs/HF_CACHE.md) — **never** re-download `krea/Krea-2-Raw` into `HuggingFace\`; production weights stay in `Models\`.  
+**Folder audit (delete / cache):** [`docs/FOLDER_HUB_AUDIT.md`](docs/FOLDER_HUB_AUDIT.md) — live vs retired verdicts for `archive/`, `Models/`, Comfy, caches, `tools/`.  
 **This repo’s git plane:** [`docs/GIT.md`](docs/GIT.md) — governance-only; hooks at `.githooks/` (`core.hooksPath` set locally).  
 **Knowledge gate:** [`docs/CI.md`](docs/CI.md) — `python scripts/check_knowledge.py` locally, GitHub Actions on push.  
 **Repo consolidation:** skill `.agents/skills/repo-scaffold-dependency-evals/` — inventory, scaffold vs runtime, dependency evals, `docs/retired/` waves.  

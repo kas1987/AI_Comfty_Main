@@ -37,7 +37,7 @@ It supersedes the four competing model catalogs by pointing at whichever is auth
 |---|---:|---|
 | `Models/` | 397 GiB → **358 GiB** | **Live.** Single shared weight library; `is_default: true` in `extra_model_paths.yaml`. The Pony/SDXL tail is **retired and quarantined** (§14). |
 | `ComfyUI-Art/` | 14.1 GB | **Live.** Production Art checkout, branch `artwork`, HEAD `3f61f74c` (2026-11-20). Its own git repo, parent-ignored. |
-| `ComfyUI-Art-Dev/` | 5.88 GB | **Live but redundant.** Newest-tag test rig (`:8189`) and the Art Dev audio lane (`:8186`); holds **0 saved workflows of its own**. `sam2` (1.49 GB) **retired 2026-11-22** (§14). Its `.venv` is a **second full copy** of the same torch stack (§5) and is now 98% of the folder. |
+| `ComfyUI-Art-Dev/` | — | **Retired 2026-11-30** — worktree removed (~5.9 GB). See `docs/retired/2026-11-30_comfyui-art-dev.md`. |
 | `tools/kohya_ss/` | 9.2 GB | **Live.** Trainer. 8.76 GB of it is `.venv`. |
 | `LMStudio/` | 58.6 GB | **Alias, not storage.** 46 GB is hardlinked into `Models/`. Only ~13.7 GB (`HauhauCS`, `lmstudio-community`) is unique. |
 | `HuggingFace/` | ~7.4 GB (2026-11-30) | **Recreatable cache** — see [`docs/HF_CACHE.md`](docs/HF_CACHE.md). `krea/Krea-2-Raw` (~58 GB) **removed**; keep `token` only + small tooling pulls. |

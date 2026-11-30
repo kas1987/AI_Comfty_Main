@@ -35,3 +35,5 @@ hf cache scan
 ```
 
 Relocation target (optional): `D:\DevTools\Cache` + junction — see [`D_DRIVE_CLEANUP_BACKLOG.md`](D_DRIVE_CLEANUP_BACKLOG.md).
+
+Full hub tree verdicts: [`FOLDER_HUB_AUDIT.md`](FOLDER_HUB_AUDIT.md).

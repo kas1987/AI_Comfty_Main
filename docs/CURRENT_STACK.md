@@ -42,8 +42,10 @@
 | `archive/retired_2026-11-28_matrix-reviewer/` | Vite Matrix Reviewer SPA |
 | `archive/retired_2026-11-28_pre-krea2/` | prompt-scoring, PROMPT_TOOLS, pipeline NSFW challenge viewer, ComfyUI `queue_{realism,semi,game}` suites, root-tool orphans (comfy-chair, outsweeper, …) |
 | `archive/retired_2026-11-22/` | SDXL/Pony weight purge manifest |
+| *(purged from disk)* | `ComfyUI-Art-Dev/` — [`2026-11-30_comfyui-art-dev.md`](retired/2026-11-30_comfyui-art-dev.md) |
+| *(purged from disk)* | `Models/_archive/` superseded encoders — [`2026-11-30_models-archive-purge.md`](retired/2026-11-30_models-archive-purge.md) |
 
-**Still at `tools/` (live):** `kohya_ss`, `ai-toolkit`. **`lora-dataset-studio*`** — slated for archive; move failed (permission); optional manual move when dirs are unlocked.
+**Still at `tools/` (live):** `kohya_ss`, `ai-toolkit`, `lora-dataset-studio`. Dev studio removed — [`2026-11-30_lora-dataset-studio-dev.md`](retired/2026-11-30_lora-dataset-studio-dev.md).
 
 Optional disk: `ComfyUI-Art/.venv-prompt-scoring` — safe to delete if present; sidecar archived.
 

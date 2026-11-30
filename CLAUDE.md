@@ -12,7 +12,7 @@ file listed them and they do not exist.
 |---|---|
 | `Models/` | Shared weight library, `is_default: true` in `extra_model_paths.yaml`. Hosts are `diffusion_models/` (Krea-2, Flux2-Klein, Z-Image) and `loras/Krea2/` |
 | `ComfyUI-Art/` | **Canonical runtime** — live outputs, `user/default/workflows/`, and `library/` findings (checkpoints.json, loras.json) |
-| `ComfyUI-Art-Dev/` | Second runtime, kept separate. Retirement still undecided |
+| `ComfyUI-Art-Dev/` | **Retired 2026-11-30** — see `docs/retired/2026-11-30_comfyui-art-dev.md` |
 | `.70_NSFW_Pipeline/` | NSFW sub-pipeline: 240 scripts, challenge matrices, cookbooks, harness |
 | `.75_Manual_Analysis/` | Per-character cookbooks and analysis prose |
 | `.01_Taxonomy/` | Canonical taxonomy JSON plus `contracts/` |
