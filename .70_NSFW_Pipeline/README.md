@@ -9,6 +9,7 @@ Specialist generation, review, and training workflows that use the shared ComfyU
 - [`COMFYUI_HUB.md`](../COMFYUI_HUB.md) — shared runtime and service entry points.
 - [`FOLDER_INVENTORY.md`](FOLDER_INVENTORY.md) — folder ownership, status, and consolidation register (waves A–D, 2026-11-30).
 - [`docs/retired/`](../docs/retired/) — pre-Krea script and cache retirement index.
+- [`docs/MATRIX_SCAFFOLD_AND_SCORE.md`](../docs/MATRIX_SCAFFOLD_AND_SCORE.md) — `run_focus_matrix.py` vs `_gen_*` scaffolds.
 - [`DATA_RELIANCE.md`](DATA_RELIANCE.md) — cross-project source-of-truth and dependency map.
 
 ## Resource owners
