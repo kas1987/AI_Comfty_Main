@@ -1,0 +1,21 @@
+# D:\.000_AI — agent spine (Cline optional)
+
+**Primary harness today:** Cursor or T3 Code on `D:\.000_AI`. Cline is optional; when used, follow the **same** spine — do not maintain a second playbook here.
+
+## Read order
+
+1. [`COMFYUI_HUB.md`](../COMFYUI_HUB.md) — ports, launchers  
+2. [`docs/AGENT_SURFACE.md`](../docs/AGENT_SURFACE.md) — mutex, Art HTTP, printed CLIs  
+3. [`AGENTS.md`](../AGENTS.md) — checkpoints, gotchas  
+4. Task skills: [`.agents/skills/`](../.agents/skills/) (e.g. `atlas-gallery-organize`, `repo-scaffold-dependency-evals`)
+
+## Stack facts
+
+- Comfy **Art** `:8188` only (not Freefield unless named).  
+- Matrix queue: **CLI** `run_focus_matrix.py` — Hub `:8791` **retired**.  
+- GPU: `python -m chromatic_router status` before Comfy vs VLM.  
+- Atlas review: Viewer `:8000`.
+
+## Skills
+
+Load the canonical `SKILL.md` under `.agents/skills/<name>/`. Ignore duplicated task rules in old Cline notes; the skill is SoT.

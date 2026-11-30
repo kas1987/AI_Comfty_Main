@@ -1,9 +1,5 @@
-# `.cline/` — Cline skill discovery
+# `.cline/` — optional skill pointers
 
-Cline loads skills from this tree when the workspace is `D:\.000_AI`.
+**Primary ops:** Cursor / T3 + [`.agents/skills/`](../.agents/skills/).
 
-**Do not edit playbooks here.** Canonical skills live in [`.agents/skills/`](../.agents/skills/).
-
-Each subdirectory is a **pointer** `SKILL.md` (name + description in frontmatter, body links to canonical).
-
-Full wiring: [`docs/CLINE_WIRING.md`](../docs/CLINE_WIRING.md).
+This folder exists only if Cline is configured to discover skills here. Each `skills/*/SKILL.md` is a **pointer** to `.agents/`. See [`docs/CLINE_WIRING.md`](../docs/CLINE_WIRING.md).

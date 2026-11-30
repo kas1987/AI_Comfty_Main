@@ -24,7 +24,7 @@ Central AI asset store and generation pipeline. All ComfyUI models, scripts, and
 **Knowledge gate:** [`docs/CI.md`](docs/CI.md) — `python scripts/check_knowledge.py` locally, GitHub Actions on push.  
 **Repo consolidation:** skill `.agents/skills/repo-scaffold-dependency-evals/` — inventory, scaffold vs runtime, dependency evals, `docs/retired/` waves.  
 **Harness workflow git (sibling):** `E:\.12_ComftyUI-Harness\comfyui-harness-workflows` (`REPO-COMFY`).  
-**Cline (VS Code):** [`docs/CLINE_WIRING.md`](docs/CLINE_WIRING.md) — `.clinerules/`, `.cline/skills/` → `.agents/skills/`.
+**Optional Cline:** same spine as Cursor — [`docs/CLINE_WIRING.md`](docs/CLINE_WIRING.md) (not a second ops lane).
 
 **Work recall (Screenpipe):** When resuming or explaining past work on this surface, use `.cursor/rules/screenpipe-recall.mdc` and `C:\Users\kas41\docs\SCREENPIPE_OPS.md` (capture must be on for *new* evidence).
 

@@ -58,13 +58,15 @@ Matrix Seeding Hub browser retired 2026-11-30 — [`docs/retired/2026-11-30_matr
 
 NSFW automation depth: [`.70_NSFW_Pipeline/AGENTS.md`](../.70_NSFW_Pipeline/AGENTS.md).
 
-### Cursor workspace
+### Primary harness (Cursor / T3 Code)
 
 | Branch | Reach |
 |--------|--------|
 | Generation / models / Art | Open `D:\.000_AI` |
+| Task playbooks | `.agents/skills/` (load `SKILL.md` for the task) |
 | Printed CLI maintenance | Open `E:\.000_Repos\.90_Repo_Maint` |
 | Work recall | `.cursor/rules/screenpipe-recall.mdc` |
+| Global rule | `~/.cursor/rules/d-stack-agent-surface.mdc` |
 
 ### D:\ siblings (pointer only)
 
@@ -89,5 +91,5 @@ Canonical bridge: `C:/Users/kas41/docs/D_STACK_AGENT_SURFACE.md`
 | Cursor | `~/.cursor/rules/d-stack-agent-surface.mdc` |
 | Codex | `~/.codex/AGENTS.md` |
 | Gemini | `~/.gemini/GEMINI.md` |
-| Cline (VS Code) | Global `~/Documents/Cline/Rules/d-stack-agent-surface.md`; workspace [`.clinerules/`](../.clinerules/), skills [`.cline/skills/`](../.cline/) → canonical [`.agents/skills/`](../.agents/skills/). Map: [`CLINE_WIRING.md`](CLINE_WIRING.md) |
+| Cline (optional) | Same spine as Cursor — [`.clinerules/00-repo-spine.md`](../.clinerules/00-repo-spine.md), skills [`.agents/skills/`](../.agents/skills/). Map: [`CLINE_WIRING.md`](CLINE_WIRING.md) |
 | Adapters | `~/AGENTS.md`, `~/.claude/CLAUDE.md` |
