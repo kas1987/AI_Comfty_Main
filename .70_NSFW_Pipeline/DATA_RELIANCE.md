@@ -12,11 +12,11 @@ Vocabulary: [`CONTEXT.md`](CONTEXT.md). Atlas integration: [`ATLAS.md`](ATLAS.md
 | **Who is she?** (physical, face, acts, cups) | Atlas `CHARACTER_PROFILE.json` | `*_MASTER.json`, `*_normalized.json`, probe JSON, VLM, SEO |
 | **What tags go into Comfy?** | PROFILE → Bridge `contracts/*_crosswalk.json` → Micro `.01_Taxonomy` | Raw cup letters, Aurora Q names as POS, narrative bio |
 | **What did we queue / score?** | `.70_NSFW_Pipeline/db/miga.db` | PNG chunks, Run Index alone, browser stars |
-| **Browse runs (Vite/React)** | Matrix Reviewer → Hub API only (`:8791`) | Opening SQLite from the React app; forking aurora-viewer DBs |
+| **Browse runs / compose matrix** | `run_focus_matrix.py`, `miga.db`, Atlas Viewer | Retired `:8791` Hub; opening SQLite from a browser fork |
 | **Generate pixels** | ComfyUI-Art `:8188` → `D:\.000_AI_Studio_Lib\media\.01_StudioShoot` | Legacy `ComfyUI/` outputs mixed into Art |
 | **In-game personality / story** | `CHARACTER_BIO.md` + `personality.md` (+ optional `*_personality_profile.json`) | Using bio prose as generation measurements |
 | **Unified ComfyUI checkpoint guidance** | [`Models/CHECKPOINT_MASTER.md`](../Models/CHECKPOINT_MASTER.md) routes to each owner | Keep lane-specific scores tied to their tasks and rubrics; the unified focus does not make scores directly comparable |
-| **Where reusable pipeline reference media lives** | `D:\.000_AI_Studio_Lib\media\reference-library\pipeline` (Studio owns files; Pipeline owns indexes and taxonomy DBs) | Do not recreate the old `.agents/results/{act_references,k3nk_references,pose_frames}` media tree |
+| **Reusable Pipeline reference media** | **Unrecovered**; the 2026-10-13 migration record is historical. Treat the associated `reference_frames.db` and `scene_taxonomy.db` reference indexes as dead for operational use; preserve surviving rows as historical evidence. See the [migration recovery status](D:/.000_AI_Studio_Lib/metadata/catalog/PIPELINE_REFERENCE_MEDIA_MIGRATION_2026-10-13.md). | Do not re-index or repoint the unavailable reference indexes. Do not recreate the old `.agents/results/{act_references,k3nk_references,pose_frames}` media tree. |
 | **Where LoRA training media lives** | `D:\.000_AI_LoRA_Lab\data\training` (local-only, Git-ignored); workflow and Fluid Act guidance in the [Lab scaffold](../../.000_AI_LoRA_Lab/docs/training/README.md) | Keep ComfyUI runtime here; Micro/Bridge definitions remain in `.01_Taxonomy` and are pinned, not copied, by the Lab |
 
 ---
@@ -32,15 +32,15 @@ Vocabulary: [`CONTEXT.md`](CONTEXT.md). Atlas integration: [`ATLAS.md`](ATLAS.md
           │ Subject Context Snapshot             │ PromptRecipe
           ▼                                      ▼
 ┌─────────────────────┐                 ┌──────────────────┐
-│ Hub :8791           │ ──queue───────► │ ComfyUI-Art:8188 │
-│ (stdlib HTML cockpit)│                 │ → Studio Lib PNGs│
+│ Pipeline CLIs       │ ──queue───────► │ ComfyUI-Art:8188 │
+│ (focus matrix, etc.)│                 │ → Studio Lib PNGs│
 └─────────┬───────────┘                 └────────┬─────────┘
-          │ miga.db + /api + /media               │
+          │ miga.db                                │
           ▼                                      │
 ┌─────────────────────┐                          │
-│ Matrix Reviewer     │ ◄── same Hub API ────────┘
-│ (Vite/React)        │     never owns data
-└─────────────────────┘
+│ Atlas Viewer :8000  │  profile/gallery review  │
+│ (separate SoT rules)│                          │
+└─────────────────────┘                          │
 
 Game / MetaChromatic UIs → CHARACTER_BIO.md + personality* (not miga, not Micro)
 Query projection (future lists) → D:\.101_Persona_Metadata_Atlas\.80_DBs\persona_metadata_atlas.db (rebuildable; PROFILE remains canonical)
@@ -49,8 +49,8 @@ Query projection (future lists) → D:\.101_Persona_Metadata_Atlas\.80_DBs\perso
 | Consumer | Reads | Writes |
 |---|---|---|
 | **ComfyUI-Art** | Workflow JSON / API graph; weights under `Models/` | PNGs under `D:\.000_AI_Studio_Lib\media\.01_StudioShoot` only |
-| **Matrix Seeding Hub** | PROFILE (when `atlas_slug` pinned), miga, exercises, LoRA JSON, cookbooks | miga / exercises / hub_notes; queues Comfy |
-| **Matrix Reviewer (Vite)** | Hub `/api` + `/media` only | Nothing durable (view layer) |
+| **Pipeline matrix CLIs** | PROFILE (when `atlas_slug` pinned), miga, exercises, LoRA JSON, cookbooks | miga / exercises / hub_notes; queues Comfy |
+| **Atlas Viewer** | PROFILE + local gallery SQLite | Review notes; not canonical PROFILE |
 | **Game / storyboard UIs** | `CHARACTER_BIO.md`, `personality.md`, `*_personality_profile.json`, Aurora fields on PROFILE | Their own runtime state — **not** Atlas PROFILE, **not** `character_memory.db` as Atlas sync |
 | **Agents / scripts** | This map + `db_paths.py` | Only through owned writers (probe → `metadata/intake/`; merge → canonical PROFILE by human) |
 | **Atlas LoRA Lab** | Taxonomy lock + local-only dataset root `D:\.000_AI_LoRA_Lab\data\training` | Versioned run/evaluation metadata only; no profile or Micro/Bridge definition writes |
@@ -115,15 +115,15 @@ Paths via `scripts/db_paths.py` (canonical); `comfyui_harness.paths` re-exports 
 
 ---
 
-## ComfyUI vs Hub vs Vite
+## ComfyUI vs Hub vs Atlas
 
 | Layer | Responsibility |
 |---|---|
 | **ComfyUI-Art** | Execute graphs; load checkpoints/LoRAs; write images. Knows nothing about Atlas DBs |
-| **Hub** | Compose runs, pin `atlas_slug` → Subject Context Snapshot into **miga metadata**, ensure Comfy, serve `/api`/`/media`/`/reviewer/` |
-| **Vite Reviewer** | Pure UI over Hub. Rebuild: `tools/matrix-reviewer` → Hub serves `dist`. Dev proxy `:5179` → Hub `:8791` |
+| **Hub** | Compose runs, pin `atlas_slug` → Subject Context Snapshot into **miga metadata**, ensure Comfy, serve `/api`/`/media` |
+| **Atlas Viewer** | Profile/gallery review UI; not a fork of Hub data |
 
-Do **not**: point React at Atlas folders or SQLite directly; duplicate miga into a frontend store; write Reviewer “favorites” into PROFILE.
+Do **not**: point frontends at Atlas PROFILE paths without the viewer API; duplicate miga into a browser store; write viewer “favorites” into PROFILE.
 
 ---
 
@@ -174,12 +174,12 @@ Short version (root cleaned 2026-10-07 → Atlas `_archive/`):
 |---|---|---|
 | `AGENTS.md`, `GLOSSARY.md`, `PRODUCT.md`, `README.md`, `scripts/` | `_archive/root_docs_2026-02/`, `_archive/bulk_artifacts_2026-10/` | `_intake_cohorts/top100_freeones_rank.json` (+ fixtures `peta_jensen`, `addison_ivy`) |
 
-**Two Vite apps — do not conflate:**
+**Review UIs — do not conflate:**
 
 | App | Repo | Data |
 |---|---|---|
-| **Matrix Reviewer** | `.70_NSFW_Pipeline/tools/matrix-reviewer` | Hub API → **miga** / Studio Lib images (legacy paths resolved for history) |
-| **Atlas profile viewer** (PRODUCT.md) | Atlas repo (planned) | Read-only **`metadata/profile/CHARACTER_PROFILE.json`** (+ optional projection DB later) |
+| **Matrix Reviewer** (retired) | `archive/retired_2026-11-28_matrix-reviewer/` | Historical Vite UI only |
+| **Atlas Viewer** | `D:\.101_Persona_Metadata_Atlas\viewer` | Read-only PROFILE + local review SQLite |
 
 ---
 

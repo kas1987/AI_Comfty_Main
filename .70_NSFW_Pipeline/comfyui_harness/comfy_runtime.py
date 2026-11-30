@@ -1,4 +1,4 @@
-"""Deterministic local ComfyUI-Art lifecycle for the Matrix Seeding Hub."""
+"""Deterministic local ComfyUI-Art lifecycle for pipeline CLIs and ensure scripts."""
 from __future__ import annotations
 
 import os
@@ -24,26 +24,20 @@ WHITELIST_CUSTOM_NODES = (
     "websocket_image_save.py",
     "ComfyUI-GGUF",
     "ComfyUI-Pixaroma",
-    "ComfyUI-KJNodes",
     "StudioShoot",
     "ComfyUI-Lora-Manager",
     "lora-manager-ui-dev",
-    "ComfyUI-outputlists-combiner",
     "comfyui-image-browser",
     "rgthree-comfy",
     "cg-use-everywhere",
     "ComfyUI_essentials",
-    "ComfyUI-Inspire-Pack",
     "ComfyUI-Impact-Pack",
     "ComfyUI-Impact-Subpack",
     "ComfyUI_UltimateSDUpscale",
     "comfyui-reactor-node",  # face-swap (Codeberg uncensored); SFW GitHub ReActor blocks NSFW
-    "ComfyUI-FaceLock",  # same-angle keeper restore; Atlas Face Lock numbers in the report
-    "ComfyUI-BustLock",
-    "ComfyUI-CumPlate",
-    "ComfyUI_Anthropometric_Metrics",
-    "ComfyUI_Biometric_Auditor",
+    "Atlas",  # face lock, bust lock, cum plate, face metrics, identity, biometric audit
     "SesquiLSR",  # Krea 2 latent upscale (Wan 2.1 format), ~12 MB weights in-repo
+    "chromatic_guard",  # GPU-fight warning only until Chromatic cutover
 )
 
 _spawned_proc: subprocess.Popen | None = None

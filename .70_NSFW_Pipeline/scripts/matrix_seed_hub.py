@@ -1,68 +1,47 @@
 #!/usr/bin/env python3
-"""Matrix Seeding Hub — cockpit + exercise ops on one local server.
+"""Matrix Seeding Hub — retired 2026-11-30.
 
-Usage:
-  python matrix_seed_hub.py serve [--port 8791] [--no-open]
-  python matrix_seed_hub.py serve --pane walkthrough
+The browser cockpit on :8791 is archived under
+``archive/retired_2026-11-30_matrix-seeding-hub/``. Use pipeline CLIs instead.
+See ``docs/retired/2026-11-30_matrix-seeding-hub.md``.
 """
 from __future__ import annotations
 
 import argparse
 import sys
-import webbrowser
-from pathlib import Path
 
-_SCRIPTS = Path(__file__).resolve().parent
-_PIPELINE = _SCRIPTS.parent
-if str(_PIPELINE) not in sys.path:
-    sys.path.insert(0, str(_PIPELINE))
-if str(_SCRIPTS) not in sys.path:
-    sys.path.insert(0, str(_SCRIPTS))
+RETIRED_DOC = "docs/retired/2026-11-30_matrix-seeding-hub.md"
+REPLACEMENTS = """
+Matrix Seeding Hub (:8791) was retired.
 
-from comfyui_harness.hub_server import DEFAULT_PORT, create_server  # noqa: E402
-from comfyui_harness.run_completion import RunCompletionMonitor  # noqa: E402
-from db_paths import EXERCISES_DB, HUB_NOTES_DB, MIGA_DB  # noqa: E402
+Use instead:
+  ComfyUI-Art     .00_Starter_BATs\\Start_ComfyUI_Art.bat  or  ensure_comfyui_art.py
+  Matrix queue    .70_NSFW_Pipeline\\scripts\\run_focus_matrix.py
+  Exercises       .70_NSFW_Pipeline\\scripts\\exercise_board.py  (create / expand / propose)
+  Run sync        .70_NSFW_Pipeline\\scripts\\reconcile_miga_runs.py
+  Atlas review    http://127.0.0.1:8000
+  LoRA catalog    ComfyUI-Art/library/loras.json + lora_library.py
 
-HUB_HTML = _SCRIPTS / "matrix_seed_hub.html"
+Archive: archive/retired_2026-11-30_matrix-seeding-hub/
+Doc:      {doc}
+"""
 
 
-def cmd_serve(args: argparse.Namespace) -> int:
-    if not HUB_HTML.is_file():
-        print(f"missing {HUB_HTML}", file=sys.stderr)
-        return 2
-    server = create_server(args.port)
-    completion_monitor = RunCompletionMonitor()
-    completion_monitor.start()
-    url = f"http://127.0.0.1:{args.port}/"
-    if args.pane:
-        url += f"?pane={args.pane}"
-    if args.exercise:
-        sep = "&" if "?" in url else "?"
-        url += f"{sep}id={args.exercise}"
-    print(f"Matrix Seeding Hub at {url}")
-    print(f"exercises db: {EXERCISES_DB}")
-    print(f"notes db: {HUB_NOTES_DB}")
-    print(f"miga db: {MIGA_DB}")
-    if not args.no_open:
-        webbrowser.open(url)
-    try:
-        server.serve_forever()
-    except KeyboardInterrupt:
-        print("\nStopped")
-    finally:
-        completion_monitor.stop()
-        server.server_close()
-    return 0
+def cmd_serve(_args: argparse.Namespace) -> int:
+    print(REPLACEMENTS.format(doc=RETIRED_DOC), file=sys.stderr)
+    return 2
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Matrix Seeding Hub")
+    ap = argparse.ArgumentParser(
+        description="Matrix Seeding Hub (retired — prints replacements and exits)"
+    )
     sub = ap.add_subparsers(dest="cmd", required=True)
-    s = sub.add_parser("serve", help="Serve cockpit + exercise ops")
-    s.add_argument("--port", type=int, default=DEFAULT_PORT)
+    s = sub.add_parser("serve", help="Retired; prints CLI replacements")
+    s.add_argument("--port", type=int, default=8791)
     s.add_argument("--no-open", action="store_true")
-    s.add_argument("--pane", help="Initial pane (walkthrough, glossary, ...)")
-    s.add_argument("--exercise", help="Open exercise board with this id")
+    s.add_argument("--pane")
+    s.add_argument("--exercise")
     s.set_defaults(func=cmd_serve)
     args = ap.parse_args()
     return args.func(args)

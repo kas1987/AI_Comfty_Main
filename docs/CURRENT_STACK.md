@@ -1,0 +1,39 @@
+# Current stack (Krea-2 era)
+
+**As of 2026-11-30.** Anything pre–Krea-2 (SDXL, Pony, CyberRealistic, separate Vite run browsers, challenge-suite scoreboards) and the Matrix Seeding Hub browser (`:8791`) are retired under `archive/` (tracked index: [`docs/retired/`](retired/)).
+
+## Production surfaces
+
+| Surface | URL / start | Role |
+|---------|-------------|------|
+| **ComfyUI-Art** | `:8188` — `Start_ComfyUI_Art_Headless.bat` | Krea-2 / Klein / Chromatic graphs; output `D:\.000_AI_Studio_Lib\media\.01_StudioShoot` |
+| **Atlas Viewer** | `:8000` — `D:\.101_Persona_Metadata_Atlas\viewer\api` uvicorn | Profile + gallery review |
+| **Chromatic_Nodes** | Comfy pack on Art whitelist | `D:\.110_Chromatic_Nodes` compile/workflow lane |
+| **Remote (tailnet)** | `Start_Remote_Review_Stack.ps1` | HTTPS Comfy; TCP Atlas |
+| **Matrix pipeline (CLI)** | — | `run_focus_matrix.py`, `exercise_board.py`, `reconcile_miga_runs.py` |
+| **Krea LoRA train** | `:7860` — `Start_Kohya.bat` | `tools/kohya_ss` — datasets in LoRA Lab |
+| **Char blend / yaml** | workflows | `tools/ai-toolkit` templates (capture via Comfy nodes) |
+
+**Review workflow:** Atlas Viewer + manual packs; matrix queue via pipeline CLIs.
+
+## Agent entrypoints
+
+- Landing: [`COMFYUI_HUB.md`](../COMFYUI_HUB.md)
+- Rules: [`AGENTS.md`](../AGENTS.md)
+- Pipeline: [`.70_NSFW_Pipeline/AGENTS.md`](../.70_NSFW_Pipeline/AGENTS.md)
+- Checkpoints: [`MODEL_HOSTS.md`](../MODEL_HOSTS.md) (Krea-2 hosts only)
+
+## Archive index (do not resurrect in agents/docs)
+
+| Archive | Retired |
+|---------|---------|
+| `archive/retired_2026-11-30_matrix-seeding-hub/` | Matrix Seeding Hub HTTP UI (`:8791`) |
+| `archive/retired_2026-11-28_matrix-reviewer/` | Vite Matrix Reviewer SPA |
+| `archive/retired_2026-11-28_pre-krea2/` | prompt-scoring, PROMPT_TOOLS, pipeline NSFW challenge viewer, ComfyUI `queue_{realism,semi,game}` suites, root-tool orphans (comfy-chair, outsweeper, …) |
+| `archive/retired_2026-11-22/` | SDXL/Pony weight purge manifest |
+
+**Still at `tools/` (live):** `kohya_ss`, `ai-toolkit`. **`lora-dataset-studio*`** — slated for archive; move failed (permission); optional manual move when dirs are unlocked.
+
+Optional disk: `ComfyUI-Art/.venv-prompt-scoring` — safe to delete if present; sidecar archived.
+
+Do not resurrect Pony/SDXL paths in prompts, workflows, or agent docs.

@@ -1,4 +1,4 @@
-"""Read-only catalog for the Matrix Seeding Hub: glossary, contracts, findings, progress."""
+"""Read-only catalog bundle for pipeline tooling: glossary, contracts, findings, progress."""
 from __future__ import annotations
 
 import json

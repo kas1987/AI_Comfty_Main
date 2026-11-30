@@ -1,4 +1,4 @@
-"""Scratch notes for the Matrix Seeding Hub. Keepers still promote to FINDINGS by hand."""
+"""Scratch notes store (hub_notes.db). Keepers still promote to FINDINGS by hand."""
 from __future__ import annotations
 
 import sqlite3

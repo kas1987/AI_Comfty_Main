@@ -65,7 +65,7 @@ The authoritative stored Generation Run, written at queue time in its runtime-ow
 _Avoid_: treating PNG chunks or `gen_intelligence.run_metadata` as the primary store
 
 **Run Completion Reconciliation**:
-Match a nonterminal Miga run to its exact ComfyUI prompt ID after that ID leaves the live queue and appears terminal in recent ComfyUI history; persist the returned output path and status, then refresh the Run Index projection. Queue depth alone does not prove a run completed. `scripts/reconcile_miga_runs.py` reports candidates by default; the Hub monitor applies exact matches while the Hub is running.
+Match a nonterminal Miga run to its exact ComfyUI prompt ID after that ID leaves the live queue and appears terminal in recent ComfyUI history; persist the returned output path and status, then refresh the Run Index projection. Queue depth alone does not prove a run completed. `scripts/reconcile_miga_runs.py` reports candidates by default; `--apply` writes exact matches (formerly also done by the retired Hub background monitor).
 _Avoid_: marking every old `running` row completed; guessing a run from its name or image filename; treating the Run Index as authoritative
 
 **Subject Context Snapshot**:
@@ -80,8 +80,8 @@ _Avoid_: open-ended sweep; varying multiple axes in one exercise
 A directed claim that changing one node (recipe part, LoRA, checkpoint) moves a trait, backed by a Prompt Exercise and Score Evidence. Status is proposed, accepted, rejected, or needs_more_n. Only accepted edges feed curated findings.
 _Avoid_: treating auto-correlations alone as findings
 
-**Matrix Seeding Hub**:
-Local cockpit for walking the Matrix Seeding loop: glossary, contracts, findings index, progress chips, scratch notes, LoRA guidance, and the Prompt Exercise board. Served by `scripts/matrix_seed_hub.py`; notes live in `db/hub_notes.db` and are not curated findings.
+**Matrix seeding (CLI)**:
+Prompt Exercise and focus-matrix workflows via `exercise_board.py`, `run_focus_matrix.py`, and related harness modules. Scratch notes in `db/hub_notes.db` are not curated findings. Browser Hub on `:8791` retired 2026-11-30 — `docs/retired/2026-11-30_matrix-seeding-hub.md`.
 _Avoid_: a second glossary or findings store; treating hub notes as SoT
 
 **LoRA Role**:
@@ -89,11 +89,10 @@ How a LoRA enters a Generation Run stack: `base` (screening), `act` (only when P
 _Avoid_: stacking act LoRAs on every screening run; varying act text and act LoRA in the same Prompt Exercise
 
 **Seed Matrix**:
-A Hub-composed batch: locked checkpoint, LoRA stack, and Prompt Recipe, then a seed list (screening or grid) times at most one optional axis. Built as Generation Runs (optional Prompt Exercise); workflows written under Matrix Seeds Out; queue only after local ComfyUI-Art is ensured.
+A CLI-composed batch: locked checkpoint, LoRA stack, and Prompt Recipe, then a seed list (screening or grid) times at most one optional axis. Built as Generation Runs (optional Prompt Exercise); workflows written under Matrix Seeds Out; queue only after local ComfyUI-Art is ensured.
 _Avoid_: multi-axis checkpoint×LoRA×seed matrices in one click; remote ComfyUI
 
-**Matrix Reviewer**:
-Vite React library UI for browsing completed Generation Runs: hero filmstrip plus a checkpoint-family × facet grid (act, ethnicity, type, session, exercise). Talks only to the local Matrix Seeding Hub (`/api`, `/media`); Hub resolves images from Matrix Seeds Out then `archive/.01_OUT/`. Source under `tools/matrix-reviewer/`; Hub serves built assets at `/reviewer/`.
+**Run review (Krea-2):** **Atlas Viewer** (`:8000`) plus manual packs / `miga.db`. Matrix Reviewer Vite and Matrix Seeding Hub HTTP UI are retired (`archive/retired_2026-11-28_matrix-reviewer/`, `archive/retired_2026-11-30_matrix-seeding-hub/`). `matrix_facets.py` remains for CLI tooling.
 _Avoid_: scoring or exercise editing inside the Reviewer; forking aurora-viewer; inventing missing ethnicity labels with AI
 
 **Selects**:
@@ -125,7 +124,7 @@ Pendulous vs teardrop are **near-duplicates** (weak XOR). Hang comes more from *
 _Avoid_: burning budget on pend vs tear grids; weighted shape as default; standing front as hang proof; one seed as hang truth; cup letters in new boards
 
 **Aurora Taxonomy** (metrics / grading — we own it):
-How we *define and score* body shape: Aurora Viewer BWH baseline 36-25-36 → Q1–Q4, WHR tiers, Soft Size bands, hang grades. Formula: `D:\.104_Chromatic_Apps\.02_Zceleb\aurora-viewer\src\js\core\aurora-core.js` (`calculateAuroraMetrics`). Live profile reading: `aurora_from_physical` in `D:\.101_Persona_Metadata_Atlas\viewer\api\atlas_reader.py`. A profile `aurora_quadrant` or `aurora.aurora_quadrant` is a stored snapshot. The rebuildable SQLite projection is `D:\.101_Persona_Metadata_Atlas\.80_DBs\atlas_aurora_metrics.db`. Schema: `manual_analysis/matrices/body_calib/AURORA_BODY_SCHEMA.json`; practice: `manual_analysis/cookbooks/body/AURORA.md`.
+How we *define and score* body shape: Aurora Viewer BWH baseline 36-25-36 → Q1–Q4, WHR tiers, Soft Size bands, hang grades. Live profile reading: `aurora_from_physical` in `D:\.101_Persona_Metadata_Atlas\viewer\api\atlas_reader.py` (original JS formula archived at `E:\.90_Archive\chromatic-apps-2026-11-22\.02_Zceleb\aurora-viewer\src\js\core\aurora-core.js`). A profile `aurora_quadrant` or `aurora.aurora_quadrant` is a stored snapshot. The rebuildable SQLite projection is `D:\.101_Persona_Metadata_Atlas\.80_DBs\atlas_aurora_metrics.db`. Schema: `manual_analysis/matrices/body_calib/AURORA_BODY_SCHEMA.json`; practice: `manual_analysis/cookbooks/body/AURORA.md`.
 _Avoid_: assuming Aurora labels are valid ComfyUI/checkpoint prompt tokens; requiring POS to spell Q names; treating a stored quadrant string as a fresh reading
 
 **Checkpoint Taxonomy** (prompting — the model owns it):

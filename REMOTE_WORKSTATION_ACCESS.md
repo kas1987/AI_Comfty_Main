@@ -4,7 +4,13 @@ This desktop is the private workstation host. Keep remote access on the Tailscal
 
 ## Current host configuration
 
-Verified 2026-10-29:
+Configuration recorded 2026-10-29; host-side recheck 2026-11-29:
+
+- KSPC is online at `100.127.67.65`; `sshd` is listening on that address at port 22.
+- Tailscale Serve still maps the HTTPS root to `127.0.0.1:8188` (ComfyUI). Serve may also report TCP listeners on 8000 (Atlas); Matrix Hub `:8791` was retired 2026-11-30 — remove stale `tailscale serve` routes if still published.
+- `KS-Lap` appeared online in desktop status, but `tailscale ping KS-Lap` timed out. The laptop's direct path and end-to-end SSH/ComfyUI access are therefore not currently verified.
+
+## Last end-to-end verification — 2026-10-29
 
 - Desktop `kspc`: Tailscale IPv4 `100.127.67.65`.
 - Laptop `ks-lap`: Tailscale IPv4 `100.85.54.9`, active with a direct LAN path to the desktop.

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Create Prompt Exercises, expand runs, propose edges (CLI).
 
-Board UI moved to matrix_seed_hub.py (port 8791). `serve` redirects there.
+Browser board UI retired 2026-11-30 (see docs/retired/2026-11-30_matrix-seeding-hub.md).
 
 Usage:
   python exercise_board.py create --hypothesis "..." --axis act --values "a" "b" \\
@@ -10,7 +10,6 @@ Usage:
   python exercise_board.py propose EXERCISE_ID --from axis:act --to trait:ptosis \\
       --direction improves --n 2
   python exercise_board.py edge EDGE_ID --accept|--reject|--needs-more-n
-  python matrix_seed_hub.py serve [--exercise ID] [--port 8791]
 """
 from __future__ import annotations
 
@@ -45,9 +44,6 @@ from comfyui_harness.prompt_exercise import (  # noqa: E402
 )
 from comfyui_harness.prompt_recipe import PromptRecipe  # noqa: E402
 from db_paths import EXERCISES_DB  # noqa: E402
-
-DEFAULT_PORT = 8790
-
 
 def cmd_create(args: argparse.Namespace) -> int:
     if args.recipe_json:
@@ -149,28 +145,6 @@ def cmd_list(_args: argparse.Namespace) -> int:
     return 0
 
 
-def cmd_serve(args: argparse.Namespace) -> int:
-    """Retired: board UI lives in matrix_seed_hub.py on :8791."""
-    hub = _SCRIPTS / "matrix_seed_hub.py"
-    print(
-        "exercise_board.py serve is retired.\n"
-        f"Use: python {hub} serve"
-        + (f" --exercise {args.exercise}" if args.exercise else "")
-        + " [--port 8791]",
-        file=sys.stderr,
-    )
-    # Optional hand-off so muscle memory still opens the hub.
-    from matrix_seed_hub import cmd_serve as hub_serve
-
-    class NS:
-        port = 8791 if args.port == DEFAULT_PORT else args.port
-        no_open = args.no_open
-        pane = "exercises"
-        exercise = args.exercise
-
-    return hub_serve(NS())
-
-
 def main() -> int:
     ap = argparse.ArgumentParser(description="Prompt Exercise board")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -224,12 +198,6 @@ def main() -> int:
     g.set_defaults(func=cmd_edge)
 
     sub.add_parser("list").set_defaults(func=cmd_list)
-
-    s = sub.add_parser("serve")
-    s.add_argument("--exercise")
-    s.add_argument("--port", type=int, default=DEFAULT_PORT)
-    s.add_argument("--no-open", action="store_true")
-    s.set_defaults(func=cmd_serve)
 
     args = ap.parse_args()
     return args.func(args)

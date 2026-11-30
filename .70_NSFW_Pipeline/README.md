@@ -22,7 +22,7 @@ Specialist generation, review, and training workflows that use the shared ComfyU
 | Matrices, character cards, and review evidence | [`manual_analysis/`](manual_analysis/) — use its local indexes and evidence closeout |
 | Character LoRA training | [LoRA Lab training guide](../../.000_AI_LoRA_Lab/docs/training/README.md) |
 | Local training data | `D:\.000_AI_LoRA_Lab\data\training\` (ignored media); workflow starts at [Lab training guide](../../.000_AI_LoRA_Lab/docs/training/README.md) |
-| ComfyUI Hub and reviewer | [`comfyui_harness/`](comfyui_harness/) and [`tools/matrix-reviewer/`](tools/matrix-reviewer/) |
+| ComfyUI Hub | [`comfyui_harness/`](comfyui_harness/) — see [`docs/CURRENT_STACK.md`](../docs/CURRENT_STACK.md) |
 | Historical outputs | [`../archive/`](../archive/) — retained outputs, not live generation targets |
 
 ## Routine checks
@@ -32,5 +32,5 @@ python scripts/taxonomy_compat_check.py
 python scripts/findings_status.py
 ```
 
-For serving the Matrix Seeding Hub, challenge runs, video extraction, or other subsystem procedures, follow the relevant section of [`AGENTS.md`](AGENTS.md) and its linked owner docs. Avoid copying those procedures into this landing page.
+For matrix CLI workflows, challenge runs, video extraction, or other subsystem procedures, follow the relevant section of [`AGENTS.md`](AGENTS.md) and its linked owner docs. Avoid copying those procedures into this landing page.
 

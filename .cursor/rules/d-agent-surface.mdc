@@ -1,0 +1,18 @@
+---
+description: Automate Art, Hub, or LM Studio on D:\.000_AI — land COMFYUI_HUB, then docs/AGENT_SURFACE.md.
+globs:
+  - "ComfyUI-Art/**"
+  - ".70_NSFW_Pipeline/**"
+  - "scripts/**"
+  - "Models/**"
+alwaysApply: false
+---
+
+# D:\ agent surface
+
+When the task **automates** Comfy `:8188`, pipeline matrix CLIs, LM Studio, queue/history HTTP, or **printed** CLIs for this stack:
+
+1. [`COMFYUI_HUB.md`](../../COMFYUI_HUB.md) — ports and launchers.
+2. [`docs/AGENT_SURFACE.md`](../../docs/AGENT_SURFACE.md) — mutex, printed CLI paths, completion steps.
+
+Checkpoint choice stays in root [`AGENTS.md`](../../AGENTS.md) → `MODEL_HOSTS.md`. Stock **Art** only; Freefield is out of scope.

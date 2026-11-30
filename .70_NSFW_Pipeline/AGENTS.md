@@ -4,6 +4,8 @@
 
 NSFW specialist sub-pipeline within the unified ComfyUI focus (sweeps, run tracking, scoring, taxonomy). It shares the active runtime and model inventory; its checkpoint routing remains specialized. Mastering the most difficult NSFW workflows is the overall capability goal. Vocabulary: [`CONTEXT.md`](CONTEXT.md). Layout and loops: [`README.md`](README.md). Where learnings live: [`FINDINGS_INDEX.md`](FINDINGS_INDEX.md). Batch and slice evidence closeout: [`manual_analysis/EVIDENCE_CLOSEOUT.md`](manual_analysis/EVIDENCE_CLOSEOUT.md). DB ownership: [`db/README.md`](db/README.md).
 
+**Automate Art (`:8188`) and pipeline CLIs or printed CLIs:** parent [`docs/AGENT_SURFACE.md`](../docs/AGENT_SURFACE.md) and [`COMFYUI_HUB.md`](../COMFYUI_HUB.md); root policies in [`AGENTS.md`](../AGENTS.md).
+
 **Atlas profile layout:** all active profiles use `D:\.101_Persona_Metadata_Atlas\.01_Active_Atlas_Profiles\{slug}\media\` and `metadata\`; image discovery recursively scans `media/images/`. Keep this in sync with Atlas `AGENTS.md`, `DATA_RELIANCE.md`, `viewer/README.md`, Pipeline `ATLAS.md`, and the canonical gallery-organize skill.
 
 **Atlas gallery organize** (stages + CLI): [`../.agents/skills/atlas-gallery-organize/SKILL.md`](../.agents/skills/atlas-gallery-organize/SKILL.md) · [`ATLAS.md`](ATLAS.md) § Gallery organize · `scripts/atlas_gallery_organize.py`.
@@ -29,38 +31,31 @@ Goal: separate prompting, seeding and metadata, with one place that runs a gener
 | 3 | **Run Record** (`run_record.py`) | done — miga row authoritative; `recover_from_png` recovery; insight prefers record |
 | 4 | **Seed Policy** (`seed_policy.py`) | done — screening seeds on ported sweeps; `metadata.seed_role` |
 | 5 | **Score Evidence** (`score_evidence.py`) | done — `pipeline.db_write_miga` uses it; PickScore/ImageReward not wired yet |
-| 6 | **Prompt Exercise** (`prompt_exercise.py` + `evidence_edge.py`) | done — `db/exercises.db`; CLI `exercise_board.py`; UI in Matrix Seeding Hub |
-| 7 | **Matrix Seeding Hub** (`hub_catalog.py` + `hub_notes.py` + `matrix_seed_hub.py`) | done — cockpit + ops on `:8791` |
-| 8 | **Matrix Reviewer** (`tools/matrix-reviewer` + `matrix_facets.py` + `media_resolve.py`) | done — hero + family×facet grid; Hub `/reviewer/` |
+| 6 | **Prompt Exercise** (`prompt_exercise.py` + `evidence_edge.py`) | done — `db/exercises.db`; CLI `exercise_board.py` |
+| 7 | **Matrix Seeding Hub** (HTTP UI) | **retired 2026-11-30** — `archive/retired_2026-11-30_matrix-seeding-hub/`; libs `hub_catalog`, `hub_runs`, `hub_notes` remain for CLIs |
+| 8 | **Matrix Reviewer** (Vite) | **retired 2026-11-28** — `archive/retired_2026-11-28_matrix-reviewer/`; use Atlas Viewer + `run_focus_matrix.py`. `matrix_facets.py` + `media_resolve.py` remain for tooling. |
 | 9 | **Seed Library** (`seed_library.py`) | done — purpose tags + usage sync; DB at `.80_DBs/seed_library.db`; CLI `scripts/seed_library.py` |
 | 10 | **Run Index** (`run_index.py`) | done — `miga_run_id` join + grade links; DB at `.80_DBs/run_index.db`; CLI `scripts/run_index.py` |
 
-### Matrix Seeding Hub
+### Matrix seeding (CLI)
+
+Retirement note: [`docs/retired/2026-11-30_matrix-seeding-hub.md`](../docs/retired/2026-11-30_matrix-seeding-hub.md).
 
 ```text
-# From D:\.000_AI — Hub + Ensure Comfy + Reviewer links
+# Comfy + browser (no :8791)
 Start_Matrix_Stack.bat
 
-# Or Hub alone:
-python scripts/matrix_seed_hub.py serve   # :8791 — walkthrough, glossary, contracts, findings, notes, exercise board
+# Matrix queue / exercises
+python scripts/run_focus_matrix.py --phases … [--queue --wait]
+python scripts/exercise_board.py create|expand|propose|edge|list
+python scripts/reconcile_miga_runs.py [--apply]
 ```
 
-Service table / URLs: [`COMFYUI_HUB.md`](../COMFYUI_HUB.md) § Start services.
+Service table: [`COMFYUI_HUB.md`](../COMFYUI_HUB.md) § Start services.
 
-UI patterns (sticky header, tokens, stat cards, toasts, theme toggle, `1`–`8` panes) adapted from `D:\.104_Chromatic_Apps\.02_Zceleb\aurora-viewer` — not a Vite port; still stdlib HTML on this server.
+LoRA guidance: `ComfyUI-Art/library/loras.json` + `lora_stacks.json`. Seed/update with `python ComfyUI-Art/scripts/lora_library.py seed-guidance`.
 
-LoRA guidance: browse Hub **LoRAs** pane (`loras.json` + `lora_stacks.json`). Seed/update recipes with `python ComfyUI-Art/scripts/lora_library.py seed-guidance`. Scan/rebuild preserves curated `best_use` / `stack_role` / weights.
-
-**Runs pane** (`9`): filter gallery from `miga.db`, compose a Seed Matrix (dry-run or queue). An explicitly entered Atlas slug pins a Subject Context Snapshot (Atlas profile + Aurora metrics + matching Checkpoint adapter) to every Miga Run Record; if the subject prompt is blank, the compiled Atlas/Checkpoint prompt lock supplies it. No Atlas subject is guessed. Prompt Exercises also retain their explicitly selected Atlas slug so later expansions compile fresh snapshots. Completed linked runs offer a human Atlas Target-Fit Review, which writes rubric evidence and the snapshot hash to Miga `run_scores`; it does not auto-score images or alter Atlas data. Hub **Ensure Comfy** probes `:8188` and, if down, starts ComfyUI-Art with the same listen/port/output/whitelist as `Start_ComfyUI_Art.bat` (no remote install). While the Hub runs, its completion monitor reconciles exact terminal Comfy prompt IDs into Miga and Run Index; `run_focus_matrix.py --wait-ckpt` and `run_batch_throttle.py` also reconcile submitted IDs after queue drains. For a one-off audit, `python scripts/reconcile_miga_runs.py` is report-only; `--apply` applies only exact terminal-history matches. Then score / edges as usual. Media paths resolve live Matrix Seeds Out then `archive/.01_OUT/` (`media_resolve.py`). Facet index: `GET /api/matrix/index` (`matrix_facets.py`, cache `db/matrix_facet_index.json`).
-
-### Matrix Reviewer
-
-```text
-cd tools/matrix-reviewer && npm install && npm run dev   # :5179 — proxies /api and /media to Hub :8791
-cd tools/matrix-reviewer && npm run build               # then Hub serves at http://127.0.0.1:8791/reviewer/
-```
-
-Hub header **Open Reviewer** → `/reviewer/` (built `dist`, or redirect to Vite `:5179` when dist is missing). Hero page + Matrix library; no scoring UI here.
+**Focus matrix / runs:** `run_focus_matrix.py` and `hub_runs` compose queues; an explicit Atlas slug pins a Subject Context Snapshot. `reconcile_miga_runs.py` syncs finished Comfy prompt IDs into Miga. Media paths: `media_resolve.py` (live Matrix Seeds Out then `archive/.01_OUT/`). Facet index: `matrix_facets.load_or_build_index` (cache `db/matrix_facet_index.json`).
 
 ### Manual Analysis Pack (separate from Hub)
 
@@ -71,7 +66,7 @@ python scripts/manual_pack.py log NAME path/to.png --note "..."
 python scripts/manual_pack.py link NAME --exercise-id <id> --run-ids 109 110
 ```
 
-UI templates: `manual_analysis/workflows/` (also `ComfyUI-Art/user/default/workflows/MatrixSeeding/`). Hub Runs detail can **Open OUT folder** / copy workflow path. Do not auto-merge manual scores into `miga.db`.
+UI templates: `manual_analysis/workflows/` (also `ComfyUI-Art/user/default/workflows/MatrixSeeding/`). Do not auto-merge manual scores into `miga.db`.
 
 **Focus matrix (repro thin eth/hang):**
 
@@ -87,7 +82,6 @@ Spec: `manual_analysis/matrices/eth_strip_focus/MATRIX.json`. Character LoRA is 
 
 ```text
 exercise_board.py create → expand [--queue] → score runs → propose edge → accept/reject
-# or use hub Exercise board pane (same APIs)
 ```
 
 One axis per exercise. Runs carry `metadata.exercise_id`. Edges start as `proposed`; only `accepted` edges are graph keepers for findings.

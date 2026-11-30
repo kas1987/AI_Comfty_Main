@@ -28,7 +28,7 @@ Use the status set owned by that surface. This index is a map, not a second stat
 |---|---|---|
 | **Glossary** | What words mean | [`CONTEXT.md`](CONTEXT.md) |
 | **Data reliance** | SoT vs redundant (Atlas files, DBs, Hub, Vite, Comfy) | [`DATA_RELIANCE.md`](DATA_RELIANCE.md) |
-| **Cockpit** | Walkthrough + panes | Hub `:8791` (`Start_Matrix_Stack.bat`) |
+| **Cockpit** | Walkthrough + panes | Retired — [`docs/retired/2026-11-30_matrix-seeding-hub.md`](../docs/retired/2026-11-30_matrix-seeding-hub.md) |
 | **Batch closeout** | Reconcile outcomes, preserve evidence, promote conclusions, and pick the next slice | [`manual_analysis/EVIDENCE_CLOSEOUT.md`](manual_analysis/EVIDENCE_CLOSEOUT.md) |
 | **Cookbooks** | How we prompt (keepers) | `manual_analysis/cookbooks/{body,detail,eth}/` |
 | **Matrices + GRADES** | What we tested | `manual_analysis/matrices/*/GRADES.md` |
@@ -88,9 +88,9 @@ This is the NSFW specialist lane within the unified ComfyUI program. Do not subs
 | Checkpoint cookbooks (per-ckpt PLAYBOOK + GRADE) | [`manual_analysis/cookbooks/checkpoints/`](manual_analysis/cookbooks/checkpoints/) · Triad `crp_v17` · `crp_v18` · `perfection_ilxl` | active reference; new visual claims provisional |
 | LoRA cookbooks (per-family train / prompt / grade) | [`manual_analysis/cookbooks/lora/`](manual_analysis/cookbooks/lora/) · `pony` · `illustrious` · `sdxl` | active reference; Kira epoch pick open |
 | Session handoff | [`manual_analysis/HANDOFF_TOMORROW.md`](manual_analysis/HANDOFF_TOMORROW.md) | active |
-| Matrix Seeding walkthrough / cockpit | `python scripts/matrix_seed_hub.py serve` (`:8791`) | active (ops) |
+| Matrix Seeding walkthrough / cockpit | Retired 2026-11-30 — use `run_focus_matrix.py` + `exercise_board.py` | legacy |
 | GameArt checkpoint lanes / scores | `ComfyUI-Art/library/` + `Models/WORKING_MODEL.md` | active |
-| LoRA catalog (Art + NSFW) | `ComfyUI-Art/library/loras.json` + `LORA_LIBRARY.md` + `lora_stacks.json` (Hub LoRAs pane) | active |
+| LoRA catalog (Art + NSFW) | `ComfyUI-Art/library/loras.json` + `LORA_LIBRARY.md` + `lora_stacks.json` | active |
 | NSFW checkpoint lanes / historical PeriodFocus scores | `.70_NSFW_Pipeline/library/` | active |
 | Meta personas / acts | `D:\.101_Persona_Metadata_Atlas` + `ATLAS.md` | active |
 | Meta↔Micro tag maps | `.01_Taxonomy/contracts/` | active |

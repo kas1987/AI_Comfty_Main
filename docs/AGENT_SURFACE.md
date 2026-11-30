@@ -1,0 +1,93 @@
+# Agent surface — D:\.000_AI
+
+Agents that **automate** Art, Hub, LM Studio, or local CLIs on this drive.  
+**Landing** for runtimes and ports: [`COMFYUI_HUB.md`](../COMFYUI_HUB.md). **Policies** (checkpoints, mutex, gotchas): [`AGENTS.md`](../AGENTS.md).
+
+## Steps
+
+1. **Land** — Read `COMFYUI_HUB.md` when the task names a service, port, or `.00_Starter_BATs` launcher.  
+   **Done when:** you can state which process owns which port.
+
+2. **Mutex** — From any drive: `python -m chromatic_router status`; read `holder` before starting Art or loading a VLM.  
+   **Done when:** `holder` is compatible with the action (no Art while `lmstudio`, no VLM load while `comfy`).
+
+3. **Checkpoints** — Read `MODEL_HOSTS.md` before choosing weights; scoring lanes live under `ComfyUI-Art/library/` + `Models/PIPELINE_CHECKPOINTS.json` (generated).  
+   **Done when:** chosen host is Krea-2-era and not a purged SDXL/Pony name.
+
+4. **Automate HTTP** — Stock **Art** only at `http://127.0.0.1:8188`. Prefer the **printed** Comfy CLI (below) or existing pipeline scripts; do not treat Freefield as part of this stack.  
+   **Done when:** calls target Art paths that return 200 on loopback, or you document Art is down.
+
+5. **Close** — If `models.db` or `.80_DBs/*.db` changed, run `backup_db.ps1`.  
+   **Done when:** backup ran or you record “no DB writes.”
+
+## Reference
+
+### Art HTTP (promoted)
+
+| Path | Use |
+|------|-----|
+| `GET /queue` | pending / running |
+| `GET /prompt` | execution status |
+| `GET /history` | finished runs |
+| `GET /system_stats` | health probe |
+| `POST /prompt` | queue workflow (API JSON) |
+
+Weight paths inside JSON: **single backslash** (`Krea2\…`); double backslash → HTTP 400.
+
+### Printed CLIs (operator repo)
+
+Maintained at `E:\.000_Repos\.90_Repo_Maint` (`PRESS_LIBRARY` → `press\library`).
+
+| Service | Invoke | Notes |
+|---------|--------|--------|
+| Comfy Art | `.\scripts\Invoke-PrintedCli.ps1 comfy …` | Ships as `comfyui-local\comfyui-local.exe`; legacy Bearer env `COMFYUI_LOCAL_BEARER_AUTH=local` only |
+| LM Studio | `.\scripts\Invoke-PrintedCli.ps1 lmstudio …` | `:1234` per `press/RUNS.md` |
+
+Canonical Comfy OpenAPI for **future** regen: `config\comfyui-art.openapi.yaml` in that repo — **not** `D:\.105_External_Apps\freefield-comfy\`.
+
+Runbook: `press/RUNS.md`, `docs/PRINTING_PRESS.md`.
+
+### Pipeline (CLI; no `:8791` Hub)
+
+| Surface | Role | Code home |
+|---------|------|-----------|
+| `:8188` | ComfyUI-Art HTTP | `ComfyUI-Art/` |
+| — | Matrix / exercises / miga sync | `.70_NSFW_Pipeline/scripts/run_focus_matrix.py`, `exercise_board.py`, `reconcile_miga_runs.py` |
+
+Matrix Seeding Hub browser retired 2026-11-30 — [`docs/retired/2026-11-30_matrix-seeding-hub.md`](retired/2026-11-30_matrix-seeding-hub.md).
+
+NSFW automation depth: [`.70_NSFW_Pipeline/AGENTS.md`](../.70_NSFW_Pipeline/AGENTS.md).
+
+### Cursor workspace
+
+| Branch | Reach |
+|--------|--------|
+| Generation / models / Art | Open `D:\.000_AI` |
+| Printed CLI maintenance | Open `E:\.000_Repos\.90_Repo_Maint` |
+| Work recall | `.cursor/rules/screenpipe-recall.mdc` |
+
+### D:\ siblings (pointer only)
+
+| Label | Path | `AGENTS.md` |
+|-------|------|-------------|
+| NSFW pipeline | `.70_NSFW_Pipeline/` | yes |
+| LoRA Lab | `D:\.000_AI_LoRA_Lab` | yes |
+| Atlas profiles | `D:\.101_Persona_Metadata_Atlas` | yes |
+| Chromatic nodes | `D:\.110_Chromatic_Nodes` | yes |
+| Reference studio | `D:\.115_Chromatic_Reference_Studio` | yes |
+| GPU router | `E:\.000_Repos\Chromatic_Router` | yes |
+| Printed CLIs | `E:\.000_Repos\.90_Repo_Maint` | `docs/D_AGENT_BRIDGE.md` |
+| Plex runtime | `E:\.50_PlexPipe` | yes (code: `.t3\projects\plexpipe`) |
+| Comfy harness (git) | `E:\.03_Harnesses\ComfyUI-Harness` | yes |
+
+### All tools (user scope)
+
+Canonical bridge: `C:/Users/kas41/docs/D_STACK_AGENT_SURFACE.md`
+
+| Tool | Home file |
+|------|-----------|
+| Cursor | `~/.cursor/rules/d-stack-agent-surface.mdc` |
+| Codex | `~/.codex/AGENTS.md` |
+| Gemini | `~/.gemini/GEMINI.md` |
+| Cline (VS Code) | `~/Documents/Cline/Rules/`, `~/.cline/rules/`, `~/.agents/AGENTS.md`; workspace `.clinerules/` |
+| Adapters | `~/AGENTS.md`, `~/.claude/CLAUDE.md` |
