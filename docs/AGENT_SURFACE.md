@@ -89,5 +89,5 @@ Canonical bridge: `C:/Users/kas41/docs/D_STACK_AGENT_SURFACE.md`
 | Cursor | `~/.cursor/rules/d-stack-agent-surface.mdc` |
 | Codex | `~/.codex/AGENTS.md` |
 | Gemini | `~/.gemini/GEMINI.md` |
-| Cline (VS Code) | `~/Documents/Cline/Rules/`, `~/.cline/rules/`, `~/.agents/AGENTS.md`; workspace `.clinerules/` |
+| Cline (VS Code) | Global `~/Documents/Cline/Rules/d-stack-agent-surface.md`; workspace [`.clinerules/`](../.clinerules/), skills [`.cline/skills/`](../.cline/) → canonical [`.agents/skills/`](../.agents/skills/). Map: [`CLINE_WIRING.md`](CLINE_WIRING.md) |
 | Adapters | `~/AGENTS.md`, `~/.claude/CLAUDE.md` |

@@ -87,8 +87,12 @@ scripts/artifacts/
 *.log
 logs/
 .claude/
-.cline/
-.clinerules/
+# Cline: track rules + skill pointers; ignore local Cline cache under .cline if added later
+# (!) .cline/README.md and .cline/skills/ are tracked via negation
+.cline/*
+!.cline/README.md
+!.cline/skills/
+!.cline/skills/**
 .vscode/
 
 # Root hygiene
