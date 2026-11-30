@@ -11,8 +11,8 @@ Vocabulary: [`CONTEXT.md`](CONTEXT.md). Atlas integration: [`ATLAS.md`](ATLAS.md
 |---|---|---|
 | **Who is she?** (physical, face, acts, cups) | Atlas `CHARACTER_PROFILE.json` | `*_MASTER.json`, `*_normalized.json`, probe JSON, VLM, SEO |
 | **What tags go into Comfy?** | PROFILE → Bridge `contracts/*_crosswalk.json` → Micro `.01_Taxonomy` | Raw cup letters, Aurora Q names as POS, narrative bio |
-| **What did we queue / score?** | `.70_NSFW_Pipeline/db/miga.db` | PNG chunks, Run Index alone, browser stars |
-| **Browse runs / compose matrix** | `run_focus_matrix.py`, `miga.db`, Atlas Viewer | Retired `:8791` Hub; opening SQLite from a browser fork |
+| **What did we queue / score?** | Matrix `GRADES.md` / `PICKS.json` + Atlas gallery; optional `miga.db` with `--miga` | `gen_intelligence.db`; Run Index alone; browser stars |
+| **Browse runs / compose matrix** | `run_focus_matrix.py` → Studio Lib outputs; Atlas Viewer | Retired Hub; treating frozen `miga.db` as live SoT without `--miga` |
 | **Generate pixels** | ComfyUI-Art `:8188` → `D:\.000_AI_Studio_Lib\media\.01_StudioShoot` | Legacy `ComfyUI/` outputs mixed into Art |
 | **In-game personality / story** | `CHARACTER_BIO.md` + `personality.md` (+ optional `*_personality_profile.json`) | Using bio prose as generation measurements |
 | **Unified ComfyUI checkpoint guidance** | [`Models/CHECKPOINT_MASTER.md`](../Models/CHECKPOINT_MASTER.md) routes to each owner | Keep lane-specific scores tied to their tasks and rubrics; the unified focus does not make scores directly comparable |
@@ -35,7 +35,7 @@ Vocabulary: [`CONTEXT.md`](CONTEXT.md). Atlas integration: [`ATLAS.md`](ATLAS.md
 │ Pipeline CLIs       │ ──queue───────► │ ComfyUI-Art:8188 │
 │ (focus matrix, etc.)│                 │ → Studio Lib PNGs│
 └─────────┬───────────┘                 └────────┬─────────┘
-          │ miga.db                                │
+          │ (optional miga.db with --miga)         │
           ▼                                      │
 ┌─────────────────────┐                          │
 │ Atlas Viewer :8000  │  profile/gallery review  │
@@ -49,7 +49,7 @@ Query projection (future lists) → D:\.101_Persona_Metadata_Atlas\.80_DBs\perso
 | Consumer | Reads | Writes |
 |---|---|---|
 | **ComfyUI-Art** | Workflow JSON / API graph; weights under `Models/` | PNGs under `D:\.000_AI_Studio_Lib\media\.01_StudioShoot` only |
-| **Pipeline matrix CLIs** | PROFILE (when `atlas_slug` pinned), miga, exercises, LoRA JSON, cookbooks | miga / exercises / hub_notes; queues Comfy |
+| **Pipeline matrix CLIs** | PROFILE (when `atlas_slug` pinned), matrix JSON, cookbooks | Comfy queue; `--miga` only when audit trail wanted |
 | **Atlas Viewer** | PROFILE + local gallery SQLite | Review notes; not canonical PROFILE |
 | **Game / storyboard UIs** | `CHARACTER_BIO.md`, `personality.md`, `*_personality_profile.json`, Aurora fields on PROFILE | Their own runtime state — **not** Atlas PROFILE, **not** `character_memory.db` as Atlas sync |
 | **Agents / scripts** | This map + `db_paths.py` | Only through owned writers (probe → `metadata/intake/`; merge → canonical PROFILE by human) |
@@ -87,10 +87,10 @@ Paths via `scripts/db_paths.py` (canonical); `comfyui_harness.paths` re-exports 
 
 | DB | Rely? | Owns |
 |---|---|---|
-| **`.70_NSFW_Pipeline/db/miga.db`** | **YES — run SoT** | Generation Runs + `run_scores` |
+| **`.70_NSFW_Pipeline/db/miga.db`** | **Historical / optional** (`--miga`); frozen ~2026-10-14 | Generation Runs + `run_scores` when enabled |
 | `exercises.db` | YES | Prompt Exercises + evidence edges |
 | `hub_notes.db` | Scratch | Not curated findings |
-| `gen_intelligence.db` | Insight | Correlations — not persona Meta |
+| `gen_intelligence.db` | **Retired** — [`docs/retired/2026-11-30_gen-intelligence-layer.md`](../docs/retired/2026-11-30_gen-intelligence-layer.md) | — |
 | `mastery.db` | Golden loop | Seed promotion only |
 | `generations_tracker.db` | **Legacy** | Old PNG index |
 | `character_memory.db` | **Legacy storyboard** | Mira trust events — **not** Atlas personas |

@@ -48,6 +48,9 @@ Start_Matrix_Stack.bat
 # Matrix queue / exercises
 python scripts/run_focus_matrix.py --phases … [--queue --wait]
 python scripts/exercise_board.py create|expand|propose|edge|list
+# optional audit trail only
+python scripts/run_focus_matrix.py ... --queue --miga
+# legacy miga rows only (not on daily spine)
 python scripts/reconcile_miga_runs.py [--apply]
 ```
 
@@ -55,7 +58,7 @@ Service table: [`COMFYUI_HUB.md`](../COMFYUI_HUB.md) § Start services.
 
 LoRA guidance: `ComfyUI-Art/library/loras.json` + `lora_stacks.json`. Seed/update with `python ComfyUI-Art/scripts/lora_library.py seed-guidance`.
 
-**Focus matrix / runs:** `run_focus_matrix.py` and `hub_runs` compose queues; an explicit Atlas slug pins a Subject Context Snapshot. `reconcile_miga_runs.py` syncs finished Comfy prompt IDs into Miga. Media paths: `media_resolve.py` (live Matrix Seeds Out then `archive/.01_OUT/`). Facet index: `matrix_facets.load_or_build_index` (cache `db/matrix_facet_index.json`).
+**Focus matrix / runs:** `run_focus_matrix.py` and `hub_runs` compose queues (miga off by default; `--miga` for audit). Review SoT: matrix `GRADES.md` / `PICKS.json` + Atlas Viewer. Media paths: `media_resolve.py`. Facet index: `matrix_facets.load_or_build_index`.
 
 ### Manual Analysis Pack (separate from Hub)
 

@@ -10,7 +10,7 @@
 | **Atlas Viewer** | `:8000` — `D:\.101_Persona_Metadata_Atlas\viewer\api` uvicorn | Profile + gallery review |
 | **Chromatic_Nodes** | Comfy pack on Art whitelist | `D:\.110_Chromatic_Nodes` compile/workflow lane |
 | **Remote (tailnet)** | `Start_Remote_Review_Stack.ps1` | HTTPS Comfy; TCP Atlas |
-| **Matrix pipeline (CLI)** | — | `run_focus_matrix.py`, `exercise_board.py`, `reconcile_miga_runs.py` |
+| **Matrix pipeline (CLI)** | — | `run_focus_matrix.py`, `exercise_board.py` (`--miga` optional audit) |
 | **Krea LoRA train** | `:7860` — `Start_Kohya.bat` | `tools/kohya_ss` — datasets in LoRA Lab |
 | **Char blend / yaml** | workflows | `tools/ai-toolkit` templates (capture via Comfy nodes) |
 
@@ -35,6 +35,8 @@
 | `archive/retired_2026-11-28_pre-krea2/semen-detector-lab/` | Classical semen detector training — [`2026-11-30_semen-detector-lab.md`](retired/2026-11-30_semen-detector-lab.md) |
 | `archive/retired_2026-11-28_pre-krea2/pipeline-oneoff-scouts/`, `wan-motion-batch/` | Civitai T34 scouts, Wan motion — [`2026-11-30_oneoff-scouts-and-wan.md`](retired/2026-11-30_oneoff-scouts-and-wan.md) |
 | `archive/retired_2026-11-28_pre-krea2/pipeline-matrix-score-imports/` | Board `SCORES.json` → Miga one-offs — [`2026-11-30_matrix-score-imports.md`](retired/2026-11-30_matrix-score-imports.md) |
+| `archive/retired_2026-11-28_pre-krea2/pipeline-gen-intelligence/` | insight / correlation stack — [`2026-11-30_gen-intelligence-layer.md`](retired/2026-11-30_gen-intelligence-layer.md) |
+| Policy | Optional miga audit — [`2026-11-30_miga-optional-audit.md`](retired/2026-11-30_miga-optional-audit.md) |
 | `archive/retired_2026-11-28_matrix-reviewer/` | Vite Matrix Reviewer SPA |
 | `archive/retired_2026-11-28_pre-krea2/` | prompt-scoring, PROMPT_TOOLS, pipeline NSFW challenge viewer, ComfyUI `queue_{realism,semi,game}` suites, root-tool orphans (comfy-chair, outsweeper, …) |
 | `archive/retired_2026-11-22/` | SDXL/Pony weight purge manifest |

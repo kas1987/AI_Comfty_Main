@@ -90,22 +90,22 @@
       "lane": "NSFW",
       "role": "ops_evidence",
       "path": "D:\\.000_AI\\.70_NSFW_Pipeline\\db\\miga.db",
-      "status": "active",
-      "last_verified": "2026-05-24",
-      "claims": "92 generation runs / 32 ollama scores — evidence, not curated findings",
-      "verify_how": "New sweeps via miga_client; score_runs.py or VLM path; query generation_runs",
-      "write_target": "db/miga.db (via scripts only)"
+      "status": "optional_audit",
+      "last_verified": "2026-11-30",
+      "claims": "188 historical runs; default queue paths do not write miga (use --miga). Review SoT: matrix GRADES/PICKS + Atlas.",
+      "verify_how": "docs/retired/2026-11-30_miga-optional-audit.md",
+      "write_target": "db/miga.db only when --miga"
     },
     {
       "id": "gen_intelligence",
       "lane": "NSFW",
       "role": "derived_correlations",
       "path": "D:\\.000_AI\\.70_NSFW_Pipeline\\db\\gen_intelligence.db",
-      "status": "stale",
-      "last_verified": "2026-05-25",
-      "claims": "1762 auto findings — many n=1 / low conf; do not treat as gold without re-ingest under new VLM",
-      "verify_how": "Re-run insight_daemon / correlation ingest from fresh miga+VLM scores; filter confidence",
-      "write_target": "db/gen_intelligence.db; promote keepers into library/findings.jsonl"
+      "status": "retired",
+      "last_verified": "2026-11-30",
+      "claims": "Empty DB; insight_daemon stack archived",
+      "verify_how": "docs/retired/2026-11-30_gen-intelligence-layer.md",
+      "write_target": "none — use library/findings.jsonl + matrix grades"
     },
     {
       "id": "mastery_loop",

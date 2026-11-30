@@ -19,7 +19,7 @@ Updated: 2026-11-30. `.70_NSFW_Pipeline` is the physical and canonical Pipeline 
 ## Current pipeline contents
 
 - Keep active: `scripts/` (Krea/Atlas spine — no `nsfw_*`, no `queue_*`, no `_score_*` importers), `comfyui_harness/`, `tests/` (Challenges JSON = historical prompts only), `library/`, operating docs. Matrix queue: `run_focus_matrix.py`; scaffolds: [`docs/MATRIX_SCAFFOLD_AND_SCORE.md`](../docs/MATRIX_SCAFFOLD_AND_SCORE.md). Krea cookbook pilots: `manual_analysis/cookbooks/checkpoints/krea2_turbo/Director Notes/queue_*.py`. Archives: [`docs/retired/`](../docs/retired/) (incl. `matrix-score-imports`).
-- **Active script spine:** `run_focus_matrix.py`, `exercise_board.py`, `reconcile_miga_runs.py`, `act_sweep.py`, `atlas_gallery_organize.py`, `profile_image_intake.py`, `matrix_out_cleanup.py` (non-exhaustive; grep `scripts/` for live imports).
+- **Active script spine:** `run_focus_matrix.py`, `exercise_board.py`, `act_sweep.py`, `atlas_gallery_organize.py`, `profile_image_intake.py`, `matrix_out_cleanup.py`. Miga optional (`--miga`); `reconcile_miga_runs.py` manual for legacy rows only — [`docs/retired/2026-11-30_miga-optional-audit.md`](../docs/retired/2026-11-30_miga-optional-audit.md).
 - Reversible archive: 125 `_tmp*` scripts are in `archive/oneoff-scratch-scripts_2026-10-13/` with a restore list.
 - Active scripts, launch settings, workspace files, and operational references were migrated to `.70_NSFW_Pipeline`. The unnumbered `NSFW_Pipeline` junction was removed on 2026-10-24. The `.90_Pipeline` alias junction was retired on 2026-11-22, leaving `.70_NSFW_Pipeline` as the single name.
 - Current physical root has no `models/`, `output/`, or `logs/` directories. Earlier inventory notes about those folders were stale.
