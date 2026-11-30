@@ -7,12 +7,12 @@ Scope: non-explicit adult portraits and clothed body proportions, visible appear
 
 - `../../../../.000_AI_Studio_Lib/media/archive/pipeline_migration_2026-10-13/.01_OUT/ethnicity_sweep/REVIEW_NOTES.md`: April-era profile/scene review. Its process note says representative sampling, approximately one image per scene per character, rather than full review of 294 images. Historical conclusions need replication.
 - `../../../../.000_AI/.70_NSFW_Pipeline/scripts/ethnicity_sweep.py`: 15 bundled character profiles; appearance, ancestry labels, body descriptors, and negative exclusions vary together. Current script comments describe checkpoint and LoRA changes. Its present settings cannot establish settings used for every archived image; use saved workflow JSON and PNG metadata.
-- `../../../../.000_AI/.70_NSFW_Pipeline/scripts/queue_matrix_v2.py`: 18-run checkpoint x LoRA-stack x prompt matrix with one fixed seed.
-- `../../../../.000_AI/.70_NSFW_Pipeline/scripts/queue_matrix_v3.py`: nine-run tag-isolation diagnostic with one fixed seed and one LoRA. Its original explicit scene is outside this benchmark; only the experimental idea is relevant.
+- `archive/retired_2026-11-28_pre-krea2/pipeline-legacy-queues/queue_matrix_v2.py`: 18-run checkpoint x LoRA-stack x prompt matrix with one fixed seed (retired).
+- `archive/retired_2026-11-28_pre-krea2/pipeline-legacy-queues/queue_matrix_v3.py`: nine-run tag-isolation diagnostic (retired).
 - `../../../../.000_AI_Studio_Lib/media/archive/pipeline_migration_2026-10-13/.01_OUT/realism_probe/comparison_grid_r1.png`: an existing comparison-grid artifact. File located, pixels not inspected; not established as the exact grid the user recalls.
 - `../../../../.000_AI/.70_NSFW_Pipeline/FINDINGS_INDEX.md`: historical reviews and low-sample correlations are stale until retested.
-- `../../../../.000_AI/.70_NSFW_Pipeline/scripts/nsfw_periodfocus_pony_human_scores.json`: labeled human scores, but `scored_by` is `agent_visual_review`; some entries infer grades from adjacent patterns. Separate actual human judgments, agent judgments, and unscored images.
-- `../../../../.000_AI/.70_NSFW_Pipeline/scripts/queue_nsfw_challenges.py`, `enrich_challenge`: adds family-specific prefixes. Record the complete effective prompt, not only the body text.
+- `archive/retired_2026-11-28_pre-krea2/pipeline-scripts-manifests/nsfw_periodfocus_pony_human_scores.json`: labeled human scores (historical).
+- `archive/retired_2026-11-28_pre-krea2/pipeline-nsfw-challenges/queue_nsfw_challenges.py`, `enrich_challenge`: adds family-specific prefixes (retired).
 
 Conclusion: there is substantial prior matrix work. It supports a starting design, but does not demonstrate a causal relation between word count and declining quality.
 

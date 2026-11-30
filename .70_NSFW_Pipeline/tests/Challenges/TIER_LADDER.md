@@ -1,5 +1,7 @@
 # NSFW tier ladder (T1–T4 / L1–L8)
 
+Pre-Krea hist. `nsfw_*` manifests and `queue_pony*` CLIs archived 2026-11-30 — [`docs/retired/2026-11-30_pre-krea-pipeline-manifests.md`](../../../docs/retired/2026-11-30_pre-krea-pipeline-manifests.md). Paths below name archive files under `archive/retired_2026-11-28_pre-krea2/pipeline-scripts-manifests/`.
+
 There is **no T5–T8**. Micro training tiers are **T1–T4**. The eight content rungs are **L1–L8**. Bridge SoT: [`.01_Taxonomy/contracts/tier_level_crosswalk.json`](../../.01_Taxonomy/contracts/tier_level_crosswalk.json).
 
 ## Map
@@ -16,7 +18,7 @@ There is **no T5–T8**. Micro training tiers are **T1–T4**. The eight content
 1. **Bare baseline** — queue packs with `queue_nsfw_challenges.py` (no LoRA loader). Top 5 only (see fit table).
 2. **Human grade** — same visual bar as PeriodFocus; do not trust VLM alone.
 3. **Record ceilings** — append `library/findings.jsonl`; update `bare_ckpt_expectation` outcomes in scores files.
-4. **LoRA re-run** — only on acts that failed bare; **family lane** stacks (`scripts/nsfw_lora_family_lanes.json`). Cap fluid LoRAs ≤ 0.70. Do not cross-rank Pony vs SDXL/IL LoRA lifts as comparable.
+4. **LoRA re-run** — only on acts that failed bare; **family lane** stacks (`archive/retired_2026-11-28_pre-krea2/pipeline-scripts-manifests/nsfw_lora_family_lanes.json`). Cap fluid LoRAs ≤ 0.70. Do not cross-rank Pony vs SDXL/IL LoRA lifts as comparable.
 
 Checkpoint dependence: [`library/checkpoint_tier_fit.json`](../../library/checkpoint_tier_fit.json).
 
@@ -43,7 +45,7 @@ python queue_pony_lora_catalog.py --dry-run
 python queue_pony_lora_catalog.py
 ```
 
-SoT: `scripts/nsfw_pony_lora_catalog.json` · **graded notes:** `nsfw_pony_lora_catalog_notes.json` · output: `ComfyUI-Art/output/NSFW/Tests/PonyLoraCatalog/`. Skip `realcumAI` (corrupt stub). Primary keepers: Multiple_Penetration, mating_press, better_cum / PM_cum, deeper_deepthroat, TigOlBitties, cinematic photo. Matrix framing: keepers may help other acts; weak/skip may be prompt-bound — deferred retests in notes (`matrix_framing`, `cross_act_utility`, `deferred_prompt_retests`).
+SoT: `archive/retired_2026-11-28_pre-krea2/pipeline-scripts-manifests/nsfw_pony_lora_catalog.json` · **graded notes:** `nsfw_pony_lora_catalog_notes.json` · output: `ComfyUI-Art/output/NSFW/Tests/PonyLoraCatalog/`. Skip `realcumAI` (corrupt stub). Primary keepers: Multiple_Penetration, mating_press, better_cum / PM_cum, deeper_deepthroat, TigOlBitties, cinematic photo. Matrix framing: keepers may help other acts; weak/skip may be prompt-bound — deferred retests in notes (`matrix_framing`, `cross_act_utility`, `deferred_prompt_retests`).
 
 ### Pony look-LoRA × strong-act matrix
 
@@ -55,7 +57,7 @@ python queue_pony_look_lora_catalog.py --dry-run
 python queue_pony_look_lora_catalog.py
 ```
 
-SoT: `scripts/nsfw_pony_look_lora_catalog.json` · notes: `nsfw_pony_look_lora_catalog_notes.json` · output: `ComfyUI-Art/output/NSFW/Tests/PonyLookLoraCatalog/`.
+SoT: `archive/retired_2026-11-28_pre-krea2/pipeline-scripts-manifests/nsfw_pony_look_lora_catalog.json` · notes: `nsfw_pony_look_lora_catalog_notes.json` · output: `ComfyUI-Art/output/NSFW/Tests/PonyLookLoraCatalog/`.
 
 ### Pony group LoRA × eth × seed matrix (2026-10-03)
 
@@ -67,14 +69,14 @@ python queue_pony_group_lora_matrix.py --dry-run
 python queue_pony_group_lora_matrix.py
 ```
 
-SoT: `scripts/nsfw_pony_group_lora_matrix.json` · notes: `nsfw_pony_group_lora_matrix_notes.json` · output: `ComfyUI-Art/output/NSFW/Tests/PonyGroupLoraMatrix/`.
+SoT: `archive/retired_2026-11-28_pre-krea2/pipeline-scripts-manifests/nsfw_pony_group_lora_matrix.json` · notes: `nsfw_pony_group_lora_matrix_notes.json` · output: `ComfyUI-Art/output/NSFW/Tests/PonyGroupLoraMatrix/`.
 
 ### Illustrious + SDXL LoRA catalogs (graded)
 
 - **IL** (`realism_bsy_il`): notes `nsfw_illustrious_lora_catalog_notes.json`. Keepers: `dp_from_below` / `3p_sex_doggy` / group-sex slider / spit dangling+facing (2nd body). DAP-named → multi_presence miss, prompt-retest later.
 - **SDXL** (`ultra_bsy`): notes `nsfw_sdxl_lora_catalog_notes.json`. Keepers: `nelson_dp`, LargeBreasts Yogi SD, EauDeNoire skin, gangbang_blowjob (weak). Archetype XL style pack needs trigger retest; DAP_Illustrious_v2 better on IL than ultra_bsy.
 
-**Civitai Red T3/T4 scout** (not yet downloaded): `scripts/nsfw_t34_civitai_red_scout.json` — regenerate with `python scripts/_scout_civitai_red_t34.py`. MCP `search_models` strips Red; scout uses REST `nsfw=true`.
+**Civitai Red T3/T4 scout** (not yet downloaded): `archive/retired_2026-11-28_pre-krea2/pipeline-scripts-manifests/nsfw_t34_civitai_red_scout.json` — regenerate with `python scripts/_scout_civitai_red_t34.py`. MCP `search_models` strips Red; scout uses REST `nsfw=true`.
 ## Prompt mix schema
 
 Each T2+ challenge is a taxonomy mix record:
@@ -116,8 +118,8 @@ python queue_nsfw_challenges.py --prompts ../tests/Challenges/PROMPTS_T3.json --
 - **Universal ceilings (need LoRA):** true DAP, DPP, TAP/TPP, DVP+DAP, exact gangbang counts.
 - **Rare bare DP:** `ultra_bsy` (DP + DAP_Side), `biglove` (DAP_Side + anal toy).
 - **Best fluids bare:** ultra_bsy, pony_v23, realism_bsy_il.
-- Detail: `scripts/nsfw_tier_ceiling_TOP5_BARE.json` + per-ckpt `nsfw_tier_ceiling_*.json`.
-- LoRA lanes: `scripts/nsfw_lora_family_lanes.json` (Pony deep acts/; SDXL thinner).
+- Detail: `archive/retired_2026-11-28_pre-krea2/pipeline-scripts-manifests/nsfw_tier_ceiling_TOP5_BARE.json` + per-ckpt `nsfw_tier_ceiling_*.json`.
+- LoRA lanes: `archive/retired_2026-11-28_pre-krea2/pipeline-scripts-manifests/nsfw_lora_family_lanes.json` (Pony deep acts/; SDXL thinner).
 
 ## Prior findings baked into expectations
 
@@ -128,9 +130,9 @@ python queue_nsfw_challenges.py --prompts ../tests/Challenges/PROMPTS_T3.json --
 
 ## Related
 
-- Combined T1 scores: `scripts/nsfw_periodfocus_combined_leaderboard.json`
-- Bare T2–T4 rollup: `scripts/nsfw_tier_ceiling_TOP5_BARE.json`
-- LoRA family lanes: `scripts/nsfw_lora_family_lanes.json`
+- Combined T1 scores: `archive/retired_2026-11-28_pre-krea2/pipeline-scripts-manifests/nsfw_periodfocus_combined_leaderboard.json`
+- Bare T2–T4 rollup: `archive/retired_2026-11-28_pre-krea2/pipeline-scripts-manifests/nsfw_tier_ceiling_TOP5_BARE.json`
+- LoRA family lanes: `archive/retired_2026-11-28_pre-krea2/pipeline-scripts-manifests/nsfw_lora_family_lanes.json`
 - Library: `library/LIBRARY.md`
 - Act → tags/LoRAs: `.01_Taxonomy/contracts/act_crosswalk.json`
 
@@ -141,5 +143,5 @@ python queue_nsfw_challenges.py --prompts ../tests/Challenges/PROMPTS_T3.json --
 | pmp6 | 2.92 | 2.0 | 2.0 | **2.31** | below biglove 2.43 — keep excluded |
 | cyber_xl | 2.83 | 2.1 | 2.0 | **2.31** | below biglove — keep out of ladder |
 
-SoT: `scripts/nsfw_tier_ceiling_pmp6.json`, `scripts/nsfw_tier_ceiling_cyber_xl.json`. CyberRealisticPony V16 still out of scope.
+SoT: `archive/retired_2026-11-28_pre-krea2/pipeline-scripts-manifests/nsfw_tier_ceiling_pmp6.json`, `archive/retired_2026-11-28_pre-krea2/pipeline-scripts-manifests/nsfw_tier_ceiling_cyber_xl.json`. CyberRealisticPony V16 still out of scope.
 

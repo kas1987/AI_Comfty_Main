@@ -20,7 +20,7 @@ Why does “the same character” drift when we change ethnicity cards, acts, or
 | **Fixed seed** | Reproducible *composition* for one prompt | New prompt ⇒ often new face; seed ≠ identity |
 | **Fat prompt / many weights** | Noise | Often *hurts* eth lock (token competition) |
 
-Local evidence already says identity is easiest on facial/cowgirl/missionary and hardest on DAP/spit fails; glam/makeup packages homogenize eth ([`nsfw_ethnicity_prompt_guidance.json`](../../../../.000_AI/.70_NSFW_Pipeline/scripts/nsfw_ethnicity_prompt_guidance.json)). Persona *identity* SoT remains Atlas (`AGENTS.md`) — generation tags are not faces.
+Local evidence already says identity is easiest on facial/cowgirl/missionary and hardest on DAP/spit fails; glam/makeup packages homogenize eth ([`nsfw_ethnicity_prompt_guidance.json`](../../../../archive/retired_2026-11-28_pre-krea2/pipeline-scripts-manifests/nsfw_ethnicity_prompt_guidance.json)). Persona *identity* SoT remains Atlas (`AGENTS.md`) — generation tags are not faces.
 
 ## Why ethnicity “fights back”
 

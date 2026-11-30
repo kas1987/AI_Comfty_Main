@@ -28,6 +28,11 @@
 | Archive | Retired |
 |---------|---------|
 | `archive/retired_2026-11-30_matrix-seeding-hub/` | Matrix Seeding Hub HTTP UI (`:8791`) |
+| `archive/retired_2026-11-28_pre-krea2/pipeline-scripts-manifests/` | Pony/SDXL/IL `nsfw_*` JSON + queue scripts (Wave A) — [`docs/retired/2026-11-30_pre-krea-pipeline-manifests.md`](retired/2026-11-30_pre-krea-pipeline-manifests.md) |
+| `archive/retired_2026-11-28_pre-krea2/pipeline-legacy-queues/` | Kay/matrix/checkpoint queue CLIs (Wave B) — [`2026-11-30_pipeline-legacy-queues.md`](retired/2026-11-30_pipeline-legacy-queues.md) |
+| `archive/retired_2026-11-28_pre-krea2/pipeline-nsfw-challenges/` | Challenge queue + scoreboards — [`2026-11-30_pipeline-nsfw-challenges.md`](retired/2026-11-30_pipeline-nsfw-challenges.md) |
+| `archive/retired_2026-11-28_pre-krea2/research-caches/` | Civitai lexicon JSON — [`2026-11-30_research-caches.md`](retired/2026-11-30_research-caches.md) |
+| `archive/retired_2026-11-28_pre-krea2/semen-detector-lab/` | Classical semen detector training — [`2026-11-30_semen-detector-lab.md`](retired/2026-11-30_semen-detector-lab.md) |
 | `archive/retired_2026-11-28_matrix-reviewer/` | Vite Matrix Reviewer SPA |
 | `archive/retired_2026-11-28_pre-krea2/` | prompt-scoring, PROMPT_TOOLS, pipeline NSFW challenge viewer, ComfyUI `queue_{realism,semi,game}` suites, root-tool orphans (comfy-chair, outsweeper, …) |
 | `archive/retired_2026-11-22/` | SDXL/Pony weight purge manifest |

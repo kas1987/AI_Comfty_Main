@@ -3,11 +3,11 @@
   "updated_at": "2026-10-03",
   "pipeline": ".70_NSFW_Pipeline",
   "protocol": "bare_then_lora",
-  "notes": "PeriodFocus T1 + measured bare T2\u2013T4. Active ladder = top 5 (mop dropped). LoRA pass is family-lane fine-tune \u2014 see nsfw_lora_family_lanes.json.",
+  "notes": "PeriodFocus T1 + bare T2\u2013T4 (pre-Krea hist). Manifests archived 2026-11-30 — docs/retired/2026-11-30_pre-krea-pipeline-manifests.md.",
   "sources": [
-    "scripts/nsfw_periodfocus_combined_leaderboard.json",
-    "scripts/nsfw_tier_ceiling_TOP5_BARE.json",
-    "scripts/nsfw_lora_family_lanes.json",
+    "archive/retired_2026-11-28_pre-krea2/pipeline-scripts-manifests/nsfw_periodfocus_combined_leaderboard.json",
+    "archive/retired_2026-11-28_pre-krea2/pipeline-scripts-manifests/nsfw_tier_ceiling_TOP5_BARE.json",
+    "archive/retired_2026-11-28_pre-krea2/pipeline-scripts-manifests/nsfw_lora_family_lanes.json",
     "library/LIBRARY.md",
     "scripts/act_sweep.py",
     "archive/.01_OUT/ethnicity_sweep/REVIEW_NOTES.md",
@@ -172,7 +172,7 @@
       "lora_hint": "prefer pony_ultra / ultra_bsy bare; style LoRAs not a fix for MoP night"
     }
   ],
-  "queue_cli_top5": "python scripts/queue_nsfw_challenges.py --prompts ../tests/Challenges/PROMPTS_T2.json --batch T2_Bare --ckpt pony_ultra --ckpt pony_v23 --ckpt biglove --ckpt realism_bsy_il --ckpt ultra_bsy",
+  "queue_cli_top5": "archived: archive/retired_2026-11-28_pre-krea2/pipeline-nsfw-challenges/queue_nsfw_challenges.py (historical; not Krea-runnable)",
   "bare_retest_outside_top5": {
     "pmp6": {
       "overall": 2.31,
@@ -180,7 +180,7 @@
       "T3": 2.0,
       "T4": 2.0,
       "decision": "do_not_expand_top5",
-      "evidence": "scripts/nsfw_tier_ceiling_pmp6.json"
+      "evidence": "archive/retired_2026-11-28_pre-krea2/pipeline-scripts-manifests/nsfw_tier_ceiling_pmp6.json"
     },
     "cyber_xl": {
       "overall": 2.31,
@@ -188,7 +188,7 @@
       "T3": 2.1,
       "T4": 2.0,
       "decision": "do_not_expand_top5",
-      "evidence": "scripts/nsfw_tier_ceiling_cyber_xl.json"
+      "evidence": "archive/retired_2026-11-28_pre-krea2/pipeline-scripts-manifests/nsfw_tier_ceiling_cyber_xl.json"
     }
   }
 }

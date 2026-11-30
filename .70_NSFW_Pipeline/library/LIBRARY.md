@@ -5,10 +5,11 @@
 Concept notes for ComfyUI and Stable Diffusion live in the separate [learning library](learning/INDEX.md). It covers workflow anatomy, precision and quantization, prompting, camera language, and LoRAs. These guides do not replace the checkpoint score and findings records below.
 
 Source: `library/checkpoints.json`  
-**PeriodFocus human scores (SoT):** `scripts/nsfw_periodfocus_*_human_scores.json` + `nsfw_periodfocus_combined_leaderboard.json`  
+**Pre-Krea manifests (retired 2026-11-30):** on disk only under `archive/retired_2026-11-28_pre-krea2/pipeline-scripts-manifests/` — tracked index [`docs/retired/2026-11-30_pre-krea-pipeline-manifests.md`](../../docs/retired/2026-11-30_pre-krea-pipeline-manifests.md).  
+**PeriodFocus human scores (hist, not SoT for Krea-2):** archived `nsfw_periodfocus_*_human_scores.json` + `nsfw_periodfocus_combined_leaderboard.json`  
 **Tier ladder / ckpt fit:** `tests/Challenges/TIER_LADDER.md` + `library/checkpoint_tier_fit.json`  
 VLM scores: `library/nsfw_vlm_scores.json` — **do not trust alone** (PeriodFocus VLM rubber-stamped all 5s)  
-Human viewer: `http://127.0.0.1:8788/` via `serve_nsfw_scoreboard.py`
+Human viewer (hist): archived — `archive/retired_2026-11-28_pre-krea2/pipeline-nsfw-challenges/`
 
 **Live Women/NSFW hosts (2026-10-05+):** Screening Triad = **CRP v17 · CRP v18 · Perfection ILXL** ([`CONTEXT.md`](../CONTEXT.md)). **PR23 / ponyRealism ULTRA are out of Triad** for cast, detail, acts, and char LoRA (train pin CRP v18). Tables below are **hist** PeriodFocus / tier ladders — do not treat `pony_ultra` as the default workhorse.
 
@@ -32,9 +33,7 @@ Suite: 8 eras × 9 ckpts (seed 42042, 896×1152, no LoRAs, family-specific promp
 
 Policy: [`../tests/Challenges/TIER_LADDER.md`](../tests/Challenges/TIER_LADDER.md)  
 Fit table: [`checkpoint_tier_fit.json`](checkpoint_tier_fit.json)  
-Rollup: [`../scripts/nsfw_tier_ceiling_TOP5_BARE.json`](../scripts/nsfw_tier_ceiling_TOP5_BARE.json)  
-LoRA lanes: [`../scripts/nsfw_lora_family_lanes.json`](../scripts/nsfw_lora_family_lanes.json)  
-Per-ckpt: `scripts/nsfw_tier_ceiling_{ckpt}.json` + `nsfw_t{2,3,4}_bare_{ckpt}_human_scores.json`
+Rollup / LoRA lanes / per-ckpt tier JSON: **archived** (see retirement doc above).
 
 | Rank | ID | Family | T2 | T3 | T4 | Overall |
 |---|---|---|---:|---:|---:|---:|
@@ -46,13 +45,13 @@ Per-ckpt: `scripts/nsfw_tier_ceiling_{ckpt}.json` + `nsfw_t{2,3,4}_bare_{ckpt}_h
 
 **Dropped:** `mop` (archive scores only).
 
-**Archive ckpts missing from disk** (Best Practices / Catalog / Folders CSV vs current Models+Pipeline): see [`../scripts/nsfw_missing_archive_checkpoints.json`](../scripts/nsfw_missing_archive_checkpoints.json). Default: do not re-download for top-5. Only *maybe* `CyberRealisticPony_V16` if re-scoring eth32 on the original ckpt.
+**Archive ckpts missing from disk:** see archived `nsfw_missing_archive_checkpoints.json` (retirement doc). Do not re-download purged Pony/SDXL weights.
 **Universal LoRA ceilings:** true DAP / DPP / TAP / TPP / DVP+DAP / exact gangbang counts.  
 **Rare bare wins:** `ultra_bsy` readable vag+anal DP; `biglove` anal-toy + DAP_Side DP.  
 **LoRA next:** family-lane fine-tune — Pony uses `models/loras/Pony` (deep acts/); SDXL/IL use `models/loras/SDXL` (thinner). Within-family lift only; not cross-comparable.  
-**Pony catalog:** [`../scripts/nsfw_pony_lora_catalog.json`](../scripts/nsfw_pony_lora_catalog.json) + [`queue_pony_lora_catalog.py`](../scripts/queue_pony_lora_catalog.py) — solo awareness pass on all 3 Pony ckpts (notes in `nsfw_pony_lora_catalog_notes.json`).
+**Pony catalog (hist):** archived `nsfw_pony_lora_catalog.json` + `queue_pony_lora_catalog.py` — not runnable on Krea-2 hosts.
 
-**vs legacy:** [`../scripts/nsfw_bare_vs_legacy_correlation.json`](../scripts/nsfw_bare_vs_legacy_correlation.json) — DAP/multi-pen gate confirmed; spit-roast better bare on Pony than ethnicity notes; PeriodFocus rank ≠ act rank (`ultra_bsy` wins acts).
+**vs legacy:** archived `nsfw_bare_vs_legacy_correlation.json` — historical correlation only.
 
 ## VLM stack
 

@@ -231,4 +231,4 @@ Author-adjacent Civitai guidance (not Stability): [Pony Prompting: Master Guide]
 
 ## Raw analysis artifacts
 
-Working JSON under [`_tmp_civitai_lexicon/`](_tmp_civitai_lexicon/) (`*_none.json`, `*_soft.json`, `*_x.json`, `analysis_summary.json`, `pooled_keepers.json`). Disposable; this Markdown is the keeper note.
+Working JSON archived 2026-11-30 under [`research-caches/civitai_lexicon/`](../../../../archive/retired_2026-11-28_pre-krea2/research-caches/civitai_lexicon/) (`*_none.json`, `*_soft.json`, `*_x.json`, `analysis_summary.json`, `pooled_keepers.json`). Disposable; this Markdown is the keeper note.

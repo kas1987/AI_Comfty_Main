@@ -1,6 +1,6 @@
 # NSFW Pipeline ownership and migration register
 
-Updated: 2026-11-22. `.70_NSFW_Pipeline` is the physical and canonical Pipeline home. The unnumbered `NSFW_Pipeline` junction was removed 2026-10-24. The `.90_Pipeline` compatibility alias was **retired 2026-11-22**, so `.70_NSFW_Pipeline` is now the only name. New links use `.70_NSFW_Pipeline` only.
+Updated: 2026-11-30. `.70_NSFW_Pipeline` is the physical and canonical Pipeline home. The unnumbered `NSFW_Pipeline` junction was removed 2026-10-24. The `.90_Pipeline` compatibility alias was **retired 2026-11-22**, so `.70_NSFW_Pipeline` is now the only name. New links use `.70_NSFW_Pipeline` only.
 
 ## Canonical homes
 
@@ -13,17 +13,18 @@ Updated: 2026-11-22. `.70_NSFW_Pipeline` is the physical and canonical Pipeline 
 | Mastery evidence, matrices, cookbooks, character cards | `D:\.000_AI\.75_Manual_Analysis\` | Existing `manual_analysis` junction |
 | General ComfyUI, prompting, checkpoint, and pipeline research | `D:\.000_AI_Studio_Lib\docs\comfyui\pipeline-research\` | `agents/research` junction; 18 notes moved |
 | Generated still keepers | `D:\.000_AI_Studio_Lib\media\curated\pipeline\` | Wan video was retired 2026-10-28; see `Models/VIDEO.md` |
-| Matrix Reviewer source and built `dist` | `D:\.000_AI\tools\matrix-reviewer\` | `.70_NSFW_Pipeline/tools/matrix-reviewer` junction |
+| Matrix Reviewer (retired 2026-11-28) | `D:\.000_AI\archive\retired_2026-11-28_matrix-reviewer\` | was `tools/matrix-reviewer` |
 | LoRA training data / training process | `D:\.000_AI_LoRA_Lab\` | Previously moved; see Lab training migration notes |
 
 ## Current pipeline contents
 
-- Keep active: `scripts/`, `comfyui_harness/`, `tests/`, `library/`, `tools/prompt-scoring/`, and pipeline operating docs.
+- Keep active: `scripts/` (Krea/Atlas spine — no `nsfw_*`, no `queue_*`, no BSY drains), `comfyui_harness/`, `tests/` (Challenges JSON = historical prompts only), `library/`, operating docs. Pre-Krea archives: `archive/retired_2026-11-28_pre-krea2/` — Waves A–D indexed under [`docs/retired/`](../docs/retired/) (`pre-krea-pipeline-manifests`, `pipeline-legacy-queues`, `pipeline-nsfw-challenges`, `research-caches`, `semen-detector-lab`).
+- **Active script spine:** `run_focus_matrix.py`, `exercise_board.py`, `reconcile_miga_runs.py`, `act_sweep.py`, `atlas_gallery_organize.py`, `profile_image_intake.py`, `matrix_out_cleanup.py` (non-exhaustive; grep `scripts/` for live imports).
 - Reversible archive: 125 `_tmp*` scripts are in `archive/oneoff-scratch-scripts_2026-10-13/` with a restore list.
 - Active scripts, launch settings, workspace files, and operational references were migrated to `.70_NSFW_Pipeline`. The unnumbered `NSFW_Pipeline` junction was removed on 2026-10-24. The `.90_Pipeline` alias junction was retired on 2026-11-22, leaving `.70_NSFW_Pipeline` as the single name.
 - Current physical root has no `models/`, `output/`, or `logs/` directories. Earlier inventory notes about those folders were stale.
 - No bulky duplicate Pipeline tree is present.
-- `tools/matrix-reviewer` is a compatibility junction to root `D:\.000_AI\tools` (canonical path: `D:\.000_AI\tools\matrix-reviewer`); taxonomy, DB, and manual-analysis paths are also junctions to their canonical homes.
+- Taxonomy, DB, and manual-analysis paths use compatibility junctions to their canonical homes. Matrix Reviewer junction removed 2026-11-28.
 
 ## Retired historical state and fresh baseline
 

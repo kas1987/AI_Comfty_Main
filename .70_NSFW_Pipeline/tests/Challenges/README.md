@@ -1,6 +1,8 @@
-# NSFW pipeline challenges
+# NSFW pipeline challenges (historical)
 
-Technical + tier ladders for buried `.70_NSFW_Pipeline` checkpoints.
+Pre-Krea prompt corpora only. Queue + scoreboards archived 2026-11-28 — [`docs/retired/2026-11-30_pipeline-nsfw-challenges.md`](../../../docs/retired/2026-11-30_pipeline-nsfw-challenges.md).
+
+Technical + tier ladders for retired Pony/SDXL/IL checkpoints.
 
 | Pack | Tier / levels | File |
 |---|---|---|
@@ -13,13 +15,11 @@ Technical + tier ladders for buried `.70_NSFW_Pipeline` checkpoints.
 **Policy:** [`TIER_LADDER.md`](TIER_LADDER.md) — T1–T4 / L1–L8 map, bare→LoRA protocol, top-6 ckpts.  
 **Ckpt fit:** [`../../library/checkpoint_tier_fit.json`](../../library/checkpoint_tier_fit.json)
 
-## Run
+## Run (historical — scripts archived 2026-11-28)
 
 ```powershell
-cd D:\.000_AI\.70_NSFW_Pipeline\scripts
-python queue_nsfw_challenges.py --prompts ../tests/Challenges/PROMPTS_T2.json --batch T2_Bare `
-  --ckpt pony_ultra --ckpt pony_v23 --ckpt biglove --ckpt realism_bsy_il --ckpt ultra_bsy --ckpt mop
+# See archive/retired_2026-11-28_pre-krea2/pipeline-nsfw-challenges/queue_nsfw_challenges.py
 ```
 
-VLM score: `vlm_score_nsfw.py` (do not trust alone — human-grade).  
-Viewer: `serve_nsfw_scoreboard.py`
+VLM score: archived `pipeline-scripts-manifests/vlm_score_nsfw.py` (hist — do not trust alone).  
+Queue + viewer (pre-Krea): archived under `archive/retired_2026-11-28_pre-krea2/pipeline-nsfw-challenges/`.

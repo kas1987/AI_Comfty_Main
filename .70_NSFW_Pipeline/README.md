@@ -7,7 +7,8 @@ Specialist generation, review, and training workflows that use the shared ComfyU
 - [`AGENTS.md`](AGENTS.md) — project rules, runtime workflow, and refactor status.
 - [`CONTEXT.md`](CONTEXT.md) — terms and operational context.
 - [`COMFYUI_HUB.md`](../COMFYUI_HUB.md) — shared runtime and service entry points.
-- [`FOLDER_INVENTORY.md`](FOLDER_INVENTORY.md) — folder ownership, status, and consolidation register.
+- [`FOLDER_INVENTORY.md`](FOLDER_INVENTORY.md) — folder ownership, status, and consolidation register (waves A–D, 2026-11-30).
+- [`docs/retired/`](../docs/retired/) — pre-Krea script and cache retirement index.
 - [`DATA_RELIANCE.md`](DATA_RELIANCE.md) — cross-project source-of-truth and dependency map.
 
 ## Resource owners

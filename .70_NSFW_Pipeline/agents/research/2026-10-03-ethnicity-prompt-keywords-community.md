@@ -3,7 +3,7 @@
 **Date:** 2026-10-03  
 **Trust:** provisional / community — Civitai model cards + wildcards, practitioner guides (dav.one), LoRA trigger docs; Reddit cited where a page exists  
 **Sources accessed:** same day (Civitai API downloads of Dragonsage / PsionicRaccoon wildcards; Fooocus `nationality.txt`; Civitai article 6301; HF SDXL / Juggernaut READMEs)  
-**Related local:** [`nsfw_ethnicity_prompt_guidance.json`](../../../../.000_AI/.70_NSFW_Pipeline/scripts/nsfw_ethnicity_prompt_guidance.json), [`eth_bare_ultrathin/GRADES.md`](../../../../.000_AI/.75_Manual_Analysis/matrices/eth_bare_ultrathin/GRADES.md), [`2026-10-03-eth-kneel-prompt-strip-ladder.md`](2026-10-03-eth-kneel-prompt-strip-ladder.md), [`2026-10-03-civitai-sdxl-comfyui-field-guide.md`](2026-10-03-civitai-sdxl-comfyui-field-guide.md)
+**Related local:** [`nsfw_ethnicity_prompt_guidance.json`](../../../../archive/retired_2026-11-28_pre-krea2/pipeline-scripts-manifests/nsfw_ethnicity_prompt_guidance.json), [`eth_bare_ultrathin/GRADES.md`](../../../../.000_AI/.75_Manual_Analysis/matrices/eth_bare_ultrathin/GRADES.md), [`2026-10-03-eth-kneel-prompt-strip-ladder.md`](2026-10-03-eth-kneel-prompt-strip-ladder.md), [`2026-10-03-civitai-sdxl-comfyui-field-guide.md`](2026-10-03-civitai-sdxl-comfyui-field-guide.md)
 
 ## Question
 
@@ -71,7 +71,7 @@ dav.one SDXL scenery: unspecified subject inherits scene priors — “A woman i
 SD1.5 nationality: even with clothing specified, country can still pull accessory/color priors (beads, head coverings, flag-associated colors).  
 — [dav.one SD1.5](https://dav.one/using-prompts-to-modify-face-and-body-in-stable-diffusion-15/)
 
-Local BSY guidance: studio equipment / glam makeup packages homogenize eth ([`nsfw_ethnicity_prompt_guidance.json`](../../../../.000_AI/.70_NSFW_Pipeline/scripts/nsfw_ethnicity_prompt_guidance.json)).
+Local BSY guidance: studio equipment / glam makeup packages homogenize eth ([`nsfw_ethnicity_prompt_guidance.json`](../../../../archive/retired_2026-11-28_pre-krea2/pipeline-scripts-manifests/nsfw_ethnicity_prompt_guidance.json)).
 
 ### 6) Culture LoRAs still use category labels, not mix math
 
@@ -172,7 +172,7 @@ Order for eth grading: **family/country early → skin → hair/eyes**; keep pos
 
 | Local artifact | Claim that matches community |
 |---|---|
-| [`nsfw_ethnicity_prompt_guidance.json`](../../../../.000_AI/.70_NSFW_Pipeline/scripts/nsfw_ethnicity_prompt_guidance.json) | Prefer physical locks + national anchors over a single freeform eth word; assemble quality → ethnicity physical → act → camera |
+| [`nsfw_ethnicity_prompt_guidance.json`](../../../../archive/retired_2026-11-28_pre-krea2/pipeline-scripts-manifests/nsfw_ethnicity_prompt_guidance.json) | Prefer physical locks + national anchors over a single freeform eth word; assemble quality → ethnicity physical → act → camera |
 | [`eth_bare_ultrathin`](../../../../.000_AI/.75_Manual_Analysis/matrices/eth_bare_ultrathin/GRADES.md) | **POS skin phrase > opposite NEG**; hair+label enough for many EA/blonde; American Black / olive need skin POS |
 | Guidance JSON “always pair opposite NEG” | **Downgrade after ultrathin** — keep as optional escalation, not L0 default |
 | BSY SEA note | `southeast asian` alone weak — reinforce country + warm light-brown skin |

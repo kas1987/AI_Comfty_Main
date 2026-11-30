@@ -16,10 +16,10 @@
     "nsfw_photo": "Photo realism NSFW (BSY family)"
   },
   "how_to_test": {
-    "queue": "python scripts/queue_nsfw_challenges.py --family {sdxl|pony|illustrious} --prompts ../tests/Challenges/PROMPTS_PeriodFocus.json --batch PeriodFocus",
-    "human_scores": "scripts/nsfw_periodfocus_{sdxl,pony,illustrious}_human_scores.json + nsfw_periodfocus_combined_leaderboard.json",
-    "vlm_score": "python scripts/vlm_score_nsfw.py (do not trust alone — verify visually)",
-    "viewer": "python scripts/serve_nsfw_scoreboard.py",
+    "queue": "archived: archive/retired_2026-11-28_pre-krea2/pipeline-nsfw-challenges/queue_nsfw_challenges.py",
+    "human_scores": "archived: archive/retired_2026-11-28_pre-krea2/pipeline-scripts-manifests/nsfw_periodfocus_*",
+    "vlm_score": "archived: archive/retired_2026-11-28_pre-krea2/pipeline-scripts-manifests/vlm_score_nsfw.py (hist only)",
+    "viewer": "archived: archive/retired_2026-11-28_pre-krea2/pipeline-nsfw-challenges/serve_nsfw_scoreboard.py",
     "comfy": "Restart ComfyUI-Art after extra_model_paths nsfw_pipeline section"
   },
   "periodfocus": {
@@ -28,7 +28,7 @@
     "size": "896x1152",
     "scored_at": "2026-10-03",
     "scored_by": "agent_visual_review",
-    "combined": "scripts/nsfw_periodfocus_combined_leaderboard.json",
+    "combined": "archived: archive/retired_2026-11-28_pre-krea2/pipeline-scripts-manifests/nsfw_periodfocus_combined_leaderboard.json",
     "primary": "pony_ultra",
     "leaderboard": [
       {"id": "pony_ultra", "avg": 3.75},

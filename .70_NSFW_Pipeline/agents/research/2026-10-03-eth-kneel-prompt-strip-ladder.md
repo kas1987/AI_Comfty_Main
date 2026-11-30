@@ -24,7 +24,7 @@ Rough positive token load (joined quality + subject + act + camera): **~80–100
 | Subject ethnicity | dual national anchors + dual skin phrases + body shape (hips/curvy) on every card | **Identity core**: one skin + one hair + one national/ethnic anchor; move body shape off the ethnicity axis when testing hang |
 | Negatives | clothing list ×3, studio gear ×2, perky/implants ×2 | **One short NEG block**; test clothing ghosts separately |
 
-Local SoT already says assemble `quality → ethnicity physical → act → camera` and prefer physical locks over freeform alone ([`nsfw_ethnicity_prompt_guidance.json`](../../../../.000_AI/.70_NSFW_Pipeline/scripts/nsfw_ethnicity_prompt_guidance.json)). Prompt benchmark rule: **one descriptor change at a time**; prompt length is itself a hypothesis ([`PROMPT_BENCHMARK.md`](../../../../.000_AI/ComfyUI-Art/library/PROMPT_BENCHMARK.md)).
+Local SoT already says assemble `quality → ethnicity physical → act → camera` and prefer physical locks over freeform alone ([`nsfw_ethnicity_prompt_guidance.json`](../../../../archive/retired_2026-11-28_pre-krea2/pipeline-scripts-manifests/nsfw_ethnicity_prompt_guidance.json)). Prompt benchmark rule: **one descriptor change at a time**; prompt length is itself a hypothesis ([`PROMPT_BENCHMARK.md`](../../../../.000_AI/ComfyUI-Art/library/PROMPT_BENCHMARK.md)).
 
 ## Ideal structure (working hypothesis)
 
