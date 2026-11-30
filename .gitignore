@@ -55,7 +55,6 @@ backups/
 # DBs and secrets
 *.db
 *.sqlite
-.beads-credential-key
 .dolt/
 .80_DBs/
 

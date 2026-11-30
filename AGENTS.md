@@ -20,6 +20,7 @@ Central AI asset store and generation pipeline. All ComfyUI models, scripts, and
 **ComfyUI landing page:** [`COMFYUI_HUB.md`](COMFYUI_HUB.md) — read first for runtime vs git harness roles.  
 **Asset inventory:** [`TECH_ASSETS.md`](TECH_ASSETS.md) — measured 2026-11-22; folder-by-folder live/dead verdicts, hardlink-aware space accounting, retirement tiers.  
 **Model hosts:** [`MODEL_HOSTS.md`](MODEL_HOSTS.md) — the *tracked* Krea-2 host table (weights, quantisations, LoRA shelf, retired families).  
+**HF hub cache:** [`docs/HF_CACHE.md`](docs/HF_CACHE.md) — **never** re-download `krea/Krea-2-Raw` into `HuggingFace\`; production weights stay in `Models\`.  
 **This repo’s git plane:** [`docs/GIT.md`](docs/GIT.md) — governance-only; hooks at `.githooks/` (`core.hooksPath` set locally).  
 **Knowledge gate:** [`docs/CI.md`](docs/CI.md) — `python scripts/check_knowledge.py` locally, GitHub Actions on push.  
 **Repo consolidation:** skill `.agents/skills/repo-scaffold-dependency-evals/` — inventory, scaffold vs runtime, dependency evals, `docs/retired/` waves.  
@@ -36,8 +37,13 @@ Central AI asset store and generation pipeline. All ComfyUI models, scripts, and
 | Checkpoints | `D:\.000_AI\Models\checkpoints\` |
 | LoRAs | `D:\.000_AI\Models\loras\` |
 | Taxonomy DB | `D:\.04_Prism\taxonomy.db` |
+| HF auth token | `D:\.000_AI\HuggingFace\token` — see `docs/HF_CACHE.md` |
 
 ## Critical Rules
+
+### Hugging Face cache
+Do **not** `hf download krea/Krea-2-Raw`. Krea-2 for ComfyUI is only under `Models\diffusion_models\Krea-2\`.
+Hub cache is for auth + small auxiliary pulls, not duplicate base models.
 
 ### Checkpoint routing
 
@@ -90,49 +96,11 @@ trees are not mirrors — four scripts are forked and the pipeline copy is newer
 - `dedup_slugs.py` / `deduplicate_slugs.py` — deduplication (two variants, both present)
 - `export_db_snapshot.py` — **does not exist**; listed in older revisions only
 
-<!-- BEGIN BEADS INTEGRATION v:1 profile:minimal hash:ca08a54f -->
-## Beads Issue Tracker
-
-This project uses **bd (beads)** for issue tracking. Run `bd prime` to see full workflow context and commands.
-
-### Quick Reference
-
-```bash
-bd ready              # Find available work
-bd show <id>          # View issue details
-bd update <id> --claim  # Claim work
-bd close <id>         # Complete work
-```
-
-### Rules
-
-- Use `bd` for ALL task tracking — do NOT use TodoWrite, TaskCreate, or markdown TODO lists
-- Run `bd prime` for detailed command reference and session close protocol
-- Use `bd remember` for persistent knowledge — do NOT use MEMORY.md files
-
 ## Session Completion
 
-**When ending a work session**, you MUST complete ALL steps below. Work is NOT complete until `git push` succeeds.
+When ending a session that changed tracked files and `origin` exists:
 
-**MANDATORY WORKFLOW:**
-
-1. **File issues for remaining work** - Create issues for anything that needs follow-up
-2. **Run quality gates** (if code changed) - Tests, linters, builds
-3. **Update issue status** - Close finished work, update in-progress items
-4. **PUSH TO REMOTE** - This is MANDATORY:
-   ```bash
-   git pull --rebase
-   bd dolt push
-   git push
-   git status  # MUST show "up to date with origin"
-   ```
-5. **Clean up** - Clear stashes, prune remote branches
-6. **Verify** - All changes committed AND pushed
-7. **Hand off** - Provide context for next session
-
-**CRITICAL RULES:**
-- Work is NOT complete until `git push` succeeds
-- NEVER stop before pushing - that leaves work stranded locally
-- NEVER say "ready to push when you are" - YOU must push
-- If push fails, resolve and retry until it succeeds
-<!-- END BEADS INTEGRATION -->
+1. Run quality gates if docs or scripts changed — `python scripts/check_knowledge.py` (see [`docs/CI.md`](docs/CI.md))
+2. Commit intentional changes
+3. `git pull --rebase` → `git push` → confirm `git status` is clean and up to date
+4. If DBs changed, run `backup_db.ps1` per [`COMFYUI_HUB.md`](COMFYUI_HUB.md)

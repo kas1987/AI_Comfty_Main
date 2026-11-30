@@ -89,6 +89,17 @@ evidence it is unused.
 | Audio host — MiniMax music3 | `Models\diffusion_models\minimax-music3\` | 1 | 2.33 |
 | Legacy audio (only weight left on the `checkpoints` shelf) | `Models\checkpoints\stableaudio3\stable_audio_3_medium.safetensors` | 1 | 8.59 |
 
+## Hugging Face hub cache — not a second host root
+
+`D:\.000_AI\HuggingFace\` is **`HF_HOME`** only (auth + small tooling pulls). **Do not** cache full
+image hosts here when they already live under `Models\`.
+
+| Banned in hub cache | Why |
+|---|---|
+| **`krea/Krea-2-Raw`** (`models--krea--Krea-2-Raw`) | ~58 GB duplicate of the Krea-2 lane already in `Models\diffusion_models\Krea-2\` (17 quantised weights). Removed 2026-11-30. |
+
+Policy: [`docs/HF_CACHE.md`](docs/HF_CACHE.md). Gate: `python scripts/check_knowledge.py` (disk + script scan).
+
 ## Retired — never route to these
 
 | Family | Ended | Evidence |

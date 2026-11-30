@@ -35,7 +35,24 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 
 # The document set a session is expected to read first. The retired-token check is scoped to
 # these because audit documents (TECH_ASSETS.md) legitimately discuss purged weights at length.
-ROUTING_DOCS = ["AGENTS.md", "CLAUDE.md", "REPO_STATUS.md", "COMFYUI_HUB.md", "MODEL_HOSTS.md"]
+ROUTING_DOCS = [
+    "AGENTS.md",
+    "CLAUDE.md",
+    "REPO_STATUS.md",
+    "COMFYUI_HUB.md",
+    "MODEL_HOSTS.md",
+    "docs/HF_CACHE.md",
+]
+
+HF_CACHE_POLICY = "docs/HF_CACHE.md"
+HF_BANNED_CACHE_DIRS = ["HuggingFace/models--krea--Krea-2-Raw"]
+HF_BANNED_DOWNLOAD_PATTERNS = [
+    re.compile(r"hf\s+download\s+[^\n`]*krea", re.I),
+    re.compile(r"huggingface-cli\s+download\s+[^\n`]*krea", re.I),
+    re.compile(r"snapshot_download\s*\([^)]*Krea-2-Raw", re.I),
+    re.compile(r"repo_id\s*=\s*['\"]krea/Krea-2-Raw['\"]", re.I),
+]
+HF_DOWNLOAD_SCAN_DIRS = ("scripts", ".00_Starter_BATs")
 
 HOST_TABLE = "MODEL_HOSTS.md"
 
@@ -445,6 +462,52 @@ def check_retired(rep: Report) -> None:
         print(f"  ok  retired     no purged host presented as live in {len(ROUTING_DOCS)} routing docs")
 
 
+def check_hf_cache(rep: Report, workstation: bool) -> None:
+    """Hub cache must follow docs/HF_CACHE.md — no banned cache trees or download scripts."""
+    policy = REPO_ROOT / HF_CACHE_POLICY
+    if not policy.is_file():
+        rep.error("hf_cache", f"missing policy -> {HF_CACHE_POLICY}")
+        return
+
+    bad_disk = 0
+    if workstation:
+        for rel in HF_BANNED_CACHE_DIRS:
+            if (REPO_ROOT / rel).exists():
+                bad_disk += 1
+                rep.error("hf_cache", f"banned cache directory on disk -> {rel}")
+
+    bad_scripts = 0
+    for rel_dir in HF_DOWNLOAD_SCAN_DIRS:
+        base = REPO_ROOT / rel_dir
+        if not base.is_dir():
+            continue
+        for path in base.rglob("*"):
+            if path.suffix not in {".py", ".ps1", ".bat", ".sh"}:
+                continue
+            if any(part in {".venv", "node_modules", "__pycache__"} for part in path.parts):
+                continue
+            try:
+                text = path.read_text(encoding="utf-8", errors="replace")
+            except OSError:
+                continue
+            for pat in HF_BANNED_DOWNLOAD_PATTERNS:
+                if pat.search(text):
+                    bad_scripts += 1
+                    rep.error(
+                        "hf_cache",
+                        f"{path.relative_to(REPO_ROOT)}: matches banned HF download pattern",
+                    )
+                    break
+
+    token = REPO_ROOT / "HuggingFace/token"
+    if workstation and not token.is_file():
+        rep.warn("hf_cache", "HuggingFace/token missing (gated Hub downloads may fail)")
+
+    if not bad_disk and not bad_scripts:
+        rep.passed += 1
+        print("  ok  hf_cache    policy present; no banned cache dirs or download hooks")
+
+
 def check_workstation(rep: Report, workstation: bool) -> None:
     if not workstation:
         rep.skip("disk", "bare clone: filesystem claims (allowDirectories, host weights) not checked")
@@ -493,6 +556,7 @@ def main(argv: list[str] | None = None) -> int:
     check_links(rep, tracked, workstation)
     check_hosts(rep, tracked, workstation)
     check_retired(rep)
+    check_hf_cache(rep, workstation)
     check_workstation(rep, workstation)
 
     for line in rep.skipped:

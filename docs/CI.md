@@ -27,6 +27,10 @@ requires that any such path cited in `AGENTS.md`, `CLAUDE.md`, `REPO_STATUS.md` 
 resolves — against the filesystem on a workstation, or against tracked-or-declared paths in a bare
 clone. Writing a workflow note that names a checkpoint nobody has fails the build.
 
+It also enforces [`docs/HF_CACHE.md`](HF_CACHE.md): on a workstation, `HuggingFace/models--krea--Krea-2-Raw`
+must not exist, and tracked scripts under `scripts/` / `.00_Starter_BATs/` must not invoke HF downloads
+for `krea/Krea-2-Raw`.
+
 It also refuses to let a purged family return unqualified: a line mentioning `ponyRealism_V23`,
 `CyberRealisticPony`, `cyberrealisticXL` or `BSY_` must also say *purged*, *retired*, *gone*,
 *never* or similar. The retirement is allowed to be discussed; it is not allowed to be offered again.

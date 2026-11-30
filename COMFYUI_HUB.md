@@ -133,6 +133,7 @@ Includes Hires latent refine, Face/Hand Detailer, ControlNet+Img2Img (Canny/Open
 |---|---|
 | Refresh model inventory | `python Models/refresh_model_index.py` |
 | Back up `models.db` | `backup_db.ps1` |
+| HF hub cache policy / auth | [`docs/HF_CACHE.md`](docs/HF_CACHE.md) — keep `HuggingFace/token`; **never** cache `krea/Krea-2-Raw` |
 
 ## NSFW specialist sub-pipeline
 

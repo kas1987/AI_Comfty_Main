@@ -25,7 +25,8 @@ file listed them and they do not exist.
 | `archive/` | Git-ignored retirement/provenance home. Holds only `root_scratch_2026-11-22/`; the `retired_2026-11-22/` manifests cited elsewhere were **absent on 2026-11-22** — audit in [`docs/ARCHIVE_PROVENANCE.md`](docs/ARCHIVE_PROVENANCE.md) |
 | `backups/` | Dated DB and ComfyUI snapshots |
 | `docs/` | Git plane and ADRs |
-| `HuggingFace/`, `LMStudio/`, `Ollama/` | Local inference runtime caches |
+| `HuggingFace/` | HF hub cache + `token` — policy [`docs/HF_CACHE.md`](docs/HF_CACHE.md) (**never** `krea/Krea-2-Raw`) |
+| `LMStudio/`, `Ollama/` | Local inference runtime caches |
 | `logs/` | Intentionally empty, git-ignored |
 
 ## Key Paths
@@ -139,48 +140,6 @@ CI runs both plus a tracked-bytes hygiene check — see [`docs/CI.md`](docs/CI.m
 rule is the one that matters: any `Models\...` path in a routing document must be declared in
 `MODEL_HOSTS.md`, so a stale checkpoint reference fails the build instead of a session.
 
-## Beads Issue Tracker
-
-This project uses **bd (beads)** for issue tracking. Run `bd prime` to see full workflow context and commands.
-
-### Quick Reference
-
-```bash
-bd ready              # Find available work
-bd show <id>          # View issue details
-bd update <id> --claim  # Claim work
-bd close <id>         # Complete work
-```
-
-### Rules
-
-- Use `bd` for ALL task tracking — do NOT use TodoWrite, TaskCreate, or markdown TODO lists
-- Run `bd prime` for detailed command reference and session close protocol
-- Use `bd remember` for persistent knowledge — do NOT use MEMORY.md files
-
 ## Session Completion
 
-**When ending a work session**, you MUST complete ALL steps below. Work is NOT complete until `git push` succeeds.
-
-**MANDATORY WORKFLOW:**
-
-1. **File issues for remaining work** - Create issues for anything that needs follow-up
-2. **Run quality gates** (if code changed) - Tests, linters, builds
-3. **Update issue status** - Close finished work, update in-progress items
-4. **PUSH TO REMOTE** - This is MANDATORY:
-   ```bash
-   git pull --rebase
-   bd dolt push
-   git push
-   git status  # MUST show "up to date with origin"
-   ```
-5. **Clean up** - Clear stashes, prune remote branches
-6. **Verify** - All changes committed AND pushed
-7. **Hand off** - Provide context for next session
-
-**CRITICAL RULES:**
-- Work is NOT complete until `git push` succeeds
-- NEVER stop before pushing - that leaves work stranded locally
-- NEVER say "ready to push when you are" - YOU must push
-- If push fails, resolve and retry until it succeeds
-<!-- END BEADS INTEGRATION -->
+When ending a session that changed tracked files and `origin` exists: run `python scripts/check_knowledge.py` if docs changed, commit, then `git pull --rebase` → `git push`. See [`docs/GIT.md`](docs/GIT.md).

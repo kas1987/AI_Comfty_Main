@@ -1,0 +1,19 @@
+---
+description: HuggingFace hub cache on D:\.000_AI — never re-download Krea-2-Raw; read docs/HF_CACHE.md before hf CLI.
+globs:
+  - "HuggingFace/**"
+  - "scripts/**"
+  - ".00_Starter_BATs/**"
+  - "docs/HF_CACHE.md"
+  - "MODEL_HOSTS.md"
+alwaysApply: false
+---
+
+# HF hub cache
+
+Before any `hf download`, `huggingface-cli download`, or Python `snapshot_download`:
+
+1. Read [`docs/HF_CACHE.md`](../../docs/HF_CACHE.md).
+2. **Do not** fetch **`krea/Krea-2-Raw`** — production Krea-2 lives under `Models\diffusion_models\Krea-2\` per [`MODEL_HOSTS.md`](../../MODEL_HOSTS.md).
+3. New production weights → `Models\` + `MODEL_HOSTS.md`, not a 50+ GB hub cache tree.
+4. Preserve `HuggingFace/token` for gated Hub access.

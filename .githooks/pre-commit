@@ -26,9 +26,3 @@ while IFS= read -r path; do
 done <<EOF
 $(git diff --cached --name-only --diff-filter=ACM)
 EOF
-
-repo_root="$(git rev-parse --show-toplevel)"
-if [ -f "$repo_root/.beads/hooks/pre-commit" ]; then
-  # shellcheck disable=SC1091
-  . "$repo_root/.beads/hooks/pre-commit"
-fi

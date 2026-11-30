@@ -30,7 +30,7 @@ Full ignore list: [`.gitignore`](../.gitignore).
 2. **Commits:** [Conventional Commits](https://www.conventionalcommits.org/) — `type(scope): imperative summary`, body explains *why*.
 3. **Staging:** Prefer `git add <paths>` over `git add -A` unless the whole staged set is intentional.
 4. **Hooks:** Never `--no-verify` unless you explicitly chose to skip checks that turn.
-5. **Session end (when `origin` exists):** `git pull --rebase` → `bd dolt push` → `git push` → `git status` clean and up to date.
+5. **Session end (when `origin` exists):** `git pull --rebase` → `git push` → `git status` clean and up to date.
 
 **Control-plane sibling:** harness workflows live at `E:\.12_ComftyUI-Harness\comfyui-harness-workflows` (`REPO-COMFY`). Do not duplicate harness history into this repo.
 
@@ -39,10 +39,9 @@ Full ignore list: [`.gitignore`](../.gitignore).
 ```powershell
 cd D:\.000_AI
 git config core.hooksPath .githooks
-# optional: bd prime   # beads context
 ```
 
-Hooks: `.githooks/pre-commit` blocks weights/DBs and files &gt; 5 MB; chains to `.beads/hooks/*` when `bd` is installed.
+Hooks: `.githooks/pre-commit` blocks weights/DBs and files &gt; 5 MB.
 
 ## History note (2026-11-21)
 
