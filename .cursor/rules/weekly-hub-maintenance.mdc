@@ -1,0 +1,19 @@
+---
+description: Weekly D:\.000_AI cache/backup hygiene — automated task and agent expectations.
+globs:
+  - "scripts/weekly_hub_maintenance.ps1"
+  - "scripts/prune_hub_caches.ps1"
+  - "scripts/measure_hub_folders.ps1"
+  - "logs/**"
+alwaysApply: false
+---
+
+# Weekly hub maintenance
+
+Read [`docs/WEEKLY_MAINTENANCE.md`](../../docs/WEEKLY_MAINTENANCE.md).
+
+- Scheduled task: `000_AI_WeeklyHubMaintenance` (install: `.00_Starter_BATs/Install_Weekly_Hub_Maintenance.ps1`).
+- Manual: `.00_Starter_BATs/Run_Weekly_Hub_Maintenance.bat` or `scripts/weekly_hub_maintenance.ps1`.
+- **In scope:** `prune_hub_caches.ps1` (includes `prune_backups.ps1`), sizes, `check_knowledge.py`, HF ban probe.
+- **Out of scope:** `Models/` deletes, `hf download krea/Krea-2-Raw`, Comfy `input/` without Art stopped.
+- Agents doing ad-hoc junk cleanup should not duplicate a full weekly run unless the task is missing or the log is stale.

@@ -27,7 +27,7 @@ file listed them and they do not exist.
 | `docs/` | Git plane and ADRs |
 | `HuggingFace/` | HF hub cache + `token` — policy [`docs/HF_CACHE.md`](docs/HF_CACHE.md) (**never** `krea/Krea-2-Raw`) |
 | `LMStudio/`, `Ollama/` | Local inference runtime caches |
-| `logs/` | Intentionally empty, git-ignored |
+| `logs/` | Git-ignored; `weekly_hub_maintenance.log` from [`docs/WEEKLY_MAINTENANCE.md`](docs/WEEKLY_MAINTENANCE.md) |
 
 ## Key Paths
 

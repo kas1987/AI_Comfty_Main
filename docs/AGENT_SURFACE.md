@@ -20,6 +20,8 @@ Agents that **automate** Art, Hub, LM Studio, or local CLIs on this drive.
 5. **Close** — If `models.db` or `.80_DBs/*.db` changed, run `backup_db.ps1`.  
    **Done when:** backup ran or you record “no DB writes.”
 
+6. **Weekly hub** — On the owning workstation, expect task `000_AI_WeeklyHubMaintenance` (see [`WEEKLY_MAINTENANCE.md`](WEEKLY_MAINTENANCE.md)). Agents: after large deletes or cache work, spot-check `logs/weekly_hub_maintenance.log`; register the task if missing.
+
 ## Reference
 
 ### Art HTTP (promoted)

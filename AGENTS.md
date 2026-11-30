@@ -22,6 +22,7 @@ Central AI asset store and generation pipeline. All ComfyUI models, scripts, and
 **Model hosts:** [`MODEL_HOSTS.md`](MODEL_HOSTS.md) — the *tracked* Krea-2 host table (weights, quantisations, LoRA shelf, retired families).  
 **HF hub cache:** [`docs/HF_CACHE.md`](docs/HF_CACHE.md) — **never** re-download `krea/Krea-2-Raw` into `HuggingFace\`; production weights stay in `Models\`.  
 **Folder audit (delete / cache):** [`docs/FOLDER_HUB_AUDIT.md`](docs/FOLDER_HUB_AUDIT.md) — live vs retired verdicts for `archive/`, `Models/`, Comfy, caches, `tools/`.  
+**Weekly hub maintenance:** [`docs/WEEKLY_MAINTENANCE.md`](docs/WEEKLY_MAINTENANCE.md) — scheduled `scripts/weekly_hub_maintenance.ps1` (caches, backup retention, `check_knowledge`, HF ban probe); task `000_AI_WeeklyHubMaintenance`.  
 **This repo’s git plane:** [`docs/GIT.md`](docs/GIT.md) — governance-only; hooks at `.githooks/` (`core.hooksPath` set locally).  
 **Knowledge gate:** [`docs/CI.md`](docs/CI.md) — `python scripts/check_knowledge.py` locally, GitHub Actions on push.  
 **Repo consolidation:** skill `.agents/skills/repo-scaffold-dependency-evals/` — inventory, scaffold vs runtime, dependency evals, `docs/retired/` waves.  
@@ -96,6 +97,16 @@ trees are not mirrors — four scripts are forked and the pipeline copy is newer
 - `check_paths.py` — tree drift check
 - `dedup_slugs.py` / `deduplicate_slugs.py` — deduplication (two variants, both present)
 - `export_db_snapshot.py` — **does not exist**; listed in older revisions only
+
+## Weekly maintenance
+
+Machines that own `D:\.000_AI` should have the **Sunday 03:00** task registered once:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .00_Starter_BATs\Install_Weekly_Hub_Maintenance.ps1
+```
+
+Agents doing hygiene work: read [`docs/WEEKLY_MAINTENANCE.md`](docs/WEEKLY_MAINTENANCE.md). Prefer the weekly job for `prune_hub_caches.ps1` / `measure_hub_folders.ps1`; do **not** fold weight deletes or `Models/` lane edits into that job. If the log shows a banned HF cache or new `check_knowledge` failures, fix in-session — do not ignore.
 
 ## Session Completion
 

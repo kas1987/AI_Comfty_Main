@@ -135,6 +135,7 @@ Includes Hires latent refine, Face/Hand Detailer, ControlNet+Img2Img (Canny/Open
 | Folder live vs purge | [`docs/FOLDER_HUB_AUDIT.md`](docs/FOLDER_HUB_AUDIT.md) — all top-level runtime trees |
 | Prune DB backups | `pwsh scripts/prune_backups.ps1` (keeps 2 newest + `lora-manager-ui`) |
 | Hub junk + sizes | `pwsh scripts/prune_hub_caches.ps1` · `pwsh scripts/measure_hub_folders.ps1` — see [`docs/FOLDER_HUB_AUDIT.md`](docs/FOLDER_HUB_AUDIT.md) |
+| **Weekly hub maint** | [`docs/WEEKLY_MAINTENANCE.md`](docs/WEEKLY_MAINTENANCE.md) — `scripts/weekly_hub_maintenance.ps1`; install via `.00_Starter_BATs/Install_Weekly_Hub_Maintenance.ps1` (task `000_AI_WeeklyHubMaintenance`) |
 
 ## NSFW specialist sub-pipeline
 
