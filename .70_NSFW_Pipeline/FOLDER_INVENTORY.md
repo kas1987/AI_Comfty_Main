@@ -18,7 +18,7 @@ Updated: 2026-11-30. `.70_NSFW_Pipeline` is the physical and canonical Pipeline 
 
 ## Current pipeline contents
 
-- Keep active: `scripts/` (Krea/Atlas spine — no `nsfw_*`, no `queue_*`, no BSY drains), `comfyui_harness/`, `tests/` (Challenges JSON = historical prompts only), `library/`, operating docs. Pre-Krea archives: `archive/retired_2026-11-28_pre-krea2/` — Waves A–D indexed under [`docs/retired/`](../docs/retired/) (`pre-krea-pipeline-manifests`, `pipeline-legacy-queues`, `pipeline-nsfw-challenges`, `research-caches`, `semen-detector-lab`).
+- Keep active: `scripts/` (Krea/Atlas spine — no `nsfw_*`, no `queue_*`, no BSY drains, no Civitai T34 scouts), `comfyui_harness/`, `tests/` (Challenges JSON = historical prompts only), `library/`, operating docs. Krea cookbook pilots: `manual_analysis/cookbooks/checkpoints/krea2_turbo/Director Notes/queue_*.py` (see local `README.md`). Pre-Krea archives: `archive/retired_2026-11-28_pre-krea2/` — [`docs/retired/`](../docs/retired/) through lane F (`oneoff-scouts-and-wan`).
 - **Active script spine:** `run_focus_matrix.py`, `exercise_board.py`, `reconcile_miga_runs.py`, `act_sweep.py`, `atlas_gallery_organize.py`, `profile_image_intake.py`, `matrix_out_cleanup.py` (non-exhaustive; grep `scripts/` for live imports).
 - Reversible archive: 125 `_tmp*` scripts are in `archive/oneoff-scratch-scripts_2026-10-13/` with a restore list.
 - Active scripts, launch settings, workspace files, and operational references were migrated to `.70_NSFW_Pipeline`. The unnumbered `NSFW_Pipeline` junction was removed on 2026-10-24. The `.90_Pipeline` alias junction was retired on 2026-11-22, leaving `.70_NSFW_Pipeline` as the single name.

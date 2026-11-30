@@ -319,8 +319,8 @@ Still open after this pass (all verified 2026-11-22):
   its parent, so the first write fails.
 - **`scripts/dedup_slugs.py` and `scripts/deduplicate_slugs.py` both exist and differ** — pick one
   or document the split.
-- **Wan scripts outlived their model.** `scripts/wan_enhanced_motion_batch.py` and
-  `wan_output_monitor.py` remain although Wan was retired 2026-10-28 and the weights are gone.
+- **Wan scripts archived 2026-11-30** under `archive/retired_2026-11-28_pre-krea2/wan-motion-batch/`
+  (Wan weights gone since 2026-10-28).
 
 Items 1–4 are why a fresh agent session will build prompts against checkpoints that cannot
 load. `AGENTS.md` needs its Checkpoint-routing block rewritten against the Krea-2 shelf, and

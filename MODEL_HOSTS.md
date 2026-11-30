@@ -97,8 +97,8 @@ evidence it is unused.
 | Wan i2v / t2v | retired 2026-10-28 | `Models/VIDEO.md` |
 | `checkpoints\Pony`, `checkpoints\SDXL` shelves — 3 weights, 19.38 GB | purged 2026-11-22 | `Models/CHECKPOINT_MASTER.md` |
 
-`scripts/wan_enhanced_motion_batch.py` and `scripts/wan_output_monitor.py` still exist despite the
-retirement; they are stale code, not a live lane.
+Wan batch/monitor scripts archived 2026-11-30 under `archive/retired_2026-11-28_pre-krea2/wan-motion-batch/`
+(see `docs/retired/2026-11-30_oneoff-scouts-and-wan.md`).
 
 ## Settings that carry across hosts
 

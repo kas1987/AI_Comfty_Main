@@ -121,9 +121,9 @@ Retired one-off analyzers and queue experiments are kept under
   classes `AI_REVIEW_HUB/` as "LEGACY / IGNORE FOR PICKS", so the config is pointing at a
   deprecated home.
 - **`export_db_snapshot.py` does not exist** anywhere in the tree, though older docs list it.
-- **Wan scripts survive retirement.** `scripts/wan_enhanced_motion_batch.py` and
-  `wan_output_monitor.py` are still present although Wan was retired 2026-10-28 and its weights
-  are gone (`Models/CHECKPOINT_MASTER.md`).
+- **Wan scripts archived 2026-11-30.** `wan_enhanced_motion_batch.py` and `wan_output_monitor.py`
+  moved to `archive/retired_2026-11-28_pre-krea2/wan-motion-batch/` (Wan weights retired 2026-10-28;
+  `Models/CHECKPOINT_MASTER.md`).
 
 
 ## Knowledge gate (CI)
