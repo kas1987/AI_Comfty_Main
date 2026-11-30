@@ -102,7 +102,7 @@ def cmd_expand(args: argparse.Namespace) -> int:
         print(f"Wrote {len(runs)} workflows under {out_dir} (not queued)")
         return 0
     set_status(ex.id, "running")
-    with GenerationRuns(HttpComfyClient()) as gr:
+    with GenerationRuns(HttpComfyClient(), record_miga=bool(getattr(args, "miga", False))) as gr:
         for run in runs:
             handle = gr.submit(run)
             print(f"  queued {run.run_name} -> {handle.prompt_id}")
@@ -176,6 +176,7 @@ def main() -> int:
     e.add_argument("--scheduler", default="normal")
     e.add_argument("--width", type=int, default=832)
     e.add_argument("--height", type=int, default=1216)
+    e.add_argument("--miga", action="store_true", help="Persist generation_runs to miga.db")
     e.set_defaults(func=cmd_expand)
 
     p = sub.add_parser("propose")

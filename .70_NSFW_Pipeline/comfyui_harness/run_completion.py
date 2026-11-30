@@ -120,7 +120,9 @@ def reconcile_finished_runs(
 
     factory = run_store_factory or (
         lambda: GenerationRuns(
-            HttpComfyClient(base_url=base_url, output_dir=output_dir), db_path=db_path
+            HttpComfyClient(base_url=base_url, output_dir=output_dir),
+            db_path=db_path,
+            record_miga=True,
         )
     )
     with factory() as run_store:

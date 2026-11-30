@@ -409,6 +409,7 @@ def materialize_and_queue(
     wait: bool = False,
     exercise_id: str | None = None,
     skip_existing: bool = False,
+    record_miga: bool = False,
 ) -> dict[str, Any]:
     """Shared dry-run / queue path for exercises and matrix composer.
 
@@ -431,7 +432,7 @@ def materialize_and_queue(
         set_status(exercise_id, "running")
     queued: list[dict[str, Any]] = []
     skipped: list[dict[str, Any]] = []
-    with GenerationRuns(HttpComfyClient()) as gr:
+    with GenerationRuns(HttpComfyClient(), record_miga=record_miga) as gr:
         for run in runs:
             if skip_existing:
                 existing = gr.find(run.session_name, run.run_name)

@@ -204,11 +204,19 @@ def build_graph(run: GenerationRun, *, control_after_generate: bool = True) -> d
 
 
 class GenerationRuns:
-    """Queues Generation Runs and records each one in miga.db."""
+    """Queues Generation Runs; optionally persists each one in miga.db."""
 
-    def __init__(self, client: ComfyClient, db_path: Path = MIGA_DB):
+    def __init__(
+        self,
+        client: ComfyClient,
+        db_path: Path = MIGA_DB,
+        *,
+        record_miga: bool = False,
+    ):
         self._client = client
-        self._conn = sqlite3.connect(str(db_path))
+        self._record_miga = record_miga
+        store_path = db_path if record_miga else Path(":memory:")
+        self._conn = sqlite3.connect(str(store_path))
         self._conn.row_factory = sqlite3.Row
         self._conn.execute("PRAGMA journal_mode=WAL")
         self._conn.execute(SCHEMA)
@@ -263,10 +271,10 @@ class GenerationRuns:
         self._conn.commit()
         run_id = cur.lastrowid
         assert run_id is not None
-        # Index as soon as miga has the row (covers wait-ckpt stack without per-image wait).
-        from comfyui_harness.hub_indexes import index_run_safe
+        if self._record_miga:
+            from comfyui_harness.hub_indexes import index_run_safe
 
-        index_run_safe(run_id)
+            index_run_safe(run_id)
         if isinstance(self._client, HttpComfyClient):
             self._client.run_token = token
         try:
@@ -284,11 +292,10 @@ class GenerationRuns:
             (prompt_id, run_id),
         )
         self._conn.commit()
-        # The Run Index is a projection of Miga; keep its live status aligned
-        # as soon as Comfy accepts the prompt.
-        from comfyui_harness.hub_indexes import index_run_safe
+        if self._record_miga:
+            from comfyui_harness.hub_indexes import index_run_safe
 
-        index_run_safe(run_id)
+            index_run_safe(run_id)
         return RunHandle(run_id, prompt_id)
 
     def wait(self, handle: RunHandle) -> RunResult:
@@ -357,8 +364,7 @@ class GenerationRuns:
             ("completed" if ok else "failed", output_path, completed_at, run_id),
         )
         self._conn.commit()
-        # Keep Seed Library + Run Index current for both successful and failed
-        # terminal outcomes (miga is SoT; PNG is recovery only).
-        from comfyui_harness.hub_indexes import index_run_safe
+        if self._record_miga:
+            from comfyui_harness.hub_indexes import index_run_safe
 
-        index_run_safe(run_id)
+            index_run_safe(run_id)

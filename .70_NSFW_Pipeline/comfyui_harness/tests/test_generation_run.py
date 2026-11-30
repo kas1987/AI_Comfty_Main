@@ -143,7 +143,7 @@ def db_path(tmp_path: Path) -> Path:
 
 def test_submit_then_wait_records_full_lifecycle(db_path):
     client = FakeComfyClient(db_path)
-    with GenerationRuns(client, db_path) as runs:
+    with GenerationRuns(client, db_path, record_miga=True) as runs:
         handle = runs.submit(_run())
         mid = _row(db_path)
         assert (mid["status"], mid["comfyui_prompt_id"]) == ("running", "prompt-1")
@@ -172,7 +172,7 @@ def test_submit_indexes_running_status_after_comfy_accepts(db_path, monkeypatch)
         indexed.append((run_id, _row(db_path)["status"]))
 
     monkeypatch.setattr("comfyui_harness.hub_indexes.index_run_safe", record_index_status)
-    with GenerationRuns(FakeComfyClient(), db_path) as runs:
+    with GenerationRuns(FakeComfyClient(), db_path, record_miga=True) as runs:
         handle = runs.submit(_run())
 
     assert handle.prompt_id == "prompt-1"
@@ -188,7 +188,7 @@ def test_failed_terminal_status_is_reindexed(db_path, monkeypatch):
     monkeypatch.setattr("comfyui_harness.hub_indexes.index_run_safe", record_index_status)
     client = FakeComfyClient()
     client.result = RunResult(False, error="node execution failed")
-    with GenerationRuns(client, db_path) as runs:
+    with GenerationRuns(client, db_path, record_miga=True) as runs:
         runs.wait(runs.submit(_run()))
 
     assert indexed == [(1, "pending"), (1, "running"), (1, "failed")]
@@ -196,14 +196,14 @@ def test_failed_terminal_status_is_reindexed(db_path, monkeypatch):
 
 def test_pending_row_exists_before_queueing(db_path):
     client = FakeComfyClient(db_path)
-    with GenerationRuns(client, db_path) as runs:
+    with GenerationRuns(client, db_path, record_miga=True) as runs:
         runs.submit(_run())
     assert client.status_at_queue == ["pending"]
 
 
 def test_queued_graph_is_the_built_graph(db_path):
     client = FakeComfyClient()
-    with GenerationRuns(client, db_path) as runs:
+    with GenerationRuns(client, db_path, record_miga=True) as runs:
         runs.submit(_run())
     assert client.queued == [build_graph(_run())]
 
@@ -211,7 +211,7 @@ def test_queued_graph_is_the_built_graph(db_path):
 def test_rejected_queue_marks_row_failed(db_path):
     client = FakeComfyClient()
     client.reject = True
-    with GenerationRuns(client, db_path) as runs:
+    with GenerationRuns(client, db_path, record_miga=True) as runs:
         handle = runs.submit(_run())
         result = runs.wait(handle)
     row = _row(db_path)
@@ -224,7 +224,7 @@ def test_rejected_queue_marks_row_failed(db_path):
 def test_timeout_marks_row_failed(db_path):
     client = FakeComfyClient()
     client.timeout = True
-    with GenerationRuns(client, db_path) as runs:
+    with GenerationRuns(client, db_path, record_miga=True) as runs:
         result = runs.wait(runs.submit(_run()))
     assert not result.ok
     assert _row(db_path)["status"] == "failed"
@@ -238,7 +238,7 @@ def test_resume_after_async_queue_drain_persists_completion_and_output(db_path):
         output_paths=["act_sweep/dap_s6000_00001_.png"],
         completed_at="2026-10-05T22:41:46Z",
     )
-    with GenerationRuns(client, db_path) as runs:
+    with GenerationRuns(client, db_path, record_miga=True) as runs:
         handle = runs.submit(_run())
         assert _row(db_path)["status"] == "running"
 
@@ -254,7 +254,7 @@ def test_resume_after_async_queue_drain_persists_completion_and_output(db_path):
 def test_comfy_error_marks_row_failed(db_path):
     client = FakeComfyClient()
     client.result = RunResult(False, error="node error")
-    with GenerationRuns(client, db_path) as runs:
+    with GenerationRuns(client, db_path, record_miga=True) as runs:
         result = runs.wait(runs.submit(_run()))
     assert result.error == "node error"
     row = _row(db_path)
@@ -268,9 +268,9 @@ def test_existing_live_schema_and_rows_are_untouched(db_path):
     conn.commit()
     conn.close()
 
-    with GenerationRuns(FakeComfyClient(), db_path) as runs:
+    with GenerationRuns(FakeComfyClient(), db_path, record_miga=True) as runs:
         runs.submit(_run())
-    with GenerationRuns(FakeComfyClient(), db_path):
+    with GenerationRuns(FakeComfyClient(), db_path, record_miga=True):
         pass
 
     conn = sqlite3.connect(str(db_path))

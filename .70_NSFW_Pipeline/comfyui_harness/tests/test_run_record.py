@@ -61,7 +61,7 @@ def db_path(tmp_path: Path) -> Path:
 
 
 def test_get_run_returns_queue_time_fields(db_path: Path):
-    with GenerationRuns(_FakeClient(), db_path) as runs:
+    with GenerationRuns(_FakeClient(), db_path, record_miga=True) as runs:
         handle = runs.submit(_run())
         runs.wait(handle)
     rec = get_run(handle.run_id, db_path=db_path)
@@ -75,7 +75,7 @@ def test_get_run_returns_queue_time_fields(db_path: Path):
 
 
 def test_iter_runs_orders_and_filters_canonical_records(db_path: Path):
-    with GenerationRuns(_FakeClient(), db_path) as runs:
+    with GenerationRuns(_FakeClient(), db_path, record_miga=True) as runs:
         first = runs.submit(_run(metadata={"exercise_id": "ex-a", "axis_value": "first"}))
         runs.wait(first)
         second = runs.submit(_run(metadata={"exercise_id": "ex-b", "axis_value": "second"}))
@@ -89,7 +89,7 @@ def test_iter_runs_orders_and_filters_canonical_records(db_path: Path):
 
 
 def test_get_run_by_output_matches_filename(db_path: Path):
-    with GenerationRuns(_FakeClient(), db_path) as runs:
+    with GenerationRuns(_FakeClient(), db_path, record_miga=True) as runs:
         handle = runs.submit(_run())
         runs.wait(handle)
     rec = get_run_by_output(
@@ -100,7 +100,7 @@ def test_get_run_by_output_matches_filename(db_path: Path):
 
 
 def test_record_for_insight_prefers_miga_over_png(db_path: Path):
-    with GenerationRuns(_FakeClient(), db_path) as runs:
+    with GenerationRuns(_FakeClient(), db_path, record_miga=True) as runs:
         handle = runs.submit(_run())
         runs.wait(handle)
 

@@ -421,7 +421,14 @@ def _act_batch_record(
     )
 
 
-def run_sweep(acts: list[str], seeds: list[int], dry_run=False, session_name: str = ""):
+def run_sweep(
+    acts: list[str],
+    seeds: list[int],
+    dry_run=False,
+    session_name: str = "",
+    *,
+    record_miga: bool = False,
+):
     OUT_DIR.mkdir(parents=True, exist_ok=True)
 
     batch_id = "act_sweep_" + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
@@ -476,7 +483,7 @@ def run_sweep(acts: list[str], seeds: list[int], dry_run=False, session_name: st
                 n += 1
                 _one(None, act, seed)
     else:
-        with GenerationRuns(HttpComfyClient()) as runs:
+        with GenerationRuns(HttpComfyClient(), record_miga=record_miga) as runs:
             for act in acts:
                 for seed in seeds:
                     n += 1
@@ -595,13 +602,22 @@ if __name__ == "__main__":
     parser.add_argument(
         "--session", default="", help="Session name tag stored in miga.db"
     )
+    parser.add_argument(
+        "--miga",
+        action="store_true",
+        help="Persist generation_runs to miga.db (default: off)",
+    )
     args = parser.parse_args()
 
     if args.iterate:
         iterate(args.acts, args.seeds, session_name=args.session)
     else:
         results = run_sweep(
-            args.acts, args.seeds, dry_run=args.dry_run, session_name=args.session
+            args.acts,
+            args.seeds,
+            dry_run=args.dry_run,
+            session_name=args.session,
+            record_miga=args.miga,
         )
         passed = sum(1 for r in results if r["ok"])
         print(f"\nDone: {passed}/{len(results)} completed. Outputs -> {OUT_DIR}")

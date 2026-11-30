@@ -52,7 +52,7 @@ Runbook: `press/RUNS.md`, `docs/PRINTING_PRESS.md`.
 | Surface | Role | Code home |
 |---------|------|-----------|
 | `:8188` | ComfyUI-Art HTTP | `ComfyUI-Art/` |
-| — | Matrix / exercises / miga sync | `.70_NSFW_Pipeline/scripts/run_focus_matrix.py`, `exercise_board.py`, `reconcile_miga_runs.py` |
+| — | Matrix / exercises (optional `--miga`) | `.70_NSFW_Pipeline/scripts/run_focus_matrix.py`, `exercise_board.py` |
 
 Matrix Seeding Hub browser retired 2026-11-30 — [`docs/retired/2026-11-30_matrix-seeding-hub.md`](retired/2026-11-30_matrix-seeding-hub.md).
 

@@ -151,7 +151,7 @@ def test_ethnicity_run_writes_batch_record_with_exact_generated_run_ids(tmp_path
     class FakeRuns:
         next_id = 100
 
-        def __init__(self, _client):
+        def __init__(self, _client, record_miga=False):
             self.records = {}
 
         def __enter__(self):

@@ -135,7 +135,9 @@ def reconcile_running(*, session_prefix: str | None = None, limit: int | None = 
     conn.close()
 
     done = pending = failed = 0
-    with GenerationRuns(HttpComfyClient()) as gr:
+    from comfyui_harness.db import MIGA_DB
+
+    with GenerationRuns(HttpComfyClient(), db_path=MIGA_DB, record_miga=True) as gr:
         for rid in ids:
             try:
                 result = gr.resume(rid, wait=False)

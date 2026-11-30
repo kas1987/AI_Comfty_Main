@@ -334,6 +334,7 @@ def main() -> int:
         help="GPU cool-down after queue drains, before next batch/round (default 600)",
     )
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--miga", action="store_true", help="Persist generation_runs to miga.db")
     args = ap.parse_args()
 
     matrix = load_matrix(args.matrix)
@@ -455,7 +456,7 @@ def main() -> int:
             for b in cycle:
                 yield b
 
-    with GenerationRuns(HttpComfyClient()) as gr:
+    with GenerationRuns(HttpComfyClient(), record_miga=args.miga) as gr:
         for block in block_iter():
             if max_rounds is not None and round_i >= max_rounds:
                 print(f"stop: max-rounds={max_rounds}", flush=True)

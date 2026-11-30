@@ -348,6 +348,7 @@ def run_phase(
     wait: bool,
     export_pack: bool,
     skip_existing: bool = False,
+    record_miga: bool = False,
 ) -> dict:
     phase = phase_by_id(matrix, phase_id)
     exercise_id = None
@@ -375,6 +376,7 @@ def run_phase(
         wait=wait,
         exercise_id=exercise_id,
         skip_existing=skip_existing,
+        record_miga=record_miga,
     )
     result["phase"] = phase_id
     result["session_name"] = session
@@ -476,9 +478,14 @@ def main() -> int:
         ),
     )
     ap.add_argument(
+        "--miga",
+        action="store_true",
+        help="Persist generation_runs to miga.db and refresh run_index (default: off)",
+    )
+    ap.add_argument(
         "--skip-existing",
         action="store_true",
-        help="Skip run_name already present in miga for that session (resume-safe)",
+        help="With --miga: skip run_name already present in miga for that session",
     )
     ap.add_argument(
         "--export-pack",
@@ -561,6 +568,7 @@ def main() -> int:
                     wait=per_image_wait,
                     export_pack=args.export_pack,
                     skip_existing=args.skip_existing,
+                    record_miga=args.miga,
                 )
             )
             print(
@@ -595,7 +603,7 @@ def main() -> int:
                     if summary.get("ckpt_id") == ckpt_id
                     for item in summary.get("queued", [])
                 ]
-                with GenerationRuns(HttpComfyClient()) as run_store:
+                with GenerationRuns(HttpComfyClient(), record_miga=args.miga) as run_store:
                     reconciled = _reconcile_queued_runs(batch, run_store)
                 drain["reconciliation"] = reconciled
                 if reconciled["pending"] or reconciled["failed"] or reconciled["errors"]:
@@ -614,7 +622,7 @@ def main() -> int:
     (args.matrix.parent / "LAST_RUN.json").write_text(
         json.dumps(summaries, indent=2, default=str) + "\n", encoding="utf-8"
     )
-    if args.queue:
+    if args.queue and args.miga:
         try:
             from comfyui_harness.hub_indexes import sync_all
 

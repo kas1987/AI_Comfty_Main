@@ -130,7 +130,7 @@ def test_runs_for_exercise_reads_miga(tmp_path: Path, sample_ex: PromptExercise)
             return RunResult(True, path)
 
     client = Fake()
-    with GenerationRuns(client, miga) as gr:
+    with GenerationRuns(client, miga, record_miga=True) as gr:
         for run in runs:
             gr.wait(gr.submit(run))
     found = runs_for_exercise(sample_ex.id, miga_db=miga)

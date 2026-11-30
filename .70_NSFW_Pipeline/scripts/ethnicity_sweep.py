@@ -489,7 +489,7 @@ def _ethnicity_batch_record(batch_id, chars, acts, combos, rows, session_name):
     )
 
 
-def run(chars, acts, seeds, dry_run=False, session_name: str = ""):
+def run(chars, acts, seeds, dry_run=False, session_name: str = "", *, record_miga: bool = False):
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     if not dry_run and not wait_for_comfy():
         sys.exit(1)
@@ -545,7 +545,7 @@ def run(chars, acts, seeds, dry_run=False, session_name: str = ""):
             for seed in act_seeds:
                 _one(None, char_key, act_key, seed)
     else:
-        with GenerationRuns(HttpComfyClient()) as runs:
+        with GenerationRuns(HttpComfyClient(), record_miga=record_miga) as runs:
             for char_key, act_key, act_seeds in combos:
                 for seed in act_seeds:
                     _one(runs, char_key, act_key, seed)
@@ -575,6 +575,7 @@ if __name__ == "__main__":
     p.add_argument("--seeds", nargs="+", type=int, default=BASE_SEEDS)
     p.add_argument("--dry-run", action="store_true")
     p.add_argument("--session", default="", help="Session name tag stored in miga.db")
+    p.add_argument("--miga", action="store_true", help="Persist generation_runs to miga.db")
     args = p.parse_args()
     run(
         args.chars,
@@ -582,4 +583,5 @@ if __name__ == "__main__":
         args.seeds,
         dry_run=args.dry_run,
         session_name=args.session,
+        record_miga=args.miga,
     )

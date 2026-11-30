@@ -63,7 +63,7 @@ def test_seed_role_persisted_on_submit(tmp_path: Path):
 
     run = a.make_run("dap", 6000, session_name="s")
     db = tmp_path / "miga.db"
-    with GenerationRuns(_FakeClient(), db) as runs:
+    with GenerationRuns(_FakeClient(), db, record_miga=True) as runs:
         runs.submit(run)
     conn = sqlite3.connect(str(db))
     meta = json.loads(conn.execute("SELECT metadata FROM generation_runs").fetchone()[0])
