@@ -98,6 +98,8 @@ logs/
 /_tmp_*
 /.scratch_*.py
 /__pycache__/
+file_metadata.csv
+collect_file_metadata.py
 
 # Art Dev (also listed above)
 ComfyUI-Art-Dev/

@@ -134,6 +134,7 @@ Includes Hires latent refine, Face/Hand Detailer, ControlNet+Img2Img (Canny/Open
 | HF hub cache policy / auth | [`docs/HF_CACHE.md`](docs/HF_CACHE.md) — keep `HuggingFace/token`; **never** cache `krea/Krea-2-Raw` |
 | Folder live vs purge | [`docs/FOLDER_HUB_AUDIT.md`](docs/FOLDER_HUB_AUDIT.md) — all top-level runtime trees |
 | Prune DB backups | `pwsh scripts/prune_backups.ps1` (keeps 2 newest + `lora-manager-ui`) |
+| Hub junk + sizes | `pwsh scripts/prune_hub_caches.ps1` · `pwsh scripts/measure_hub_folders.ps1` — see [`docs/FOLDER_HUB_AUDIT.md`](docs/FOLDER_HUB_AUDIT.md) |
 
 ## NSFW specialist sub-pipeline
 
