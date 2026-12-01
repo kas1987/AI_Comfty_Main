@@ -2,7 +2,7 @@
 # Matrix Seeding Hub (:8791) retired 2026-11-30 — not started here.
 # Run on the Windows desktop (not the laptop). Same tailscale account as the laptop.
 $ErrorActionPreference = 'Stop'
-$Root = 'D:\.000_AI'
+$Root = 'D:\.000_CUI'
 $Tailscale = 'C:\Program Files\Tailscale\tailscale.exe'
 $PyArt = "$Root\ComfyUI-Art\.venv\Scripts\python.exe"
 $Py311 = 'C:\Users\kas41\AppData\Local\Programs\Python\Python311\python.exe'

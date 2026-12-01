@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Knowledge-plane gate for D:\\.000_AI.
+"""Knowledge-plane gate for D:\\.000_CUI (compat junction D:\\.000_AI).
 
 The tracked knowledge documents are the only thing an agent reads before it writes a workflow.
 When they disagree with disk, a session builds prompts against checkpoints that cannot load
@@ -8,7 +8,7 @@ build failure instead of a discovery.
 
 Two environments are deliberately distinguished:
 
-* **workstation** — a real checkout on ``D:\\.000_AI`` where ``Models/``, ``ComfyUI-Art/`` and the
+* **workstation** — a real checkout on ``D:\\.000_CUI`` (compat ``D:\\.000_AI``) where ``Models/``, ``ComfyUI-Art/`` and the
   other git-ignored trees are present. Path claims are checked against the filesystem.
 * **ci** — a bare clone. Git-ignored trees are absent, so a cited path only has to be *tracked* or
   *declared* in ``MODEL_HOSTS.md``. Claiming a host that is neither is an error in both modes.

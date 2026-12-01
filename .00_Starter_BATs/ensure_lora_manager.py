@@ -14,7 +14,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-ROOT = Path(r"D:\.000_AI")
+ROOT = Path(r"D:\.000_CUI")
 ART = ROOT / "ComfyUI-Art"
 MANAGER = ART / "custom_nodes" / "ComfyUI-Lora-Manager"
 SKIN = ART / "custom_nodes" / "lora-manager-ui-dev"

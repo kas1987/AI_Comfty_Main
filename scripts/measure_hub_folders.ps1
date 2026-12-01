@@ -1,5 +1,5 @@
-# Quick size table for every top-level entry under D:\.000_AI (for FOLDER_HUB_AUDIT.md).
-param([string]$Root = "D:\.000_AI")
+# Quick size table for every top-level entry under D:\.000_CUI (for FOLDER_HUB_AUDIT.md).
+param([string]$Root = "D:\.000_CUI")
 
 Get-ChildItem $Root -Force | Where-Object { $_.Name -ne ".git" } | ForEach-Object {
     if ($_.PSIsContainer) {

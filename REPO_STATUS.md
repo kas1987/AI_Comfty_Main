@@ -5,7 +5,7 @@
 | **Status** | `ACTIVE` / **PUBLISHED** |
 | **Registry ID** | `REPO-AI-ASSETS` |
 | **Role** | Canonical ComfyUI-Art runtime, shared Models, GameArt library (not a git product repo) |
-| **Local path** | `d:/.000_AI` |
+| **Local path** | `d:/.000_CUI` (compat junction `d:/.000_AI`) |
 | **Updated** | 2026-11-22 |
 | **Git** | Local `main` tracks `origin/chore/governance-baseline` (GitHub's default HEAD). `origin/main` also exists and now matches local HEAD. A separate `origin/Main` branch holds an unrelated 2-commit upload lineage. See [`docs/GIT.md`](docs/GIT.md), ADR [`docs/adr/0001-fresh-git-baseline.md`](docs/adr/0001-fresh-git-baseline.md) |
 | **Remote** | `https://github.com/kas1987/AI_Comfty_Main.git` |
@@ -13,9 +13,9 @@
 ## Rules
 
 1. Git tracks governance and scripts only — no model weight commits (`docs/GIT.md` + `.githooks/pre-commit`).
-2. **Active Art:** `Start_ComfyUI_Art.bat` / `ComfyUI-Art` — live outputs under `D:\.000_AI_Studio_Lib\media\.01_StudioShoot`. The `.20_Matrix_Seeds/` tree is **partly retired**: `_OUT/` PNGs were wiped 2026-10-28 and `MATRIX_SEEDS_OUT` in `db_paths.py` already points at `.01_StudioShoot`; `keepers/` is gone and nothing recreates it. But `.20_Matrix_Seeds/char_lora_datasets/` is *still* the configured char-LoRA export root (`export_char_lora_candidates.py:44`) and is recreated by `mkdir(parents=True)` on the next export. `archive/.01_OUT/` is history only.
+2. **Active Art:** `Start_ComfyUI_Art.bat` / `ComfyUI-Art` — live outputs under `D:\.117_Studio_Lib\media\.01_StudioShoot`. The `.20_Matrix_Seeds/` tree is **partly retired**: `_OUT/` PNGs were wiped 2026-10-28 and `MATRIX_SEEDS_OUT` in `db_paths.py` already points at `.01_StudioShoot`; `keepers/` is gone and nothing recreates it. But `.20_Matrix_Seeds/char_lora_datasets/` is *still* the configured char-LoRA export root (`export_char_lora_candidates.py:44`) and is recreated by `mkdir(parents=True)` on the next export. `archive/.01_OUT/` is history only.
 3. Checkpoint roles/scores: `ComfyUI-Art/library/` + `Models/PIPELINE_CHECKPOINTS.json`.
-4. Metadata-lab / pipeline (`D:\.102_Chromatic_Tele\.70_NSFW_Pipeline\`, `.01_Taxonomy\`, `.75_Manual_Analysis\`, `.74_Voice_Vault\`, `.72_Lab_Scripts\`): split out of `D:\.000_AI` on 2026-12-01 ([`docs/retired/2026-12-01_lab-split.md`](docs/retired/2026-12-01_lab-split.md)) — never copy into runtime-hub or harness git repos.
+4. Metadata-lab / pipeline (`D:\.102_Chromatic_Tele\.70_NSFW_Pipeline\`, `.01_Taxonomy\`, `.75_Manual_Analysis\`, `.74_Voice_Vault\`, `.72_Lab_Scripts\`): split out of `D:\.000_CUI` (`D:\.000_AI`) on 2026-12-01 ([`docs/retired/2026-12-01_lab-split.md`](docs/retired/2026-12-01_lab-split.md)) — never copy into runtime-hub or harness git repos.
 5. March Models quarantine/allowlist meta: **moved off-tree** 2026-11-22 → `D:\_QUARANTINE_2026-11-22_tier1\models-docs\` (`MODEL_RATIONALIZATION_BASELINE_2026-03-23.md`, `MODEL_CATALOG.json`, `ARCHIVE_REVIEW_2026-10.md`). `Models/_archive_meta/` no longer exists. Not active policy.
 6. **Root files only:** hub docs (`COMFYUI_HUB.md`, `AGENTS.md`, …), `models.db`, `backup_db.ps1`, workspace JSON. No `_tmp_*.py` (see `archive/root_scratch_2026-11-22/`; audit in [`docs/ARCHIVE_PROVENANCE.md`](docs/ARCHIVE_PROVENANCE.md)).
 
@@ -44,11 +44,11 @@ turbo with `er_sde` or euler + `simple`, 8–10 steps, 2–2.5 MP; SNOFS and Rea
 
 ```bash
 # Knowledge plane (doc/JSON/link/host-citation gates; also runs in CI)
-python D:/.000_AI/scripts/check_knowledge.py
+python D:/.000_CUI/scripts/check_knowledge.py
 
 # Art library + Models mirror
-python D:/.000_AI/ComfyUI-Art/scripts/checkpoint_library.py query --status active
-python D:/.000_AI/Models/refresh_model_index.py
+python D:/.000_CUI/ComfyUI-Art/scripts/checkpoint_library.py query --status active
+python D:/.000_CUI/Models/refresh_model_index.py
 
 # Portfolio audit (when on harness machine)
 cd e:/.10_AI-project-management-harness/ai-project-management-harness

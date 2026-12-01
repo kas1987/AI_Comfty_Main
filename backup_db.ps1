@@ -2,15 +2,15 @@
 # GameArt findings SoT: ComfyUI-Art\library\ — not this DB.
 
 $timestamp = Get-Date -Format "yyyy-MM-dd_HH-mm"
-$dest = "D:\.000_AI\backups\$timestamp"
+$dest = "D:\.000_CUI\backups\$timestamp"
 New-Item -ItemType Directory -Path $dest -Force | Out-Null
 
 # Metadata-lab SQLite DBs moved on 2026-12-01 and are backed up by D:\.102_Chromatic_Tele\scripts\backup_lab_dbs.ps1.
 $sources = @(
-    "D:\.000_AI\models.db",
-    "D:\.000_AI\ComfyUI-Art\library\checkpoint_library.sqlite",
-    "D:\.000_AI\Models\model_compatibility.db",
-    "D:\.000_AI\Models\checkpoint_cards.sqlite"
+    "D:\.000_CUI\models.db",
+    "D:\.000_CUI\ComfyUI-Art\library\checkpoint_library.sqlite",
+    "D:\.000_CUI\Models\model_compatibility.db",
+    "D:\.000_CUI\Models\checkpoint_cards.sqlite"
 )
 
 $copied = 0

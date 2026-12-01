@@ -9,12 +9,12 @@
   "project": "000 AI — Central AI asset store, ComfyUI runtime, generation pipeline, models DB",
   "version": "1.0.0",
   "status": "active",
-  "updated_at": "2026-11-22",
+  "updated_at": "2026-12-01",
   "surface_kind": "workstation",
   "chromatic_folder_system": {
     "parent_standard_ref": "e:/.00_Chromatic_Systems/CHROMATIC_TREES.md",
     "compliance": "partial",
-    "notes": "Local workstation surface with a git remote (see 'github'); governance and scripts only, no model weights. Governance hub is e:/.12_ComftyUI-Harness."
+    "notes": "Local workstation surface at D:/.000_CUI (compat junction D:/.000_AI) with a git remote (see 'github'); governance and runtime scripts only, no model weights. Governance hub is e:/.12_ComftyUI-Harness."
   },
   "allowDirectories": [
     "ComfyUI-Art", "Models", "scripts", ".80_DBs", "TTS", "backups",

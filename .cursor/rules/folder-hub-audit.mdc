@@ -1,5 +1,5 @@
 ---
-description: Entire D:\.000_AI hub audit — live vs cache vs retired; read docs/FOLDER_HUB_AUDIT.md before any delete.
+description: Entire D:\.000_CUI (compat D:\.000_AI) hub audit — live vs cache vs retired; read docs/FOLDER_HUB_AUDIT.md before any delete.
 globs:
   - "archive/**"
   - "backups/**"

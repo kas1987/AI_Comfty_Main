@@ -1,4 +1,4 @@
-# Folder hub audit — entire `D:\.000_AI`
+# Folder hub audit — entire `D:\.000_CUI` (compat `D:\.000_AI`)
 
 **Measured:** 2026-11-30 (post-purge). **~415 GB** on disk excluding `.git`.  
 **Companions:** [`HF_CACHE.md`](HF_CACHE.md), [`WEEKLY_MAINTENANCE.md`](WEEKLY_MAINTENANCE.md), [`TECH_ASSETS.md`](../TECH_ASSETS.md), [`D_DRIVE_CLEANUP_BACKLOG.md`](D_DRIVE_CLEANUP_BACKLOG.md).

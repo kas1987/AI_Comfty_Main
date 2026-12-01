@@ -4,10 +4,10 @@
 			"path": "."
 		},
 		{
-			"path": "../.000_AI_LoRA_Lab"
+			"path": "../.003_LoRA_Lab"
 		},
 		{
-			"path": "../.000_AI_Studio_Lib"
+			"path": "../.117_Studio_Lib"
 		}
 	],
 	"settings": {

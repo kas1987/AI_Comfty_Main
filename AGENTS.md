@@ -1,11 +1,11 @@
-# D:\.000_AI — ComfyUI & Model Runtime Hub
+# D:\.000_CUI — ComfyUI & Model Runtime Hub
 
 ## Portfolio Governance
 
 | Field | Value |
 |-------|-------|
 | Surface ID | `SURFACE-000-AI` |
-| Role | Runtime hub — ComfyUI runtime, shared Models, `models.db`, TTS/Audio (`D:\.000_AI`) |
+| Role | Runtime hub — ComfyUI runtime, shared Models, `models.db`, TTS/Audio (`D:\.000_CUI`; compat junction `D:\.000_AI`) |
 | Metadata lab | `D:\.102_Chromatic_Tele` (`.01_Taxonomy`, `.70_NSFW_Pipeline`, `.75_Manual_Analysis`, `.74_Voice_Vault`, `.72_Lab_Scripts`, lab `.80_DBs/` — split 2026-12-01; see [`docs/retired/2026-12-01_lab-split.md`](docs/retired/2026-12-01_lab-split.md)) |
 | Parent epic | EPIC-COMFY-008 |
 | Governance hub | `e:/.12_ComftyUI-Harness/comfyui-harness-workflows` (REPO-COMFY) |
@@ -36,11 +36,11 @@ Central AI runtime hub and model store. All shared ComfyUI weights, inference ru
 
 | Resource | Path |
 |---|---|
-| Models DB | `D:\.000_AI\models.db` — backed up to `D:\.000_AI\backups\` on session end |
-| Checkpoints | `D:\.000_AI\Models\checkpoints\` |
-| LoRAs | `D:\.000_AI\Models\loras\` |
+| Models DB | `D:\.000_CUI\models.db` — backed up to `D:\.000_CUI\backups\` on session end |
+| Checkpoints | `D:\.000_CUI\Models\checkpoints\` |
+| LoRAs | `D:\.000_CUI\Models\loras\` |
 | Taxonomy DB | `D:\.04_Prism\taxonomy.db` |
-| HF auth token | `D:\.000_AI\HuggingFace\token` — see `docs/HF_CACHE.md` |
+| HF auth token | `D:\.000_CUI\HuggingFace\token` — see `docs/HF_CACHE.md` |
 
 ## Critical Rules
 
@@ -97,7 +97,7 @@ and NSFW pipeline scripts moved on 2026-12-01 to `D:\.102_Chromatic_Tele`
 
 ## Weekly maintenance
 
-Machines that own `D:\.000_AI` should have the **Sunday 03:00** task registered once:
+Machines that own `D:\.000_CUI` (compat junction `D:\.000_AI`) should have the **Sunday 03:00** task registered once:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .00_Starter_BATs\Install_Weekly_Hub_Maintenance.ps1

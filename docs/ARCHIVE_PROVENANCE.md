@@ -70,7 +70,7 @@ relocation is a retirement. See `archive/root_scratch_2026-11-22/README.md`.
 
 | Constant (`D:\.102_Chromatic_Tele\.70_NSFW_Pipeline\scripts\db_paths.py`) | Path | Present |
 |---|---|---|
-| `ARCHIVE_OUT` | `D:\.000_AI_Studio_Lib\media\archive\pipeline_migration_2026-10-13\.01_OUT` | Yes |
+| `ARCHIVE_OUT` | `D:\.117_Studio_Lib\media\archive\pipeline_migration_2026-10-13\.01_OUT` | Yes |
 | `LEGACY_MATRIX_OUT` | `D:\.000_AI\.20_Matrix_Seeds\_OUT` | No — wiped 2026-10-28, intended |
 | `PIPELINE_ARCHIVE_OUT` | `D:\.102_Chromatic_Tele\.70_NSFW_Pipeline\archive\.01_OUT` | No — dropping it is documented in `db_paths.py` |
 

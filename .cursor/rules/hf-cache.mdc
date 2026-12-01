@@ -1,5 +1,5 @@
 ---
-description: HuggingFace hub cache on D:\.000_AI — never re-download Krea-2-Raw; read docs/HF_CACHE.md before hf CLI.
+description: HuggingFace hub cache on D:\.000_CUI (compat D:\.000_AI) — never re-download Krea-2-Raw; read docs/HF_CACHE.md before hf CLI.
 globs:
   - "HuggingFace/**"
   - "scripts/**"

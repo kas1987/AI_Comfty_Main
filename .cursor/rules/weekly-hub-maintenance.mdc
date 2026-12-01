@@ -1,5 +1,5 @@
 ---
-description: Weekly D:\.000_AI cache/backup hygiene — automated task and agent expectations.
+description: Weekly D:\.000_CUI (compat D:\.000_AI) cache/backup hygiene — automated task and agent expectations.
 globs:
   - "scripts/weekly_hub_maintenance.ps1"
   - "scripts/prune_hub_caches.ps1"

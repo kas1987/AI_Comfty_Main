@@ -11,7 +11,7 @@ Do **not** maintain parallel Cline playbooks (provider picks, gallery stage ladd
 
 ## If Cline is installed
 
-1. Workspace root: `D:\.000_AI` (multi-root + Atlas only when a gallery task needs profile paths).
+1. Workspace root: `D:\.000_CUI` (compat `D:\.000_AI`; multi-root + Atlas only when a gallery task needs profile paths).
 2. Workspace rule: [`.clinerules/00-repo-spine.md`](../.clinerules/00-repo-spine.md) (auto-loaded).
 3. Skills: read **`.agents/skills/<id>/SKILL.md` directly** — activation is “follow `<id>` skill”.
 4. Global cross-tool bridge: [`C:/Users/kas41/docs/D_STACK_AGENT_SURFACE.md`](file:///C:/Users/kas41/docs/D_STACK_AGENT_SURFACE.md) (keep in sync with Cursor rule).

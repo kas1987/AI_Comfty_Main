@@ -1,5 +1,5 @@
 ---
-description: Automate Art, Hub, or LM Studio on D:\.000_AI — land COMFYUI_HUB, then docs/AGENT_SURFACE.md.
+description: Automate Art, Hub, or LM Studio on D:\.000_CUI (compat D:\.000_AI) — land COMFYUI_HUB, then docs/AGENT_SURFACE.md.
 globs:
   - "ComfyUI-Art/**"
   - "scripts/**"

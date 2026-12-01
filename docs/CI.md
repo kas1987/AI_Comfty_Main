@@ -16,7 +16,7 @@ review and easy to get wrong; these gates make the mechanical part automatic.
 | [`hygiene.yml`](../.github/workflows/hygiene.yml) | no tracked weights/DBs, nothing over 5 MB, no conflict markers, UTF-8 docs | `python scripts/check_hygiene.py` |
 
 All three run on `windows-latest` with Python 3.11. Windows is not incidental: the harness asserts
-Windows paths (`Path(r"D:\.000_AI_Studio_Lib\media")`), and this pipeline is Windows + NVIDIA by
+Windows paths (`Path(r"D:\.117_Studio_Lib\media")`), and this pipeline is Windows + NVIDIA by
 design. They trigger on `push` to `main`, `Main`, `chore/**`, `feat/**` and `fix/**`, on every pull
 request, and on manual dispatch.
 
@@ -40,7 +40,7 @@ It also refuses to let a purged family return unqualified: a line mentioning `po
 A bare clone has no `Models/`, no `ComfyUI-Art/`, no `.80_DBs/audit_telemetry/`. Every check therefore declares which
 world it is judging:
 
-* **workstation** — real checkout on `D:\.000_AI`. Path claims are checked against disk.
+* **workstation** — real checkout on `D:\.000_CUI` (compat `D:\.000_AI`). Path claims are checked against disk.
 * **ci** — bare clone (`--ci`). Only *committed* paths count: a file is not accepted merely because
   it happens to exist on the machine running the check, so `--ci` is a genuine rehearsal of the
   runner's verdict. A cited path must be tracked, declared in `MODEL_HOSTS.md`, inside a tree
@@ -72,7 +72,7 @@ python D:\.102_Chromatic_Tele\scripts\check_pytest.py --suite lab-scripts
 python D:\.102_Chromatic_Tele\scripts\check_pytest.py
 ```
 
-`D:\.000_AI\scripts\check_pytest.py` keeps `SUITES = {}` so [`tests.yml`](../.github/workflows/tests.yml) passes cleanly (`exit 0`) with a pointer to `D:\.102_Chromatic_Tele` until runtime-hub-specific unit tests are added here. For full quarantine design rules and [`requirements-ci.txt`](../requirements-ci.txt) version pins (`setuptools<81` for `librosa`/`voice-vault`), see `D:\.102_Chromatic_Tele\scripts\check_pytest.py` and [`retired/2026-12-01_lab-split.md`](retired/2026-12-01_lab-split.md).
+`D:\.000_CUI\scripts\check_pytest.py` keeps `SUITES = {}` so [`tests.yml`](../.github/workflows/tests.yml) passes cleanly (`exit 0`) with a pointer to `D:\.102_Chromatic_Tele` until runtime-hub-specific unit tests are added here. For full quarantine design rules and [`requirements-ci.txt`](../requirements-ci.txt) version pins (`setuptools<81` for `librosa`/`voice-vault`), see `D:\.102_Chromatic_Tele\scripts\check_pytest.py` and [`retired/2026-12-01_lab-split.md`](retired/2026-12-01_lab-split.md).
 
 ## Adding a check
 

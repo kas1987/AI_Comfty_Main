@@ -3,8 +3,8 @@
 param([switch]$Update)
 
 $ErrorActionPreference = "Stop"
-$Art = "D:\.000_AI\ComfyUI-Art"
-$Dev = "D:\.000_AI\ComfyUI-Art-Dev"
+$Art = "D:\.000_CUI\ComfyUI-Art"
+$Dev = "D:\.000_CUI\ComfyUI-Art-Dev"
 $Py = "C:\Users\kas41\AppData\Local\Programs\Python\Python311\python.exe"
 $Index = "https://download.pytorch.org/whl/cu130"
 
@@ -152,7 +152,7 @@ Write-Host "Installing current comfyui-manager, then restoring Comfy pins..."
 & $venvPy -m pip install -r (Join-Path $Dev "requirements.txt") -c $constraint --extra-index-url $Index
 if ($LASTEXITCODE -ne 0) { throw "pin restore failed" }
 
-$out = "D:\.000_AI_Studio_Lib\media\.01_StudioShoot\ArtDev"
+$out = "D:\.117_Studio_Lib\media\.01_StudioShoot\ArtDev"
 New-Item -ItemType Directory -Force -Path $out | Out-Null
 Write-Host "Art Dev ready: $Dev on tag $tag"
 Write-Host "Start with .00_Starter_BATs\Start_ComfyUI_Art_Dev.bat  ->  http://127.0.0.1:8189"

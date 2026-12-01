@@ -1,4 +1,4 @@
-# Agent surface — D:\.000_AI
+# Agent surface — D:\.000_CUI (compat junction D:\.000_AI)
 
 Agents that **automate** Art, Hub, LM Studio, or local CLIs on this drive.  
 **Landing** for runtimes and ports: [`COMFYUI_HUB.md`](../COMFYUI_HUB.md). **Policies** (checkpoints, mutex, gotchas): [`AGENTS.md`](../AGENTS.md).
@@ -64,7 +64,7 @@ NSFW automation & metadata lab depth: `D:\.102_Chromatic_Tele\AGENTS.md` and `D:
 
 | Branch | Reach |
 |--------|--------|
-| Generation / models / Art | Open `D:\.000_AI` |
+| Generation / models / Art | Open `D:\.000_CUI` (compat `D:\.000_AI`) |
 | Task playbooks | `.agents/skills/` (load `SKILL.md` for the task) |
 | Printed CLI maintenance | Open `E:\.000_Repos\.90_Repo_Maint` |
 | Work recall | `.cursor/rules/screenpipe-recall.mdc` |
@@ -75,7 +75,8 @@ NSFW automation & metadata lab depth: `D:\.102_Chromatic_Tele\AGENTS.md` and `D:
 | Label | Path | `AGENTS.md` |
 |-------|------|-------------|
 | Metadata lab / NSFW pipeline | `D:\.102_Chromatic_Tele` | yes |
-| LoRA Lab | `D:\.000_AI_LoRA_Lab` | yes |
+| LoRA Lab | `D:\.003_LoRA_Lab` (hidden compat `D:\.000_AI_LoRA_Lab`) | yes |
+| Studio Lib | `D:\.117_Studio_Lib` (hidden compat `D:\.000_AI_Studio_Lib`) | yes |
 | Atlas profiles | `D:\.101_Persona_Metadata_Atlas` | yes |
 | Chromatic nodes | `D:\.110_Chromatic_Nodes` | yes |
 | Reference studio | `D:\.115_Chromatic_Reference_Studio` | yes |

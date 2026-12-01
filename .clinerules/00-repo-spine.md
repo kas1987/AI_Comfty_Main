@@ -1,6 +1,6 @@
-# D:\.000_AI — agent spine (Cline optional)
+# D:\.000_CUI — agent spine (Cline optional)
 
-**Primary harness today:** Cursor or T3 Code on `D:\.000_AI`. Cline is optional; when used, follow the **same** spine — do not maintain a second playbook here.
+**Primary harness today:** Cursor or T3 Code on `D:\.000_CUI` (compat `D:\.000_AI`). Cline is optional; when used, follow the **same** spine — do not maintain a second playbook here.
 
 ## Read order
 

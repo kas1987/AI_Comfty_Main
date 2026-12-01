@@ -1,4 +1,4 @@
-# Weekly hub maintenance — `D:\.000_AI`
+# Weekly hub maintenance — `D:\.000_CUI` (compat `D:\.000_AI`)
 
 **Policy:** [`FOLDER_HUB_AUDIT.md`](FOLDER_HUB_AUDIT.md) · **HF ban:** [`HF_CACHE.md`](HF_CACHE.md)
 

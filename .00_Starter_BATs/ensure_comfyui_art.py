@@ -17,7 +17,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-ROOT = Path(r"D:\.000_AI")
+ROOT = Path(r"D:\.000_CUI")
 ART_ROOT = ROOT / "ComfyUI-Art"
 BAT = ROOT / ".00_Starter_BATs" / "Start_ComfyUI_Art.bat"
 LOG = ART_ROOT / "user" / "comfyui_art_headless.log"
@@ -109,7 +109,7 @@ def spawn() -> int:
     """Start Art in its own process group. The log stays open in the child."""
     argv = art_argv()
     LOG.parent.mkdir(parents=True, exist_ok=True)
-    Path(r"D:\.000_AI_Studio_Lib\media\.01_StudioShoot").mkdir(
+    Path(r"D:\.117_Studio_Lib\media\.01_StudioShoot").mkdir(
         parents=True, exist_ok=True
     )
     log = LOG.open("a", encoding="utf-8")

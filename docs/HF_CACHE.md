@@ -1,4 +1,4 @@
-# Hugging Face hub cache — `D:\.000_AI\HuggingFace`
+# Hugging Face hub cache — `D:\.000_CUI\HuggingFace`
 
 **Role:** `HF_HOME` and `HUGGINGFACE_HUB_CACHE` for this workstation. **Not** the image pipeline.
 ComfyUI and matrix work load weights from [`Models/`](../MODEL_HOSTS.md) only.
@@ -22,7 +22,7 @@ ComfyUI and matrix work load weights from [`Models/`](../MODEL_HOSTS.md) only.
 
 ```powershell
 hf auth whoami
-# Token file: D:\.000_AI\HuggingFace\token
+# Token file: D:\.000_CUI\HuggingFace\token
 ```
 
 VLM stack notes: [`Models/vision_language/VLM_STACK.md`](../Models/vision_language/VLM_STACK.md) (path is git-ignored; auth policy lives here).

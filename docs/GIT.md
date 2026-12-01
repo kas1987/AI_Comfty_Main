@@ -1,4 +1,4 @@
-# Git — D:\.000_AI (governance plane)
+# Git — D:\.000_CUI (governance plane; compat junction D:\.000_AI)
 
 This tree is the **runtime hub**; git tracks **governance + pipeline code only**. Weights, galleries, matrices, and ComfyUI-Art live on disk (or in nested repos), not in this object store.
 
@@ -36,7 +36,7 @@ Full ignore list: [`.gitignore`](../.gitignore).
 ## One-time setup on a new clone
 
 ```powershell
-cd D:\.000_AI
+cd D:\.000_CUI
 git config core.hooksPath .githooks
 ```
 

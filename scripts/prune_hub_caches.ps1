@@ -1,7 +1,7 @@
-﻿# Regenerable junk under D:\.000_AI — safe on any workstation.
+﻿# Regenerable junk under D:\.000_CUI — safe on any workstation.
 # Does NOT touch Models/, HuggingFace weights, venvs, or git-tracked docs.
 $ErrorActionPreference = "Continue"
-$Root = "D:\.000_AI"
+$Root = "D:\.000_CUI"
 
 $removed = @()
 

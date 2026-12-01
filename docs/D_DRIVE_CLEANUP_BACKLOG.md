@@ -16,12 +16,12 @@ From portfolio path unification + explore subagent survey. **Reversible slices o
 - **Root `.pytest_cache/` removed** — regenerable, and already gitignored.
 - **`logs/` added to `.gitignore`.** `CLAUDE.md` already described `logs/` as git-ignored; it was not.
 - **Stale citation fixed.** `REPO_STATUS.md` rule 6 pointed at `archive/root_scratch_2026-11-21/`, which does not exist; it now names `2026-11-22/` and links the audit.
-- **Out of scope, judged safe:** the `archive` *media* fallback is a different tree and is healthy — `ARCHIVE_OUT` (`D:\.000_AI_Studio_Lib\media\archive\pipeline_migration_2026-10-13\.01_OUT`) exists. Nothing reads the repo-root `archive/`.
+- **Out of scope, judged safe:** the `archive` *media* fallback is a different tree and is healthy — `ARCHIVE_OUT` (`D:\.117_Studio_Lib\media\archive\pipeline_migration_2026-10-13\.01_OUT`) exists. Nothing reads the repo-root `archive/`.
 
 ### Left deliberately
 
 - `D:\All CUI.code-workspace` (96 B) stays. Its `"path": "."` resolves to `D:\`, so relocating it changes its meaning; its second root `E:/Atlas_Vids` no longer exists, making it a deletion candidate only on owner approval.
-- The `D:\` sibling trees (`.000_AI_Studio_Lib`, `.000_AI_LoRA_Lab`, `.101…`, `.104…`, `.105…`, `DevTools`, `Environments`) are **not movable**. 23 relative links in tracked documents escape the repo into `D:\.000_AI_LoRA_Lab\docs\training\`; moving that tree breaks every one of them. See the ecosystem map below.
+- The `D:\` sibling trees (`.117_Studio_Lib`, `.003_LoRA_Lab`, `.101…`, `.104…`, `.105…`, `DevTools`, `Environments`) remain split roots (2026-12-01 soft-rename added hidden compat junctions `.000_AI_Studio_Lib` / `.000_AI_LoRA_Lab` so the 23 `../.003_LoRA_Lab/docs/training/` links resolve cleanly). See the ecosystem map below.
 
 
 ## Ranked next slices
@@ -40,10 +40,10 @@ From portfolio path unification + explore subagent survey. **Reversible slices o
 
 | Path | Role |
 |------|------|
-| `D:\.000_AI` | Runtime hub (`ComfyUI-Art`, `Models`, `TTS`, `tools/`, `.80_DBs/audit_telemetry/`) |
+| `D:\.000_CUI` | Runtime hub (`ComfyUI-Art`, `Models`, `TTS`, `tools/`, `.80_DBs/audit_telemetry/`; compat junction `D:\.000_AI`) |
 | `D:\.102_Chromatic_Tele` | Metadata lab (`.01_Taxonomy`, `.70_NSFW_Pipeline`, `.75_Manual_Analysis`, `.74_Voice_Vault`, `.72_Lab_Scripts`, lab `.80_DBs/`) — split 2026-12-01 ([`2026-12-01_lab-split.md`](retired/2026-12-01_lab-split.md)) |
-| `D:\.000_AI_Studio_Lib` | Generated media SoT |
-| `D:\.000_AI_LoRA_Lab` | Training data (gitignored bulk) |
+| `D:\.117_Studio_Lib` | Generated media SoT (hidden compat junction `D:\.000_AI_Studio_Lib`) |
+| `D:\.003_LoRA_Lab` | Training data (gitignored bulk; hidden compat junction `D:\.000_AI_LoRA_Lab`) |
 | `D:\.101_Persona_Metadata_Atlas` | PROFILE / persona SoT |
 | `D:\DevTools`, `D:\Environments` | Machine caches |
 

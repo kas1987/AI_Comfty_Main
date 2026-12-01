@@ -1,6 +1,6 @@
-# ComfyUI Hub — D:\.000_AI
+# ComfyUI Hub — D:\.000_CUI
 
-Landing page for the `D:\.000_AI` runtime hub. Read this first; rules for working here are in [`AGENTS.md`](AGENTS.md).  
+Landing page for the `D:\.000_CUI` runtime hub (compat junction `D:\.000_AI`). Read this first; rules for working here are in [`AGENTS.md`](AGENTS.md).  
 **Root layout:** numbered dirs (`.00_` … `.80_DBs\audit_telemetry`), `ComfyUI-Art/`, `Models/`, `scripts/`, `TTS/`, `tools/` ([`REPO_STATUS.md`](REPO_STATUS.md#rules)).  
 **Metadata lab split (2026-12-01):** Prompt/matrix analysis, taxonomy contracts, Voice Vault, and NSFW pipeline surfaces moved to `D:\.102_Chromatic_Tele` (`.01_Taxonomy/`, `.70_NSFW_Pipeline/`, `.75_Manual_Analysis/`, `.74_Voice_Vault/`, `.72_Lab_Scripts/`, lab `.80_DBs/`) — see [`docs/retired/2026-12-01_lab-split.md`](docs/retired/2026-12-01_lab-split.md). Data ownership: `D:\.102_Chromatic_Tele\.70_NSFW_Pipeline\DATA_RELIANCE.md`. **Krea-2 stack map:** [`docs/CURRENT_STACK.md`](docs/CURRENT_STACK.md).
 
@@ -21,7 +21,7 @@ That **ensures ComfyUI-Art** (`:8188`) and opens the UI. Gallery/profile review 
 | **ComfyUI-Art** | `.00_Starter_BATs\Start_ComfyUI_Art.bat` → `:8188` | Canonical ComfyUI checkout used by production; Studio is an isolated profile of this same install |
 | **LoRA Manager** | `.00_Starter_BATs\Start_Lora_Manager_Headless.bat` | Plugin on Art `:8188` when Art is up. Standalone manager `:8192` only when no plugin answers. Slug catalog for the router, LM Studio, and other local models: `GET http://127.0.0.1:8191/catalog.json` |
 | **Atlas Viewer** | http://127.0.0.1:8000 | `D:\.101_Persona_Metadata_Atlas\viewer\api` — uvicorn | Profile + image review (tailnet: `Start_Remote_Review_Stack.ps1`) |
-| **Kohya_ss** (char LoRA train) | http://127.0.0.1:7860 | `.00_Starter_BATs\Start_Kohya.bat` | Character LoRA training; datasets → `D:\.000_AI_LoRA_Lab\data\training\`; weights → `Models/loras/Krea2/characters/` — ops: [`../.000_AI_LoRA_Lab/docs/training/`](../.000_AI_LoRA_Lab/docs/training/) |
+| **Kohya_ss** (char LoRA train) | http://127.0.0.1:7860 | `.00_Starter_BATs\Start_Kohya.bat` | Character LoRA training; datasets → `D:\.003_LoRA_Lab\data\training\`; weights → `Models/loras/Krea2/characters/` — ops: [`../.003_LoRA_Lab/docs/training/`](../.003_LoRA_Lab/docs/training/) |
 
 > **SDXL-era caveat (2026-11-22):** the character-LoRA caption method in
 > `D:\.102_Chromatic_Tele\.70_NSFW_Pipeline\agents\research\2026-10-12-lora-caption-first-pass.md` was researched against
@@ -60,7 +60,7 @@ Manual follow-up: `python scripts/manual_pack.py new --from-exercise <id> --tier
 | Runtime | Start | Role |
 |---|---|---|
 | **ComfyUI-Art** | `.00_Starter_BATs\Start_ComfyUI_Art.bat` → `:8188` | Image session. Same checkout as Studio. Does not load voice, music, or lipsync packs |
-| **ComfyUI Audio** | `.00_Starter_BATs\Start_ComfyUI_Audio.bat` → `:8187` | Voice, music, and lipsync on the production checkout. Output: `D:\.000_AI_Studio_Lib\media\.02_Audio`. Cookbooks moved to `D:\.102_Chromatic_Tele\.75_Manual_Analysis\cookbooks\{audio,lipsync}\` |
+| **ComfyUI Audio** | `.00_Starter_BATs\Start_ComfyUI_Audio.bat` → `:8187` | Voice, music, and lipsync on the production checkout. Output: `D:\.117_Studio_Lib\media\.02_Audio`. Cookbooks moved to `D:\.102_Chromatic_Tele\.75_Manual_Analysis\cookbooks\{audio,lipsync}\` |
 | **Voice Vault** | `cd D:\.102_Chromatic_Tele\.74_Voice_Vault && python -m voice_vault.api` (`127.0.0.1:8794`) and `cd D:\.102_Chromatic_Tele\.74_Voice_Vault\web && npm run dev` → http://127.0.0.1:5180 | CPU clip ledger and register drift. Does not load Qwen or XTTS. DB: `D:\.102_Chromatic_Tele\.80_DBs\voice_vault.db` |
 
 Stop Art before Audio, and Audio before Art. This 4070 runs one ComfyUI session at a time (image `:8188` or audio `:8187`). **Art Dev (`:8189`/`:8186`) retired 2026-11-30** — [`docs/retired/2026-11-30_comfyui-art-dev.md`](docs/retired/2026-11-30_comfyui-art-dev.md).
@@ -81,9 +81,9 @@ Production code is one checkout: `ComfyUI-Art/` (branch `artwork`, currently v0.
 **Art Dev worktree removed 2026-11-30** (~5.9 GB). Teardown: `scripts/teardown_comfy_art_dev.ps1`; recreate: `Setup_ComfyUI_Art_Dev.ps1` if a tag-upgrade experiment is needed again.
 
 Shared weights: `Models/` via `ComfyUI-Art/extra_model_paths.yaml`.  
-Generated files, every type, stay under `D:\.000_AI_Studio_Lib\media`. Images from Art and the Hub go to `media\.01_StudioShoot` (prefixes `GameArt/` and `NSFW/`). Voice, music, lipsync, and XTTS WAVs go to `media\.02_Audio`. Studio capture on `:8190` goes to `media\.02_StudioOutbox`.
+Generated files, every type, stay under `D:\.117_Studio_Lib\media` (compat junction `D:\.000_AI_Studio_Lib`). Images from Art and the Hub go to `media\.01_StudioShoot` (prefixes `GameArt/` and `NSFW/`). Voice, music, lipsync, and XTTS WAVs go to `media\.02_Audio`. Studio capture on `:8190` goes to `media\.02_StudioOutbox`.
 
-> **Migration note (2026-10-13, output retarget 2026-10-15, PNG wipe 2026-10-28):** no ComfyUI launcher writes to `.20_Matrix_Seeds/_OUT`. The PNGs in that folder were deleted 2026-10-28. Live images go to `D:\.000_AI_Studio_Lib\media\.01_StudioShoot`. Older archived media remains at `D:\.000_AI_Studio_Lib\media\archive\pipeline_migration_2026-10-13/`. Training data stays in the Lab (`D:\.000_AI_LoRA_Lab`). Canonical workflows are under `ComfyUI-Art/user/default/workflows/`.
+> **Migration note (2026-10-13, output retarget 2026-10-15, PNG wipe 2026-10-28):** no ComfyUI launcher writes to `.20_Matrix_Seeds/_OUT`. The PNGs in that folder were deleted 2026-10-28. Live images go to `D:\.117_Studio_Lib\media\.01_StudioShoot`. Older archived media remains at `D:\.117_Studio_Lib\media\archive\pipeline_migration_2026-10-13/`. Training data stays in the Lab (`D:\.003_LoRA_Lab`). Canonical workflows are under `ComfyUI-Art/user/default/workflows/`.
 
 **Face-swap (likeness transpose):** whitelist includes `comfyui-reactor-node` (Codeberg uncensored — GitHub ReActor is SFW-gated). Weights under `Models/insightface/` (+ junctions in `ComfyUI-Art/models/`). Node: `ReActorFaceSwap`.
 
@@ -91,11 +91,11 @@ Generated files, every type, stay under `D:\.000_AI_Studio_Lib\media`. Images fr
 
 ## Curation Studio
 
-Scaffold entrypoint: D:\.000_AI_Studio_Lib\README.md.
+Scaffold entrypoint: D:\.117_Studio_Lib\README.md.
 
-Use D:\.000_AI_Studio_Lib for isolated captures, review, curated media, seed matrices, and integration cataloging. Start its profile with `.00_Starter_BATs\Start_ComfyUI_Studio.bat`, which calls `D:\.000_AI_Studio_Lib\launchers\Start_ComfyUI_Studio.bat` (port 8190; output `media\.02_StudioOutbox`; custom nodes are StudioShoot, ComfyUI-GGUF, and LoRA Manager with the local dev skin). The Studio shares model weights and the ComfyUI-Art code checkout. Do not create a second ComfyUI checkout. See D:\.000_AI_Studio_Lib\docs\OPERATING_MODEL.md.
+Use D:\.117_Studio_Lib for isolated captures, review, curated media, seed matrices, and integration cataloging. Start its profile with `.00_Starter_BATs\Start_ComfyUI_Studio.bat`, which calls `D:\.117_Studio_Lib\launchers\Start_ComfyUI_Studio.bat` (port 8190; output `media\.02_StudioOutbox`; custom nodes are StudioShoot, ComfyUI-GGUF, and LoRA Manager with the local dev skin). The Studio shares model weights and the ComfyUI-Art code checkout. Do not create a second ComfyUI checkout. See D:\.117_Studio_Lib\docs\OPERATING_MODEL.md.
 
-Production generation remains on ComfyUI-Art at port 8188. Images go to `D:\.000_AI_Studio_Lib\media\.01_StudioShoot`.
+Production generation remains on ComfyUI-Art at port 8188. Images go to `D:\.117_Studio_Lib\media\.01_StudioShoot`.
 
 ## Checkpoints across the unified ComfyUI pipeline
 
@@ -137,7 +137,7 @@ Includes Hires latent refine, Face/Hand Detailer, ControlNet+Img2Img (Canny/Open
 
 ## NSFW specialist sub-pipeline (moved to metadata lab)
 
-`D:\.102_Chromatic_Tele\.70_NSFW_Pipeline\` is the canonical home for dedicated NSFW workflow code, challenge tests, scoring, and archives. Start at `D:\.102_Chromatic_Tele\.70_NSFW_Pipeline\AGENTS.md` and `CONTEXT.md`. It shares the `D:\.000_AI` ComfyUI-Art runtime and `Models/` inventory via `D:\.102_Chromatic_Tele\lab_paths.toml`.
+`D:\.102_Chromatic_Tele\.70_NSFW_Pipeline\` is the canonical home for dedicated NSFW workflow code, challenge tests, scoring, and archives. Start at `D:\.102_Chromatic_Tele\.70_NSFW_Pipeline\AGENTS.md` and `CONTEXT.md`. It shares the `D:\.000_CUI` ComfyUI-Art runtime and `Models/` inventory via `D:\.102_Chromatic_Tele\lab_paths.toml`.
 
 Weights for all lanes live in shared `Models/`. Restart ComfyUI-Art after changing `extra_model_paths.yaml`.
 
@@ -155,4 +155,4 @@ Weights for all lanes live in shared `Models/`. Restart ComfyUI-Art after changi
 | Governance hub | `E:\.12_ComftyUI-Harness\comfyui-harness-workflows` |
 
 
-**Lab path:** `D:\.102_Chromatic_Tele\.70_NSFW_Pipeline` is the live code home as of 2026-12-01 (replacing the former `D:\.000_AI\.70_NSFW_Pipeline` location; `NSFW_Pipeline` and `.90_Pipeline` were retired earlier). Taxonomy and surviving lab databases live at `D:\.102_Chromatic_Tele\.01_Taxonomy\` and `D:\.102_Chromatic_Tele\.80_DBs\`.
+**Lab path:** `D:\.102_Chromatic_Tele\.70_NSFW_Pipeline` is the live code home as of 2026-12-01 (replacing the former `D:\.000_AI\.70_NSFW_Pipeline` location; `NSFW_Pipeline` and `.90_Pipeline` were retired earlier). Hub rename aliases (`2026-12-01`): `D:\.000_CUI` (compat `D:\.000_AI`), `D:\.003_LoRA_Lab` (hidden compat `D:\.000_AI_LoRA_Lab`), `D:\.117_Studio_Lib` (hidden compat `D:\.000_AI_Studio_Lib`). Taxonomy and surviving lab databases live at `D:\.102_Chromatic_Tele\.01_Taxonomy\` and `D:\.102_Chromatic_Tele\.80_DBs\`.

@@ -1,8 +1,8 @@
-﻿# Weekly D:\.000_AI hub maintenance — regenerable junk, backup retention, knowledge + HF guards.
+﻿# Weekly D:\.000_CUI hub maintenance — regenerable junk, backup retention, knowledge + HF guards.
 # Manual: .00_Starter_BATs\Run_Weekly_Hub_Maintenance.bat
 # Schedule: .00_Starter_BATs\Install_Weekly_Hub_Maintenance.ps1
 $ErrorActionPreference = "Continue"
-$Root = "D:\.000_AI"
+$Root = "D:\.000_CUI"
 $LogDir = Join-Path $Root "logs"
 $LogFile = Join-Path $LogDir "weekly_hub_maintenance.log"
 if (-not (Test-Path $LogDir)) {

@@ -3,7 +3,7 @@ param(
     [int]$KeepDated = 2
 )
 
-$root = "D:\.000_AI\backups"
+$root = "D:\.000_CUI\backups"
 if (-not (Test-Path $root)) {
     Write-Host "No backups folder"
     exit 0

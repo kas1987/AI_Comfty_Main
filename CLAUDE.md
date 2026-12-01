@@ -1,6 +1,6 @@
-# D:\.000_AI — ComfyUI & Model Runtime Hub
+# D:\.000_CUI — ComfyUI & Model Runtime Hub
 
-Central AI asset store and inference runtime hub (`ComfyUI-Art`, `Models`, `LMStudio`, `Ollama`, `TTS`, `HuggingFace`, `tools`). Metadata-lab / prompt-analysis / Voice Vault / taxonomy surfaces split on 2026-12-01 to `D:\.102_Chromatic_Tele` — see [`docs/retired/2026-12-01_lab-split.md`](docs/retired/2026-12-01_lab-split.md).
+Central AI asset store and inference runtime hub (`ComfyUI-Art`, `Models`, `LMStudio`, `Ollama`, `TTS`, `HuggingFace`, `tools`; compat junction `D:\.000_AI`). Metadata-lab / prompt-analysis / Voice Vault / taxonomy surfaces split on 2026-12-01 to `D:\.102_Chromatic_Tele` — see [`docs/retired/2026-12-01_lab-split.md`](docs/retired/2026-12-01_lab-split.md).
 
 ## Directory Map
 
@@ -27,9 +27,9 @@ Verified 2026-12-01 against the post-split runtime hub tree. Moved lab trees (`.
 
 | Resource | Path |
 |---|---|
-| Models DB | `D:\.000_AI\models.db` — backed up to `D:\.000_AI\backups\` on session end |
-| Checkpoints | `D:\.000_AI\Models\checkpoints\` |
-| LoRAs | `D:\.000_AI\Models\loras\` |
+| Models DB | `D:\.000_CUI\models.db` — backed up to `D:\.000_CUI\backups\` on session end |
+| Checkpoints | `D:\.000_CUI\Models\checkpoints\` |
+| LoRAs | `D:\.000_CUI\Models\loras\` |
 | Taxonomy DB | `D:\.04_Prism\taxonomy.db` |
 
 ## Critical Rules
