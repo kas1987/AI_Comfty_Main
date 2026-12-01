@@ -13,21 +13,17 @@ This is a **workstation surface**, not a canonical git repo. Many directories ar
 
 | Directory | Purpose |
 |-----------|---------|
-| `ComfyUI/` | ComfyUI install + output |
+| `ComfyUI-Art/` | Canonical ComfyUI runtime + output |
 | `Models/` | Model storage (checkpoints, LoRAs, VAEs) |
-| `scripts/` | Pipeline Python scripts (70+) |
-| `.01_OUT/` | Organized output archive |
-| `.01_Taxonomy/` | Visual taxonomy reference images |
-| `comfyui_harness/` | MIGA closed-loop package |
-| `AI_REVIEW_HUB/` | Image review scoring SQLite |
-| `workflows/` | ComfyUI workflow files |
-| `comfyui-exports/` | Per-character prompt exports |
-| `training/` | LoRA/DreamBooth training data |
+| `scripts/` | Runtime-hub maintenance & verification scripts |
+| `.80_DBs/audit_telemetry/` | Hub audit telemetry SQLite store |
+| `LMStudio/`, `Ollama/`, `HuggingFace/` | Local inference caches & HF auth token |
 | `TTS/` | TTS audio assets |
-| `backups/` | Dated DB and ComfyUI snapshots |
-| `03_memory/` | Memory events |
-| `scratch/` | Loose analysis, one-off exports |
-| `logs/` | Session and execution logs |
+| `tools/` | Training tools (`kohya_ss`, `ai-toolkit`, `lora-dataset-studio`) |
+| `backups/` | Dated runtime DB and ComfyUI snapshots |
+| `logs/` | Session and weekly maintenance logs |
+
+> Metadata-lab surfaces (`.01_Taxonomy/`, `.70_NSFW_Pipeline/`, `.75_Manual_Analysis/`, `.74_Voice_Vault/`, `.72_Lab_Scripts/`, lab `.80_DBs/`) moved on 2026-12-01 to `D:\.102_Chromatic_Tele`.
 
 ## 2-3
 

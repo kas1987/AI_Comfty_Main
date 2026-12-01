@@ -1,25 +1,19 @@
-# D:\.000_AI — NSFW Generation Pipeline
+# D:\.000_AI — ComfyUI & Model Runtime Hub
 
-Central AI asset store and generation pipeline. All ComfyUI models, scripts, and databases live here.
+Central AI asset store and inference runtime hub (`ComfyUI-Art`, `Models`, `LMStudio`, `Ollama`, `TTS`, `HuggingFace`, `tools`). Metadata-lab / prompt-analysis / Voice Vault / taxonomy surfaces split on 2026-12-01 to `D:\.102_Chromatic_Tele` — see [`docs/retired/2026-12-01_lab-split.md`](docs/retired/2026-12-01_lab-split.md).
 
 ## Directory Map
 
-Verified 2026-11-22 against the actual tree. There is no `ComfyUI/`, `workflows/`,
-`scratch/`, `training/`, `comfyui-exports/`, or `.01_OUT/` at root — earlier revisions of this
-file listed them and they do not exist.
+Verified 2026-12-01 against the post-split runtime hub tree. Moved lab trees (`.70_NSFW_Pipeline/`, `.75_Manual_Analysis/`, `.01_Taxonomy/`, `voice-vault/`) are untracked and gitignored here pending W7 cleanup; `miga.db`, `run_index.db`, `seed_library.db`, and `gen_intelligence.db` are retired.
 
 | Directory | Purpose |
 |---|---|
 | `Models/` | Shared weight library, `is_default: true` in `extra_model_paths.yaml`. Hosts are `diffusion_models/` (Krea-2, Flux2-Klein, Z-Image) and `loras/Krea2/` |
 | `ComfyUI-Art/` | **Canonical runtime** — live outputs, `user/default/workflows/`, and `library/` findings (checkpoints.json, loras.json) |
 | `ComfyUI-Art-Dev/` | **Retired 2026-11-30** — see `docs/retired/2026-11-30_comfyui-art-dev.md` |
-| `.70_NSFW_Pipeline/` | NSFW sub-pipeline: 240 scripts, challenge matrices, cookbooks, harness |
-| `.75_Manual_Analysis/` | Per-character cookbooks and analysis prose |
-| `.01_Taxonomy/` | Canonical taxonomy JSON plus `contracts/` |
-| `.80_DBs/` | Hub-level DBs: `run_index.db`, `seed_library.db`, `voice_vault.db` |
-| `scripts/` | Repo-level utility scripts (29 top-level `.py`) — **not** the pipeline scripts |
-| `voice-vault/` | Voice pipeline package (`voice_vault/`, tests, `stages/`) |
-| `TTS/` | TTS assets, voices, venv |
+| `.80_DBs/` | Runtime telemetry DBs only (`audit_telemetry/`). Lab DBs (`pipeline/`, `voice_vault.db`, `models.db` mirror) moved to `D:\.102_Chromatic_Tele\.80_DBs\` |
+| `scripts/` | Runtime-hub utility & gate scripts (`audit_models.py`, `check_paths.py`, `check_knowledge.py`, `check_hygiene.py`, `check_pytest.py`, weekly cache maintenance) |
+| `TTS/` | TTS assets, voices, venv (stays in runtime hub; `voice-vault` moved to `D:\.102_Chromatic_Tele\.74_Voice_Vault`) |
 | `.00_Starter_BATs/` | Start/stop launchers for each runtime |
 | `09_REGISTRY/` | Asset-ingestion registry write root for `scripts/asset_*.py`. **Currently empty** — it expects `asset-root-contract.yaml`, which does not exist yet (open item; the scripts `mkdir` this folder then fail on the missing contract) |
 | `archive/` | Git-ignored retirement/provenance home. Holds only `root_scratch_2026-11-22/`; the `retired_2026-11-22/` manifests cited elsewhere were **absent on 2026-11-22** — audit in [`docs/ARCHIVE_PROVENANCE.md`](docs/ARCHIVE_PROVENANCE.md) |
@@ -59,7 +53,7 @@ answer; `Models/CHECKPOINT_MASTER.md` remains the deeper lane policy inside the 
   ([`docs/ARCHIVE_PROVENANCE.md`](docs/ARCHIVE_PROVENANCE.md)). Never reference them in a new workflow.
 - SDXL is now a *reference* generation only — the 2026-08→10 community threads rank it
   behind Krea 2 and Z-Image for new photoreal work
-  (`.70_NSFW_Pipeline/agents/research/2026-11-22-photoreal-nsfw-checkpoints.md`).
+  (`D:\.102_Chromatic_Tele\.70_NSFW_Pipeline\agents\research\2026-11-22-photoreal-nsfw-checkpoints.md`).
 
 ### ComfyUI path format
 Use **single backslash** in weight paths: `Krea2\characters\<lora>.safetensors`
@@ -84,47 +78,25 @@ Always `grep VERSION` before setting any version constant — version constants 
 
 ## Key Scripts
 
-Repo-level utilities live in `scripts/`; pipeline scripts live in `.70_NSFW_Pipeline/scripts/`.
-The two trees are **not** mirrors — see "Known drift" below.
+Runtime-hub utilities live in `scripts/`. All metadata-lab, NSFW pipeline, and Voice Vault code moved to `D:\.102_Chromatic_Tele` on 2026-12-01 (`.70_NSFW_Pipeline/scripts/`, `.72_Lab_Scripts/`, `.74_Voice_Vault/`).
 
 | Script | Location | Purpose |
 |---|---|---|
 | `audit_models.py` | `scripts/` | Model audit |
 | `check_paths.py` | `scripts/` | Tree drift check |
-| `dedup_slugs.py` / `deduplicate_slugs.py` | `scripts/` | Deduplication (two variants, both present) |
-| `build_generation_db.py` | `.70_NSFW_Pipeline/scripts/` | DB construction |
-| `ethnicity_sweep.py` | `.70_NSFW_Pipeline/scripts/` | Ethnicity batch sweep |
-| `run_batch.py` | `.70_NSFW_Pipeline/scripts/` | Generic batch runner |
-| `act_sweep.py` | both (forked) | Act/scene batch sweep |
-| `sweep_batches.py` | `scripts/` | Sweep batch orchestration |
-
-Retired one-off analyzers and queue experiments are kept under
-`archive/legacy_pipeline_scripts_2026-10-19/`.
+| `check_knowledge.py` / `check_hygiene.py` | `scripts/` | Knowledge & git hygiene gates |
+| `check_pytest.py` | `scripts/` | Hub pytest gate (metadata-lab suites moved to `D:\.102_Chromatic_Tele\scripts\check_pytest.py`) |
+| `weekly_hub_maintenance.ps1` | `scripts/` | Weekly cache & knowledge maintenance |
+| `run_focus_matrix.py` / `ethnicity_sweep.py` / `act_sweep.py` | `D:\.102_Chromatic_Tele\.70_NSFW_Pipeline\scripts/` | Metadata-lab matrix & sweep CLIs |
+| `sweep_batches.py` | `D:\.102_Chromatic_Tele\.72_Lab_Scripts\` | Sweep batch orchestration |
 
 
-## Known drift (verified 2026-11-22)
+## Split & Drift Resolution (2026-12-01)
 
-- **Four pipeline scripts are forked** between `scripts/` and `.70_NSFW_Pipeline/scripts/`.
-  `correlation_engine.py`, `feature_extractor.py`, `gen_insight_mcp.py`, `gen_intelligence_db.py`
-  are byte-identical. `act_sweep.py`, `insight_daemon.py`, `pipeline.py`, `scorer.py` **differ**,
-  and in every case the `.70_NSFW_Pipeline` copy is the newer one — it carries `sys.path`
-  bootstrapping and drops the old dual-write into `miga.db run_scores`. Treat
-  `.70_NSFW_Pipeline/scripts/` as authoritative and root `scripts/` as stale for those four.
-- **Root `scripts/act_sweep.py` is not even importable.** It runs `import miga_client as miga`, but
-  `miga_client.py` exists nowhere in the tree — only a stale `scripts/__pycache__/miga_client*.pyc`
-  survives. The `.70_NSFW_Pipeline` copy carries no such import. Verified 2026-11-22; this is why 11
-  harness tests fail when they import the root copy (quarantined in `ci/pytest_quarantine.txt`).
-- **`review_hub_db` points at a directory that has never existed.** Both
-  `scripts/pipeline_config.yaml` and `.70_NSFW_Pipeline/scripts/pipeline_config.yaml` set it to an
-  `AI_REVIEW_HUB\db\image_review_scores.sqlite` path, but no `AI_REVIEW_HUB/` directory exists on
-  either root and `db_paths.py` defines only the constant, with no `mkdir`. `sqlite3.connect()`
-  creates the file but not its parent, so the first write fails. `FINDINGS_INDEX.md` already
-  classes `AI_REVIEW_HUB/` as "LEGACY / IGNORE FOR PICKS", so the config is pointing at a
-  deprecated home.
-- **`export_db_snapshot.py` does not exist** anywhere in the tree, though older docs list it.
-- **Wan scripts archived 2026-11-30.** `wan_enhanced_motion_batch.py` and `wan_output_monitor.py`
-  moved to `archive/retired_2026-11-28_pre-krea2/wan-motion-batch/` (Wan weights retired 2026-10-28;
-  `Models/CHECKPOINT_MASTER.md`).
+- **Metadata-lab split completed:** `.01_Taxonomy/`, `.70_NSFW_Pipeline/`, `.75_Manual_Analysis/`, `voice-vault/` (-> `.74_Voice_Vault`), lab scripts (-> `.72_Lab_Scripts/`), and lab `.80_DBs/` moved to `D:\.102_Chromatic_Tele` ([`docs/retired/2026-12-01_lab-split.md`](docs/retired/2026-12-01_lab-split.md)).
+- **Retired DBs & fork cleanup:** `miga.db`, `run_index.db`, `seed_library.db`, and `gen_intelligence.db` were retired; the root `scripts/` vs `.70_NSFW_Pipeline/scripts/` fork drift is resolved by moving the live lab scripts to `D:\.102_Chromatic_Tele` (`generation_run` now defaults to in-memory tracking).
+- **`export_db_snapshot.py` does not exist** anywhere in either tree.
+- **Wan scripts archived 2026-11-30** (`wan_enhanced_motion_batch.py`, `wan_output_monitor.py`; Wan weights retired 2026-10-28, `Models/CHECKPOINT_MASTER.md`).
 
 
 ## Knowledge gate (CI)

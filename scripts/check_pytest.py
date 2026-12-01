@@ -1,32 +1,15 @@
 #!/usr/bin/env python3
-"""Run every executable test suite in this repo and compare each against a known-failure quarantine.
+"""Run every executable test suite in this hub and compare against quarantine.
 
-Four directories can run without weights, a GPU or a live ComfyUI server, so these are the only
-suites CI executes:
+On 2026-12-01, all four metadata-lab test suites (``harness``, ``pipeline-scripts``,
+``lab-scripts``/``root-scripts``, and ``voice-vault``) moved with their code and quarantine
+manifests to ``D:\\.102_Chromatic_Tele\\scripts\\check_pytest.py``.
 
-    harness            .70_NSFW_Pipeline/comfyui_harness/tests   requests, Pillow
-    pipeline-scripts   .70_NSFW_Pipeline/scripts/tests           numpy, requests (+ voice-vault)
-    root-scripts       scripts/tests                             PyYAML
-    voice-vault        voice-vault/tests                         soundfile, librosa, fastapi, httpx
-
-Gating one suite and calling the result "the tests are green" is how roughly a hundred passing tests
-sat unexecuted while the build showed a tick, so every suite is gated here. Each owns a quarantine
-file at ``ci/quarantine/<env>/<suite>.txt``:
-
-* a failure that is not listed fails the build;
-* an entry that starts passing also fails the build, so the list cannot rot into a lie;
-* a **collection error** — a test module that cannot even be imported — is never quarantinable.
-  That is the failure mode where a whole suite disappears and the run still reports "passed".
-
-The environment picks the quarantine set: a workstation has the git-ignored corpora some tests read
-and a bare clone does not.
+``D:\\.000_AI`` remains the ComfyUI/runtime hub; ``SUITES`` is intentionally empty here until
+dedicated runtime-hub unit suites are added.
 
 Usage:
-    python scripts/check_pytest.py                    # gate every suite
-    python scripts/check_pytest.py --suite harness    # gate one suite
-    python scripts/check_pytest.py --record           # rewrite every quarantine from this run
-    python scripts/check_pytest.py --record --env clone
-    python scripts/check_pytest.py --allow-stale      # tolerate entries that now pass
+    python scripts/check_pytest.py
 """
 
 from __future__ import annotations
@@ -42,12 +25,8 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 QUARANTINE_DIR = REPO_ROOT / "ci" / "quarantine"
 
 # suite name -> (path, third-party dependencies the suite needs installed)
-SUITES: dict[str, tuple[str, str]] = {
-    "harness": (".70_NSFW_Pipeline/comfyui_harness/tests", "requests, Pillow"),
-    "pipeline-scripts": (".70_NSFW_Pipeline/scripts/tests", "numpy, requests (+ voice-vault)"),
-    "root-scripts": ("scripts/tests", "PyYAML"),
-    "voice-vault": ("voice-vault/tests", "soundfile, librosa, fastapi, httpx"),
-}
+# Metadata-lab suites live at D:\.102_Chromatic_Tele\scripts\check_pytest.py.
+SUITES: dict[str, tuple[str, str]] = {}
 
 
 def detect_env(explicit: str) -> str:
@@ -221,6 +200,15 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--record", action="store_true", help="rewrite quarantines from this run")
     parser.add_argument("--allow-stale", action="store_true", help="do not fail on entries that now pass")
     args = parser.parse_args(argv)
+
+    if not SUITES:
+        print(
+            "pytest gate — 0 hub suites "
+            "(metadata-lab suites moved to D:\\.102_Chromatic_Tele\\scripts\\check_pytest.py)"
+        )
+        print(f"  runner: {runner_version()}")
+        print("PASSED — 0 suite(s) configured in runtime hub")
+        return 0
 
     env = detect_env(args.env)
     suites = args.suite or list(SUITES)

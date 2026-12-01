@@ -1,12 +1,12 @@
 # ComfyUI Hub — D:\.000_AI
 
-Landing page. Read this first; rules for working here are in [`AGENTS.md`](AGENTS.md).  
-**Root layout:** numbered dirs (`.00_` … `.90_`), `ComfyUI-Art/`, `Models/`, `scripts/` — not loose `_tmp_` scripts ([`REPO_STATUS.md`](REPO_STATUS.md#rules)).  
-Data ownership (PROFILE vs DBs vs Hub vs Comfy): [`.70_NSFW_Pipeline/DATA_RELIANCE.md`](.70_NSFW_Pipeline/DATA_RELIANCE.md). **Krea-2 stack map:** [`docs/CURRENT_STACK.md`](docs/CURRENT_STACK.md).
+Landing page for the `D:\.000_AI` runtime hub. Read this first; rules for working here are in [`AGENTS.md`](AGENTS.md).  
+**Root layout:** numbered dirs (`.00_` … `.80_DBs\audit_telemetry`), `ComfyUI-Art/`, `Models/`, `scripts/`, `TTS/`, `tools/` ([`REPO_STATUS.md`](REPO_STATUS.md#rules)).  
+**Metadata lab split (2026-12-01):** Prompt/matrix analysis, taxonomy contracts, Voice Vault, and NSFW pipeline surfaces moved to `D:\.102_Chromatic_Tele` (`.01_Taxonomy/`, `.70_NSFW_Pipeline/`, `.75_Manual_Analysis/`, `.74_Voice_Vault/`, `.72_Lab_Scripts/`, lab `.80_DBs/`) — see [`docs/retired/2026-12-01_lab-split.md`](docs/retired/2026-12-01_lab-split.md). Data ownership: `D:\.102_Chromatic_Tele\.70_NSFW_Pipeline\DATA_RELIANCE.md`. **Krea-2 stack map:** [`docs/CURRENT_STACK.md`](docs/CURRENT_STACK.md).
 
-## Start services (Matrix Seeding day)
+## Start services (Comfy + review tools)
 
-> **NSFW Pipeline status:** its missing historical databases and performer indexes were retired on 2026-10-13; active operational schemas are rebuilt empty, and the recovered Fluid Acts and Scene Taxonomy stores are retained. See [`Pipeline database status`](.80_DBs/pipeline/README.md).
+> **NSFW Pipeline status (2026-12-01):** The metadata lab (`.70_NSFW_Pipeline/`, `.75_Manual_Analysis/`, `.01_Taxonomy/`, `.74_Voice_Vault/`) now lives at `D:\.102_Chromatic_Tele`. `miga.db`, `run_index.db`, `seed_library.db`, and `gen_intelligence.db` were retired; surviving pipeline DBs live under `D:\.102_Chromatic_Tele\.80_DBs\pipeline\README.md`.
 
 One click for Comfy + browser (matrix work is CLI-only since Hub retirement):
 
@@ -14,7 +14,7 @@ One click for Comfy + browser (matrix work is CLI-only since Hub retirement):
 .00_Starter_BATs\Start_Matrix_Stack.bat
 ```
 
-That **ensures ComfyUI-Art** (`:8188`) and opens the UI. Gallery/profile review uses **Atlas Viewer** (`:8000`). Former Matrix Seeding Hub (`:8791`) is retired — see [`docs/retired/2026-11-30_matrix-seeding-hub.md`](docs/retired/2026-11-30_matrix-seeding-hub.md).
+That **ensures ComfyUI-Art** (`:8188`) and opens the UI. Gallery/profile review uses **Atlas Viewer** (`:8000`). Former Matrix Seeding Hub (`:8791`) is retired (`D:\.102_Chromatic_Tele\docs\retired\2026-11-30_matrix-seeding-hub.md`; split record in [`docs/retired/2026-12-01_lab-split.md`](docs/retired/2026-12-01_lab-split.md)).
 
 | Service | URL | Start alone | Role |
 |---|---|---|---|
@@ -24,7 +24,7 @@ That **ensures ComfyUI-Art** (`:8188`) and opens the UI. Gallery/profile review 
 | **Kohya_ss** (char LoRA train) | http://127.0.0.1:7860 | `.00_Starter_BATs\Start_Kohya.bat` | Character LoRA training; datasets → `D:\.000_AI_LoRA_Lab\data\training\`; weights → `Models/loras/Krea2/characters/` — ops: [`../.000_AI_LoRA_Lab/docs/training/`](../.000_AI_LoRA_Lab/docs/training/) |
 
 > **SDXL-era caveat (2026-11-22):** the character-LoRA caption method in
-> `.70_NSFW_Pipeline/agents/research/2026-10-12-lora-caption-first-pass.md` was researched against
+> `D:\.102_Chromatic_Tele\.70_NSFW_Pipeline\agents\research\2026-10-12-lora-caption-first-pass.md` was researched against
 > **Pony / SDXL** bases, which are now purged. The `Krea2/characters/` shelf holds 88 weights
 > (18.32 GB) but no local Krea-2 training run has been validated, so treat that note as
 > historical until a Krea-2 pass is recorded.
@@ -37,33 +37,31 @@ Phone or laptop on the same Tailscale account uses the tailnet URL, currently `h
 
 Headless, no browser: `.00_Starter_BATs\Start_ComfyUI_Art_Headless.bat`. Sign-in task `\ComfyUI-Art` calls `.00_Starter_BATs\Start_ComfyUI_Art_AtLogon.bat`, which waits, then uses that headless starter. The starter publishes the tailnet when Art is already up and when it has just started. The windowed `.00_Starter_BATs\Start_ComfyUI_Art.bat` still opens a browser when you run it yourself, and publishes from a side process once port 8188 answers. From WSL, run the Art venv Python on `.00_Starter_BATs\ensure_comfyui_art.py`. That script reads the Art bat, drops `--auto-launch`, probes `http://127.0.0.1:8188/system_stats`, and starts only when the port is down. WSL `curl` to `127.0.0.1:8188` does not reach the listener; use Windows Python. Log: `ComfyUI-Art\user\comfyui_art_headless.log`.
 
-### Review a Hub run in ComfyUI
+### Review a lab run in ComfyUI
 
-Hub and Manual tracks stay **separate** until you explicitly link them.
+Automated runs (now in-memory / `ComfyUI-Art` artifacts; `miga.db` retired 2026-12-01) and Manual analysis stay **separate** until you explicitly link them.
 
 | Track | Where | Reload |
 |---|---|---|
-| **Hub** (automated) | `miga.db` + `media/.01_StudioShoot/exercises/<id>/` | Hub Runs → **Open OUT folder** / **Copy workflow path**; or Load `*.workflow.json` (API format) |
-| **Manual** (your analysis) | [`.75_Manual_Analysis/`](.75_Manual_Analysis/README.md) (canonical home; compatibility link at `.70_NSFW_Pipeline/manual_analysis`) · [`docs/MANUAL_ANALYSIS_RELIANCE.md`](docs/MANUAL_ANALYSIS_RELIANCE.md) | Matrix: `run_focus_matrix.py`; Comfy UI templates under **Workflows → MatrixSeeding/** |
+| **Studio / Exercise** | `media/.01_StudioShoot/exercises/<id>/` | Atlas / OUT folder or Load `*.workflow.json` (API format) |
+| **Manual** (your analysis, moved to lab) | `D:\.102_Chromatic_Tele\.75_Manual_Analysis\README.md` (`docs/MANUAL_ANALYSIS_RELIANCE.md` in `.102`) | `run_focus_matrix.py` in `D:\.102_Chromatic_Tele\.70_NSFW_Pipeline\`; Comfy UI templates under **Workflows → MatrixSeeding/** |
 
-Export a Hub exercise into a review pack:
+Export an exercise into a manual pack from `D:\.102_Chromatic_Tele\.70_NSFW_Pipeline\`:
 
 ```text
-cd .70_NSFW_Pipeline
+cd D:\.102_Chromatic_Tele\.70_NSFW_Pipeline
 python scripts/export_exercise_pack.py <exercise_id> --pack-id my_pack
 ```
 
 Manual follow-up: `python scripts/manual_pack.py new --from-exercise <id> --tier standard` then `log` / `link`.
-
-Example pack from the eth kneel beach e2e: `manual_analysis/packs/eth_kneel_beach_pendulous_2026-10-03/`.
 
 ## Runtimes
 
 | Runtime | Start | Role |
 |---|---|---|
 | **ComfyUI-Art** | `.00_Starter_BATs\Start_ComfyUI_Art.bat` → `:8188` | Image session. Same checkout as Studio. Does not load voice, music, or lipsync packs |
-| **ComfyUI Audio** | `.00_Starter_BATs\Start_ComfyUI_Audio.bat` → `:8187` | Voice, music, and lipsync on the production checkout. Output: `D:\.000_AI_Studio_Lib\media\.02_Audio`. Cookbooks: [`audio/VOICE.md`](.75_Manual_Analysis/cookbooks/audio/VOICE.md), [`audio/MUSIC.md`](.75_Manual_Analysis/cookbooks/audio/MUSIC.md), [`lipsync/RECIPE.md`](.75_Manual_Analysis/cookbooks/lipsync/RECIPE.md) |
-| **Voice Vault** | `cd voice-vault && python -m voice_vault.api` (`127.0.0.1:8794`) and `cd voice-vault\web && npm run dev` → http://127.0.0.1:5180 | CPU clip ledger and register drift. Does not load Qwen or XTTS. DB: `.80_DBs/voice_vault.db` |
+| **ComfyUI Audio** | `.00_Starter_BATs\Start_ComfyUI_Audio.bat` → `:8187` | Voice, music, and lipsync on the production checkout. Output: `D:\.000_AI_Studio_Lib\media\.02_Audio`. Cookbooks moved to `D:\.102_Chromatic_Tele\.75_Manual_Analysis\cookbooks\{audio,lipsync}\` |
+| **Voice Vault** | `cd D:\.102_Chromatic_Tele\.74_Voice_Vault && python -m voice_vault.api` (`127.0.0.1:8794`) and `cd D:\.102_Chromatic_Tele\.74_Voice_Vault\web && npm run dev` → http://127.0.0.1:5180 | CPU clip ledger and register drift. Does not load Qwen or XTTS. DB: `D:\.102_Chromatic_Tele\.80_DBs\voice_vault.db` |
 
 Stop Art before Audio, and Audio before Art. This 4070 runs one ComfyUI session at a time (image `:8188` or audio `:8187`). **Art Dev (`:8189`/`:8186`) retired 2026-11-30** — [`docs/retired/2026-11-30_comfyui-art-dev.md`](docs/retired/2026-11-30_comfyui-art-dev.md).
 
@@ -101,7 +99,7 @@ Production generation remains on ComfyUI-Art at port 8188. Images go to `D:\.000
 
 ## Checkpoints across the unified ComfyUI pipeline
 
-Start at [`Models/CHECKPOINT_MASTER.md`](Models/CHECKPOINT_MASTER.md) for the shared installed inventory and lane views. That file is inside the git-ignored `Models/` tree, so the **versioned** host table — every live weight, its quantisation, and the retired families — is [`MODEL_HOSTS.md`](MODEL_HOSTS.md); read that one when you need to name a checkpoint. `.70_NSFW_Pipeline` is the NSFW specialist sub-pipeline; mastering its most difficult workflows sets the overall capability bar. Keep evidence attributed to each lane and rubric.
+Start at [`Models/CHECKPOINT_MASTER.md`](Models/CHECKPOINT_MASTER.md) for the shared installed inventory and lane views. That file is inside the git-ignored `Models/` tree, so the **versioned** host table — every live weight, its quantisation, and the retired families — is [`MODEL_HOSTS.md`](MODEL_HOSTS.md); read that one when you need to name a checkpoint. The NSFW specialist sub-pipeline lives in the metadata lab (`D:\.102_Chromatic_Tele\.70_NSFW_Pipeline\`); mastering its most difficult workflows sets the overall capability bar. Keep evidence attributed to each lane and rubric.
 
 ## Test loop (Krea-2)
 
@@ -137,11 +135,11 @@ Includes Hires latent refine, Face/Hand Detailer, ControlNet+Img2Img (Canny/Open
 | Hub junk + sizes | `pwsh scripts/prune_hub_caches.ps1` · `pwsh scripts/measure_hub_folders.ps1` — see [`docs/FOLDER_HUB_AUDIT.md`](docs/FOLDER_HUB_AUDIT.md) |
 | **Weekly hub maint** | [`docs/WEEKLY_MAINTENANCE.md`](docs/WEEKLY_MAINTENANCE.md) — `scripts/weekly_hub_maintenance.ps1`; install via `.00_Starter_BATs/Install_Weekly_Hub_Maintenance.ps1` (task `000_AI_WeeklyHubMaintenance`) |
 
-## NSFW specialist sub-pipeline
+## NSFW specialist sub-pipeline (moved to metadata lab)
 
-`.70_NSFW_Pipeline/` is the canonical home for dedicated NSFW workflow code, challenge tests, run tracking, scoring and archives within the unified ComfyUI program. Start at [`.70_NSFW_Pipeline/AGENTS.md`](.70_NSFW_Pipeline/AGENTS.md) and its [`CONTEXT.md`](.70_NSFW_Pipeline/CONTEXT.md). It shares the active runtime and model inventory while keeping specialist routing and evidence.
+`D:\.102_Chromatic_Tele\.70_NSFW_Pipeline\` is the canonical home for dedicated NSFW workflow code, challenge tests, scoring, and archives. Start at `D:\.102_Chromatic_Tele\.70_NSFW_Pipeline\AGENTS.md` and `CONTEXT.md`. It shares the `D:\.000_AI` ComfyUI-Art runtime and `Models/` inventory via `D:\.102_Chromatic_Tele\lab_paths.toml`.
 
-Weights for the NSFW lane live in shared `Models/`. Restart ComfyUI-Art after changing `extra_model_paths.yaml`; commands are in `.70_NSFW_Pipeline/README.md`.
+Weights for all lanes live in shared `Models/`. Restart ComfyUI-Art after changing `extra_model_paths.yaml`.
 
 ## Governance
 
@@ -153,7 +151,8 @@ Weights for the NSFW lane live in shared `Models/`. Restart ComfyUI-Art after ch
 | Harness doctrine | `HARNESS_DOCTRINE.md` |
 | Folder map | `CHROMATIC_TREES.md` |
 | Agent automation (Art HTTP, printed CLIs) | [`docs/AGENT_SURFACE.md`](docs/AGENT_SURFACE.md) |
+| Metadata lab repo | `D:\.102_Chromatic_Tele` ([`docs/retired/2026-12-01_lab-split.md`](docs/retired/2026-12-01_lab-split.md)) |
 | Governance hub | `E:\.12_ComftyUI-Harness\comfyui-harness-workflows` |
 
 
-**Pipeline path:** `D:\.000_AI\.70_NSFW_Pipeline` is the only code home. Do not use `D:\.000_AI\NSFW_Pipeline`; that unnumbered junction was removed on 2026-10-24. The `.90_Pipeline` compatibility alias was **retired 2026-11-22**; `.70_NSFW_Pipeline` is the only name. Taxonomy and databases live at `.01_Taxonomy/` and `.80_DBs/pipeline/`.
+**Lab path:** `D:\.102_Chromatic_Tele\.70_NSFW_Pipeline` is the live code home as of 2026-12-01 (replacing the former `D:\.000_AI\.70_NSFW_Pipeline` location; `NSFW_Pipeline` and `.90_Pipeline` were retired earlier). Taxonomy and surviving lab databases live at `D:\.102_Chromatic_Tele\.01_Taxonomy\` and `D:\.102_Chromatic_Tele\.80_DBs\`.

@@ -1,11 +1,12 @@
-# D:\.000_AI — NSFW Generation Pipeline
+# D:\.000_AI — ComfyUI & Model Runtime Hub
 
 ## Portfolio Governance
 
 | Field | Value |
 |-------|-------|
 | Surface ID | `SURFACE-000-AI` |
-| Role | Runtime hub — ComfyUI runtime, models DB, generation pipeline |
+| Role | Runtime hub — ComfyUI runtime, shared Models, `models.db`, TTS/Audio (`D:\.000_AI`) |
+| Metadata lab | `D:\.102_Chromatic_Tele` (`.01_Taxonomy`, `.70_NSFW_Pipeline`, `.75_Manual_Analysis`, `.74_Voice_Vault`, `.72_Lab_Scripts`, lab `.80_DBs/` — split 2026-12-01; see [`docs/retired/2026-12-01_lab-split.md`](docs/retired/2026-12-01_lab-split.md)) |
 | Parent epic | EPIC-COMFY-008 |
 | Governance hub | `e:/.12_ComftyUI-Harness/comfyui-harness-workflows` (REPO-COMFY) |
 | Bridge doc | `.agents/governance/portfolio-bridge.json` |
@@ -15,7 +16,7 @@
 
 This surface follows `CHROMATIC_TREES.md` for workstation layout. Governance hub at REPO-COMFY.
 
-Central AI asset store and generation pipeline. All ComfyUI models, scripts, and databases live here.
+Central AI runtime hub and model store. All shared ComfyUI weights, inference runtimes (`ComfyUI-Art`, `LMStudio`, `Ollama`, `TTS`, `HuggingFace`), trainers (`tools/`), `models.db`, and `.80_DBs/audit_telemetry/` live here. Prompt analysis, taxonomy contracts, Voice Vault, and NSFW pipeline scripts moved to `D:\.102_Chromatic_Tele` on 2026-12-01.
 
 **ComfyUI landing page:** [`COMFYUI_HUB.md`](COMFYUI_HUB.md) — read first for runtime vs git harness roles.  
 **Asset inventory:** [`TECH_ASSETS.md`](TECH_ASSETS.md) — measured 2026-11-22; folder-by-folder live/dead verdicts, hardlink-aware space accounting, retirement tiers.  
@@ -89,14 +90,10 @@ Always `grep VERSION` before setting any version constant — version constants 
 
 ## Key Scripts
 
-Repo-level utilities in `scripts/`; pipeline scripts in `.70_NSFW_Pipeline/scripts/`. These two
-trees are not mirrors — four scripts are forked and the pipeline copy is newer (see `CLAUDE.md`
-→ "Known drift").
-
-- `audit_models.py` — model audit
-- `check_paths.py` — tree drift check
-- `dedup_slugs.py` / `deduplicate_slugs.py` — deduplication (two variants, both present)
-- `export_db_snapshot.py` — **does not exist**; listed in older revisions only
+Runtime-hub utilities live in `scripts/` (`audit_models.py`, `check_paths.py`, `check_knowledge.py`,
+`check_hygiene.py`, `check_pytest.py`, weekly cache/maintenance scripts). Metadata-lab automation
+and NSFW pipeline scripts moved on 2026-12-01 to `D:\.102_Chromatic_Tele`
+(`.70_NSFW_Pipeline/scripts/` and `.72_Lab_Scripts/`; see [`docs/retired/2026-12-01_lab-split.md`](docs/retired/2026-12-01_lab-split.md)).
 
 ## Weekly maintenance
 

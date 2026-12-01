@@ -10,7 +10,7 @@ description: >-
 
 # Repo, Scaffold, Dependency Evals
 
-Repeatable pass for surfaces like `.70_NSFW_Pipeline` and `.75_Manual_Analysis` on `D:\.000_AI`.
+Repeatable pass for runtime and lab surfaces (`D:\.000_AI` runtime hub; `.70_NSFW_Pipeline` and `.75_Manual_Analysis` moved 2026-12-01 to `D:\.102_Chromatic_Tele`).
 
 ## When to load
 
@@ -20,7 +20,7 @@ Repeatable pass for surfaces like `.70_NSFW_Pipeline` and `.75_Manual_Analysis` 
 
 ## Phase 0 — Anchor (5 min)
 
-1. Read [`COMFYUI_HUB.md`](../../../../COMFYUI_HUB.md), [`docs/CURRENT_STACK.md`](../../../../docs/CURRENT_STACK.md), [`MODEL_HOSTS.md`](../../../../MODEL_HOSTS.md).
+1. Read [`COMFYUI_HUB.md`](../../../COMFYUI_HUB.md), [`docs/CURRENT_STACK.md`](../../../docs/CURRENT_STACK.md), [`MODEL_HOSTS.md`](../../../MODEL_HOSTS.md) (and `D:\.102_Chromatic_Tele\AGENTS.md` when scoping metadata-lab trees).
 2. Note **git plane**: is the tree tracked, junctioned, or git-ignored? If ignored, **tracked policy lives in `docs/`** only.
 3. Run `python scripts/check_knowledge.py` once to see existing doc debt (do not fix unrelated links in the same pass unless blocking).
 
@@ -42,13 +42,13 @@ Commands (adjust roots):
 
 ```powershell
 # Text references to a board or script name
-rg -l "bsy_pro_drain|_score_breast" D:\.000_AI\.70_NSFW_Pipeline D:\.000_AI\docs
+rg -l "bsy_pro_drain|_score_breast" D:\.102_Chromatic_Tele\.70_NSFW_Pipeline D:\.102_Chromatic_Tele\docs D:\.000_AI\docs
 
 # Git-tracked deletes still pending
 git ls-files --deleted
 
-# DB last-use (when applicable)
-sqlite3 D:\.000_AI\.80_DBs\run_index.db ".tables"
+# SQLite inspection (surviving lab DBs under D:\.102_Chromatic_Tele\.80_DBs\)
+sqlite3 D:\.102_Chromatic_Tele\.80_DBs\pipeline\exercises.db ".tables"
 ```
 
 Record counts in a local `FOLDER_INVENTORY.md` or `SURFACE_MANIFEST.md` (on surface if git-ignored).
@@ -61,9 +61,9 @@ Minimum checks:
 
 1. **Inbound grep** — repo `docs/`, `AGENTS.md`, `FINDINGS_INDEX.md`, harness tests.
 2. **Outbound imports** — does removal break `pytest` or startup imports?
-3. **DB linkage** — `run_index`, miga, mastery (miga default **off**; historical read-only).
-4. **Path junction** — `manual_analysis` vs `.75_Manual_Analysis`.
-5. **Scaffold vs runtime** — document in `docs/MATRIX_SCAFFOLD_AND_SCORE.md` pattern; never delete scaffold without noting matrix regen path.
+3. **DB linkage** — check surviving lab DBs under `D:\.102_Chromatic_Tele\.80_DBs\` (`miga.db`, `run_index.db`, `seed_library.db`, and `gen_intelligence.db` were retired 2026-12-01).
+4. **Path junction** — `D:\.102_Chromatic_Tele\.70_NSFW_Pipeline\manual_analysis` vs `.75_Manual_Analysis`.
+5. **Scaffold vs runtime** — document in `D:\.102_Chromatic_Tele\docs\MATRIX_SCAFFOLD_AND_SCORE.md`; never delete scaffold without noting matrix regen path.
 
 **Fail closed:** if unsure, **retain on disk + mark historical** in `docs/retired/`, do not delete matrix folders.
 
@@ -79,9 +79,8 @@ Use skill `adhd-grilling` with a fixed frontier for consolidation:
 
 Recommend defaults for `D:\.000_AI` unless facts contradict:
 
-- Review SoT = matrices + Atlas + `findings.jsonl`
-- miga = `--miga` opt-in
-- gen_intelligence = retired
+- Review SoT = matrices (`D:\.102_Chromatic_Tele\.75_Manual_Analysis`) + Atlas + `findings.jsonl`
+- miga / run_index / seed_library / gen_intelligence = retired 2026-12-01 (in-memory runs only)
 - Pony/CRP = never resurrect in new prompts
 
 Do **not** execute until user confirms the grilling summary.
@@ -110,8 +109,8 @@ Physical moves go under `archive/` (git-ignored); **deletions** of tracked files
 ## Phase 5 — Verify + commit
 
 ```powershell
-python scripts/check_knowledge.py
-python -m pytest .70_NSFW_Pipeline/scripts/tests .70_NSFW_Pipeline/comfyui_harness/tests/test_generation_run.py -q --tb=no
+python D:\.000_AI\scripts\check_knowledge.py
+python D:\.102_Chromatic_Tele\scripts\check_pytest.py --suite pipeline-scripts
 ```
 
 **Commit split** (when user asks):
@@ -125,12 +124,12 @@ Never stage unrelated WIP. User must request push.
 
 | Surface | Manifest | Reliance doc |
 |---------|----------|--------------|
-| Pipeline | `.70_NSFW_Pipeline/FOLDER_INVENTORY.md` | `DATA_RELIANCE.md` |
-| Manual analysis | `.75_Manual_Analysis/SURFACE_MANIFEST.md` | [`docs/MANUAL_ANALYSIS_RELIANCE.md`](../../../../docs/MANUAL_ANALYSIS_RELIANCE.md) |
+| Pipeline | `D:\.102_Chromatic_Tele\.70_NSFW_Pipeline\FOLDER_INVENTORY.md` | `DATA_RELIANCE.md` |
+| Manual analysis | `D:\.102_Chromatic_Tele\.75_Manual_Analysis\SURFACE_MANIFEST.md` | `D:\.102_Chromatic_Tele\docs\MANUAL_ANALYSIS_RELIANCE.md` |
 
 ## Anti-patterns
 
-- Deleting matrix boards with `run_index` grade links without reconciliation.
+- Deleting matrix boards referenced by `findings.jsonl` / `MATRIX.json` without reconciliation.
 - Calling `_gen_*` or retired `queue_*` the "matrix runner."
 - Committing `.75_Manual_Analysis/` bulk content (ignored); commit **policy** in `docs/` only.
 - Single mega-commit mixing taxonomy WIP with retirement.
@@ -139,4 +138,4 @@ Never stage unrelated WIP. User must request push.
 
 - [Consolidation wave template](references/consolidation-waves.md)
 - [Dependency eval card](references/dependency-eval-card.md)
-- Example retired policies: [`docs/retired/`](../../../../docs/retired/)
+- Example retired policies: [`docs/retired/`](../../../docs/retired/) (hub) and `D:\.102_Chromatic_Tele\docs\retired\` (lab)

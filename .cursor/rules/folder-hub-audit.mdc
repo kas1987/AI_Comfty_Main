@@ -11,17 +11,16 @@ globs:
   - "Ollama/**"
   - "tools/**"
   - "TTS/**"
-  - "voice-vault/**"
 alwaysApply: false
 ---
 
 # Folder hub audit
 
-Before deleting or re-downloading anything under the hub root:
+Before deleting or re-downloading anything under the hub root (note: `.01_Taxonomy/`, `.70_NSFW_Pipeline/`, `.75_Manual_Analysis/`, `voice-vault/`, and lab `.80_DBs/` moved on 2026-12-01 to `D:\.102_Chromatic_Tele` — see [`docs/retired/2026-12-01_lab-split.md`](../../docs/retired/2026-12-01_lab-split.md)):
 
 1. Read [`docs/FOLDER_HUB_AUDIT.md`](../../docs/FOLDER_HUB_AUDIT.md).
 2. **`Models/`** — sole ComfyUI weight SoT; never duplicate full hosts into `HuggingFace/`.
 3. **`archive/`** — git-ignored retirement; indexes live in `docs/retired/`. OK to drop archive `node_modules/`; not OK to drop wave folders without doc update.
 4. **`backups/`** — `pwsh scripts/prune_backups.ps1` (also via weekly `prune_hub_caches.ps1`); whole-hub junk — weekly [`docs/WEEKLY_MAINTENANCE.md`](../../docs/WEEKLY_MAINTENANCE.md).
 5. **`LMStudio/local/`** — often hardlinks to `Models/`; deleting one side may free **zero** bytes.
-6. **`Ollama/`** — live `OLLAMA_MODELS`; local Qwen used by pipeline scorers.
+6. **`Ollama/`** — live `OLLAMA_MODELS`; local Qwen used by metadata-lab scorers (`D:\.102_Chromatic_Tele`).

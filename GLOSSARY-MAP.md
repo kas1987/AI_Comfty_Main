@@ -2,8 +2,8 @@
 
 ## Contexts
 
-- [Checkpoint calibration](./.70_NSFW_Pipeline/GLOSSARY.md): measurements of generated stills for one checkpoint, kept apart from persona records and from published body statistics
-- [Krea 2 boards](./.70_NSFW_Pipeline/manual_analysis/cookbooks/checkpoints/krea2_turbo/GLOSSARY.md): photoreal stills of one character in one place, read in narrative order
+- [Checkpoint calibration](docs/retired/2026-12-01_lab-split.md) (moved to `D:\.102_Chromatic_Tele\.70_NSFW_Pipeline\GLOSSARY.md`): measurements of generated stills for one checkpoint, kept apart from persona records and from published body statistics
+- [Krea 2 boards](docs/retired/2026-12-01_lab-split.md) (moved to `D:\.102_Chromatic_Tele\.75_Manual_Analysis\cookbooks\checkpoints\krea2_turbo\GLOSSARY.md`): photoreal stills of one character in one place, read in narrative order
 
 ## Relationships
 

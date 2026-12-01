@@ -17,9 +17,11 @@ Measured **2026-11-22**. Re-measure with the commands at the bottom; do not edit
 | Per-lane roles, scores, findings | `ComfyUI-Art/library/checkpoints.json` + `loras.json` | no (git-ignored) |
 | Per-file disk truth (size, hash, sidecar) | `Models/MODEL_INDEX.json` (run `refresh_model_index.py`) | no |
 | Lane roster and deep policy | `Models/CHECKPOINT_MASTER.md`, `Models/WORKING_MODEL.md` | no |
+| LoRA shelf playbooks | `Models/loras/Krea2/PLAYBOOK.md`, `Models/loras/Krea2/GONZALES_PLAYBOOK.md` | no (git-ignored) |
+| MOSS & VLM companion notes | `Models\moss\MOSS_PLAYBOOK.md`, `Models/vision_language/VLM_STACK.md` | no (git-ignored) |
 | Generated Art mirror — never edit | `Models/PIPELINE_CHECKPOINTS.json` | no |
-| NSFW host selection and evidence | `.70_NSFW_Pipeline/FINDINGS_INDEX.md` → cookbooks | yes |
-| Prompt settings that carry across hosts | `.70_NSFW_Pipeline/agents/research/2026-11-22-photoreal-nsfw-checkpoints.md` | yes |
+| NSFW host selection and evidence | `D:\.102_Chromatic_Tele\.70_NSFW_Pipeline\FINDINGS_INDEX.md` → cookbooks | no (split repo) |
+| Prompt settings that carry across hosts | `D:\.102_Chromatic_Tele\.70_NSFW_Pipeline\agents\research\2026-11-22-photoreal-nsfw-checkpoints.md` | no (split repo) |
 
 Rule: **if a doc needs a host path, it cites this file.** Do not restate the inventory in
 `AGENTS.md`, `CLAUDE.md`, or `REPO_STATUS.md` — they carry one-line summaries and a pointer.
@@ -109,7 +111,7 @@ Policy: [`docs/HF_CACHE.md`](docs/HF_CACHE.md). Gate: `python scripts/check_know
 | `checkpoints\Pony`, `checkpoints\SDXL` shelves — 3 weights, 19.38 GB | purged 2026-11-22 | `Models/CHECKPOINT_MASTER.md` |
 
 Wan batch/monitor scripts archived 2026-11-30 under `archive/retired_2026-11-28_pre-krea2/wan-motion-batch/`
-(see `docs/retired/2026-11-30_oneoff-scouts-and-wan.md`).
+(see `D:\.102_Chromatic_Tele\docs\retired\2026-11-30_oneoff-scouts-and-wan.md`).
 
 ## Settings that carry across hosts
 

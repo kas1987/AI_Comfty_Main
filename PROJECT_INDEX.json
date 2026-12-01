@@ -17,16 +17,18 @@
     "notes": "Local workstation surface with a git remote (see 'github'); governance and scripts only, no model weights. Governance hub is e:/.12_ComftyUI-Harness."
   },
   "allowDirectories": [
-    "ComfyUI-Art", "Models", "scripts", ".01_Taxonomy", "TTS", "backups",
+    "ComfyUI-Art", "Models", "scripts", ".80_DBs", "TTS", "backups",
     "logs", "tools", ".vscode", ".claude", ".agents", ".git"
   ],
-  "allowDirectories_note": "Resynced 2026-11-22 against the live D:\\.000_AI root when 09_REGISTRY/09.03_WORKTREE_MAPS/09.03.01_WORKTREE_MAP.json was folded in and removed. Only directories that exist on disk are listed; 14 absent entries were dropped rather than carried: .01_OUT, comfyui_harness, AI_REVIEW_HUB, workflows, comfyui-exports, training, 03_memory, scratch, Sessions, kohana_ss, claudikins-tool-executor, .HotMD, _archive, _git.",
+  "allowDirectories_note": "Resynced 2026-12-01 after metadata-lab split to D:\\.102_Chromatic_Tele (.01_Taxonomy removed from hub allowlist; .80_DBs retained for audit_telemetry/). Earlier 2026-11-22 pass folded in 09_REGISTRY/09.03_WORKTREE_MAPS/09.03.01_WORKTREE_MAP.json.",
   "source_of_truth": {
     "agent_rules": "AGENTS.md",
     "entry_file": "CLAUDE.md",
     "runtime_hub_readme": "COMFYUI_HUB.md",
     "model_hosts": "MODEL_HOSTS.md",
     "ci_gate": "docs/CI.md",
+    "metadata_lab_repo": "D:/.102_Chromatic_Tele",
+    "lab_split_record": "docs/retired/2026-12-01_lab-split.md",
     "comfyui_harness_governance": "e:/.12_ComftyUI-Harness/comfyui-harness-workflows/AGENTS.md",
     "comfyui_integration_map": "e:/.12_ComftyUI-Harness/comfyui-harness-workflows/COMFYUI_INTEGRATION_MAP.md"
   }

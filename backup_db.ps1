@@ -1,10 +1,11 @@
-# Backup legacy models.db (+ optional Art library sqlite) for session end.
+﻿# Backup legacy models.db (+ optional Art library sqlite) for session end.
 # GameArt findings SoT: ComfyUI-Art\library\ — not this DB.
 
 $timestamp = Get-Date -Format "yyyy-MM-dd_HH-mm"
 $dest = "D:\.000_AI\backups\$timestamp"
 New-Item -ItemType Directory -Path $dest -Force | Out-Null
 
+# Metadata-lab SQLite DBs moved on 2026-12-01 and are backed up by D:\.102_Chromatic_Tele\scripts\backup_lab_dbs.ps1.
 $sources = @(
     "D:\.000_AI\models.db",
     "D:\.000_AI\ComfyUI-Art\library\checkpoint_library.sqlite",

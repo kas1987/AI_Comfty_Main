@@ -6,21 +6,20 @@ This tree is the **runtime hub**; git tracks **governance + pipeline code only**
 
 | Track | Examples |
 |-------|----------|
-| Hub docs | `AGENTS.md`, `COMFYUI_HUB.md`, `REPO_STATUS.md` |
+| Hub docs | `AGENTS.md`, `COMFYUI_HUB.md`, `REPO_STATUS.md`, `docs/retired/2026-12-01_lab-split.md` |
 | Registry | `PROJECT_INDEX.json`, `09_REGISTRY/` asset-ingestion contracts and reports |
-| Pipeline code | `.70_NSFW_Pipeline/scripts/`, `comfyui_harness/` |
 | Starters | `.00_Starter_BATs/` |
-| Taxonomy contracts | `.01_Taxonomy/contracts/*.json` (not `_internal/` images) |
 | Agent steering | `.cursor/rules/`, `.agents/` |
-| Root `scripts/` | portfolio utilities |
+| Root `scripts/` | runtime-hub utilities (`audit_models.py`, `check_*.py`, weekly maintenance) |
+
+> **Split note (2026-12-01):** Metadata-lab trees (`.01_Taxonomy/`, `.70_NSFW_Pipeline/`, `.75_Manual_Analysis/`, `voice-vault/`, `ci/quarantine/`, lab `scripts/`) now live in their own git repository at `D:\.102_Chromatic_Tele` and are untracked + gitignored here.
 
 ## What must never be committed
 
 - `Models/`, checkpoints, `*.safetensors`, `*.ckpt`, `*.db`
 - `ComfyUI-Art/` (nested product repo with its own `.git`)
-- `.90_Pipeline/` (alias junction **retired 2026-11-22**; ignore rule retained as a re-creation guard)
-- Manual analysis corpora (`.75_Manual_Analysis/`, `manual_analysis/` matrices)
-- Raster under ignored paths (see root `.gitignore`)
+- Moved metadata-lab trees (`.01_Taxonomy/`, `.70_NSFW_Pipeline/`, `.75_Manual_Analysis/`, `voice-vault/`, `.90_Pipeline/`)
+- Telemetry DBs & weights under `.80_DBs/`, `.gitignore` raster rules
 
 Full ignore list: [`.gitignore`](../.gitignore).
 
@@ -50,4 +49,4 @@ Previous `.git` object store was removed (~246 GB checkpoint bloat). This repo
 ## Nested repos
 
 - **`ComfyUI-Art/`** — separate git checkout; parent repo ignores the tree entirely.
-- **`voice-vault/`** — lightweight metadata only at hub level; respect its own `.gitignore`.
+- **Metadata lab (`D:\.102_Chromatic_Tele`)** — separate repository created 2026-12-01 (holds `.70_NSFW_Pipeline/`, `.74_Voice_Vault/`, `.01_Taxonomy/`, `.72_Lab_Scripts/`).

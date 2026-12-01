@@ -1,14 +1,9 @@
 name: tests
 
-# Four suites can run without weights, a GPU or a live ComfyUI server, and all four are gated here:
-#   harness            .70_NSFW_Pipeline/comfyui_harness/tests
-#   pipeline-scripts   .70_NSFW_Pipeline/scripts/tests
-#   root-scripts       scripts/tests
-#   voice-vault        voice-vault/tests
-# Gating only the harness suite is how ~100 passing tests sat unexecuted while the build showed a
-# tick. Known failures are named one by one under ci/quarantine/<env>/<suite>.txt: a new failure, or
-# an entry that starts passing, fails this job. A collection error is never quarantinable. See
-# docs/CI.md.
+# Metadata-lab suites (harness, pipeline-scripts, lab-scripts, voice-vault) moved to
+# D:\.102_Chromatic_Tele on 2026-12-01. This runtime-hub workflow keeps the Python test gate
+# wired cleanly (scripts/check_pytest.py reports the split pointer with no hub suites left).
+# See docs/CI.md and docs/retired/2026-12-01_lab-split.md.
 
 on:
   push:

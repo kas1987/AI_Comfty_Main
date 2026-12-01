@@ -12,10 +12,11 @@
     "surface_map": "PROJECT_INDEX.json",
     "governance_hub": "e:/.12_ComftyUI-Harness/comfyui-harness-workflows",
     "connections": {
+      "SURFACE-102-LAB": { "path": "d:/.102_Chromatic_Tele", "role": "metadata-lab", "bridge": "docs/LAB_SPLIT_2026-12-01.md" },
       "REPO-COMFY": { "path": "e:/.12_ComftyUI-Harness/comfyui-harness-workflows", "role": "governance-hub", "bridge": "COMFYUI_INTEGRATION_MAP.md" },
       "REPO-VEIL": { "path": "e:/.71_Veil_Small_Town/Viel-Small-Town", "role": "creative-ip", "bridge": "00_harness/COMFYUI_HARNESS_MANIFEST.md" },
       "REPO-PRISM-RT": { "path": "e:/.06_Prism_Autonomy_Harness", "role": "runtime-harness" }
     },
-    "updated_at": "2026-05-24"
+    "updated_at": "2026-12-01"
   }
 }

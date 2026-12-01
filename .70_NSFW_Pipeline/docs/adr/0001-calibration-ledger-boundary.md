@@ -1,3 +1,0 @@
-# Calibration stills stay out of the persona gallery
-
-Generated checkpoint stills are registered by file SHA256 in `cui_realism_calibration.db`. They are not persona `image_file` rows, and a visual-language audit of one is stored on that still rather than in `image_observation`. A medical prior is inserted only when it is copied from a published study under that study’s measure, population, and unit. A correlation among a checkpoint’s own stills is `insufficient_n` until the pair has at least four reliable values and p ≤ 0.05. It is then `sample_association` when the absolute correlation is at least 0.55, and `weak_sample_association` when it is smaller. Neither verdict is a claim about human anatomy.

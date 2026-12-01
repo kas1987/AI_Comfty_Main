@@ -1,7 +1,0 @@
-.venv/
-__pycache__/
-.pytest_cache/
-*.wav
-*.flac
-web/node_modules/
-web/dist/

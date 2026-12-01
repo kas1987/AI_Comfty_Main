@@ -9,7 +9,7 @@ alwaysApply: false
 
 When the user asks what they did, to resume interrupted work, or to reconstruct a bug/decision on this surface:
 
-1. Prefer workspace **`D:\.000_AI`** (not user home) so git and skills stay project-scoped.
+1. Prefer workspace **`D:\.000_AI`** for ComfyUI runtime / `Models/` work, or **`D:\.102_Chromatic_Tele`** for metadata-lab / pipeline work, so git and skills stay project-scoped.
 2. Invoke **`screenpipe-resume-work`**, **`screenpipe-recall`**, or **`screenpipe-bug-report`** as appropriate.
 3. Scope searches: last few hours/days, `app_name` Cursor or terminal, `q` includes `ComfyUI`, `000_AI`, checkpoint names, or active branch/topic.
 4. **Verify** against files here (`COMFYUI_HUB.md`, `Models/`, git) — screen history is evidence, not ground truth.

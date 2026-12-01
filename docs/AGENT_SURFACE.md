@@ -17,7 +17,7 @@ Agents that **automate** Art, Hub, LM Studio, or local CLIs on this drive.
 4. **Automate HTTP** — Stock **Art** only at `http://127.0.0.1:8188`. Prefer the **printed** Comfy CLI (below) or existing pipeline scripts; do not treat Freefield as part of this stack.  
    **Done when:** calls target Art paths that return 200 on loopback, or you document Art is down.
 
-5. **Close** — If `models.db` or `.80_DBs/*.db` changed, run `backup_db.ps1`.  
+5. **Close** — If `models.db` or `.80_DBs/audit_telemetry/*.db` changed, run `backup_db.ps1` (lab DBs moved to `D:\.102_Chromatic_Tele\scripts\backup_lab_dbs.ps1`).  
    **Done when:** backup ran or you record “no DB writes.”
 
 6. **Weekly hub** — On the owning workstation, expect task `000_AI_WeeklyHubMaintenance` (see [`WEEKLY_MAINTENANCE.md`](WEEKLY_MAINTENANCE.md)). Agents: after large deletes or cache work, spot-check `logs/weekly_hub_maintenance.log`; register the task if missing.
@@ -49,16 +49,16 @@ Canonical Comfy OpenAPI for **future** regen: `config\comfyui-art.openapi.yaml` 
 
 Runbook: `press/RUNS.md`, `docs/PRINTING_PRESS.md`.
 
-### Pipeline (CLI; no `:8791` Hub)
+### Pipeline (moved to metadata lab; no `:8791` Hub)
 
 | Surface | Role | Code home |
 |---------|------|-----------|
 | `:8188` | ComfyUI-Art HTTP | `ComfyUI-Art/` |
-| — | Matrix / exercises (optional `--miga`) | `.70_NSFW_Pipeline/scripts/run_focus_matrix.py`, `exercise_board.py` |
+| — | Matrix / exercises (CLI) | `D:\.102_Chromatic_Tele\.70_NSFW_Pipeline\scripts\run_focus_matrix.py`, `exercise_board.py` |
 
-Matrix Seeding Hub browser retired 2026-11-30 — [`docs/retired/2026-11-30_matrix-seeding-hub.md`](retired/2026-11-30_matrix-seeding-hub.md).
+Matrix Seeding Hub browser retired 2026-11-30 (`D:\.102_Chromatic_Tele\docs\retired\2026-11-30_matrix-seeding-hub.md`); lab split recorded in [`docs/retired/2026-12-01_lab-split.md`](retired/2026-12-01_lab-split.md).
 
-NSFW automation depth: [`.70_NSFW_Pipeline/AGENTS.md`](../.70_NSFW_Pipeline/AGENTS.md).
+NSFW automation & metadata lab depth: `D:\.102_Chromatic_Tele\AGENTS.md` and `D:\.102_Chromatic_Tele\.70_NSFW_Pipeline\AGENTS.md`.
 
 ### Primary harness (Cursor / T3 Code)
 
@@ -74,7 +74,7 @@ NSFW automation depth: [`.70_NSFW_Pipeline/AGENTS.md`](../.70_NSFW_Pipeline/AGEN
 
 | Label | Path | `AGENTS.md` |
 |-------|------|-------------|
-| NSFW pipeline | `.70_NSFW_Pipeline/` | yes |
+| Metadata lab / NSFW pipeline | `D:\.102_Chromatic_Tele` | yes |
 | LoRA Lab | `D:\.000_AI_LoRA_Lab` | yes |
 | Atlas profiles | `D:\.101_Persona_Metadata_Atlas` | yes |
 | Chromatic nodes | `D:\.110_Chromatic_Nodes` | yes |

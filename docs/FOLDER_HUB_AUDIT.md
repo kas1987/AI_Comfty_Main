@@ -18,18 +18,18 @@ Run `pwsh scripts/measure_hub_folders.ps1` to refresh the size column, or let th
 | **HuggingFace/** | ~7.4 | Hub cache + `token`. | [`HF_CACHE.md`](HF_CACHE.md) — ban `krea/Krea-2-Raw`. |
 | **Ollama/** | ~6 | Live `OLLAMA_MODELS`; local Qwen for scorers. | Do not wipe. |
 | **TTS/** | ~4.9 | Live audio stack. | Keep `.venv`. |
-| **voice-vault/** | ~0.8 | Live package + stages. | Keep; `web/node_modules` gitignored. |
-| **.01_Taxonomy/** | ~0.7 | Live JSON + `_internal` images (gitignored rasters). | Mirror in pipeline is hardlink — do not “dedupe delete”. |
-| **archive/** | ~0.08 | Retired bytes (`docs/retired/` index). Git-ignored. | No `node_modules` in archive; keep wave folders. |
-| **backups/** | ~0.05 | Local DB snapshots. Git-ignored. | `prune_backups.ps1` (2 dated + `lora-manager-ui`). |
-| **.75_Manual_Analysis/** | ~0.03 | Frozen cookbooks. | Keep. |
-| **.80_DBs/** | ~0.03 | Hub DBs + `.80_DBs/pipeline/`. Git-ignored. | Probe PNGs in `audit_telemetry/` — OK to prune. |
+| **voice-vault/** | ~0.8 | **Moved 2026-12-01** to `D:\.102_Chromatic_Tele\.74_Voice_Vault`. | Untracked/ignored here pending W7 cleanup (`TTS/` stays). |
+| **.01_Taxonomy/** | ~0.7 | **Moved 2026-12-01** to `D:\.102_Chromatic_Tele\.01_Taxonomy`. | Untracked/ignored here pending W7 cleanup. |
+| **archive/** | ~0.08 | Retired bytes (`docs/retired/` index). Git-ignored. | No `node_modules` in archive; keep runtime wave folders. |
+| **backups/** | ~0.05 | Local DB snapshots (`2026-12-01_pre-lab-split/`). Git-ignored. | `prune_backups.ps1` (2 dated + `lora-manager-ui`). |
+| **.75_Manual_Analysis/** | ~0.03 | **Moved 2026-12-01** to `D:\.102_Chromatic_Tele\.75_Manual_Analysis`. | Preserved verbatim in `.102`; untracked here pending W7 cleanup. |
+| **.80_DBs/** | ~0.03 | **Hub retains `audit_telemetry/` only.** Lab DBs moved to `D:\.102_Chromatic_Tele\.80_DBs\`. | Probe PNGs in `audit_telemetry/` — OK to prune. |
 | **.cursor/** | ~0.03 | Rules + skills (mostly tracked). | Keep. |
-| **models.db** | ~0.02 | Live registry at repo root. | `backup_db.ps1` only. |
+| **models.db** | ~0.02 | Live registry at repo root. | `backup_db.ps1` only (also mirrored to `.102`). |
 | **.agents/** | ~0.02 | Skills tracked; `state/` gitignored (~10 MB). | Optional clear `state/` if agents misbehave. |
-| **.70_NSFW_Pipeline/** | ~0.01 | Live pipeline code + harness. | Git plane. |
-| **scripts/** | ~0.01 | Repo utilities. | Git plane. |
-| **ci/** | ~0 | Pytest quarantine lists. | Keep. |
+| **.70_NSFW_Pipeline/** | ~0.01 | **Moved 2026-12-01** to `D:\.102_Chromatic_Tele\.70_NSFW_Pipeline`. | Untracked/ignored here pending W7 cleanup ([`2026-12-01_lab-split.md`](retired/2026-12-01_lab-split.md)). |
+| **scripts/** | ~0.01 | Runtime-hub utilities (`check_*`, `audit_models.py`, weekly). | Lab scripts moved to `D:\.102_Chromatic_Tele\.72_Lab_Scripts\`. |
+| **ci/** | ~0 | **Moved 2026-12-01** to `D:\.102_Chromatic_Tele\ci\`. | Untracked/ignored here pending W7 cleanup. |
 | **docs/** | ~0 | Governance (in git). | Keep. |
 | **logs/** | 0 | Reserved runtime logs. Git-ignored. | Empty is fine. |
 | **.00_Starter_BATs/** | ~0 | Launchers (in git). | Dev starters stubbed retired. |

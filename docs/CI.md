@@ -12,7 +12,7 @@ review and easy to get wrong; these gates make the mechanical part automatic.
 | Workflow | Gate | Local equivalent |
 |---|---|---|
 | [`knowledge.yml`](../.github/workflows/knowledge.yml) | JSON/JSONL/YAML parse, `PROJECT_INDEX` shape, relative links, host citations, retired-host tokens | `python scripts/check_knowledge.py` |
-| [`tests.yml`](../.github/workflows/tests.yml) | four suites (616 tests) against per-suite, per-environment quarantines; collection errors are fatal | `python scripts/check_pytest.py` |
+| [`tests.yml`](../.github/workflows/tests.yml) | Hub pytest gate stub (`0` suites in hub; 4 metadata-lab suites moved 2026-12-01 to `D:\.102_Chromatic_Tele\scripts\check_pytest.py`) | `python scripts/check_pytest.py` |
 | [`hygiene.yml`](../.github/workflows/hygiene.yml) | no tracked weights/DBs, nothing over 5 MB, no conflict markers, UTF-8 docs | `python scripts/check_hygiene.py` |
 
 All three run on `windows-latest` with Python 3.11. Windows is not incidental: the harness asserts
@@ -37,7 +37,7 @@ It also refuses to let a purged family return unqualified: a line mentioning `po
 
 ## Two environments, deliberately
 
-A bare clone has no `Models/`, no `ComfyUI-Art/`, no `.80_DBs/`. Every check therefore declares which
+A bare clone has no `Models/`, no `ComfyUI-Art/`, no `.80_DBs/audit_telemetry/`. Every check therefore declares which
 world it is judging:
 
 * **workstation** — real checkout on `D:\.000_AI`. Path claims are checked against disk.
@@ -58,89 +58,21 @@ Being explicit here matters more than the checks themselves:
 * **Whether a document is true.** Only internally consistent, and consistent with declared paths.
 * **Line endings.** `.gitattributes` normalises on commit; a one-off `git add --renormalize .` sweep
   is still outstanding (see `docs/D_DRIVE_CLEANUP_BACKLOG.md`).
-* **Junction aliases.** `.01_Taxonomy/` is reachable on the workstation as both `.01_Taxonomy/` and
-  `.70_NSFW_Pipeline/.01_Taxonomy/`, so the same content is committed at two depths — and in a clone
-  those are two independent files. No single relative link can be correct from both, so the checker
-  detects duplicated blobs and reports their internal links as advisory instead of failing a build on
-  a contradiction nobody can resolve. Removing the duplicate from git would be the real fix.
+* **Junction aliases (historical).** Before the 2026-12-01 lab split ([`retired/2026-12-01_lab-split.md`](retired/2026-12-01_lab-split.md)), `.01_Taxonomy/` was committed at two depths via junction. Both trees now live in `D:\.102_Chromatic_Tele`, though `check_knowledge.py` retains `duplicate_tracked_paths()` advisory handling for any duplicated blob.
 
-## The test gate — four suites, each with its own quarantine
+## The test gate — split to `D:\.102_Chromatic_Tele` (2026-12-01)
 
-Four directories run without weights, a GPU or a live ComfyUI server, so all four are gated. Each
-suite owns a quarantine file under `ci/quarantine/<env>/<suite>.txt`:
+The four Python test suites (`harness`, `pipeline-scripts`, `lab-scripts` formerly `root-scripts`, and `voice-vault`) and their `ci/quarantine/<env>/<suite>.txt` manifests moved on **2026-12-01** to `D:\.102_Chromatic_Tele`.
 
-| Suite | Path | Needs | Known failures: workstation | clone |
-|---|---|---|---:|---:|
-| `harness` | [`.70_NSFW_Pipeline/comfyui_harness/tests`](../.70_NSFW_Pipeline/comfyui_harness/tests) | requests, Pillow, jsonschema | 14 | 43 |
-| `pipeline-scripts` | [`.70_NSFW_Pipeline/scripts/tests`](../.70_NSFW_Pipeline/scripts/tests) | numpy, cloudscraper, beautifulsoup4 | 0 | 4 |
-| `root-scripts` | [`scripts/tests`](../scripts/tests) | PyYAML | 0 | 0 |
-| `voice-vault` | [`voice-vault/tests`](../voice-vault/tests) | soundfile, librosa, fastapi, httpx | 0 | 0 |
-
-A workstation runs 296 + 208 + 105 + 7 = **616 tests**; a bare clone runs 574, and the two columns
-differ in both directions for two separate reasons:
-
-* the harness suite is **data-coupled** — it reads the git-ignored corpora, so a clone fails 29 more
-  of the same tests that a workstation passes;
-* a workstation has **untracked test modules** that no commit contains, so it runs 42 more tests. The
-  clone column is what CI actually gates; the workstation column is what you see while developing.
-
-The clone list must be recorded **on the runner**, not on a workstation worktree. Measured here, a
-detached worktree at the same commit with the same pinned dependencies passed 25 harness tests that
-the runner failed — same tree, same pins, different verdict. The tree and pins match, so the
-difference is environmental (interpreter patch level or transitive packages) and invisible from here.
-A locally measured clone list is therefore a hypothesis, not a fact. When the list and the runner
-disagree, the runner wins. That has now happened twice in this repo, so the rule is: change the list,
-push, and read the run.
-
-[`requirements-ci.txt`](../requirements-ci.txt) pins exactly the dependencies those suites import;
-`python -m pip install -r requirements-ci.txt` reproduces the CI environment locally. The pins are
-load-bearing: `setuptools` must stay below 81, because librosa
-imports `pkg_resources`, which setuptools removed in 81 — above that pin, four `voice-vault` tests
-fail with a `ModuleNotFoundError` that looks like a code bug. When a suite fails for this reason the
-gate prints the `pip install -r requirements-ci.txt` line instead of leaving you to guess.
-
-**A collection error is never quarantinable.** A test module that cannot be imported is not a known
-failure to be tolerated — it is a suite that has silently stopped running. The earlier version of
-this gate parsed only `FAILED` lines, so a run that exited 3 with no tests at all still printed
-`PASSED`. Closing that hole is the main reason this gate was rewritten.
-
-Three of the four suites were unenforced until it covered them. `.70_NSFW_Pipeline/scripts/tests` and
-`scripts/tests` held 196 passing tests that no workflow had ever executed, because the workflow named
-the harness directory only; five modules in them could not even be imported (four because they named
-`scripts/` as their own root while their subjects live in `.70_NSFW_Pipeline/scripts/`, one because it
-crosses into `voice-vault`).
-
-### Two environments, because the harness suite is workstation-coupled
-
-The harness suite reads `.75_Manual_Analysis/`, `manual_analysis/`, the live taxonomy catalog and Hub
-assets, none of which are committed, so the same commit legitimately fails a different number of
-tests on a workstation and in a clone. One list would be wrong in one of them.
-
-| Environment | Selected by | Files |
-|---|---|---|
-| workstation | `Models/` exists | `ci/quarantine/workstation/<suite>.txt` |
-| bare clone (CI) | no `Models/` | `ci/quarantine/clone/<suite>.txt` |
-
-The 14 workstation harness failures come from `CLAUDE.md` → *Known drift*: eleven import the stale
-root `scripts/act_sweep.py`, which imports a `miga_client` module that no longer exists anywhere in
-the tree (only a `.pyc` survives).
-
-Failures are named individually rather than skipped, because both directions are gated:
-
-* a failure **not** in the active file fails the build;
-* an entry that **now passes** also fails the build, so a list cannot quietly become a lie.
-
-`--env auto` (the default) picks the set from whether `Models/` exists. Regenerate after a deliberate
-change:
+Run the gated test suites in the metadata lab repo:
 
 ```bash
-python scripts/check_pytest.py --record                       # workstation lists
-python scripts/check_pytest.py --record --env clone            # clone lists (run it on a clone)
-python scripts/check_pytest.py --suite harness                 # one suite only
+python D:\.102_Chromatic_Tele\scripts\check_pytest.py --suite pipeline-scripts
+python D:\.102_Chromatic_Tele\scripts\check_pytest.py --suite lab-scripts
+python D:\.102_Chromatic_Tele\scripts\check_pytest.py
 ```
 
-The honest summary: on a workstation the gate enforces **602 of 616** tests. A green run never means
-the quarantined tests are fine — it means they failed the way the active file says they fail.
+`D:\.000_AI\scripts\check_pytest.py` keeps `SUITES = {}` so [`tests.yml`](../.github/workflows/tests.yml) passes cleanly (`exit 0`) with a pointer to `D:\.102_Chromatic_Tele` until runtime-hub-specific unit tests are added here. For full quarantine design rules and [`requirements-ci.txt`](../requirements-ci.txt) version pins (`setuptools<81` for `librosa`/`voice-vault`), see `D:\.102_Chromatic_Tele\scripts\check_pytest.py` and [`retired/2026-12-01_lab-split.md`](retired/2026-12-01_lab-split.md).
 
 ## Adding a check
 

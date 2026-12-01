@@ -98,7 +98,7 @@ WEIGHT_EXTS = {".safetensors", ".gguf", ".ckpt", ".pt", ".pth", ".bin", ".onnx"}
 
 LINK_RE = re.compile(r"\[[^\]]*\]\(\s*<?([^)\s>]+)>?(?:\s+\"[^\"]*\")?\s*\)")
 MODELS_PATH_RE = re.compile(r"`(Models[\\/][^`\n]*)`")
-SKIP_LINK_PREFIXES = ("http://", "https://", "mailto:", "tel:", "#", "data:")
+SKIP_LINK_PREFIXES = ("http://", "https://", "mailto:", "tel:", "#", "data:", "file:")
 
 
 class Report:
@@ -284,11 +284,9 @@ def is_gitignored(repo_posix: str, roots: list[str]) -> bool:
 def duplicate_tracked_paths() -> set[str]:
     """Tracked paths whose blob is committed at more than one location.
 
-    ``.01_Taxonomy/`` is a junction on the workstation, so the same content is committed as both
-    ``.01_Taxonomy/x`` and ``.70_NSFW_Pipeline/.01_Taxonomy/x``. In a clone those are two ordinary
-    files at different depths, and no single relative link can be correct from both. Links inside
-    such a file are surfaced as advisory instead of failing a build on a contradiction the author
-    cannot resolve.
+    Historically, junction-mirrored trees could commit the same blob at two depths where no
+    single relative link could be valid from both. Links inside any remaining duplicated path
+    are surfaced as advisory instead of failing a build on an unresolvable contradiction.
     """
     raw = git("ls-files", "-s")
     if not raw:
@@ -342,9 +340,8 @@ def check_links(rep: Report, tracked: list[str], workstation: bool) -> None:
                 continue
 
             checked += 1
-            # Deliberately lexical: several tracked docs live under junctions
-            # (.70_NSFW_Pipeline/agents/research -> .000_AI_Studio_Lib), and following
-            # them would report a false escape from the repo.
+            # Deliberately lexical: some tracked docs may live under junctions, and resolving
+            # junctions to an external root would report a false escape from the repo.
             candidate = Path(os.path.normpath(doc_dir / target))
             try:
                 inside = candidate.relative_to(REPO_ROOT)

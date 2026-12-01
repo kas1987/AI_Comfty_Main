@@ -10,6 +10,9 @@
 This page answers one question per folder: **is this live, dead, or a leftover from a refactor?**
 It supersedes the four competing model catalogs by pointing at whichever is authoritative.
 
+> [!NOTE]
+> **2026-12-01 Lab Split:** All metadata-lab / analysis surfaces (`.01_Taxonomy/`, `.70_NSFW_Pipeline/`, `.75_Manual_Analysis/`, `voice-vault/` -> `.74_Voice_Vault/`, lab scripts -> `.72_Lab_Scripts/`, and lab SQLite DBs in `.80_DBs/`) moved to **`D:\.102_Chromatic_Tele`** (`miga.db`, `run_index.db`, `seed_library.db`, and `gen_intelligence.db` retired). Moved trees are untracked/gitignored in `D:\.000_AI` pending W7 disk cleanup (only `.80_DBs/audit_telemetry/` stays in `.80_DBs/`). See [`docs/retired/2026-12-01_lab-split.md`](docs/retired/2026-12-01_lab-split.md). The 2026-11-22 measurement table below is preserved as the baseline snapshot.
+
 ---
 
 ## 1. Headline numbers

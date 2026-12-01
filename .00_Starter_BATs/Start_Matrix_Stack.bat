@@ -8,7 +8,7 @@ echo  Matrix seeding — local services (Hub retired 2026-11-30)
 echo  --------------------------------------------------------
 echo  ComfyUI-Art     http://127.0.0.1:8188
 echo  Atlas Viewer    http://127.0.0.1:8000
-echo  Pipeline CLIs   .70_NSFW_Pipeline\scripts\run_focus_matrix.py
+echo  Pipeline CLIs   D:\.102_Chromatic_Tele\.70_NSFW_Pipeline\scripts\run_focus_matrix.py
 echo.
 
 echo Ensuring ComfyUI-Art (headless)...
@@ -23,6 +23,6 @@ start "" "http://127.0.0.1:8188"
 
 echo.
 echo  Opened ComfyUI-Art. Use Atlas Viewer and pipeline scripts for matrix work.
-echo  See docs\retired\2026-11-30_matrix-seeding-hub.md
+echo  See D:\.102_Chromatic_Tele\docs\retired\2026-11-30_matrix-seeding-hub.md and D:\.000_AI\docs\retired\2026-12-01_lab-split.md
 echo.
 endlocal

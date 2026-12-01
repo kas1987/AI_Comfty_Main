@@ -68,11 +68,11 @@ relocation is a retirement. See `archive/root_scratch_2026-11-22/README.md`.
 **Not affected — verified 2026-11-22.** The `archive` *media* fallback used by
 `comfyui_harness/media_resolve.py` is a different tree, and it is healthy:
 
-| Constant (`scripts/db_paths.py`) | Path | Present |
+| Constant (`D:\.102_Chromatic_Tele\.70_NSFW_Pipeline\scripts\db_paths.py`) | Path | Present |
 |---|---|---|
 | `ARCHIVE_OUT` | `D:\.000_AI_Studio_Lib\media\archive\pipeline_migration_2026-10-13\.01_OUT` | Yes |
 | `LEGACY_MATRIX_OUT` | `D:\.000_AI\.20_Matrix_Seeds\_OUT` | No — wiped 2026-10-28, intended |
-| `PIPELINE_ARCHIVE_OUT` | `D:\.000_AI\.70_NSFW_Pipeline\archive\.01_OUT` | No — dropping it is documented in `db_paths.py` |
+| `PIPELINE_ARCHIVE_OUT` | `D:\.102_Chromatic_Tele\.70_NSFW_Pipeline\archive\.01_OUT` | No — dropping it is documented in `db_paths.py` |
 
 No code reads the repo-root `archive/`; it is documentation and evidence only. Nothing runs differently
 because it is missing.

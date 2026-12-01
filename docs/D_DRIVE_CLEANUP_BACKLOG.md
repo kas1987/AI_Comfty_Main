@@ -40,7 +40,8 @@ From portfolio path unification + explore subagent survey. **Reversible slices o
 
 | Path | Role |
 |------|------|
-| `D:\.000_AI` | Runtime hub |
+| `D:\.000_AI` | Runtime hub (`ComfyUI-Art`, `Models`, `TTS`, `tools/`, `.80_DBs/audit_telemetry/`) |
+| `D:\.102_Chromatic_Tele` | Metadata lab (`.01_Taxonomy`, `.70_NSFW_Pipeline`, `.75_Manual_Analysis`, `.74_Voice_Vault`, `.72_Lab_Scripts`, lab `.80_DBs/`) — split 2026-12-01 ([`2026-12-01_lab-split.md`](retired/2026-12-01_lab-split.md)) |
 | `D:\.000_AI_Studio_Lib` | Generated media SoT |
 | `D:\.000_AI_LoRA_Lab` | Training data (gitignored bulk) |
 | `D:\.101_Persona_Metadata_Atlas` | PROFILE / persona SoT |
