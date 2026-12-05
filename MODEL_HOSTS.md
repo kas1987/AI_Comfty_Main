@@ -24,7 +24,7 @@ Measured **2026-11-22**. Re-measure with the commands at the bottom; do not edit
 | Prompt settings that carry across hosts | `D:\.102_Chromatic_Tele\.70_NSFW_Pipeline\agents\research\2026-11-22-photoreal-nsfw-checkpoints.md` | no (split repo) |
 
 Rule: **if a doc needs a host path, it cites this file.** Do not restate the inventory in
-`AGENTS.md`, `CLAUDE.md`, or `REPO_STATUS.md` — they carry one-line summaries and a pointer.
+`AGENTS.md` or `REPO_STATUS.md` — they carry one-line summaries and a pointer.
 
 ## Image hosts
 

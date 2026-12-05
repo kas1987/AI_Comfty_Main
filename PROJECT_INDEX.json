@@ -18,12 +18,12 @@
   },
   "allowDirectories": [
     "ComfyUI-Art", "Models", "scripts", ".80_DBs", "TTS", "backups",
-    "logs", "tools", ".vscode", ".claude", ".agents", ".git"
+    "logs", "tools", ".vscode", ".agents", ".git"
   ],
   "allowDirectories_note": "Resynced 2026-12-01 after metadata-lab split to D:\\.102_Chromatic_Tele (.01_Taxonomy removed from hub allowlist; .80_DBs retained for audit_telemetry/). Earlier 2026-11-22 pass folded in 09_REGISTRY/09.03_WORKTREE_MAPS/09.03.01_WORKTREE_MAP.json.",
   "source_of_truth": {
     "agent_rules": "AGENTS.md",
-    "entry_file": "CLAUDE.md",
+    "entry_file": "AGENTS.md",
     "runtime_hub_readme": "COMFYUI_HUB.md",
     "model_hosts": "MODEL_HOSTS.md",
     "ci_gate": "docs/CI.md",

@@ -42,7 +42,7 @@ Run `pwsh scripts/measure_hub_folders.ps1` to refresh the size column, or let th
 
 ### Root governance files (in git)
 
-`AGENTS.md`, `COMFYUI_HUB.md`, `MODEL_HOSTS.md`, `PROJECT_INDEX.json`, `REPO_STATUS.md`, `TECH_ASSETS.md`, `CLAUDE.md`, hub ADRs under `docs/`.
+`AGENTS.md`, `COMFYUI_HUB.md`, `MODEL_HOSTS.md`, `PROJECT_INDEX.json`, `REPO_STATUS.md`, `TECH_ASSETS.md`, hub ADRs under `docs/`.
 
 ### Never in git
 

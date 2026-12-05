@@ -1,0 +1,24 @@
+---
+description: Hugging Face Cursor plugin off by default — MCP + plugin skills; enable only on explicit ask.
+alwaysApply: true
+---
+
+# Hugging Face Cursor plugin (default off)
+
+Do **not** use the **huggingface-skills** Cursor plugin unless the user explicitly asks for Hugging Face Hub, Spaces, training/evals, papers publishing, or invokes `/hf-cli`.
+
+## Off by default
+
+- **MCP:** `huggingface-skills` / `plugin-huggingface-skills-*` / `https://huggingface.co/mcp` — no calls, no OAuth prompts.
+- **Plugin skills:** `hf-cli`, `huggingface-*`, `trl-training`, `transformers-js`, `train-sentence-transformers` — do not auto-read or route on casual mentions of “Hugging Face”.
+
+## Still OK without an explicit HF-agent ask
+
+- Shell **`hf`** / **`huggingface-cli`** and Python **`huggingface_hub`** when a project rule or `docs/HF_CACHE.md` covers cache layout (e.g. `D:\.000_CUI\HuggingFace\token`).
+- Code or docs that reference `huggingface.co` URLs for **local Comfy/model** downloads on this machine.
+
+## When the user wants full HF agent tooling
+
+1. They say so explicitly (or use `/hf-cli`).
+2. Remind them: **Customize → MCP → huggingface-skills ON** only for that session if Hub MCP tools are needed; CLI alone often suffices.
+3. Canonical harness notes: `~/docs/CONTEXT_BUDGET.md`.

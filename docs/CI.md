@@ -12,7 +12,7 @@ review and easy to get wrong; these gates make the mechanical part automatic.
 | Workflow | Gate | Local equivalent |
 |---|---|---|
 | [`knowledge.yml`](../.github/workflows/knowledge.yml) | JSON/JSONL/YAML parse, `PROJECT_INDEX` shape, relative links, host citations, retired-host tokens | `python scripts/check_knowledge.py` |
-| [`tests.yml`](../.github/workflows/tests.yml) | Hub pytest gate stub (`0` suites in hub; 4 metadata-lab suites moved 2026-12-01 to `D:\.102_Chromatic_Tele\scripts\check_pytest.py`) | `python scripts/check_pytest.py` |
+| [`tests.yml`](../.github/workflows/tests.yml) | ComfyUI profile and lifecycle tests (fixtures and an isolated CPU-only fake server; no ComfyUI or GPU) | `python scripts/check_pytest.py` |
 | [`hygiene.yml`](../.github/workflows/hygiene.yml) | no tracked weights/DBs, nothing over 5 MB, no conflict markers, UTF-8 docs | `python scripts/check_hygiene.py` |
 
 All three run on `windows-latest` with Python 3.11. Windows is not incidental: the harness asserts
@@ -23,7 +23,7 @@ request, and on manual dispatch.
 ## The gate that matters: host citations
 
 `scripts/check_knowledge.py` reads `MODEL_HOSTS.md` for every declared `Models\...` path, then
-requires that any such path cited in `AGENTS.md`, `CLAUDE.md`, `REPO_STATUS.md` or `COMFYUI_HUB.md`
+requires that any such path cited in `AGENTS.md`, `REPO_STATUS.md`, or `COMFYUI_HUB.md`
 resolves — against the filesystem on a workstation, or against tracked-or-declared paths in a bare
 clone. Writing a workflow note that names a checkpoint nobody has fails the build.
 
@@ -72,7 +72,7 @@ python D:\.102_Chromatic_Tele\scripts\check_pytest.py --suite lab-scripts
 python D:\.102_Chromatic_Tele\scripts\check_pytest.py
 ```
 
-`D:\.000_CUI\scripts\check_pytest.py` keeps `SUITES = {}` so [`tests.yml`](../.github/workflows/tests.yml) passes cleanly (`exit 0`) with a pointer to `D:\.102_Chromatic_Tele` until runtime-hub-specific unit tests are added here. For full quarantine design rules and [`requirements-ci.txt`](../requirements-ci.txt) version pins (`setuptools<81` for `librosa`/`voice-vault`), see `D:\.102_Chromatic_Tele\scripts\check_pytest.py` and [`retired/2026-12-01_lab-split.md`](retired/2026-12-01_lab-split.md).
+`D:\.000_CUI\scripts\check_pytest.py` gates `scripts/comfyui/tests/`, which exercises profile planning and readiness against fixture payloads and starts an isolated CPU-only fake server to check process startup and stop. It never launches ComfyUI or uses the GPU. The metadata-lab suites and their quarantine rules remain at `D:\.102_Chromatic_Tele\scripts\check_pytest.py`; see [`retired/2026-12-01_lab-split.md`](retired/2026-12-01_lab-split.md).
 
 ## Adding a check
 

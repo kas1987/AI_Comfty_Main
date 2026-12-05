@@ -37,7 +37,6 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 # these because audit documents (TECH_ASSETS.md) legitimately discuss purged weights at length.
 ROUTING_DOCS = [
     "AGENTS.md",
-    "CLAUDE.md",
     "REPO_STATUS.md",
     "COMFYUI_HUB.md",
     "MODEL_HOSTS.md",

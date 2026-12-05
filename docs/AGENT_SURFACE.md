@@ -67,7 +67,7 @@ NSFW automation & metadata lab depth: `D:\.102_Chromatic_Tele\AGENTS.md` and `D:
 | Generation / models / Art | Open `D:\.000_CUI` (compat `D:\.000_AI`) |
 | Task playbooks | `.agents/skills/` (load `SKILL.md` for the task) |
 | Printed CLI maintenance | Open `E:\.000_Repos\.90_Repo_Maint` |
-| Work recall | `.cursor/rules/screenpipe-recall.mdc` |
+| Work recall | git log, project docs, chat history (Screenpipe removed 2026-12-04) |
 | Global rule | `~/.cursor/rules/d-stack-agent-surface.mdc` |
 
 ### D:\ siblings (pointer only)
