@@ -198,7 +198,7 @@ The "old SDXL/Pony images" concern does not hold for this tree. Total raster: **
 | `ComfyUI-Art/user` | 594 | 115 | workflow thumbnails (2025-03 → 2026-11) |
 
 Generated media is **not here**. `extra_model_paths.yaml` sends outputs to
-`D:\.000_AI_Studio_Lib\media\.01_StudioShoot`; `ComfyUI-Art/output` holds 1 empty file,
+`D:\.121_Studio_Media\.01_StudioShoot`; `ComfyUI-Art/output` holds 1 empty file,
 and the old `archive/legacy_ComfyUI_salvage/extra_model_paths.yaml` (purged 2026-11-22) pointed at
 the retired `.01_OUT`. Deleting images in this tree would destroy LoRA provenance, not free space.
 

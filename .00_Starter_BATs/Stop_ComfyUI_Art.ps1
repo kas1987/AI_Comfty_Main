@@ -1,11 +1,6 @@
-$procs = Get-CimInstance Win32_Process -Filter "Name='python.exe'" |
-    Where-Object { $_.CommandLine -match '--port 8188' }
-if (-not $procs) {
-    Write-Host "ComfyUI Art is not running."
-    exit 0
-}
-foreach ($proc in $procs) {
-    Write-Host "Stopping $($proc.ProcessId)"
-    Stop-Process -Id $proc.ProcessId -Force -ErrorAction SilentlyContinue
-}
-Write-Host "ComfyUI Art is stopped. The GPU is free."
+param([ValidateSet('art', 'audio', 'studio')][string]$Profile = 'art')
+$root = Split-Path -Parent $PSScriptRoot
+$python = Join-Path $root 'ComfyUI-Art\.venv\Scripts\python.exe'
+$launcher = Join-Path $root 'scripts\comfyui\launch.py'
+& $python $launcher $Profile --stop
+exit $LASTEXITCODE

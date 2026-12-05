@@ -17,7 +17,7 @@ DOWNLOADS = [
         "name": "AmateurStyle_v3_PONY_REALISM.safetensors",
         "url": "https://civitai.com/api/download/models/1359711",
         "dest": Path(
-            "D:/.000_AI/Models/loras/Pony/realism/AmateurStyle_v3_PONY_REALISM.safetensors"
+            "D:/.000_CUI/Models/loras/Pony/realism/AmateurStyle_v3_PONY_REALISM.safetensors"
         ),
         "size_mb": 325,
     },
@@ -25,7 +25,7 @@ DOWNLOADS = [
         "name": "Super_Skin_Detailer_By_Stable_Yogi_PD0_V1.safetensors",
         "url": "https://civitai.com/api/download/models/1089573",
         "dest": Path(
-            "D:/.000_AI/Models/loras/Pony/skin/Super_Skin_Detailer_By_Stable_Yogi_PD0_V1.safetensors"
+            "D:/.000_CUI/Models/loras/Pony/skin/Super_Skin_Detailer_By_Stable_Yogi_PD0_V1.safetensors"
         ),
         "size_mb": 435,
     },

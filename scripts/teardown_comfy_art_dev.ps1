@@ -1,8 +1,8 @@
 # Remove ComfyUI-Art-Dev worktree without following junctions into production Art.
 # Recreate later: .00_Starter_BATs\Setup_ComfyUI_Art_Dev.ps1
 $ErrorActionPreference = "Stop"
-$Art = "D:\.000_AI\ComfyUI-Art"
-$Dev = "D:\.000_AI\ComfyUI-Art-Dev"
+$Art = "D:\.000_CUI\ComfyUI-Art"
+$Dev = "D:\.000_CUI\ComfyUI-Art-Dev"
 
 if (-not (Test-Path $Dev)) {
     Write-Host "ComfyUI-Art-Dev already absent"

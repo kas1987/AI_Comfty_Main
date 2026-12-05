@@ -2,6 +2,7 @@
 
 ## Contexts
 
+- [ComfyUI runtime profiles](docs/comfyui/GLOSSARY.md): named Art, Audio, or Studio configurations for one ComfyUI checkout, including the packs and browser extensions expected to load.
 - [Checkpoint calibration](docs/retired/2026-12-01_lab-split.md) (moved to `D:\.102_Chromatic_Tele\.70_NSFW_Pipeline\GLOSSARY.md`): measurements of generated stills for one checkpoint, kept apart from persona records and from published body statistics
 - [Krea 2 boards](docs/retired/2026-12-01_lab-split.md) (moved to `D:\.102_Chromatic_Tele\.75_Manual_Analysis\cookbooks\checkpoints\krea2_turbo\GLOSSARY.md`): photoreal stills of one character in one place, read in narrative order
 

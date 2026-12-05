@@ -1,8 +1,8 @@
 name: tests
 
 # Metadata-lab suites (harness, pipeline-scripts, lab-scripts, voice-vault) moved to
-# D:\.102_Chromatic_Tele on 2026-12-01. This runtime-hub workflow keeps the Python test gate
-# wired cleanly (scripts/check_pytest.py reports the split pointer with no hub suites left).
+# D:\.102_Chromatic_Tele on 2026-12-01. The runtime hub also checks its ComfyUI profile
+# planner and read-only readiness contract without starting ComfyUI or using the GPU.
 # See docs/CI.md and docs/retired/2026-12-01_lab-split.md.
 
 on:
@@ -29,8 +29,7 @@ jobs:
         with:
           python-version: "3.11"
 
-      # Pinned so a green build means the same thing next month. cv2 is pipeline-only and not
-      # imported by any suite; the pinned set is measured, not guessed — see requirements-ci.txt.
+      # Pinned so a green build means the same thing next month — see requirements-ci.txt.
       - name: Install test dependencies
         run: python -m pip install --disable-pip-version-check -r requirements-ci.txt
 

@@ -7,5 +7,4 @@ echo Cookbooks: D:\.102_Chromatic_Tele\.75_Manual_Analysis\cookbooks\audio\
 cd /d "D:\.000_CUI\ComfyUI-Art"
 set PYTHONUTF8=1
 set PYTHONIOENCODING=utf-8
-if not exist "D:\.117_Studio_Lib\media\.02_Audio" mkdir "D:\.117_Studio_Lib\media\.02_Audio"
-".venv\Scripts\python.exe" main.py --listen 127.0.0.1 --port 8187 --auto-launch --enable-manager --output-directory "D:\.117_Studio_Lib\media\.02_Audio" --disable-all-custom-nodes --whitelist-custom-nodes ComfyUI-Pixaroma ComfyUI-Qwen-TTS ComfyUI-PixaromaAudioShims ComfyUI-LatentSyncWrapper ComfyUI-DeepExtract
+".venv\Scripts\python.exe" "D:\.000_CUI\scripts\comfyui\launch.py" audio

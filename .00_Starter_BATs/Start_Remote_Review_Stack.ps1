@@ -25,6 +25,13 @@ function Start-DetachedPython([string]$Exe, [string[]]$Argv, [string]$WorkDir, [
 
 Write-Host '1) ComfyUI-Art (headless, no browser)...'
 & $PyArt "$Root\.00_Starter_BATs\ensure_comfyui_art.py" | Out-String | Write-Host
+if ($LASTEXITCODE -ne 0) {
+    $ensureExit = $LASTEXITCODE
+    Write-Warning "ComfyUI-Art ensure failed with exit code $ensureExit; remote review was not started."
+    exit $ensureExit
+}
+$ArtPort = & $PyArt "$Root\scripts\comfyui\launch.py" art --port
+if ($LASTEXITCODE -ne 0 -or $ArtPort -notmatch '^\d+$') { throw 'Could not read the Art profile port.' }
 
 Write-Host '2) Atlas Viewer :8000...'
 if (-not (Test-Http200 'http://127.0.0.1:8000/api/health')) {
@@ -47,7 +54,7 @@ if (-not (Test-Http200 'http://127.0.0.1:8000/api/health')) {
 
 if (Test-Path -LiteralPath $Tailscale) {
     Write-Host '3) Tailscale (tailnet only)...'
-    & $Tailscale serve --bg --yes 8188 | Out-String | Write-Host
+    & $Tailscale serve --bg --yes $ArtPort | Out-String | Write-Host
     & $Tailscale serve --bg --yes --tcp=8000 tcp://127.0.0.1:8000 | Out-String | Write-Host
     & $Tailscale serve status
 } else {

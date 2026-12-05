@@ -152,7 +152,7 @@ Write-Host "Installing current comfyui-manager, then restoring Comfy pins..."
 & $venvPy -m pip install -r (Join-Path $Dev "requirements.txt") -c $constraint --extra-index-url $Index
 if ($LASTEXITCODE -ne 0) { throw "pin restore failed" }
 
-$out = "D:\.117_Studio_Lib\media\.01_StudioShoot\ArtDev"
+$out = "D:\.121_Studio_Media\.01_StudioShoot\ArtDev"
 New-Item -ItemType Directory -Force -Path $out | Out-Null
 Write-Host "Art Dev ready: $Dev on tag $tag"
 Write-Host "Start with .00_Starter_BATs\Start_ComfyUI_Art_Dev.bat  ->  http://127.0.0.1:8189"

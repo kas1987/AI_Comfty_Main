@@ -5,8 +5,7 @@ On 2026-12-01, all four metadata-lab test suites (``harness``, ``pipeline-script
 ``lab-scripts``/``root-scripts``, and ``voice-vault``) moved with their code and quarantine
 manifests to ``D:\\.102_Chromatic_Tele\\scripts\\check_pytest.py``.
 
-``D:\\.000_AI`` remains the ComfyUI/runtime hub; ``SUITES`` is intentionally empty here until
-dedicated runtime-hub unit suites are added.
+``D:\\.000_CUI`` retains runtime-profile and lifecycle tests.
 
 Usage:
     python scripts/check_pytest.py
@@ -26,7 +25,9 @@ QUARANTINE_DIR = REPO_ROOT / "ci" / "quarantine"
 
 # suite name -> (path, third-party dependencies the suite needs installed)
 # Metadata-lab suites live at D:\.102_Chromatic_Tele\scripts\check_pytest.py.
-SUITES: dict[str, tuple[str, str]] = {}
+SUITES: dict[str, tuple[str, str]] = {
+    "comfyui-profiles": ("scripts/comfyui/tests", ""),
+}
 
 
 def detect_env(explicit: str) -> str:
