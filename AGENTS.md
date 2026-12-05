@@ -12,7 +12,7 @@
 ## Critical Rules
 
 - **HF Cache:** Never `hf download krea/Krea-2-Raw`; production Krea-2 weights stay in `Models\diffusion_models\Krea-2\`.
-- **Checkpoints (`MODEL_HOSTS.md`):** Read `MODEL_HOSTS.md` before picking a checkpoint. Live: **Krea-2** (`Models\diffusion_models\Krea-2\{NSFW,Official}`, LoRAs in `Models\loras\Krea2\`), **Z-Image Turbo**, **Flux2-Klein 9B/4B**. `Qwen-Image\` is empty. **SDXL / Pony / CyberRealistic (CRP)** were purged 2026-11-22 (`archive\retired_2026-11-22\MANIFEST.csv`) — never reference `ponyRealism_V23`, `CyberRealisticPony_*`, `cyberrealisticXL_*`, BSY XL/Pony, or `validate_gold_seeds.py` (CRP-only). LoRA discovery is dynamic via LoRA Manager.
+- **Checkpoints (`MODEL_HOSTS.md`):** Read `MODEL_HOSTS.md` before picking a checkpoint. Live: **Krea-2** (`Models\diffusion_models\Krea-2\` — NSFW + Official subdirs per `MODEL_HOSTS.md`; LoRAs in `Models\loras\Krea2\`), **Z-Image Turbo**, **Flux2-Klein 9B/4B**. `Qwen-Image\` is empty. **SDXL / Pony / CyberRealistic (CRP)** were purged 2026-11-22 (`archive\retired_2026-11-22\MANIFEST.csv`) — never reference `ponyRealism_V23`, `CyberRealisticPony_*`, `cyberrealisticXL_*`, BSY XL/Pony, or `validate_gold_seeds.py` (CRP-only). LoRA discovery is dynamic via LoRA Manager.
 - **ComfyUI Paths & Python:** Single backslashes in weight paths (`Krea2\realism\<lora>.safetensors`; double backslash = HTTP 400). Use `Path(__file__).resolve().parent` (never hardcoded `Path("D:/...")`). Always `grep VERSION` before setting version constants (rotates seeds).
 - **Prompting Gotchas:** Overlay JSONs have no checkpoint field. Avoid `Colombian + genital vocab` without full NEG block; use `VCH piercing, curved barbell piercing` instead of `"hood"`.
 
