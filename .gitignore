@@ -80,6 +80,7 @@ node_modules/
 
 # Ephemeral agent / tool snapshots (large JSON, joblibs)
 .agents/state/
+.agents/context-usage.jsonl
 scripts/artifacts/
 
 # Logs & local editor state (optional; keep .cursor/rules if added explicitly)
