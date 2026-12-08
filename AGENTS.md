@@ -20,3 +20,11 @@
 
 - **Weekly task (`000_AI_WeeklyHubMaintenance`, Sun 03:00):** `powershell -ExecutionPolicy Bypass -File .00_Starter_BATs\Install_Weekly_Hub_Maintenance.ps1` (do not fold weight deletes into it; fix any banned HF cache or `check_knowledge` failures in-session).
 - **Session End (when tracked files change):** run `python scripts/check_knowledge.py` → commit → `git pull --rebase` + `git push` → run `backup_db.ps1` if DBs changed.
+
+
+## Cross-Repo & D:\ Stack Contract
+
+- **Master Matrix:** [`D:\.000_Studio_Brain\10-Repos\Cross_Repo_Contracts.md`](file:///D:/.000_Studio_Brain/10-Repos/Cross_Repo_Contracts.md) (Tier 1 repo code/ADRs win on conflict; mark stale notes `status: stale`).
+- **D:\ Stack & Mutex:** [`C:\Users\kas41\docs\D_STACK_AGENT_SURFACE.md`](file:///C:/Users/kas41/docs/D_STACK_AGENT_SURFACE.md) — run `python -m chromatic_router status` before ComfyUI (`:8188`), LM Studio, or Ollama workloads.
+- **Parallel Agents:** Main checkout = Cursor; parallel/headless work = sibling `.wt/<repo>/<name>` worktree; handoffs → `D:\.000_Studio_Brain\00-Inbox\`.
+- **This Repo's Boundary:** Owns ComfyUI-Art (`:8188`), `Models/`, and `models.db`; `:8791` hub is retired; taxonomy & pipeline DBs live in `D:\.102_Chromatic_Tele`.
