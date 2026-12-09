@@ -1,6 +1,6 @@
 # ComfyUI Hub — D:\.000_CUI
 
-Landing page for the `D:\.000_CUI` runtime hub (compat junction `D:\.000_AI`). Read this first; rules for working here are in [`AGENTS.md`](AGENTS.md).  
+Landing page for the `D:\.000_CUI` runtime hub. Read this first; rules for working here are in [`AGENTS.md`](AGENTS.md).  
 **Root layout:** numbered dirs (`.00_` … `.80_DBs\audit_telemetry`), `ComfyUI-Art/`, `Models/`, `scripts/`, `TTS/`, `tools/` ([`REPO_STATUS.md`](REPO_STATUS.md#rules)).  
 **Metadata lab split (2026-12-01):** Prompt/matrix analysis, taxonomy contracts, Voice Vault, and NSFW pipeline surfaces moved to `D:\.102_Chromatic_Tele` (`.01_Taxonomy/`, `.70_NSFW_Pipeline/`, `.75_Manual_Analysis/`, `.74_Voice_Vault/`, `.72_Lab_Scripts/`, lab `.80_DBs/`) — see [`docs/retired/2026-12-01_lab-split.md`](docs/retired/2026-12-01_lab-split.md). Data ownership: `D:\.102_Chromatic_Tele\.70_NSFW_Pipeline\DATA_RELIANCE.md`. **Krea-2 stack map:** [`docs/CURRENT_STACK.md`](docs/CURRENT_STACK.md).
 
@@ -8,34 +8,34 @@ Landing page for the `D:\.000_CUI` runtime hub (compat junction `D:\.000_AI`). R
 
 > **NSFW Pipeline status (2026-12-01):** The metadata lab (`.70_NSFW_Pipeline/`, `.75_Manual_Analysis/`, `.01_Taxonomy/`, `.74_Voice_Vault/`) now lives at `D:\.102_Chromatic_Tele`. `miga.db`, `run_index.db`, `seed_library.db`, and `gen_intelligence.db` were retired; surviving pipeline DBs live under `D:\.102_Chromatic_Tele\.80_DBs\pipeline\README.md`.
 
-One click for Comfy + browser (matrix work is CLI-only since Hub retirement):
+Start Comfy yourself. Nothing starts it at sign-in.
 
 ```text
-.00_Starter_BATs\Start_Matrix_Stack.bat
+.00_Starter_BATs\Start_ComfyUI_Art.bat
 ```
 
-That **ensures ComfyUI-Art** (`:8188`) and opens the UI. Gallery/profile review uses **Atlas Viewer** (`:8000`). Former Matrix Seeding Hub (`:8791`) is retired (`D:\.102_Chromatic_Tele\docs\retired\2026-11-30_matrix-seeding-hub.md`; split record in [`docs/retired/2026-12-01_lab-split.md`](docs/retired/2026-12-01_lab-split.md)).
+Gallery/profile review uses **Atlas Viewer** (`:8000`). Former Matrix Seeding Hub (`:8791`) is retired (`D:\.102_Chromatic_Tele\docs\retired\2026-11-30_matrix-seeding-hub.md`; split record in [`docs/retired/2026-12-01_lab-split.md`](docs/retired/2026-12-01_lab-split.md)).
 
 | Service | URL | Start alone | Role |
 |---|---|---|---|
 | **ComfyUI-Art** | `.00_Starter_BATs\Start_ComfyUI_Art.bat` → `:8188` | Canonical ComfyUI checkout used by production; Studio is an isolated profile of this same install |
-| **LoRA Manager** | `.00_Starter_BATs\Start_Lora_Manager_Headless.bat` | Plugin on Art `:8188` when Art is up. Standalone manager `:8192` only when no plugin answers. Slug catalog for the router, LM Studio, and other local models: `GET http://127.0.0.1:8191/catalog.json` |
+| **LoRA Manager** | Plugin on Art `:8188` when Art is up. No standalone headless starter. |
 | **Atlas Viewer** | http://127.0.0.1:8000 | `D:\.101_Persona_Metadata_Atlas\viewer\api` — uvicorn | Profile + image review (tailnet: `Start_Remote_Review_Stack.ps1`) |
 | **Kohya_ss** (char LoRA train) | http://127.0.0.1:7860 | `.00_Starter_BATs\Start_Kohya.bat` | Character LoRA training; datasets → `D:\.003_LoRA_Lab\data\training\`; weights → `Models/loras/Krea2/characters/` — ops: [`../.003_LoRA_Lab/docs/training/`](../.003_LoRA_Lab/docs/training/) |
 
 > **SDXL-era caveat (2026-11-22):** the character-LoRA caption method in
 > `D:\.102_Chromatic_Tele\.70_NSFW_Pipeline\agents\research\2026-10-12-lora-caption-first-pass.md` was researched against
-> **Pony / SDXL** bases, which are now purged. The `Krea2/characters/` shelf holds 88 weights
-> (18.32 GB) but no local Krea-2 training run has been validated, so treat that note as
+> **Pony / SDXL** bases, which are now purged. The `Krea2/characters/` shelf holds 85 weights
+> (17.89 GB) but no local Krea-2 training run has been validated, so treat that note as
 > historical until a Krea-2 pass is recorded.
 
-Typical order if starting by hand: **Comfy** (`ensure_comfyui_art.py` or the Art bat) → pipeline scripts (`run_focus_matrix.py`, `exercise_board.py`). Use **Atlas** for profile/gallery review.
+Typical order: start **Comfy** with `Start_ComfyUI_Art.bat`, then pipeline scripts (`run_focus_matrix.py`, `exercise_board.py`). Use **Atlas** for profile/gallery review.
 
 GameArt lane session: just `.00_Starter_BATs\Start_ComfyUI_Art.bat`.
 
-Phone or laptop on the same Tailscale account uses the tailnet URL, currently `https://kspc.tail88a74b.ts.net/`. ComfyUI stays on `127.0.0.1:8188`. The gallery opens from that page (Touch Tools → Image Browser). The LoRA library is `/loras`. Checkpoints are `/checkpoints`. Tailnet publishing is separate from starting Art: `Start_Remote_Review_Stack.ps1` publishes after ensuring Art and Atlas Viewer, or run `Start_ComfyUI_Tailscale.ps1` after Art is listening. `tailscale serve --bg` maintains the publish through the Tailscale service; stopping a profile does not reset that publishing configuration. Funnel stays off.
+Phone or laptop on the same Tailscale account uses the tailnet URL, currently `https://kspc.tail88a74b.ts.net/`. ComfyUI stays on `127.0.0.1:8188`. The gallery opens from that page (Touch Tools → Image Browser). The LoRA library is `/loras`. Checkpoints are `/checkpoints`. Tailnet publishing is separate from starting Art: start Art first, then `Start_Remote_Review_Stack.ps1` publishes it and Atlas Viewer, or run `Start_ComfyUI_Tailscale.ps1` after Art is listening. `tailscale serve --bg` maintains the publish through the Tailscale service; stopping a profile does not reset that publishing configuration. Funnel stays off.
 
-Headless, no browser: `.00_Starter_BATs\Start_ComfyUI_Art_Headless.bat`. Sign-in task `\ComfyUI-Art` calls `.00_Starter_BATs\Start_ComfyUI_Art_AtLogon.bat`, which waits, then uses that headless starter. The windowed `.00_Starter_BATs\Start_ComfyUI_Art.bat` opens the UI in a browser when launched interactively. The shared lifecycle checks readiness and port availability and serializes local starts. Art, Audio, and Studio launchers set `CHROMATIC_ROUTER_DISABLED=1`, so a stopped Router on `:8795` does not block them. A responding incomplete server or an occupied port is left alone with status 2. A startup timeout or uncertain listener ownership leaves the Router hold in place for recovery. From WSL, use the Art venv Python to run the helper. Log: `ComfyUI-Art\user\comfyui_art_headless.log`.
+`Start_ComfyUI_Art.bat` opens the UI in a browser. The shared lifecycle checks readiness and port availability and serializes local starts. Art, Audio, and Studio launchers set `CHROMATIC_ROUTER_DISABLED=1`, so a stopped Router on `:8795` does not block them. A responding incomplete server or an occupied port is left alone with status 2. A startup timeout or uncertain listener ownership leaves the Router hold in place for recovery.
 
 ### Review a lab run in ComfyUI
 
@@ -71,15 +71,15 @@ MOSS (speech, VL, and the image model) is a separate shelf from Krea 2. Findings
 
 **XTTS v2** is not a Comfy custom node. It lives in [`TTS/`](TTS/README.md) (`Start_XTTS.bat`, its own venv) and writes a WAV. Stop that server, then open the audio launcher and Load Audio into LatentSync.
 
-**Runtime profiles:** `scripts/comfyui/profiles.py` is the source for Art (`:8188`), Audio (`:8187`), and Studio (`:8190`) launch arguments, output/user roots, active custom-node allowlists, and required node/frontend checks. The three launchers call `scripts/comfyui/launch.py`; headless Art uses the same command plan through `ensure_comfyui_art.py`. Check a live profile without launching it: `python scripts/comfyui/launch.py art --check` (or `audio` / `studio`). Readiness means valid HTTP health and queue payloads and registration of the selected profile's required node types and browser extensions; it does not mean the GPU is safe for a new generation.
+**Runtime profiles:** `scripts/comfyui/profiles.py` is the source for Art (`:8188`), Audio (`:8187`), and Studio (`:8190`) launch arguments, output/user roots, active custom-node allowlists, and required node/frontend checks. The three launchers call `scripts/comfyui/launch.py` in the foreground. Check a live profile without launching it: `python scripts/comfyui/launch.py art --check` (or `audio` / `studio`). Readiness means valid HTTP health and queue payloads and registration of the selected profile's required node types and browser extensions; it does not mean the GPU is safe for a new generation.
 
 `chromatic_guard` is intentionally withheld from the Art allowlist. Its installed code currently fails closed, while older text here described it as warn-only. Do not enable it until those behaviors and the router admission policy are reconciled. The current pack lists and withheld state are defined in `profiles.py`.
 
-Use `python scripts/comfyui/launch.py audio --ensure` (or `art` / `studio`) for a headless start. Use `--stop` to request a guarded stop: it refuses if listener ownership or queue state is uncertain or if work is queued. A queue check cannot prevent a new submission between the check and termination. The Art stop wrapper accepts `-Profile audio` or `-Profile studio`. Tailnet publishing is an explicit separate action.
+Use `--stop` to request a guarded stop: it refuses if listener ownership or queue state is uncertain or if work is queued. A queue check cannot prevent a new submission between the check and termination. The Art stop wrapper accepts `-Profile audio` or `-Profile studio`. Tailnet publishing is an explicit separate action and does not start ComfyUI.
 
 `ComfyMathExpression` and `RebatchImages` are ComfyUI core nodes — no packs needed. Pixaroma EP38 workflows: `ComfyUI-Art/user/default/workflows/Pixaroma_Ep38/`. Studio Shoot workflows: `ComfyUI-Art/user/default/workflows/StudioShoot/`. Krea 2 LoRA weights: `Models/loras/Krea2/PLAYBOOK.md` (Lusty lock is 8 steps). Gonzales W4A8 stills are euler / simple / **12 steps** / CFG 1: `Models/loras/Krea2/GONZALES_PLAYBOOK.md`. Chromatic_Nodes render card: `D:\.110_Chromatic_Nodes\docs\PLAYBOOK.md`.
 
-Stable Audio 3 and MiniMax Music 3 are core nodes, so they appear in the Audio profile without a pack name on the list. Hub **Ensure Comfy** still starts the Art profile on `:8188` only.
+Stable Audio 3 and MiniMax Music 3 are core nodes, so they appear in the Audio profile without a pack name on the list. Audio is a separate window on `:8187`. Art stays on `:8188`.
 
 
 Production code is one checkout: `ComfyUI-Art/` (branch `artwork`, currently v0.46.2). The Studio launcher is an isolated profile over this same checkout, not a second installation. Retired legacy workflows/settings lived in `archive/legacy_ComfyUI_salvage/` until it was purged on 2026-11-22. Its 50 workflow JSONs were hash-verified byte-identical to live copies under `user/default/workflows/_from_legacy/` first; inventory in `archive/retired_2026-11-22/`.
@@ -87,13 +87,15 @@ Production code is one checkout: `ComfyUI-Art/` (branch `artwork`, currently v0.
 **Art Dev worktree removed 2026-11-30** (~5.9 GB). Teardown: `scripts/teardown_comfy_art_dev.ps1`; recreate: `Setup_ComfyUI_Art_Dev.ps1` if a tag-upgrade experiment is needed again.
 
 Shared weights: `Models/` via `ComfyUI-Art/extra_model_paths.yaml`.  
-Generated files, every type, stay under `D:\.121_Studio_Media`. `D:\.117_Studio_Lib\media` is a junction to that root, and `D:\.000_AI_Studio_Lib\media` resolves the same way. Images from Art and the Hub go to `.01_StudioShoot` (prefixes `GameArt/` and `NSFW/`). Voice, music, lipsync, and XTTS WAVs go to `.02_Audio`. Studio capture on `:8190` goes to `.02_StudioOutbox`.
+Generated files, every type, stay under `D:\.121_Studio_Media`. `D:\.117_Studio_Lib\media` is a junction to that root, and `D:\.122_Studio_Lib\media` resolves the same way. Images from Art and the Hub go to `.01_StudioShoot` (prefixes `GameArt/` and `NSFW/`). Voice, music, lipsync, and XTTS WAVs go to `.02_Audio`. Studio capture on `:8190` goes to `.02_StudioOutbox`.
 
 > **Migration note (2026-10-13, output retarget 2026-10-15, PNG wipe 2026-10-28):** no ComfyUI launcher writes to `.20_Matrix_Seeds/_OUT`. The PNGs in that folder were deleted 2026-10-28. Live images go to `D:\.121_Studio_Media\.01_StudioShoot`. Older archived media remains at `D:\.121_Studio_Media\archive\pipeline_migration_2026-10-13/`. Training data stays in the Lab (`D:\.003_LoRA_Lab`). Canonical workflows are under `ComfyUI-Art/user/default/workflows/`.
 
 **Face-swap (likeness transpose):** whitelist includes `comfyui-reactor-node` (Codeberg uncensored — GitHub ReActor is SFW-gated). Weights under `Models/insightface/` (+ junctions in `ComfyUI-Art/models/`). Node: `ReActorFaceSwap`.
 
 **Atlas pack:** whitelist name `Atlas` (`custom_nodes/Atlas`). Face Lock Hold, Bust Lock Score, Cum Plate, Face Anthropometry, Identity Coherence, and the biometric auditor live there. Face Lock Hold scores buffalo_l cosine against a keeper folder or reference batch and restores the face only when a keeper matches the head angle. The report line uses the Atlas Face Lock gate.
+
+**Face weights & CPU/GPU routing:** [`docs/FACE_STACK.md`](docs/FACE_STACK.md) — `Models/insightface`, HyperSwap, BiSeNet, lab taxonomy scripts, and Krea-2 identity vs ONNX swap ladder.
 
 ## Curation Studio
 
@@ -161,4 +163,4 @@ Weights for all lanes live in shared `Models/`. Restart ComfyUI-Art after changi
 | Governance hub | `E:\.12_ComftyUI-Harness\comfyui-harness-workflows` |
 
 
-**Lab path:** `D:\.102_Chromatic_Tele\.70_NSFW_Pipeline` is the live code home as of 2026-12-01 (replacing the former `D:\.000_AI\.70_NSFW_Pipeline` location; `NSFW_Pipeline` and `.90_Pipeline` were retired earlier). Hub rename aliases (`2026-12-01`): `D:\.000_CUI` (compat `D:\.000_AI`), `D:\.003_LoRA_Lab` (hidden compat `D:\.000_AI_LoRA_Lab`), `D:\.117_Studio_Lib` (hidden compat `D:\.000_AI_Studio_Lib`). Taxonomy and surviving lab databases live at `D:\.102_Chromatic_Tele\.01_Taxonomy\` and `D:\.102_Chromatic_Tele\.80_DBs\`.
+**Lab path:** `D:\.102_Chromatic_Tele\.70_NSFW_Pipeline` is the live code home as of 2026-12-01 (replacing the former `D:\.000_CUI\.70_NSFW_Pipeline` location; `NSFW_Pipeline` and `.90_Pipeline` were retired earlier). Hub rename aliases (`2026-12-01`): `D:\.000_CUI`, `D:\.003_LoRA_Lab` (hidden compat `D:\.003_LoRA_Lab`), `D:\.117_Studio_Lib` (hidden compat `D:\.122_Studio_Lib`). Taxonomy and surviving lab databases live at `D:\.102_Chromatic_Tele\.01_Taxonomy\` and `D:\.102_Chromatic_Tele\.80_DBs\`.
