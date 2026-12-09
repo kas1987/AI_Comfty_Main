@@ -14,9 +14,9 @@
     "governance_hub_status": "retired 2026-12-04; no copy remains on D: or E: as of 2026-12-09",
     "connections": {
       "SURFACE-102-LAB": { "path": "d:/.102_Chromatic_Tele", "role": "metadata-lab", "bridge": "docs/LAB_SPLIT_2026-12-01.md" },
-      "REPO-COMFY": { "path": null, "role": "governance-hub", "status": "retired-2026-12-04", "bridge": null },
-      "REPO-VEIL": { "path": null, "role": "creative-ip", "status": "missing as of 2026-12-09: E:/.71_Veil_Small_Town absent; E:/.30_Veil is a separate repo (kas1987/New_Veil), not this one", "bridge": "00_harness/COMFYUI_HARNESS_MANIFEST.md" },
-      "REPO-PRISM-RT": { "path": null, "role": "runtime-harness", "status": "missing as of 2026-12-09: E:/.06_Prism_Autonomy_Harness and D:/.04_Prism both absent" }
+      "REPO-COMFY": { "path": null, "remote": null, "role": "governance-hub", "status": "retired-2026-12-04; `kas1987/ComfyUI-Harness` answers 404 to an authenticated API call on 2026-12-09, so that repo does not exist — not private, absent. No local copy and no remote: unrecoverable.", "bridge": null },
+      "REPO-VEIL": { "path": null, "remote": "https://github.com/kas1987/Viel-Small-Town", "role": "creative-ip", "status": "local copy absent as of 2026-12-09 (E:/.71_Veil_Small_Town); remote is alive — Viel-Small-Town, 23.6 MB, private, last push 2026-06-02 — and carries the 00_harness/COMFYUI_HARNESS_MANIFEST.md this bridge points at, so re-clone restores it. E:/.30_Veil is a different repo (kas1987/New_Veil), not this one", "bridge": "00_harness/COMFYUI_HARNESS_MANIFEST.md" },
+      "REPO-PRISM-RT": { "path": null, "remote": "https://github.com/kas1987/04-Prism", "role": "runtime-harness", "status": "local copy absent as of 2026-12-09 (E:/.06_Prism_Autonomy_Harness and D:/.04_Prism); remote is alive at 434 MB — the largest repo in the portfolio, private, last push 2026-05-25 — and holds prism_dssm_veil_engine, harness/ and sandbox_agent/, so re-clone restores it" }
     },
     "updated_at": "2026-12-09"
   }
