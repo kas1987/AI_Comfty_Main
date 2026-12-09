@@ -59,6 +59,8 @@ Policy: anything predating **2026-11-01** is old → archive or delete. Age alon
 2. **Verify the backup before the delete** — CSV line count and zip entry count both matched the source exactly beforehand.
 3. **`rg -a` on SQLite matches rows in free pages.** Query live rows only (`instr` over `PRAGMA table_info`); `VACUUM` is needed to purge deleted-row bytes.
 4. **Apparent size ≠ freed bytes.** 4.74 GB apparent returned 2.97 GB because bun/pnpm use hardlinks.
+5. **`git reflog expire --expire-unreachable=now --all` destroys the stash list.** Stashes exist only inside `refs/stash`'s reflog, so expiring unreachable entries empties it and `git stash list` goes blank. Pin anything worth keeping first: `git update-ref refs/wip/<name> <sha>`.
+6. **Deleting 1.08M rows from a 27.6 GB SQLite file is a ~26 GB read; the `VACUUM` that follows takes seconds.** Budget for the delete, not the vacuum.
 
 ### Resolved — governance hub retired (2026-12-09, owner chose option 2)
 
@@ -75,16 +77,38 @@ Policy: anything predating **2026-11-01** is old → archive or delete. Age alon
 
 `check_knowledge.py` cannot catch this class: `check_surface` skips any absolute `source_of_truth` value with a warning (`continue`, line 249) before testing whether it exists, so a dead absolute entry never fails CI.
 
+## Done — 2026-12-09 retention deletions (owner authorised: "nothing impacts production")
+
+Every figure measured immediately before acting, not carried over from the earlier pass:
+
+| Item | Before | After | How |
+|---|---|---|---|
+| Atlas `D:\.101_Persona_Metadata_Atlas\_quarantine` | empty dir | removed | was **0 files / 0 bytes** — the "~17 GB" recorded above never existed |
+| `backups\2026-11-28_16-05` | 20.19 MB, 6 files | removed | all six SHA-256 matched `_16-06`; `_16-06` kept |
+| `D:\.000_CUI\.git` | **12.90 GB** (12.61 GiB loose + 268 MB `tmp_obj_fUq2kh` garbage; `size-pack` only 2.59 MiB) | **17.9 MB** | `git reflog expire --expire-unreachable=now --all` then `git gc --prune=now` |
+| Cursor `state.vscdb` | **27.60 GB** — 1,072,731 `cursorDiskKV` rows + 394 `composerHeaders` | **3.3 MB** | `ItemTable` (1,226 keys: settings + auth) kept in place; agent KV deleted; `VACUUM` |
+| `models.db` dead `model_directory` | 3,665 rows (`models`) + 1,549 (`models_normalized`) on the deleted `E:\scraped_models\` / `D:\.04_Prism\` | **0 dead**; rows kept, pointers `NULL` | manifest + pre-change backup written first |
+
+**Total reclaimed ≈ 40.3 GB** (C: 970.6 → 998.0 GB free; D: 1,098.3 → 1,111.2 GB free).
+
+The 13.80 GB was never a pack. `git fsck --unreachable` found 2,499 unreachable objects — 2,307 blobs, largest 2,943 MB — belonging to 59 T3 Code checkpoint commits (`refs/t3/orchestration-v2/checkpoints/<base64>/ordinal/N`, 2026-11-30/12-01) whose trees each carried a 108.97 MB `file_metadata.csv` and a 23.6 MB `impeccable.exe`. Harness snapshot debris, not repository content: the largest file tracked in HEAD is 40 KB.
+
+**Casualty, recorded deliberately.** `git reflog expire --expire-unreachable=now --all` also empties the reflog *that is* the stash list, so four of the five stashes went with the orphans (`autostash`, "wip: tracked only for push", "wip: pre-push rebase", `wip-session`, `wip-session-2`). The newest — `971e3b1` "On main: autostash", 2026-11-30, 508 files — survived because `refs/stash` still pointed at it, and is now pinned at `refs/wip/autostash-2026-11-30` so it cannot be lost again. `git stash list` still cannot show it (`git stash store` does not repopulate an emptied reflog); reach it by SHA or by that ref. Their content was WIP of an interrupted push, the same churn that is still uncommitted in the working tree, so no unique work was in them.
+
+**Recovery paths kept** (in `backups\`, git-ignored): `dead_model_paths_2026-12-09.tsv` (5,208 distinct dead paths, enough to reconstruct the `E:\scraped_models\` → Atlas-profile mapping), `models.db.2026-12-09.pre-deadptr.bak` (15.68 MB), `cursor_state_2026-12-09.sqlite` (1,226 `ItemTable` rows = Cursor settings + auth).
+
+**Not touched:** `Models\`, the active FP8 download queue, and Cursor's `snapshots\` sibling (4.18 GB of code-restore data) — still a live lever if space is needed.
+
 ## Ranked next slices
 
 | # | Slice | Leverage | Risk |
 |---|--------|----------|------|
-| 1 | **Git pack diet** on `D:\.000_CUI` (~245 GB `size-pack`) | Huge disk + agent context | Hard — needs `git filter-repo` plan + backup |
+| 1 | ~~**Git pack diet** on `D:\.000_CUI` (~245 GB `size-pack`)~~ **Done 2026-12-09** — there was never a 245 GB pack; `size-pack` was 2.59 MiB | 12.90 GB → 0.02 GB | Executed with `git gc --prune=now` |
 | 2 | **Path registry tail** — `Studio_Lib/README`, PerfectLab cookbook paths (worktree map done 2026-11-22) | Stops ghost paths | Low — docs only |
 | 3 | **Runtime cache relocation** — `LMStudio/`, `HuggingFace/`, `Ollama/` off hub root → `D:\DevTools\Cache` + junctions | ~70 GB off code tree | Medium — env + launcher updates |
 | 4 | **Legacy `.20_Matrix_Seeds\_OUT`** (179 files) → Studio archive quarantine | One output seam | Low — move, don't delete |
 | 5 | **Model catalog reconcile** — `refresh_model_index.py` + drop stale `.01_Best` refs | Routing accuracy | Low |
-| 6 | **Atlas quarantine** `D:\.101_...\ _quarantine` (~17 GB) | Space | Medium — DATA_RELIANCE review |
+| 6 | ~~**Atlas quarantine** `D:\.101_...\ _quarantine` (~17 GB)~~ **Done 2026-12-09** — measured **0 files, 0 bytes**; the 17 GB figure was never substantiated | None (empty dir) | Removed |
 | 7 | **Recover or retire the `retired_2026-11-22/` manifests** — 18 citations, 0 files on disk | Provenance integrity | Low — copy from a backup machine, or drop the citations ([`ARCHIVE_PROVENANCE.md`](ARCHIVE_PROVENANCE.md)) |
 
 ## Ecosystem map (keep split)
