@@ -29,10 +29,11 @@ git ls-files archive/                      # -> (empty)  archive/ is git-ignored
 git grep -n "archive/" -- '*.md'           # -> the citations tabulated below
 ```
 
-No copy was found in `D:\_QUARANTINE_2026-11-22_tier1\` (which holds `.80_DBs` pre-change backups,
-`.agents` transcripts and `models-docs`), nor anywhere else under `D:\.000_CUI`. The contents are
-**not recoverable from this repo**; they were never committed, so there is no git history to restore
-from.
+No copy exists in `D:\_QUARANTINE_2026-11-22_tier1\` — that tree held `.80_DBs` pre-change backups,
+`.agents` transcripts and `models-docs`, but **no `D:\_QUARANTINE_*` directory exists on disk as of
+2026-12-09** (checked at the D: and E: roots and to depth 3), nor anywhere else under `D:\.000_CUI`. The
+contents are **not recoverable from this repo**: they were never committed, so there is no git history to
+restore from, and the untracked quarantine they were moved into has itself since been removed.
 
 ## What the tracked documents cite
 

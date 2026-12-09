@@ -99,6 +99,8 @@ The 13.80 GB was never a pack. `git fsck --unreachable` found 2,499 unreachable 
 
 **Not touched:** `Models\`, the active FP8 download queue, and Cursor's `snapshots\` sibling (4.18 GB of code-restore data) — still a live lever if space is needed.
 
+**Every `D:\_QUARANTINE_*` scratch tree is gone too.** No such directory exists at the D: or E: root, or anywhere to depth 3 (2026-12-09). So the quarantines named earlier in this file — `_QUARANTINE_2026-11-22_tier1` (models-docs, `.80_DBs` pre-change backups) and `_QUARANTINE_2026-11-22_root-junk` — are historical records of *where files were moved on that date*, not places that can be visited now. This is the house pattern that produced the missing ComfyUI-Harness hub: the documented procedure (`TECH_ASSETS.md:347`) is `$Q = 'D:\_QUARANTINE_<date>'`, an untracked, git-ignored scratch directory with no manifest kept in the repo, so anything moved into it is silently lost when the scratch is cleaned. Two citations still use the present tense — `TECH_ASSETS.md:308` ("file now lives at …") and `REPO_STATUS.md:19` ("moved off-tree → …") — and both files carry uncommitted edits from another agent, so they were left for that author rather than swept into this commit.
+
 ## Ranked next slices
 
 | # | Slice | Leverage | Risk |
