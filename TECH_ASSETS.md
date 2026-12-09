@@ -171,7 +171,6 @@ counted as duplicates). Treat size-only dupes as candidates, never as findings.
 | `TTS/.venv` | 4.91 | 29,526 |
 | `Models/moss-tts/.venv` | 3.71 | 22,968 |
 | `Models/face_analysis/.venv` | 3.12 | 64,412 |
-| `Models/audio8/.venv` | 3.03 | 22,101 |
 | `Models/speaker_diarization/.venv` | 1.12 | 41,084 |
 | `voice-vault/.venv` | 0.60 | 17,242 |
 
@@ -448,8 +447,8 @@ an explicit confirmation — an irreversible **purge**.
 The 3 checkpoint weights were `cyberrealisticPony_v170`, `cyberrealisticPony_v180Coreshift_pruned_fp16`
 and `cyberrealisticXL_v100`; the LoRA tail was 77 weights across the Pony shelves
 (`realism`, `style`, `skin`, `anatomy`, `archetype`, `fluid`, `characters`, `acts`) and the
-SDXL shelves (`style`, `anatomy`, `archetype`, `fluid`, `acts`). `checkpoints` now holds only
-`stableaudio3`; `loras` holds only `Krea2`.
+SDXL shelves (`style`, `anatomy`, `archetype`, `fluid`, `acts`). `checkpoints` now holds no weights (the last one,
+`stableaudio3`, retired 2026-12-09); `loras` holds only `Krea2`.
 
 ### Pre-flight that made this safe
 

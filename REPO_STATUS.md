@@ -16,20 +16,23 @@
 2. **Active Art:** `Start_ComfyUI_Art.bat` / `ComfyUI-Art` — live outputs under `D:\.121_Studio_Media\.01_StudioShoot`. The `.20_Matrix_Seeds/` tree is **partly retired**: `_OUT/` PNGs were wiped 2026-10-28 and `MATRIX_SEEDS_OUT` in `db_paths.py` already points at `.01_StudioShoot`; `keepers/` is gone and nothing recreates it. But `.20_Matrix_Seeds/char_lora_datasets/` is *still* the configured char-LoRA export root (`export_char_lora_candidates.py:44`) and is recreated by `mkdir(parents=True)` on the next export. `archive/.01_OUT/` is history only.
 3. Checkpoint roles/scores: `ComfyUI-Art/library/` + `Models/PIPELINE_CHECKPOINTS.json`.
 4. Metadata-lab / pipeline (`D:\.102_Chromatic_Tele\.70_NSFW_Pipeline\`, `.01_Taxonomy\`, `.75_Manual_Analysis\`, `.74_Voice_Vault\`, `.72_Lab_Scripts\`): split out of `D:\.000_CUI` (`D:\.000_AI`) on 2026-12-01 ([`docs/retired/2026-12-01_lab-split.md`](docs/retired/2026-12-01_lab-split.md)) — never copy into runtime-hub or harness git repos.
-5. March Models quarantine/allowlist meta: **moved off-tree** 2026-11-22 → `D:\_QUARANTINE_2026-11-22_tier1\models-docs\` (`MODEL_RATIONALIZATION_BASELINE_2026-03-23.md`, `MODEL_CATALOG.json`, `ARCHIVE_REVIEW_2026-10.md`). `Models/_archive_meta/` no longer exists. Not active policy.
+5. March Models quarantine/allowlist meta: **moved off-tree** 2026-11-22 → `D:\_QUARANTINE_2026-11-22_tier1\models-docs\` (`MODEL_RATIONALIZATION_BASELINE_2026-03-23.md`, `MODEL_CATALOG.json`, `ARCHIVE_REVIEW_2026-10.md`). The old `Models` meta subfolder no longer exists. Not active policy.
 6. **Root files only:** hub docs (`COMFYUI_HUB.md`, `AGENTS.md`, …), `models.db`, `backup_db.ps1`, workspace JSON. No `_tmp_*.py` (see `archive/root_scratch_2026-11-22/`; audit in [`docs/ARCHIVE_PROVENANCE.md`](docs/ARCHIVE_PROVENANCE.md)).
 
 ## Current generation stack (2026-12-09)
 
 | Role | Host | Where | Weights / GB |
 |---|---|---|---|
-| Primary image host | **Krea-2** — NSFW, as FP8 / GGUF / INT8 / NVFP4 | `Models\diffusion_models\Krea-2\` | 7 / 71.62 |
-| MOSS image | **MOSS Image SFT** (INT8) | `Models\diffusion_models\moss_image_sft_int8_convrot.safetensors` | 1 / 5.04 |
-| LoRAs | `Krea2\` (`.01_NSFW`, `archetype`, `characters`, `control`, `style`) + `MOSS\` | `Models\loras\` | 171 / 38.79 |
-| Audio / Music | minimax-music3 + stable_audio_3_medium | `Models\diffusion_models\minimax-music3\`, `Models\checkpoints\stableaudio3\` | 2 / 10.92 |
+| Primary image host | **Krea-2** — NSFW, as FP8 / GGUF / INT8 / NVFP4 | `Models\diffusion_models\Krea-2\` | 10 / 108.33 |
+| LoRAs | `Krea2\` (`.01_NSFW`, `archetype`, `characters`, `control`, `style`) | `Models\loras\` | 169 / 38.22 |
+| Audio / Music | minimax-music3 | `Models\diffusion_models\minimax-music3\` (+ its text encoder and `dav` VAE) | 3 / 11.10 * |
 | Voice / TTS | MOSS-TTS, Qwen-TTS, Kokoro, RVC, Seed-VC | `TTS\`, `Models\moss-tts\`, `Models\qwen-tts\` | — |
 
 Measured 2026-12-09. The per-file table, with quantisation, is [`MODEL_HOSTS.md`](MODEL_HOSTS.md).
+
+\* Music weights are on disk (dit, text encoder, `dav` VAE) but **no workflow JSON in the repo mentions
+`minimax`** (audited 2026-12-09, [`docs/MODELS_STALE_AUDIT_2026-12-09.md`](docs/MODELS_STALE_AUDIT_2026-12-09.md)).
+Treat the lane as staged until a graph exists.
 
 **Retired:** the entire SDXL / Pony / CyberRealistic family — 244 files, 39.03 GB, purged 2026-11-22
 after a verified quarantine round-trip. Wan i2v/t2v retired 2026-10-28. Nothing in the repo runs

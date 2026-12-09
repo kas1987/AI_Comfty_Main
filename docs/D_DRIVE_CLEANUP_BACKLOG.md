@@ -125,3 +125,28 @@ The 13.80 GB was never a pack. `git fsck --unreachable` found 2,499 unreachable 
 | `D:\DevTools`, `D:\Environments` | Machine caches |
 
 Full survey detail lives in agent transcript 2026-11-21 (explore subagent).
+
+## Models stale / duplicate audit — 2026-12-09 (zero-risk slice executed)
+
+Full findings: [`MODELS_STALE_AUDIT_2026-12-09.md`](MODELS_STALE_AUDIT_2026-12-09.md).
+
+- **Duplicate waste is 26.7 MB, not 3.32 GB.** Path-based diffing double-counts the
+  `face_analysis\weights\insightface` → `Models\insightface` junction and the four Qwen-TTS speech
+  tokenizers, which are one inode with `nNumberOfLinks=4`. Group by volume serial + file index before
+  calling anything a duplicate.
+- **221.44 GB "unreferenced by a graph" is mostly tool-loaded, not stale** — `vision_language` is the
+  LM Studio/llama.cpp pair from `Models\vision_language\VLM_STACK.md`; `moss-tts`, `qwen-tts`,
+  `kokoro`, `rvc`, `seed-vc` are the voice lane. Graph-only scans must not drive deletion.
+- Open decisions: 3 undeclared FP8 checkpoints (36.7 GB), 4 documented-but-unselected seats (40.3 GB),
+  `minimax-music3` weights with no graph anywhere (11.10 GB), 19.4 GB of undocumented text encoders,
+  and **2 active loader refs to files that do not exist** (`Krea2\action\Candid_Laugh.safetensors`,
+  `depth_anything_v2_vitl.pth`) that `scripts\audit_workflows.py` does not catch because it skips
+  `definitions.subgraphs` and never asserts loader weights exist.
+
+### Executed — zero-risk slice
+
+| Slice | Action | Reclaimed | Evidence |
+|-------|--------|-----------|----------|
+| 6 orphan `.metadata.json` + flux2-vae sidecar + `seed-vc\campplus_cn_common.bin` | Moved → `Models\_archive\2026-12-09_stale_audit\` (path-mirrored) | 28,087,195 B held | SHA256 per file in that folder's `MANIFEST.md`; campplus hash `3388CF5F…` identical to the surviving Hf snapshot that `hf_utils.py` actually loads |
+| `Models\_archive\2026-12-09_orphan_vaes\flux2-vae.safetensors` | Deleted after hashing (Flux2 retired; only reference was an HF URL inside a Pixaroma Note widget) | **336,211,292 B (320.6 MiB)** | sha256 `868FE7B343CC8F3A19DBCFCAFBC3D5F888802BE3F89BD81B65B3621A066CE8F3`; re-fetch command in the manifest |
+| `_archive\2026-12-09_orphan_vaes\`, `diffusion_models\Krea-2\Official\` | Removed once empty | — | Krea-2 still 10 weights / 108.34 GiB; 0 orphan sidecars outside `_archive\` |

@@ -59,8 +59,7 @@ Run `pwsh scripts/measure_hub_folders.ps1` to refresh the size column, or let th
 | `text_encoders/` | 37 |
 | `vision_language/` | 31 |
 | `moss-tts/`, `qwen-tts/` | 33 |
-| `checkpoints/` (legacy audio) | 9 |
-| `seed-vc/`, `audio8/`, `face_analysis/` | 16 |
+| `seed-vc/`, `face_analysis/` | 11 |
 | Other aux | smaller |
 
 ---

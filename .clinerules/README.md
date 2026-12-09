@@ -5,3 +5,7 @@
 If Cline is open on `D:\.000_CUI`, it loads `00-repo-spine.md` only. Task playbooks live in skills, not here.
 
 Map: [`docs/CLINE_WIRING.md`](../docs/CLINE_WIRING.md).
+
+**Never add dated audit reports here** — anything in this folder is loaded as a rule. Reports go in
+[`docs/`](../docs/); latest Models run:
+[`docs/MODELS_CLEANUP_REPORT_2026-12-09T1835.md`](../docs/MODELS_CLEANUP_REPORT_2026-12-09T1835.md).

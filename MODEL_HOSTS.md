@@ -30,10 +30,9 @@ Rule: **if a doc needs a host path, it cites this file.** Do not restate the inv
 
 | Role | Host | Root | Quants on disk | Weights | GB |
 |---|---|---|---|---:|---:|
-| **Primary (NSFW + photoreal)** | **Krea-2** | `Models\diffusion_models\Krea-2\` | FP8, GGUF, INT8, NVFP4 | 7 | 71.62 |
-| MOSS image | MOSS Image SFT | `Models\diffusion_models\moss_image_sft_int8_convrot.safetensors` | INT8 | 1 | 5.04 |
+| **Primary (NSFW + photoreal)** | **Krea-2** | `Models\diffusion_models\Krea-2\` | FP8, GGUF, INT8, NVFP4 | 10 | 108.33 |
 
-## Krea-2 — all 7 weights
+## Krea-2 — all 10 weights
 
 ComfyUI widget paths are relative to `Models\diffusion_models\`, **single backslash** (a doubled
 separator is an HTTP 400, not a style question):
@@ -47,20 +46,26 @@ Comfy `UNETLoader` paths. Sidecars live under `Meta\` (LoRA-Manager JSON), `Docs
 hub/civitai JSON, sample images), and `Logs\` (download traces). `NVFP\Meta\` mirrors FP8 metadata
 for shelf tools.
 
-| GB | Path under `Models\diffusion_models\` |
-|---:|---|
-| 12.24 | `Krea-2\NSFW\FP8 (native 4070)\gonzaLomoKrea2_v50_fp8.safetensors` |
-| 12.24 | `Krea-2\NSFW\FP8 (native 4070)\Krea2-SAT-DirtyUncut-fp8.safetensors` |
-| 11.94 | `Krea-2\NSFW\FP8 (native 4070)\lustify-v10-krea-turbo-fp8.safetensors` |
-| 7.74 | `Krea-2\NSFW\GGUF\lustifyNSFWCheckpoint_v10Krea2_3002352.gguf` |
-| 12.57 | `Krea-2\NSFW\INT\CyberRealistic_Krea2_V4.0_int8_convrot.safetensors` |
-| 7.75 | `Krea-2\NSFW\NVFP\FinePorn_V7_NVFP4.safetensors` |
-| 7.15 | `Krea-2\NSFW\NVFP\krea2EditSNOFSMerge_v15-nvfp4.safetensors` |
+| GB | Path under `Models\diffusion_models\` | Selected by a live graph |
+|---:|---|---|
+| 12.24 | `Krea-2\NSFW\FP8 (native 4070)\gonzaLomoKrea2_v50_fp8.safetensors` | yes — 15 graphs |
+| 12.24 | `Krea-2\NSFW\FP8 (native 4070)\Krea2-SAT-DirtyUncut-fp8.safetensors` | no |
+| 12.24 | `Krea-2\NSFW\FP8 (native 4070)\Krea2-Ronin-V1-fp8.safetensors` | no |
+| 12.24 | `Krea-2\NSFW\FP8 (native 4070)\krea2_coloss_turbo_nsfw_fp8_scaled.safetensors` | no |
+| 12.24 | `Krea-2\NSFW\FP8 (native 4070)\Krea2-Serendipity-V3-fp8.safetensors` | no |
+| 11.94 | `Krea-2\NSFW\FP8 (native 4070)\lustify-v10-krea-turbo-fp8.safetensors` | yes — 21 graphs |
+| 7.74 | `Krea-2\NSFW\GGUF\lustifyNSFWCheckpoint_v10Krea2_3002352.gguf` | no |
+| 12.57 | `Krea-2\NSFW\INT\CyberRealistic_Krea2_V4.0_int8_convrot.safetensors` | no |
+| 7.75 | `Krea-2\NSFW\NVFP\FinePorn_V7_NVFP4.safetensors` | no |
+| 7.15 | `Krea-2\NSFW\NVFP\krea2EditSNOFSMerge_v15-nvfp4.safetensors` | yes — 6 graphs |
 
 The same host appears at several quantisations because VRAM headroom, not preference, picks between
-them.
+them. The "no" rows are kept seats, not dead weight: three UNET targets cover every live graph, but a
+seat is chosen per run. Do not delete a seat on "no graph selects it" alone — the 2026-12-09 audit
+([`docs/MODELS_STALE_AUDIT_2026-12-09.md`](docs/MODELS_STALE_AUDIT_2026-12-09.md)) separates seats
+that `Models\CHECKPOINT_MASTER.md` owns from weights nothing anywhere mentions.
 
-## LoRA shelf — 171 weights, 38.79 GB (Krea-2 + MOSS)
+## LoRA shelf — 169 weights, 38.22 GB (Krea-2)
 
 | Shelf | Root | Weights | GB |
 |---|---|---:|---:|
@@ -69,11 +74,12 @@ them.
 | Krea-2 `characters` | `Models\loras\Krea2\characters\` | 85 | 17.89 |
 | Krea-2 `control` | `Models\loras\Krea2\control\` | 2 | 1.02 |
 | Krea-2 `style` | `Models\loras\Krea2\style\` | 23 | 8.83 |
-| MOSS | `Models\loras\MOSS\` | 2 | 0.57 |
 
-`Krea2\characters\` holds 85 weights (17.89 GB); `Krea2\` totals 169 weights (38.23 GB), and the
-whole LoRA shelf is 171 weights (38.79 GB). LoRA discovery is dynamic (LoRA Manager) — a LoRA missing
-from a saved workflow is **not** evidence it is unused.
+`Krea2\characters\` holds 85 weights (17.89 GB) and `Krea2\` is the whole shelf: 169 weights
+(38.22 GB). The 2 MOSS-Image LoRAs were retired with their host on 2026-12-09
+(`Models\_archive\2026-12-09_retired_moss_image\MANIFEST.md`); the MOSS **speech** shelf under
+`Models\moss-tts\` is unrelated and untouched. LoRA discovery is dynamic (LoRA Manager) — a LoRA
+missing from a saved workflow is **not** evidence it is unused.
 
 ## Auxiliary weights (not image hosts)
 
@@ -82,7 +88,11 @@ from a saved workflow is **not** evidence it is unused.
 | Text encoders (Gemma4 / MiniMax / Qwen3.5 / Qwen3-VL / T5Gemma) | `Models\text_encoders\` | 5 | 29.84 |
 | VAEs (MiniMax music, SD `ae`) | `Models\vae\` | 2 | 0.51 |
 | Audio host — MiniMax music3 | `Models\diffusion_models\minimax-music3\` | 1 | 2.33 |
-| Legacy audio (only weight left on the `checkpoints` shelf) | `Models\checkpoints\stableaudio3\stable_audio_3_medium.safetensors` | 1 | 8.59 |
+
+`checkpoints\`, `clip\` and `controlnet\` are **empty by design** as of 2026-12-09 (SDXL dual-CLIP,
+`stable_audio_3_medium` and the xinsir SDXL ControlNet retired). The folders stay because
+`extra_model_paths.yaml` maps them — do not re-seed them with SDXL. See
+`_archive\2026-12-09_retired_weights_aux\MANIFEST.md`.
 
 ## Hugging Face hub cache — not a second host root
 
@@ -100,7 +110,7 @@ Policy: [`docs/HF_CACHE.md`](docs/HF_CACHE.md). Gate: `python scripts/check_know
 | Family | Ended | Evidence |
 |---|---|---|
 | SDXL / Pony / CyberRealistic (PR23, CRP, BSY XL, BSY Pony) — 244 files, 39.03 GB | purged 2026-11-22 | `archive/retired_2026-11-22/MANIFEST.csv` |
-| Flux2-Klein, Z-Image, Qwen-Image | retired 2026-12-09 | `Models\_archive\2026-12-09_orphan_vaes\` |
+| Flux2-Klein, Z-Image | retired 2026-12-09 | `Models\_archive\2026-12-09_stale_audit\MANIFEST.md` — the last Flux2 artefact (`flux2-vae.safetensors`, 320.6 MiB) was **deleted** 2026-12-09 (sha256 `868FE7B3…CE8F3`, re-fetch in the manifest) after the zero-risk audit proved nothing loads it; `qwen_image_vae` was **restored** to `Models\vae\` on 2026-12-09 (Krea-2 is Qwen-Image-architecture; 70 workflows load it) |
 | Wan i2v / t2v | retired 2026-10-28 | `Models/VIDEO.md` |
 | `checkpoints\Pony`, `checkpoints\SDXL` shelves — 3 weights, 19.38 GB | purged 2026-11-22 | `Models/CHECKPOINT_MASTER.md` |
 

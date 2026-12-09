@@ -65,7 +65,10 @@ Manual follow-up: `python scripts/manual_pack.py new --from-exercise <id> --tier
 
 Stop Art before Audio, and Audio before Art. This 4070 runs one ComfyUI session at a time (image `:8188` or audio `:8187`). **Art Dev (`:8189`/`:8186`) retired 2026-11-30** — [`docs/retired/2026-11-30_comfyui-art-dev.md`](docs/retired/2026-11-30_comfyui-art-dev.md).
 
-MOSS (speech, VL, and the image model) is a separate shelf from Krea 2. Findings and what is already on disk: `Models\moss\MOSS_PLAYBOOK.md`.
+MOSS **speech and VL** (TTS, Transcribe-Diarize) are a separate shelf from Krea 2 and untouched.
+The MOSS **image** model was retired 2026-12-09 — 5.61 GB freed, provenance in
+`Models\_archive\2026-12-09_retired_moss_image\MANIFEST.md`, graphs in
+`workflows_archive_2026-12-09\dead_pile\MOSS-Image\`. Family notes: `Models\moss\MOSS_PLAYBOOK.md`.
 
 **GPU turns (VLMs vs Comfy):** [Chromatic Router](E:/.000_Repos/Chromatic_Router/README.md) is the mutex. `python -m chromatic_router presence` is the always-on waiter (control port `:8795` only). `wait` blocks until `released`. `status` still reads `holder`: `comfy`, `lmstudio`, `ollama`, `mixed`, or `idle`. If `holder` is `lmstudio`, do not start Art or queue stills. If `holder` is `comfy`, do not load a VLM. Cutover in `docs/cutover.md` is **blocked** — do not `serve`, move ports, or `lms unload` to steal the card from a live VLM test. `doctor` staying red is expected until that cutover.
 
@@ -77,7 +80,7 @@ MOSS (speech, VL, and the image model) is a separate shelf from Krea 2. Findings
 
 Use `--stop` to request a guarded stop: it refuses if listener ownership or queue state is uncertain or if work is queued. A queue check cannot prevent a new submission between the check and termination. The Art stop wrapper accepts `-Profile audio` or `-Profile studio`. Tailnet publishing is an explicit separate action and does not start ComfyUI.
 
-`ComfyMathExpression` and `RebatchImages` are ComfyUI core nodes — no packs needed. Pixaroma EP38 workflows: `ComfyUI-Art/user/default/workflows/Pixaroma_Ep38/`. Studio Shoot workflows: `ComfyUI-Art/user/default/workflows/StudioShoot/`. Krea 2 LoRA weights: `Models/loras/Krea2/PLAYBOOK.md` (Lusty lock is 8 steps). Gonzales W4A8 stills are euler / simple / **12 steps** / CFG 1: `Models/loras/Krea2/GONZALES_PLAYBOOK.md`. Chromatic_Nodes render card: `D:\.110_Chromatic_Nodes\docs\PLAYBOOK.md`.
+`ComfyMathExpression` and `RebatchImages` are ComfyUI core nodes — no packs needed. Pixaroma EP38 workflows (archived 2026-12-09, packs not installed): `ComfyUI-Art/user/default/workflows_archive_2026-12-09/dead_pile/workflows_cut/Pixaroma_Ep38/`. Studio Shoot workflows: `ComfyUI-Art/user/default/workflows/Studio/StudioShoot/`. Krea 2 LoRA weights: `Models/loras/Krea2/PLAYBOOK.md` (Lusty lock is 8 steps). Gonzales W4A8 stills are euler / simple / **12 steps** / CFG 1: `Models/loras/Krea2/GONZALES_PLAYBOOK.md` — but the `GonzalesKrea_V1w4a8-int8` weight is gone, and the 25 graphs that used it now load `gonzaLomoKrea2_v50_fp8`, a different checkpoint: re-check steps (`docs/WORKFLOW_LIBRARY.md`). Chromatic_Nodes render card: `D:\.110_Chromatic_Nodes\docs\PLAYBOOK.md`.
 
 Stable Audio 3 and MiniMax Music 3 are core nodes, so they appear in the Audio profile without a pack name on the list. Audio is a separate window on `:8187`. Art stays on `:8188`.
 
@@ -123,13 +126,26 @@ Checkpoint widget names use a single backslash, relative to `Models\diffusion_mo
 
 Prompt wording experiments: [Prompt benchmark](ComfyUI-Art/library/PROMPT_BENCHMARK.md).
 
-## ProductionPasses (Txt2Img ↔ Img2Img hybrids)
+## Workflow lanes (consolidated 2026-12-09)
 
-Saved graphs for discovery → refine → detail → tile:
+Saved graphs live in four lanes under `ComfyUI-Art/user/default/workflows/`:
+`Studio/` (production stills), `Bench/` (LoRA tests and comparisons), `Sliders/` (one slider per
+graph), and `Reference/` (provenance only). Lane index:
+`ComfyUI-Art/user/default/workflows/Reference/README.md`.
 
-`ComfyUI-Art/user/default/workflows/ProductionPasses/` — see that folder’s [`README.md`](ComfyUI-Art/user/default/workflows/ProductionPasses/README.md).
+Audit before opening an old graph — a reorg makes every saved path wrong at once:
 
-Includes Hires latent refine, Face/Hand Detailer, ControlNet+Img2Img (Canny/OpenPose/Depth), and Ultimate SD Upscale tiles. Wan image-to-video is retired: [`Models/VIDEO.md`](Models/VIDEO.md).
+```text
+python scripts/audit_workflows.py --root workflows
+```
+
+`STALE` means the weight exists under another shelf (`--fix` repairs it); `BROKEN` means the class
+or the file is genuinely absent. Current repair queue: [`docs/WORKFLOW_LIBRARY.md`](docs/WORKFLOW_LIBRARY.md).
+
+The pre-consolidation `ProductionPasses/` catalog (Hires latent refine, Face/Hand Detailer,
+ControlNet+Img2Img, Ultimate SD Upscale tiles) and the `GameArt/` graph set were retired to
+`user/default/workflows_archive_2026-12-09/dead_pile/`: they target purged SDXL bases and
+document files that no longer exist. Wan image-to-video is retired: [`Models/VIDEO.md`](Models/VIDEO.md).
 
 ## Other commands
 
