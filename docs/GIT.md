@@ -1,4 +1,4 @@
-# Git — D:\.000_CUI (governance plane; compat junction D:\.000_AI)
+# Git — D:\.000_CUI (governance plane)
 
 This tree is the **runtime hub**; git tracks **governance + pipeline code only**. Weights, galleries, matrices, and ComfyUI-Art live on disk (or in nested repos), not in this object store.
 
@@ -31,7 +31,7 @@ Full ignore list: [`.gitignore`](../.gitignore).
 4. **Hooks:** Never `--no-verify` unless you explicitly chose to skip checks that turn.
 5. **Session end (when `origin` exists):** `git pull --rebase` → `git push` → `git status` clean and up to date.
 
-**Control-plane sibling:** harness workflows live at `E:\.12_ComftyUI-Harness\comfyui-harness-workflows` (`REPO-COMFY`). Do not duplicate harness history into this repo.
+**Control-plane sibling:** the harness workflows repo (`REPO-COMFY`) was **retired 2026-12-04**; `E:\.12_ComftyUI-Harness\comfyui-harness-workflows` does not exist, and the quarantine it was moved to is gone too — no copy remains on D: or E: as of 2026-12-09. Do not duplicate harness history into this repo.
 
 ## One-time setup on a new clone
 

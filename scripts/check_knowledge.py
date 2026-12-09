@@ -46,7 +46,7 @@ ROUTING_DOCS = [
 HF_CACHE_POLICY = "docs/HF_CACHE.md"
 HF_BANNED_CACHE_DIRS = ["HuggingFace/models--krea--Krea-2-Raw"]
 HF_BANNED_DOWNLOAD_PATTERNS = [
-    re.compile(r"hf\s+download\s+[^\n`]*krea", re.I),
+    re.compile(r"hf\s+download\s+[^\n`]*\bkrea/Krea-2-Raw\b", re.I),
     re.compile(r"huggingface-cli\s+download\s+[^\n`]*krea", re.I),
     re.compile(r"snapshot_download\s*\([^)]*Krea-2-Raw", re.I),
     re.compile(r"repo_id\s*=\s*['\"]krea/Krea-2-Raw['\"]", re.I),
@@ -75,6 +75,11 @@ RETIRED_TOKENS = [
     "cyberrealisticXL",
     "CyberRealisticXL",
     "BSY_",
+    # Hosts retired 2026-12-04. Their quarantine is gone as well (verified 2026-12-09),
+    # They stayed routed-to as the "governance hub" for five days because this gate could not
+    # see them: check_surface skips absolute source_of_truth values before testing existence.
+    "12_ComftyUI-Harness",
+    "03_Harnesses",
 ]
 
 # A line may mention a retired token only while also saying one of these.
@@ -520,6 +525,16 @@ def check_workstation(rep: Report, workstation: bool) -> None:
         if not target.exists():
             bad += 1
             rep.error("disk", f"{HOST_TABLE} declares a path that is not on disk -> {path}")
+    host_path = REPO_ROOT / HOST_TABLE
+    try:
+        host_text = host_path.read_text(encoding="utf-8-sig")
+    except (OSError, UnicodeDecodeError):
+        host_text = read_text(HOST_TABLE) or ""
+    for rel_weight in sorted(set(re.findall(r"`(Krea-2[\\/][^`\n]*\.(?:safetensors|gguf))`", host_text))):
+        target = REPO_ROOT / "Models" / "diffusion_models" / Path(normalize(rel_weight))
+        if not target.exists():
+            bad += 1
+            rep.error("disk", f"{HOST_TABLE} lists Krea-2 weight not on disk -> {rel_weight}")
     if not bad:
         rep.passed += 1
         print("  ok  disk        allowDirectories and every declared host path exist")

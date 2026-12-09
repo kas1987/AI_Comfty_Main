@@ -160,7 +160,7 @@ Weights for all lanes live in shared `Models/`. Restart ComfyUI-Art after changi
 | Folder map | `CHROMATIC_TREES.md` |
 | Agent automation (Art HTTP, printed CLIs) | [`docs/AGENT_SURFACE.md`](docs/AGENT_SURFACE.md) |
 | Metadata lab repo | `D:\.102_Chromatic_Tele` ([`docs/retired/2026-12-01_lab-split.md`](docs/retired/2026-12-01_lab-split.md)) |
-| Governance hub | `E:\.12_ComftyUI-Harness\comfyui-harness-workflows` |
+| Governance hub | **retired 2026-12-04** — no copy remains on D: or E: (verified 2026-12-09; the 2026-12-04 quarantine is gone) |
 
 
 **Lab path:** `D:\.102_Chromatic_Tele\.70_NSFW_Pipeline` is the live code home as of 2026-12-01 (replacing the former `D:\.000_CUI\.70_NSFW_Pipeline` location; `NSFW_Pipeline` and `.90_Pipeline` were retired earlier). Hub rename aliases (`2026-12-01`): `D:\.000_CUI`, `D:\.003_LoRA_Lab` (hidden compat `D:\.003_LoRA_Lab`), `D:\.117_Studio_Lib` (hidden compat `D:\.122_Studio_Lib`). Taxonomy and surviving lab databases live at `D:\.102_Chromatic_Tele\.01_Taxonomy\` and `D:\.102_Chromatic_Tele\.80_DBs\`.

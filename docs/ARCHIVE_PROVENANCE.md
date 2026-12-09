@@ -1,6 +1,6 @@
 # `archive/` — the provenance layer, audited
 
-`D:\.000_AI\archive\` is the repo's retirement and provenance layer: manifests for purged weights,
+`D:\.000_CUI\archive\` is the repo's retirement and provenance layer: manifests for purged weights,
 retired aliases, and quarantined root scratch. `CLAUDE.md` lists it in the Directory Map and eight
 tracked documents cite specific files inside it.
 
@@ -12,7 +12,7 @@ what is actually present, so the gap is recorded instead of silently re-cited.
 
 | | |
 |---|---|
-| `D:\.000_AI\archive\` present | Yes — recreated 2026-11-22 (`root_scratch_2026-11-22/`) |
+| `D:\.000_CUI\archive\` present | Yes — recreated 2026-11-22 (`root_scratch_2026-11-22/`) |
 | `archive/retired_2026-11-22/` present | **No** |
 | `archive/legacy_pipeline_scripts_2026-10-19/` present | **No** |
 | `archive/root_scratch_2026-11-21/` present | **No** |
@@ -24,13 +24,13 @@ what is actually present, so the gap is recorded instead of silently re-cited.
 Reproducible on this workstation; every command below is read-only.
 
 ```bash
-Test-Path D:\.000_AI\archive               # -> False (before this page's own directory was created)
+Test-Path D:\.000_CUI\archive               # -> False (before this page's own directory was created)
 git ls-files archive/                      # -> (empty)  archive/ is git-ignored
 git grep -n "archive/" -- '*.md'           # -> the citations tabulated below
 ```
 
 No copy was found in `D:\_QUARANTINE_2026-11-22_tier1\` (which holds `.80_DBs` pre-change backups,
-`.agents` transcripts and `models-docs`), nor anywhere else under `D:\.000_AI`. The contents are
+`.agents` transcripts and `models-docs`), nor anywhere else under `D:\.000_CUI`. The contents are
 **not recoverable from this repo**; they were never committed, so there is no git history to restore
 from.
 
@@ -71,7 +71,7 @@ relocation is a retirement. See `archive/root_scratch_2026-11-22/README.md`.
 | Constant (`D:\.102_Chromatic_Tele\.70_NSFW_Pipeline\scripts\db_paths.py`) | Path | Present |
 |---|---|---|
 | `ARCHIVE_OUT` | `D:\.117_Studio_Lib\media\archive\pipeline_migration_2026-10-13\.01_OUT` | Yes |
-| `LEGACY_MATRIX_OUT` | `D:\.000_AI\.20_Matrix_Seeds\_OUT` | No — wiped 2026-10-28, intended |
+| `LEGACY_MATRIX_OUT` | `D:\.000_CUI\.20_Matrix_Seeds\_OUT` | No — wiped 2026-10-28, intended |
 | `PIPELINE_ARCHIVE_OUT` | `D:\.102_Chromatic_Tele\.70_NSFW_Pipeline\archive\.01_OUT` | No — dropping it is documented in `db_paths.py` |
 
 No code reads the repo-root `archive/`; it is documentation and evidence only. Nothing runs differently
@@ -93,6 +93,23 @@ LINK_RE = re.compile(r"\[[^\]]*\]\(\s*<?([^)\s>]+)>?(?:\s+\"[^\"]*\")?\s*\)")
 Every `archive/...` citation in this repo is written as a backticked code span, not a markdown link, so
 the link gate never sees them. The gate is not wrong — it just cannot check this class of claim. Making
 it check them would fail the build on all 18 paths today.
+
+## Retention archive — 2026-12-09
+
+Created by the 2026-11-01 cutoff pass. Every path below was confirmed with `Test-Path` before being written here (rule 2), and each archive was verified against its source before the originals were removed.
+
+| Path | Size | Source retired | Verified by |
+|---|---|---|---|
+| `archive/retention-20261209/vision_language_runs_pre2026-11.zip` | 2.02 MB | 1,805 run records in `Models\vision_language\runs` (2026-10-07 → 10-17) | 1,805 zip entries = source file count |
+| `archive/retention-20261209/ref_media_backup_unique.zip` | 0.54 MB | 40 files present **only** in the deleted `D:\.117_Ref_Media_backup` (7.01 GB reclaimed) | 40 entries = 40 unique paths |
+| `backups/retention-20261209_160245/pipeline_events_archive.csv` | 0.88 MB | 2,629 `pipeline_events` rows (2026-02-22 → 03-04) | CSV line count = row count before `DELETE` |
+
+`backups/` is also git-ignored, so this table is the only clone-reachable record of the CSV (rule 1).
+
+Retirements with no surviving artifact, by design — nothing needed keeping:
+
+- `D:\.000_AI` and the compat junctions `.000_AI_Studio_Lib` / `.000_AI_LoRA_Lab`. Content moved to `D:\.000_CUI` on 2026-12-01; the pre-split snapshot survives at `D:\.102_Chromatic_Tele\.90_Archive\migration` (1.2 MB, confirmed present). The copy the lab-split page cites at `.000_AI\backups\2026-12-01_pre-lab-split\` is **gone**; `.90_Archive\migration` is now the authoritative one.
+- `E:\.01_Master_Codex` Rust `target/` and four `node_modules` trees — regenerable build output, gitignored in each repo (`git status` after deletion: 0 tracked deletions).
 
 ## Rules from here
 

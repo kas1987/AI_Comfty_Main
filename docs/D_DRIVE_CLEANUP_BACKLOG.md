@@ -5,7 +5,7 @@ From portfolio path unification + explore subagent survey. **Reversible slices o
 ## Done this session
 
 - Unified `scripts/db_paths.py` + `comfyui_harness.paths` (single seam); tests `comfyui_harness/tests/test_portfolio_paths.py`
-- Root `D:\.000_AI` scratch quarantine (`archive/root_scratch_2026-11-21/`)
+- Root `D:\.000_CUI` scratch quarantine (`archive/root_scratch_2026-11-21/`)
 - Registry: `09_REGISTRY/09.03_WORKTREE_MAPS/09.03.01_WORKTREE_MAP.json` folded into `PROJECT_INDEX.json` (`allowDirectories` resynced, 14 absent entries dropped) and removed — 2026-11-22
 
 ## Done — 2026-11-22 root tidy
@@ -21,14 +21,65 @@ From portfolio path unification + explore subagent survey. **Reversible slices o
 ### Left deliberately
 
 - `D:\All CUI.code-workspace` (96 B) stays. Its `"path": "."` resolves to `D:\`, so relocating it changes its meaning; its second root `E:/Atlas_Vids` no longer exists, making it a deletion candidate only on owner approval.
-- The `D:\` sibling trees (`.117_Studio_Lib`, `.003_LoRA_Lab`, `.101…`, `.104…`, `.105…`, `DevTools`, `Environments`) remain split roots (2026-12-01 soft-rename added hidden compat junctions `.000_AI_Studio_Lib` / `.000_AI_LoRA_Lab` so the 23 `../.003_LoRA_Lab/docs/training/` links resolve cleanly). See the ecosystem map below.
+- The `D:\` sibling trees (`.117_Studio_Lib`, `.003_LoRA_Lab`, `.101…`, `.104…`, `.105…`, `DevTools`, `Environments`) remain split roots. The 2026-12-01 hidden compat junctions `.000_AI_Studio_Lib` / `.000_AI_LoRA_Lab` **were retired on 2026-12-09** along with `D:\.000_AI` (see the 2026-12-09 retention section below). The two tracked citations of `../.003_LoRA_Lab/docs/training/` (`COMFYUI_HUB.md`, this file) name the real tree and resolve without them. See the ecosystem map below.
 
+
+## Done — 2026-12-09 retention pass (cutoff 2026-11-01)
+
+Policy: anything predating **2026-11-01** is old → archive or delete. Age alone is **not** sufficient; the sweep is type-aware, because mtime on weights, venv binaries and build output reflects install date, not staleness.
+
+| Slice | Action | Reclaimed | Evidence |
+|-------|--------|-----------|----------|
+| `pipeline_events` pre-cutoff rows | 2,629 rows (2026-02-22 → 2026-03-04) archived to CSV, then `DELETE` | — | `backups/retention-20261209_160245/pipeline_events_archive.csv` (919,282 B); row count verified before delete |
+| `Models\vision_language\runs` Oct 7–17 | 1,805 run records → zip, originals deleted | — | `archive/retention-20261209/vision_language_runs_pre2026-11.zip` (2.02 MB), 1,805 entries verified |
+| `D:\.117_Ref_Media_backup` | Whole tree deleted after archiving the 40 files that existed **only** there | **7.01 GB** | vs `.116_Ref_Media`: 20,514 vs 21,000 files, 40 unique (0.5 MB) → `archive/retention-20261209/ref_media_backup_unique.zip` (0.54 MB); the one size-differing file was a `.pyc` |
+| `E:\.01_Master_Codex` Rust `target/` + `desktop\node_modules` | Deleted — gitignored build output in a repo untouched since 2026-08-22 | **6.39 GB** | `git check-ignore` = ignored; `git status` shows **0 tracked deletions** |
+| `E:\.000_Repos\_checkouts\*` + `Gods Plan` `node_modules` | Deleted — gitignored; all four checkouts dormant 2026-08-28 → 2026-10-01 | **2.97 GB** | 4.74 GB apparent vs 2.97 GB on disk: bun/pnpm hardlinks |
+| `D:\.000_AI` + compat junctions | Deleted; **0** `*000_AI*` entries left at `D:\` root | — | 0 live DB refs confirmed first; doc citations corrected in `AGENT_SURFACE.md`, `GIT.md`, this file |
+| `E:\.25_Zelex` | Archived (moved, not deleted) → `E:\.90_Archive\retired_2026-12-09_25_Zelex` | — | 586 files in = 586 out; 1 commit (2026-06-21); remote `kas1987/HowieZZ.git`; **0 references** in `D:\.000_CUI`, `~\.codex`, `~\.docs` |
+
+### Old but deliberately kept
+
+| Path | Why it stays |
+|------|--------------|
+| `D:\.003_LoRA_Lab\data\training\*\videos` — 25 mp4, **85.60 GB** | Live pipeline input, not spent. `docs/training/FLUID_PLAYBOOK.md:99` marks one video **"Not scanned yet"**; `refs/` (352/618/386 frames) is derived, and the playbook is an active ledger. |
+| `D:\.101_Persona_Metadata_Atlas` — 106.95 GB pre-cutoff | 509,761 `.jpg` = the persona reference library. Asset, not rot. |
+| `E:\.30_Veil` (3.97 GB), `D:\.102_Chromatic_Tele` (1.46 GB) | 1,141 and 957 image files; both repos have post-cutoff commits. |
+| `D:\.101…\.80_DBs\zog-new-search\.80_DBs` | Nested stale `intake.sqlite3` (14.13 MB vs live 28.14 MB), but untracked **and** holds `events.lock` — a sandbox that may still be written. 23 MB is not worth breaking it. |
+| `D:\.111_Old_Nodes` | Named "old", but it *is* the archive of retired custom nodes (86 commits, branch `old-nodes`, 7.2 MB). Retiring it would delete the record. |
+| `E:\.000_Repos\_checkouts\*` source (1.25 GB) | Dormant upstream clones, all re-clonable from public GitHub; left as reference. |
+| `backups\2026-11-28_16-05` / `_16-06` | Byte-identical duplicate pair (all 6 DBs match SHA-256, 20.19 MB each). Flagged, not deleted — it is a designated backup location. |
+| 11 agent worktrees (`D:\.wt`, `D:\_Worktrees`) | 9 carry 1–8 uncommitted changes each; `git worktree remove` would destroy them. |
+
+**Exemption rule:** `.gguf`, `.safetensors`, `.dll`, `.pyd`, `.lib`, `.mp4`, `.jpg` under asset roots (`Models`, `LMStudio`, lab `videos`/`refs`, venvs) are excluded from the date sweep. A naive `mtime < 11/1` sweep here would have taken ~45 GB of weights and binaries.
+
+### Rules learned
+
+1. **A stale DB row re-creates a deleted directory.** Repair live rows before deleting a tree (0 live `.000_AI` refs were confirmed first). Nothing live referenced the paths retired this pass.
+2. **Verify the backup before the delete** — CSV line count and zip entry count both matched the source exactly beforehand.
+3. **`rg -a` on SQLite matches rows in free pages.** Query live rows only (`instr` over `PRAGMA table_info`); `VACUUM` is needed to purge deleted-row bytes.
+4. **Apparent size ≠ freed bytes.** 4.74 GB apparent returned 2.97 GB because bun/pnpm use hardlinks.
+
+### Resolved — governance hub retired (2026-12-09, owner chose option 2)
+
+**The "governance hub" was quarantined and still routed to.** `E:\.03_Harnesses\ComfyUI-Harness` was moved to `E:\.90_Archive\_quarantine_2026-12-04\e_root\.03_Harnesses\ComfyUI-Harness` on 2026-12-04. Seven live citations still present it as current:
+
+| Cited as | Where |
+|---|---|
+| `E:\.12_ComftyUI-Harness\comfyui-harness-workflows` | `AGENTS.md:3`, `CHROMATIC_TREES.md:8`, `COMFYUI_HUB.md:163`, `docs/GIT.md:34`, `PROJECT_INDEX.json:17,32,33` |
+| `E:\.03_Harnesses\ComfyUI-Harness` | `docs/AGENT_SURFACE.md:86` |
+
+**Owner chose option 2 — mark all seven citations retired.** All seven now name the retirement and point at nothing dead; `comfyui_harness_governance` and `comfyui_integration_map` were dropped from `PROJECT_INDEX.json` `source_of_truth` (9 → 7) because a source of truth must be live, and `check_knowledge.py` gained `12_ComftyUI-Harness` / `03_Harnesses` as retired tokens.
+
+**Correction, same day — the quarantine is gone.** `E:\.90_Archive` holds only `retired_2026-12-09_25_Zelex` (created today), no `_quarantine_*` tree exists on D: or E: to depth 3, and `E:\.03_Harnesses` is absent. So the "69 commits / 2.7 MB, last commit 2026-06-21" copy recorded here on 2026-12-04 is not on disk now: either it was removed after that entry was written, or the entry was written without a re-check. `git ls-remote https://github.com/kas1987/ComfyUI-Harness.git` returns **Repository not found** unauthenticated, so that remote is private or deleted and recovery depends on the private copy. Every citation now reads "no copy remains" instead of naming the dead quarantine path — the same defect this pass existed to remove.
+
+`check_knowledge.py` cannot catch this class: `check_surface` skips any absolute `source_of_truth` value with a warning (`continue`, line 249) before testing whether it exists, so a dead absolute entry never fails CI.
 
 ## Ranked next slices
 
 | # | Slice | Leverage | Risk |
 |---|--------|----------|------|
-| 1 | **Git pack diet** on `D:\.000_AI` (~245 GB `size-pack`) | Huge disk + agent context | Hard — needs `git filter-repo` plan + backup |
+| 1 | **Git pack diet** on `D:\.000_CUI` (~245 GB `size-pack`) | Huge disk + agent context | Hard — needs `git filter-repo` plan + backup |
 | 2 | **Path registry tail** — `Studio_Lib/README`, PerfectLab cookbook paths (worktree map done 2026-11-22) | Stops ghost paths | Low — docs only |
 | 3 | **Runtime cache relocation** — `LMStudio/`, `HuggingFace/`, `Ollama/` off hub root → `D:\DevTools\Cache` + junctions | ~70 GB off code tree | Medium — env + launcher updates |
 | 4 | **Legacy `.20_Matrix_Seeds\_OUT`** (179 files) → Studio archive quarantine | One output seam | Low — move, don't delete |
@@ -40,10 +91,10 @@ From portfolio path unification + explore subagent survey. **Reversible slices o
 
 | Path | Role |
 |------|------|
-| `D:\.000_CUI` | Runtime hub (`ComfyUI-Art`, `Models`, `TTS`, `tools/`, `.80_DBs/audit_telemetry/`; compat junction `D:\.000_AI`) |
+| `D:\.000_CUI` | Runtime hub (`ComfyUI-Art`, `Models`, `TTS`, `tools/`, `.80_DBs/audit_telemetry/`; `.000_AI` junction retired 2026-12-09) |
 | `D:\.102_Chromatic_Tele` | Metadata lab (`.01_Taxonomy`, `.70_NSFW_Pipeline`, `.75_Manual_Analysis`, `.74_Voice_Vault`, `.72_Lab_Scripts`, lab `.80_DBs/`) — split 2026-12-01 ([`2026-12-01_lab-split.md`](retired/2026-12-01_lab-split.md)) |
-| `D:\.117_Studio_Lib` | Generated media SoT (hidden compat junction `D:\.000_AI_Studio_Lib`) |
-| `D:\.003_LoRA_Lab` | Training data (gitignored bulk; hidden compat junction `D:\.000_AI_LoRA_Lab`) |
+| `D:\.117_Studio_Lib` | Generated media SoT (compat junction `.000_AI_Studio_Lib` retired 2026-12-09) |
+| `D:\.003_LoRA_Lab` | Training data (gitignored bulk; compat junction `.000_AI_LoRA_Lab` retired 2026-12-09) |
 | `D:\.101_Persona_Metadata_Atlas` | PROFILE / persona SoT |
 | `D:\DevTools`, `D:\Environments` | Machine caches |
 

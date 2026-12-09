@@ -1,4 +1,4 @@
-# Agent surface — D:\.000_CUI (compat junction D:\.000_AI)
+# Agent surface — D:\.000_CUI
 
 Agents that **automate** Art, Hub, LM Studio, or local CLIs on this drive.  
 **Landing** for runtimes and ports: [`COMFYUI_HUB.md`](../COMFYUI_HUB.md). **Policies** (checkpoints, mutex, gotchas): [`AGENTS.md`](../AGENTS.md).
@@ -64,7 +64,7 @@ NSFW automation & metadata lab depth: `D:\.102_Chromatic_Tele\AGENTS.md` and `D:
 
 | Branch | Reach |
 |--------|--------|
-| Generation / models / Art | Open `D:\.000_CUI` (compat `D:\.000_AI`) |
+| Generation / models / Art | Open `D:\.000_CUI` |
 | Task playbooks | `.agents/skills/` (load `SKILL.md` for the task) |
 | Printed CLI maintenance | Open `E:\.000_Repos\.90_Repo_Maint` |
 | Work recall | git log, project docs, chat history (Screenpipe removed 2026-12-04) |
@@ -75,15 +75,15 @@ NSFW automation & metadata lab depth: `D:\.102_Chromatic_Tele\AGENTS.md` and `D:
 | Label | Path | `AGENTS.md` |
 |-------|------|-------------|
 | Metadata lab / NSFW pipeline | `D:\.102_Chromatic_Tele` | yes |
-| LoRA Lab | `D:\.003_LoRA_Lab` (hidden compat `D:\.000_AI_LoRA_Lab`) | yes |
-| Studio Lib | `D:\.117_Studio_Lib` (hidden compat `D:\.000_AI_Studio_Lib`) | yes |
+| LoRA Lab | `D:\.003_LoRA_Lab` (compat junction `.000_AI_LoRA_Lab` retired 2026-12-09) | yes |
+| Studio Lib | `D:\.117_Studio_Lib` (compat junction `.000_AI_Studio_Lib` retired 2026-12-09) | yes |
 | Atlas profiles | `D:\.101_Persona_Metadata_Atlas` | yes |
 | Chromatic nodes | `D:\.110_Chromatic_Nodes` | yes |
 | Reference studio | `D:\.115_Chromatic_Reference_Studio` | yes |
 | GPU router | `E:\.000_Repos\Chromatic_Router` | yes |
 | Printed CLIs | `E:\.000_Repos\.90_Repo_Maint` | `docs/D_AGENT_BRIDGE.md` |
 | Plex runtime | `E:\.50_PlexPipe` | yes (code: `.t3\projects\plexpipe`) |
-| Comfy harness (git) | `E:\.03_Harnesses\ComfyUI-Harness` | yes |
+| Comfy harness (retired 2026-12-04) | **gone** — no copy on D: or E: (verified 2026-12-09) | no |
 
 ### All tools (user scope)
 

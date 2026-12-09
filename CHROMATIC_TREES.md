@@ -1,11 +1,11 @@
 # ChromaticTrees — 000 AI (workstation surface)
 
-> **000 AI** (`D:\.000_AI`) is a **workstation surface** — the local AI asset store, ComfyUI runtime, models DB, and generation pipeline. It follows the CFS from `e:/.00_Chromatic_Systems/CHROMATIC_TREES.md` where applicable.
+> **000 AI** (`D:\.000_CUI`) is a **workstation surface** — the local AI asset store, ComfyUI runtime, models DB, and generation pipeline. It follows the CFS from `e:/.00_Chromatic_Systems/CHROMATIC_TREES.md` where applicable.
 
 ## 0. Parent Standard
 
 **Parent standard ref:** `e:/.00_Chromatic_Systems/CHROMATIC_TREES.md`
-**Governance hub:** `e:/.12_ComftyUI-Harness/comfyui-harness-workflows` (REPO-COMFY)
+**Governance hub:** **retired 2026-12-04** — `e:/.12_ComftyUI-Harness/comfyui-harness-workflows` does not exist, and the quarantine it was moved to is gone as well: no `_quarantine_*` tree remains on D: or E: (verified 2026-12-09). `REPO-COMFY` has no local copy.
 
 ## 1. Root map (workstation surface — not full CFS)
 

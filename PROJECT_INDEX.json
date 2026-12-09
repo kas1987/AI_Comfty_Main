@@ -9,12 +9,12 @@
   "project": "000 AI — Central AI asset store, ComfyUI runtime, generation pipeline, models DB",
   "version": "1.0.0",
   "status": "active",
-  "updated_at": "2026-12-01",
+  "updated_at": "2026-12-09",
   "surface_kind": "workstation",
   "chromatic_folder_system": {
     "parent_standard_ref": "e:/.00_Chromatic_Systems/CHROMATIC_TREES.md",
     "compliance": "partial",
-    "notes": "Local workstation surface at D:/.000_CUI (compat junction D:/.000_AI) with a git remote (see 'github'); governance and runtime scripts only, no model weights. Governance hub is e:/.12_ComftyUI-Harness."
+    "notes": "Local workstation surface at D:/.000_CUI with a git remote (see 'github'); governance and runtime scripts only, no model weights. The former governance hub e:/.12_ComftyUI-Harness was retired 2026-12-04 and no copy remains on D: or E: as of 2026-12-09 (the 2026-12-04 quarantine is gone); its two source_of_truth keys were dropped 2026-12-09 because a source of truth must be live."
   },
   "allowDirectories": [
     "ComfyUI-Art", "Models", "scripts", ".80_DBs", "TTS", "backups",
@@ -28,8 +28,6 @@
     "model_hosts": "MODEL_HOSTS.md",
     "ci_gate": "docs/CI.md",
     "metadata_lab_repo": "D:/.102_Chromatic_Tele",
-    "lab_split_record": "docs/retired/2026-12-01_lab-split.md",
-    "comfyui_harness_governance": "e:/.12_ComftyUI-Harness/comfyui-harness-workflows/AGENTS.md",
-    "comfyui_integration_map": "e:/.12_ComftyUI-Harness/comfyui-harness-workflows/COMFYUI_INTEGRATION_MAP.md"
+    "lab_split_record": "docs/retired/2026-12-01_lab-split.md"
   }
 }
