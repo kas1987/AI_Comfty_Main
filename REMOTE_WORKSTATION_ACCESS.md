@@ -39,7 +39,7 @@ Do not copy the private key to the desktop. Only its public key belongs in the d
 
 ## Connect ComfyUI from the laptop
 
-- Start ComfyUI on the desktop with `D:\.000_AI\.00_Starter_BATs\Start_ComfyUI_Art.bat`.
+- Start ComfyUI on the desktop with `D:\.000_CUI\.00_Starter_BATs\Start_ComfyUI_Art.bat`.
 - Open `https://kspc.tail88a74b.ts.net` from the laptop while Tailscale is connected.
 - The desktop's `ComfyUI` shortcut points to this maintained launcher.
 - ComfyUI is available remotely only while its local process is running. Its output and model paths remain on the desktop.

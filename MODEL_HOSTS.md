@@ -7,7 +7,7 @@ changed but nothing in git did, and `AGENTS.md` kept routing new sessions at the
 — a checkpoint gone for weeks (see `TECH_ASSETS.md` §10, items 1–4). A host table that is not in git
 cannot be reviewed.
 
-Measured **2026-11-22**. Re-measure with the commands at the bottom; do not edit the numbers by hand.
+Measured **2026-12-09**. Re-measure with the commands at the bottom; do not edit the numbers by hand.
 
 ## Ownership — what answers which question
 
@@ -30,70 +30,63 @@ Rule: **if a doc needs a host path, it cites this file.** Do not restate the inv
 
 | Role | Host | Root | Quants on disk | Weights | GB |
 |---|---|---|---|---:|---:|
-| **Primary (NSFW + photoreal)** | **Krea-2** | `Models\diffusion_models\Krea-2\` | GGUF, INT4, NVFP4 | 17 | 127.38 |
-| Secondary realism | Z-Image Turbo | `Models\diffusion_models\Z-Image\` | INT8 | 1 | 5.78 |
-| Angle / pose | Flux2-Klein 9B + 4B | `Models\diffusion_models\Flux2-Klein\` | Q5_K_M, FP8 | 2 | 10.33 |
+| **Primary (NSFW + photoreal)** | **Krea-2** | `Models\diffusion_models\Krea-2\` | FP8, GGUF, INT8, NVFP4 | 7 | 71.62 |
+| MOSS image | MOSS Image SFT | `Models\diffusion_models\moss_image_sft_int8_convrot.safetensors` | INT8 | 1 | 5.04 |
 
-`Models\diffusion_models\Qwen-Image\` exists but holds **zero** weights — it is a placeholder for a
-stack whose VAE is already staged (`Models\vae\qwen_image_vae.safetensors`). Do not route to it.
-
-## Krea-2 — all 17 weights
+## Krea-2 — all 7 weights
 
 ComfyUI widget paths are relative to `Models\diffusion_models\`, **single backslash** (a doubled
 separator is an HTTP 400, not a style question):
 
 ```text
-Krea-2\NSFW\GGUF\krea2Sickrealism_v40.gguf
+Krea-2\NSFW\FP8 (native 4070)\gonzaLomoKrea2_v50_fp8.safetensors
 ```
+
+Each `Krea-2\NSFW\{FP8,NVFP,GGUF,INT}\` lane keeps **`.safetensors` / `.gguf` at the lane root** for
+Comfy `UNETLoader` paths. Sidecars live under `Meta\` (LoRA-Manager JSON), `Docs\<stem>\` (README,
+hub/civitai JSON, sample images), and `Logs\` (download traces). `NVFP\Meta\` mirrors FP8 metadata
+for shelf tools.
 
 | GB | Path under `Models\diffusion_models\` |
 |---:|---|
-| 6.72 | `Krea-2\NSFW\GGUF\Krea2_turbo_uncensored_edit_v1.1-Q4_K_M.gguf` |
-| 8.08 | `Krea-2\NSFW\GGUF\krea2EditSNOFSMerge_v15-Q4_K_M.gguf` |
-| 7.74 | `Krea-2\NSFW\GGUF\krea2Sickrealism_v40.gguf` |
+| 12.24 | `Krea-2\NSFW\FP8 (native 4070)\gonzaLomoKrea2_v50_fp8.safetensors` |
+| 12.24 | `Krea-2\NSFW\FP8 (native 4070)\Krea2-SAT-DirtyUncut-fp8.safetensors` |
+| 11.94 | `Krea-2\NSFW\FP8 (native 4070)\lustify-v10-krea-turbo-fp8.safetensors` |
 | 7.74 | `Krea-2\NSFW\GGUF\lustifyNSFWCheckpoint_v10Krea2_3002352.gguf` |
-| 7.75 | `Krea-2\NSFW\GGUF\Lusty_Krea-2_NSFW-Q4_K_M.gguf` |
-| 7.75 | `Krea-2\NSFW\GGUF\museByStableYogi_v40Q4Extended.gguf` |
-| 8.00 | `Krea-2\NSFW\INT\kreaNoctUncensoredRealism_v60_int4.safetensors` |
-| 7.02 | `Krea-2\NSFW\INT\Moody-Krea-Mix-v8_00001__clean-int4_convrot.safetensors` |
-| 6.91 | `Krea-2\NSFW\INT\museByStableYogi_v40INT4Extended.safetensors` |
-| 7.75 | `Krea-2\NSFW\NVFP\FinePorn_V6.1_NVFP4.safetensors` |
-| 7.15 | `Krea-2\NSFW\NVFP\finepornV5TurboNSFW_v5NVFP4.safetensors` |
+| 12.57 | `Krea-2\NSFW\INT\CyberRealistic_Krea2_V4.0_int8_convrot.safetensors` |
+| 7.75 | `Krea-2\NSFW\NVFP\FinePorn_V7_NVFP4.safetensors` |
 | 7.15 | `Krea-2\NSFW\NVFP\krea2EditSNOFSMerge_v15-nvfp4.safetensors` |
-| 8.85 | `Krea-2\NSFW\NVFP\krea2Finalcut_comfyQuantV3_3203340.safetensors` |
-| 7.15 | `Krea-2\NSFW\NVFP\museByStableYogi_v40NVFP4Extended.safetensors` |
-| 6.76 | `Krea-2\Official\GGUF\krea2_turbo_edit-Q4_K_M.gguf` |
-| 7.74 | `Krea-2\Official\GGUF\krea2_turbo-Q4_0.gguf` |
-| 7.15 | `Krea-2\Official\NVFP\krea2_turbo_nvfp4.safetensors` |
 
 The same host appears at several quantisations because VRAM headroom, not preference, picks between
-them. `NSFW\` and `Official\` are licence/behaviour splits of the *same* base, not different models.
+them.
 
-## LoRA shelf — 155 weights, 36.86 GB, all Krea-2
+## LoRA shelf — 171 weights, 38.79 GB (Krea-2 + MOSS)
 
 | Shelf | Root | Weights | GB |
 |---|---|---:|---:|
-| `.01_NSFW` | `Models\loras\Krea2\.01_NSFW\` | 44 | 8.55 |
-| `archetype` | `Models\loras\Krea2\archetype\` | 1 | 0.21 |
-| `characters` | `Models\loras\Krea2\characters\` | 84 | 17.88 |
-| `style` | `Models\loras\Krea2\style\` | 26 | 10.22 |
+| Krea-2 `.01_NSFW` | `Models\loras\Krea2\.01_NSFW\` | 58 | 10.27 |
+| Krea-2 `archetype` | `Models\loras\Krea2\archetype\` | 1 | 0.21 |
+| Krea-2 `characters` | `Models\loras\Krea2\characters\` | 85 | 17.89 |
+| Krea-2 `control` | `Models\loras\Krea2\control\` | 2 | 1.02 |
+| Krea-2 `style` | `Models\loras\Krea2\style\` | 23 | 8.83 |
+| MOSS | `Models\loras\MOSS\` | 2 | 0.57 |
 
-`characters\` holds the 84-weight figure quoted in `COMFYUI_HUB.md`; 155 / 36.86 GB is the whole
-shelf. LoRA discovery is dynamic (LoRA Manager) — a LoRA missing from a saved workflow is **not**
-evidence it is unused.
+`Krea2\characters\` holds 85 weights (17.89 GB); `Krea2\` totals 169 weights (38.23 GB), and the
+whole LoRA shelf is 171 weights (38.79 GB). LoRA discovery is dynamic (LoRA Manager) — a LoRA missing
+from a saved workflow is **not** evidence it is unused.
 
 ## Auxiliary weights (not image hosts)
 
 | Purpose | Root | Weights | GB |
 |---|---|---:|---:|
-| Text encoders (Qwen3 / Qwen3-VL / Gemma4 / T5Gemma) | `Models\text_encoders\` | 9 | 58.72 |
-| VAEs (Flux2, Qwen-Image, MiniMax music, SD `ae`) | `Models\vae\` | 4 | 1.06 |
+| Text encoders (Gemma4 / MiniMax / Qwen3.5 / Qwen3-VL / T5Gemma) | `Models\text_encoders\` | 5 | 29.84 |
+| VAEs (MiniMax music, SD `ae`) | `Models\vae\` | 2 | 0.51 |
 | Audio host — MiniMax music3 | `Models\diffusion_models\minimax-music3\` | 1 | 2.33 |
 | Legacy audio (only weight left on the `checkpoints` shelf) | `Models\checkpoints\stableaudio3\stable_audio_3_medium.safetensors` | 1 | 8.59 |
 
 ## Hugging Face hub cache — not a second host root
 
-`D:\.000_AI\HuggingFace\` is **`HF_HOME`** only (auth + small tooling pulls). **Do not** cache full
+`D:\.000_CUI\HuggingFace\` is **`HF_HOME`** only (auth + small tooling pulls). **Do not** cache full
 image hosts here when they already live under `Models\`.
 
 | Banned in hub cache | Why |
@@ -107,6 +100,7 @@ Policy: [`docs/HF_CACHE.md`](docs/HF_CACHE.md). Gate: `python scripts/check_know
 | Family | Ended | Evidence |
 |---|---|---|
 | SDXL / Pony / CyberRealistic (PR23, CRP, BSY XL, BSY Pony) — 244 files, 39.03 GB | purged 2026-11-22 | `archive/retired_2026-11-22/MANIFEST.csv` |
+| Flux2-Klein, Z-Image, Qwen-Image | retired 2026-12-09 | `Models\_archive\2026-12-09_orphan_vaes\` |
 | Wan i2v / t2v | retired 2026-10-28 | `Models/VIDEO.md` |
 | `checkpoints\Pony`, `checkpoints\SDXL` shelves — 3 weights, 19.38 GB | purged 2026-11-22 | `Models/CHECKPOINT_MASTER.md` |
 
@@ -117,8 +111,7 @@ Wan batch/monitor scripts archived 2026-11-30 under `archive/retired_2026-11-28_
 
 From the 2026-11-22 research pass: turbo with `er_sde`, or euler with `simple`; 8–10 steps; 2–2.5 MP;
 SNOFS (adherence) and Realism Engine (texture) around 0.4–0.6; prompt **"photo of"**, not
-"photorealism". Krea-2 beats Z-Image on adherence and looks less painted without LoRAs; Z-Image is
-warmer and pickier. Flux2-Klein is the angle/pose model, not the photo pick.
+"photorealism".
 
 ## Re-measure
 

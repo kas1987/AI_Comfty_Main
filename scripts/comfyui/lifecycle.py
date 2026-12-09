@@ -52,12 +52,9 @@ def port_available(profile):
     except OSError:
         return False
 
-def check(profile, timeout=3.0):
-    return probe_profile(profile, timeout=timeout)
-
-def ensure(profile, *, interactive=False, timeout=180.0, status_only=False):
-    """Return (exit code, report, process); no spawn on uncertain evidence."""
-    report = check(profile)
+def ensure(profile, *, timeout=180.0, status_only=False):
+    """Start one profile in a visible console. Return (exit code, report, process)."""
+    report = probe_profile(profile)
     if report.ready:
         return 0, {'detail': 'already running', 'spawned': False, **asdict(report)}, None
     if not port_available(profile):
@@ -67,7 +64,7 @@ def ensure(profile, *, interactive=False, timeout=180.0, status_only=False):
     proc = None
     try:
         with start_lock(timeout):
-            report = check(profile)
+            report = probe_profile(profile)
             if report.ready:
                 return 0, {'detail': 'already running', 'spawned': False, **asdict(report)}, None
             if not port_available(profile):
@@ -83,25 +80,12 @@ def ensure(profile, *, interactive=False, timeout=180.0, status_only=False):
                 profile.output_directory.mkdir(parents=True, exist_ok=True)
                 if profile.user_directory:
                     profile.user_directory.mkdir(parents=True, exist_ok=True)
-                log = None
-                flags = 0
-                if not interactive:
-                    path = ART_ROOT / 'user' / f'comfyui_{profile.name}_headless.log'
-                    path.parent.mkdir(parents=True, exist_ok=True)
-                    log = path.open('a', encoding='utf-8')
-                    flags = 0x08000000 | 0x00000200 if sys.platform == 'win32' else 0
-                try:
-                    proc = subprocess.Popen(build_argv(profile, interactive=interactive), cwd=ART_ROOT,
-                                            env=build_environment(dict(os.environ), profile),
-                                            stdout=log, stderr=subprocess.STDOUT if log else None,
-                                            creationflags=flags)
-                    lease.process_started()
-                finally:
-                    if log:
-                        log.close()
+                proc = subprocess.Popen(build_argv(profile), cwd=ART_ROOT,
+                                        env=build_environment(dict(os.environ), profile))
+                lease.process_started()
                 deadline = time.monotonic() + timeout
                 while time.monotonic() < deadline:
-                    report = check(profile)
+                    report = probe_profile(profile)
                     if report.ready:
                         if not owns_spawned_listener(profile, proc):
                             return 2, {'detail': 'ready listener ownership is uncertain; startup hold retained', 'spawned': True, 'pid': proc.pid, **asdict(report)}, proc

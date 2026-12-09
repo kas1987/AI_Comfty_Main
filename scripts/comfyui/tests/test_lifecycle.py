@@ -1,6 +1,5 @@
 from contextlib import nullcontext
 from dataclasses import replace
-from pathlib import Path
 import json
 import subprocess
 
@@ -20,7 +19,7 @@ class FakeLease:
 @pytest.fixture
 def fixtures(monkeypatch):
     monkeypatch.setattr(life, 'start_lock', lambda timeout: nullcontext())
-    monkeypatch.setattr(life, 'check', lambda profile: DOWN)
+    monkeypatch.setattr(life, 'probe_profile', lambda profile: DOWN)
     monkeypatch.setattr(life, 'port_available', lambda profile: True)
     monkeypatch.setattr(life, 'startup_lease', lambda: nullcontext(FakeLease()))
     monkeypatch.setattr(life, 'owns_spawned_listener', lambda profile, proc: True)
@@ -31,13 +30,13 @@ def fixtures(monkeypatch):
     return monkeypatch
 
 def test_ensure_existing_ready_never_starts(fixtures):
-    fixtures.setattr(life, 'check', lambda profile: READY)
+    fixtures.setattr(life, 'probe_profile', lambda profile: READY)
     fixtures.setattr(life, 'startup_lease', lambda: pytest.fail('admission for existing process'))
     code, result, proc = life.ensure(ART)
     assert code == 0 and result['detail'] == 'already running' and proc is None
 
 def test_ensure_incomplete_or_unknown_port_never_starts(fixtures):
-    fixtures.setattr(life, 'check', lambda profile: INCOMPLETE)
+    fixtures.setattr(life, 'probe_profile', lambda profile: INCOMPLETE)
     fixtures.setattr(life, 'port_available', lambda profile: False)
     fixtures.setattr(life.subprocess, 'Popen', lambda *a, **k: pytest.fail('spawned'))
     code, result, _ = life.ensure(ART)
@@ -65,8 +64,8 @@ def test_ensure_rechecks_port_after_admission(fixtures):
 def test_ensure_starts_once_and_waits_for_ready(fixtures, tmp_path):
     profile = replace(ART, output_directory=tmp_path)
     responses = iter([DOWN, DOWN, READY])
-    fixtures.setattr(life, 'check', lambda profile: next(responses))
-    code, result, proc = life.ensure(profile, interactive=True)
+    fixtures.setattr(life, 'probe_profile', lambda profile: next(responses))
+    code, result, proc = life.ensure(profile)
     assert code == 0 and result['spawned'] and proc.pid == 42
 
 def test_admission_disabled_does_not_call_router(monkeypatch):
@@ -160,22 +159,6 @@ def test_start_lock_serializes_independent_processes(monkeypatch, tmp_path):
     with life.start_lock(1):
         pass
 
-def test_headless_adapter_preserves_exit_codes_and_status(monkeypatch, capsys):
-    import importlib.util
-    helper_path = Path(__file__).resolve().parents[3] / '.00_Starter_BATs' / 'ensure_comfyui_art.py'
-    spec = importlib.util.spec_from_file_location('art_helper', helper_path)
-    helper = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(helper)
-    seen = []
-    def fake(profile, **kwargs):
-        seen.append(kwargs)
-        return 2, {'detail': 'port occupied', 'ready': False, 'spawned': False}, None
-    monkeypatch.setattr(helper, 'ensure', fake)
-    monkeypatch.delenv("CHROMATIC_ROUTER_DISABLED", raising=False)
-    assert helper.main(['--status', '--timeout', '12']) == 2
-    assert seen == [{'timeout': 12, 'status_only': True}]
-    assert json.loads(capsys.readouterr().out)['url'] == ART.url
-
 def test_isolated_real_process_start_and_guarded_stop(monkeypatch, tmp_path):
     """Exercise actual Windows process/listener/HTTP wiring with a CPU-only fake."""
     import socket
@@ -192,10 +175,10 @@ def test_isolated_real_process_start_and_guarded_stop(monkeypatch, tmp_path):
     monkeypatch.setattr(life, 'LOCK_PATH', tmp_path / 'start.lock')
     monkeypatch.setattr(life, 'PROFILES', {'fixture': profile})
     monkeypatch.setattr(life, 'startup_lease', lambda: nullcontext(FakeLease()))
-    monkeypatch.setattr(life, 'build_argv', lambda p, interactive: [sys.executable, str(main), '--port', str(p.port), '--output-directory', str(p.output_directory)])
+    monkeypatch.setattr(life, 'build_argv', lambda p: [sys.executable, str(main), '--port', str(p.port), '--output-directory', str(p.output_directory)])
     proc = None
     try:
-        code, result, proc = life.ensure(profile, interactive=True, timeout=15)
+        code, result, proc = life.ensure(profile, timeout=15)
         assert code == 0 and result['spawned'] and result['ready']
         code, result = life.stop(profile)
         assert code == 0, result
@@ -219,8 +202,8 @@ def test_uncertain_started_listener_keeps_lease(fixtures, tmp_path):
     fixtures.setattr(life, 'startup_lease', acquire)
     fixtures.setattr(life, 'owns_spawned_listener', lambda *args: False)
     responses = iter([DOWN, DOWN, READY])
-    fixtures.setattr(life, 'check', lambda profile: next(responses))
-    code, result, _ = life.ensure(replace(ART, output_directory=tmp_path), interactive=True)
+    fixtures.setattr(life, 'probe_profile', lambda profile: next(responses))
+    code, result, _ = life.ensure(replace(ART, output_directory=tmp_path))
     assert code == 2 and 'hold retained' in result['detail']
     assert events == ['started', 'exited']
 

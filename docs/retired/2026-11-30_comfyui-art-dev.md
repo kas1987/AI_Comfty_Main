@@ -5,7 +5,7 @@
 
 ## What was removed
 
-- Git worktree `D:\.000_AI\ComfyUI-Art-Dev` (detached ComfyUI tag test rig)
+- Git worktree `D:\.000_CUI\ComfyUI-Art-Dev` (detached ComfyUI tag test rig)
 - Ports **8189** (Art Dev images) and **8186** (Art Dev audio)
 
 ## What remains

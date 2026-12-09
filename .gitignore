@@ -1,5 +1,5 @@
 
-# D:\.000_AI — governance + pipeline code only (no weights, media, or caches in git)
+# D:\.000_CUI — governance + pipeline code only (no weights, media, or caches in git)
 
 # Nested / heavyweight trees (separate repos or local-only)
 ComfyUI-Art/
@@ -34,7 +34,7 @@ voice-vault/node_modules/
 **/*.bmp
 **/*.tiff
 
-# Generated outputs (canonical live: D:\.000_AI_Studio_Lib\media)
+# Generated outputs (canonical live: D:\.122_Studio_Lib\media)
 .20_Matrix_Seeds/
 .01_OUT/
 

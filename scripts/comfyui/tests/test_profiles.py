@@ -28,11 +28,10 @@ def test_all_live_profiles_have_distinct_ports_and_outputs() -> None:
     assert len({profile.output_directory for profile in PROFILES.values()}) == 3
 
 
-def test_launch_plan_uses_profile_data_and_interactive_mode() -> None:
-    art_args = build_argv(ART, interactive=True)
-    headless_args = build_argv(ART, interactive=False)
-    audio_args = build_argv(AUDIO, interactive=True)
-    studio_args = build_argv(STUDIO, interactive=True)
+def test_launch_plan_uses_profile_data() -> None:
+    art_args = build_argv(ART)
+    audio_args = build_argv(AUDIO)
+    studio_args = build_argv(STUDIO)
     python = str(ART_PYTHON)
     main = str(ART_ROOT / 'main.py')
     common = [python, main, "--listen", "127.0.0.1"]
@@ -42,7 +41,6 @@ def test_launch_plan_uses_profile_data_and_interactive_mode() -> None:
         "--disable-all-custom-nodes", "--whitelist-custom-nodes", *ART.whitelist,
     ]
     assert art_args == common + ["--port", "8188", "--auto-launch"] + art_common
-    assert headless_args == common + ["--port", "8188"] + art_common
     assert audio_args == common + [
         "--port",
         "8187",

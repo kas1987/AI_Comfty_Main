@@ -54,6 +54,7 @@ ART = RuntimeProfile(
         "ComfyUI-GGUF",
         "ComfyUI-Pixaroma",
         "ComfyUI-Lora-Manager",
+        "ComfyUI_PromptManager",
         "lora-manager-ui-dev",
         "comfyui-image-browser",
         "rgthree-comfy",
@@ -70,6 +71,8 @@ ART = RuntimeProfile(
         "RedNight_Studio",
         "QuietRig-RLY",
         "comfyui-krea2edit",
+        "comfyui-krea2-controlnet",
+        "ComfyUI-LivePortraitKJ",
     ),
     expected_nodes=(
         "UnetLoaderGGUF",
@@ -105,6 +108,7 @@ ART = RuntimeProfile(
         "Chromatic_Nodes",
         "Chromatic_Photo_Studio",
         "ComfyUI-Lora-Manager",
+        "ComfyUI_PromptManager",
         "cg-use-everywhere",
         "comfyui-image-browser",
         "rgthree-comfy",
@@ -184,8 +188,8 @@ def get_profile(name: str) -> RuntimeProfile:
         raise ValueError(f"unknown ComfyUI profile {name!r}; choose from: {choices}") from exc
 
 
-def build_argv(profile: RuntimeProfile, *, interactive: bool) -> list[str]:
-    """Build the main.py command used by every launcher for this profile."""
+def build_argv(profile: RuntimeProfile) -> list[str]:
+    """Build the foreground main.py command used by the windowed launchers."""
     args = [
         str(ART_PYTHON),
         str(ART_ROOT / "main.py"),
@@ -196,7 +200,7 @@ def build_argv(profile: RuntimeProfile, *, interactive: bool) -> list[str]:
     ]
     if profile.user_directory is not None:
         args.extend(("--user-directory", str(profile.user_directory)))
-    if interactive and profile.auto_launch:
+    if profile.auto_launch:
         args.append("--auto-launch")
     if profile.enable_manager:
         args.append("--enable-manager")

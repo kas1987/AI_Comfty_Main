@@ -5,7 +5,7 @@
 | **Status** | `ACTIVE` / **PUBLISHED** |
 | **Registry ID** | `REPO-AI-ASSETS` |
 | **Role** | Canonical ComfyUI-Art runtime, shared Models, GameArt library (not a git product repo) |
-| **Local path** | `d:/.000_CUI` (compat junction `d:/.000_AI`) |
+| **Local path** | `d:/.000_CUI` |
 | **Updated** | 2026-11-22 |
 | **Git** | Local `main` tracks `origin/chore/governance-baseline` (GitHub's default HEAD). `origin/main` also exists and now matches local HEAD. A separate `origin/Main` branch holds an unrelated 2-commit upload lineage. See [`docs/GIT.md`](docs/GIT.md), ADR [`docs/adr/0001-fresh-git-baseline.md`](docs/adr/0001-fresh-git-baseline.md) |
 | **Remote** | `https://github.com/kas1987/AI_Comfty_Main.git` |
@@ -19,18 +19,17 @@
 5. March Models quarantine/allowlist meta: **moved off-tree** 2026-11-22 → `D:\_QUARANTINE_2026-11-22_tier1\models-docs\` (`MODEL_RATIONALIZATION_BASELINE_2026-03-23.md`, `MODEL_CATALOG.json`, `ARCHIVE_REVIEW_2026-10.md`). `Models/_archive_meta/` no longer exists. Not active policy.
 6. **Root files only:** hub docs (`COMFYUI_HUB.md`, `AGENTS.md`, …), `models.db`, `backup_db.ps1`, workspace JSON. No `_tmp_*.py` (see `archive/root_scratch_2026-11-22/`; audit in [`docs/ARCHIVE_PROVENANCE.md`](docs/ARCHIVE_PROVENANCE.md)).
 
-## Current generation stack (2026-11-22)
+## Current generation stack (2026-12-09)
 
 | Role | Host | Where | Weights / GB |
 |---|---|---|---|
-| Primary image host | **Krea-2** — NSFW + Official, as GGUF / INT4 / NVFP4 | `Models\diffusion_models\Krea-2\` | 17 / 127.38 |
-| Secondary realism | **Z-Image Turbo** (INT8) | `Models\diffusion_models\Z-Image\` | 1 / 5.78 |
-| Angle / pose | Flux2-Klein 9B + 4B | `Models\diffusion_models\Flux2-Klein\` | 2 / 10.33 |
-| LoRAs | four shelves — `.01_NSFW`, `archetype`, `characters`, `style` | `Models\loras\Krea2\` | 155 / 36.86 |
-| Audio | minimax-music3 | `Models\diffusion_models\minimax-music3\` | 1 / 2.33 |
+| Primary image host | **Krea-2** — NSFW, as FP8 / GGUF / INT8 / NVFP4 | `Models\diffusion_models\Krea-2\` | 7 / 71.62 |
+| MOSS image | **MOSS Image SFT** (INT8) | `Models\diffusion_models\moss_image_sft_int8_convrot.safetensors` | 1 / 5.04 |
+| LoRAs | `Krea2\` (`.01_NSFW`, `archetype`, `characters`, `control`, `style`) + `MOSS\` | `Models\loras\` | 171 / 38.79 |
+| Audio / Music | minimax-music3 + stable_audio_3_medium | `Models\diffusion_models\minimax-music3\`, `Models\checkpoints\stableaudio3\` | 2 / 10.92 |
+| Voice / TTS | MOSS-TTS, Qwen-TTS, Kokoro, RVC, Seed-VC | `TTS\`, `Models\moss-tts\`, `Models\qwen-tts\` | — |
 
-Measured 2026-11-22. The per-file table, with quantisation, is [`MODEL_HOSTS.md`](MODEL_HOSTS.md).
-`Models\diffusion_models\Qwen-Image\` exists but holds **zero** weights.
+Measured 2026-12-09. The per-file table, with quantisation, is [`MODEL_HOSTS.md`](MODEL_HOSTS.md).
 
 **Retired:** the entire SDXL / Pony / CyberRealistic family — 244 files, 39.03 GB, purged 2026-11-22
 after a verified quarantine round-trip. Wan i2v/t2v retired 2026-10-28. Nothing in the repo runs

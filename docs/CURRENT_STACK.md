@@ -6,7 +6,7 @@
 
 | Surface | URL / start | Role |
 |---------|-------------|------|
-| **ComfyUI-Art** | `:8188` — `Start_ComfyUI_Art_Headless.bat` | Krea-2 / Klein / Chromatic graphs; output `D:\.121_Studio_Media\.01_StudioShoot` |
+| **ComfyUI-Art** | `:8188` — `Start_ComfyUI_Art.bat` | Krea-2 / MOSS / Music / Chromatic graphs; output `D:\.121_Studio_Media\.01_StudioShoot`. No logon task and no headless starter. |
 | **Atlas Viewer** | `:8000` — `D:\.101_Persona_Metadata_Atlas\viewer\api` uvicorn | Profile + gallery review |
 | **Chromatic_Nodes** | Comfy pack on Art whitelist | `D:\.110_Chromatic_Nodes` compile/workflow lane |
 | **Remote (tailnet)** | `Start_Remote_Review_Stack.ps1` | HTTPS Comfy; TCP Atlas |

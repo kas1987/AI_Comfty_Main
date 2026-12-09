@@ -1,8 +1,9 @@
-﻿# Ensure Comfy (headless), Atlas Viewer, and tailnet access for laptop SSH + browser.
+﻿# Publish an already-running ComfyUI-Art session, plus Atlas Viewer, on the tailnet.
+# This script does not start ComfyUI.
 # Matrix Seeding Hub (:8791) retired 2026-11-30 — not started here.
 # Run on the Windows desktop (not the laptop). Same tailscale account as the laptop.
 $ErrorActionPreference = 'Stop'
-$Root = 'D:\.000_CUI'
+$Root = Split-Path -Parent $PSScriptRoot
 $Tailscale = 'C:\Program Files\Tailscale\tailscale.exe'
 $PyArt = "$Root\ComfyUI-Art\.venv\Scripts\python.exe"
 $Py311 = 'C:\Users\kas41\AppData\Local\Programs\Python\Python311\python.exe'
@@ -23,12 +24,11 @@ function Start-DetachedPython([string]$Exe, [string[]]$Argv, [string]$WorkDir, [
     return $p.Id
 }
 
-Write-Host '1) ComfyUI-Art (headless, no browser)...'
-& $PyArt "$Root\.00_Starter_BATs\ensure_comfyui_art.py" | Out-String | Write-Host
+Write-Host '1) ComfyUI-Art must already be running. This script does not start it.'
+& $PyArt "$Root\scripts\comfyui\launch.py" art --check | Out-String | Write-Host
 if ($LASTEXITCODE -ne 0) {
-    $ensureExit = $LASTEXITCODE
-    Write-Warning "ComfyUI-Art ensure failed with exit code $ensureExit; remote review was not started."
-    exit $ensureExit
+    Write-Warning 'Start D:\.000_CUI\.00_Starter_BATs\Start_ComfyUI_Art.bat, then run this script again.'
+    exit 1
 }
 $ArtPort = & $PyArt "$Root\scripts\comfyui\launch.py" art --port
 if ($LASTEXITCODE -ne 0 -or $ArtPort -notmatch '^\d+$') { throw 'Could not read the Art profile port.' }
@@ -52,25 +52,25 @@ if (-not (Test-Http200 'http://127.0.0.1:8000/api/health')) {
     Write-Host 'Atlas Viewer already running.'
 }
 
+$pub = $null
 if (Test-Path -LiteralPath $Tailscale) {
     Write-Host '3) Tailscale (tailnet only)...'
-    & $Tailscale serve --bg --yes $ArtPort | Out-String | Write-Host
-    & $Tailscale serve --bg --yes --tcp=8000 tcp://127.0.0.1:8000 | Out-String | Write-Host
-    & $Tailscale serve status
+    $pubJson = & $PyArt "$Root\scripts\comfyui\remote.py" --port $ArtPort --atlas-port 8000
+    if ($LASTEXITCODE -ne 0) {
+        Write-Warning 'Tailscale publish failed; check Tailscale login/status.'
+    } else {
+        $pub = ($pubJson | Out-String) | ConvertFrom-Json
+        & $Tailscale serve status
+    }
 } else {
     Write-Warning 'Tailscale not installed; services are localhost-only.'
 }
 
-$dns = ''
-if (Test-Path -LiteralPath $Tailscale) {
-    $st = & $Tailscale status --json 2>$null | ConvertFrom-Json
-    if ($st.Self.DNSName) { $dns = ([string]$st.Self.DNSName).TrimEnd('.') }
-}
 Write-Host ''
 Write-Host 'From laptop (same tailnet):'
-if ($dns) {
-    Write-Host "  ComfyUI    https://$dns/"
-    Write-Host "  Atlas      http://${dns}:8000/"
+if ($pub -and $pub.comfy_url) {
+    Write-Host "  ComfyUI    $($pub.comfy_url)"
+    Write-Host "  Atlas      $($pub.atlas_url)"
 } else {
     Write-Host '  Use tailscale serve status for machine DNS and ports 8188 (https /), 8000 (http).'
 }

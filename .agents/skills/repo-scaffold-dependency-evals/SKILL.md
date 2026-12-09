@@ -10,7 +10,7 @@ description: >-
 
 # Repo, Scaffold, Dependency Evals
 
-Repeatable pass for runtime and lab surfaces (`D:\.000_AI` runtime hub; `.70_NSFW_Pipeline` and `.75_Manual_Analysis` moved 2026-12-01 to `D:\.102_Chromatic_Tele`).
+Repeatable pass for runtime and lab surfaces (`D:\.000_CUI` runtime hub; `.70_NSFW_Pipeline` and `.75_Manual_Analysis` moved 2026-12-01 to `D:\.102_Chromatic_Tele`).
 
 ## When to load
 
@@ -42,7 +42,7 @@ Commands (adjust roots):
 
 ```powershell
 # Text references to a board or script name
-rg -l "bsy_pro_drain|_score_breast" D:\.102_Chromatic_Tele\.70_NSFW_Pipeline D:\.102_Chromatic_Tele\docs D:\.000_AI\docs
+rg -l "bsy_pro_drain|_score_breast" D:\.102_Chromatic_Tele\.70_NSFW_Pipeline D:\.102_Chromatic_Tele\docs D:\.000_CUI\docs
 
 # Git-tracked deletes still pending
 git ls-files --deleted
@@ -77,7 +77,7 @@ Use skill `adhd-grilling` with a fixed frontier for consolidation:
 4. Git: one commit vs docs+code split?
 5. git-ignored corpora: which indexes must be edited on disk?
 
-Recommend defaults for `D:\.000_AI` unless facts contradict:
+Recommend defaults for `D:\.000_CUI` unless facts contradict:
 
 - Review SoT = matrices (`D:\.102_Chromatic_Tele\.75_Manual_Analysis`) + Atlas + `findings.jsonl`
 - miga / run_index / seed_library / gen_intelligence = retired 2026-12-01 (in-memory runs only)
@@ -109,7 +109,7 @@ Physical moves go under `archive/` (git-ignored); **deletions** of tracked files
 ## Phase 5 — Verify + commit
 
 ```powershell
-python D:\.000_AI\scripts\check_knowledge.py
+python D:\.000_CUI\scripts\check_knowledge.py
 python D:\.102_Chromatic_Tele\scripts\check_pytest.py --suite pipeline-scripts
 ```
 

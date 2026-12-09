@@ -5,6 +5,7 @@ $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $python = Join-Path $root 'ComfyUI-Art\.venv\Scripts\python.exe'
 $launcher = Join-Path $root 'scripts\comfyui\launch.py'
+$remote = Join-Path $root 'scripts\comfyui\remote.py'
 $port = & $python $launcher $Profile --port
 if ($LASTEXITCODE -ne 0 -or $port -notmatch '^\d+$') { throw 'Could not read the profile port.' }
 $port = [int]$port
@@ -19,20 +20,18 @@ if (-not $listening) {
     throw "ComfyUI $Profile is not listening on 127.0.0.1:$port."
 }
 
-$status = & $tailscale status --json | ConvertFrom-Json
-if ($status.BackendState -ne 'Running') {
+$pubJson = & $python $remote --port $port
+if ($LASTEXITCODE -eq 2) {
     Write-Output 'Tailscale is installed but this PC is not on the tailnet.'
     Write-Output 'A browser login will open. Sign in with the same account as the laptop, then run this script again.'
     & $tailscale login
     exit 1
 }
-
-& $tailscale serve --bg --yes $port
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+$pub = ($pubJson | Out-String) | ConvertFrom-Json
 
-$dns = ([string]$status.Self.DNSName).TrimEnd('.')
 Write-Output ''
-Write-Output "ComfyUI $Profile is on the tailnet only: https://$dns/"
+Write-Output "ComfyUI $Profile is on the tailnet only: $($pub.comfy_url)"
 Write-Output 'On the laptop, install Tailscale, sign in to the same account, and open that URL.'
 Write-Output 'The Windows listener stays on 127.0.0.1. Funnel is not enabled.'
 & $tailscale serve status

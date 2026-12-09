@@ -40,7 +40,7 @@ It also refuses to let a purged family return unqualified: a line mentioning `po
 A bare clone has no `Models/`, no `ComfyUI-Art/`, no `.80_DBs/audit_telemetry/`. Every check therefore declares which
 world it is judging:
 
-* **workstation** — real checkout on `D:\.000_CUI` (compat `D:\.000_AI`). Path claims are checked against disk.
+* **workstation** — real checkout on `D:\.000_CUI`. Path claims are checked against disk.
 * **ci** — bare clone (`--ci`). Only *committed* paths count: a file is not accepted merely because
   it happens to exist on the machine running the check, so `--ci` is a genuine rehearsal of the
   runner's verdict. A cited path must be tracked, declared in `MODEL_HOSTS.md`, inside a tree

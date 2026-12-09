@@ -22,8 +22,12 @@ ComfyUI and matrix work load weights from [`Models/`](../MODEL_HOSTS.md) only.
 
 ```powershell
 hf auth whoami
-# Token file: D:\.000_CUI\HuggingFace\token
+# HF: D:\.000_CUI\HuggingFace\token
+# Civitai: D:\.000_CUI\HuggingFace\civitai.token (+ civitai.token.alt)
+# Refresh from Desktop Surf.xlsx: pwsh scripts/sync_surf_secrets.ps1
 ```
+
+User-level env (Windows): `HF_TOKEN`, `HUGGINGFACE_HUB_TOKEN`, `CIVITAI_API_TOKEN`, `CIVITAI_API_TOKEN_ALT`, optional `DISCORD_BOT_TOKEN` — set by the same sync script.
 
 VLM stack notes: [`Models/vision_language/VLM_STACK.md`](../Models/vision_language/VLM_STACK.md) (path is git-ignored; auth policy lives here).
 

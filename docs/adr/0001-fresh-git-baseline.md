@@ -5,7 +5,7 @@
 
 ## Context
 
-The prior `D:\.000_AI` git object store grew to ~246 GB (unreachable Cline/checkpoint blobs) while tracking only a few dozen paths at HEAD. Continuing to prune or repack would not fix weak ignore rules or junction double-tracking.
+The prior `D:\.000_CUI` git object store grew to ~246 GB (unreachable Cline/checkpoint blobs) while tracking only a few dozen paths at HEAD. Continuing to prune or repack would not fix weak ignore rules or junction double-tracking.
 
 ## Decision
 

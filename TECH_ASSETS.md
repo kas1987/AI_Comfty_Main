@@ -1,9 +1,9 @@
-# TECH ASSETS — `D:\.000_AI`
+# TECH ASSETS — `D:\.000_CUI`
 
 | Field | Value |
 |-------|-------|
 | **Measured** | 2026-11-22 |
-| **Method** | Full recursive walk of `D:\.000_AI` (524,422 files), file-ID + boundary-hash dedupe, path-resolution of every model reference in every saved workflow |
+| **Method** | Full recursive walk of `D:\.000_CUI` (524,422 files), file-ID + boundary-hash dedupe, path-resolution of every model reference in every saved workflow |
 | **Status** | Inventory + verdicts, then **executed and purged 2026-11-22**: the SDXL/Pony/CyberRealistic family (244 files, 39.03 GB) was quarantined, then permanently deleted on explicit owner confirmation — **39.03 GB actually freed** (§14). Inventory retained in `archive/retired_2026-11-22/`. |
 | **Companions** | [`REPO_STATUS.md`](REPO_STATUS.md), [`docs/GIT.md`](docs/GIT.md), [`docs/D_DRIVE_CLEANUP_BACKLOG.md`](docs/D_DRIVE_CLEANUP_BACKLOG.md), [`Models/STORAGE.md`](Models/STORAGE.md) |
 
@@ -11,7 +11,7 @@ This page answers one question per folder: **is this live, dead, or a leftover f
 It supersedes the four competing model catalogs by pointing at whichever is authoritative.
 
 > [!NOTE]
-> **2026-12-01 Lab Split:** All metadata-lab / analysis surfaces (`.01_Taxonomy/`, `.70_NSFW_Pipeline/`, `.75_Manual_Analysis/`, `voice-vault/` -> `.74_Voice_Vault/`, lab scripts -> `.72_Lab_Scripts/`, and lab SQLite DBs in `.80_DBs/`) moved to **`D:\.102_Chromatic_Tele`** (`miga.db`, `run_index.db`, `seed_library.db`, and `gen_intelligence.db` retired). Moved trees are untracked/gitignored in `D:\.000_AI` pending W7 disk cleanup (only `.80_DBs/audit_telemetry/` stays in `.80_DBs/`). See [`docs/retired/2026-12-01_lab-split.md`](docs/retired/2026-12-01_lab-split.md). The 2026-11-22 measurement table below is preserved as the baseline snapshot.
+> **2026-12-01 Lab Split:** All metadata-lab / analysis surfaces (`.01_Taxonomy/`, `.70_NSFW_Pipeline/`, `.75_Manual_Analysis/`, `voice-vault/` -> `.74_Voice_Vault/`, lab scripts -> `.72_Lab_Scripts/`, and lab SQLite DBs in `.80_DBs/`) moved to **`D:\.102_Chromatic_Tele`** (`miga.db`, `run_index.db`, `seed_library.db`, and `gen_intelligence.db` retired). Moved trees are untracked/gitignored in `D:\.000_CUI` pending W7 disk cleanup (only `.80_DBs/audit_telemetry/` stays in `.80_DBs/`). See [`docs/retired/2026-12-01_lab-split.md`](docs/retired/2026-12-01_lab-split.md). The 2026-11-22 measurement table below is preserved as the baseline snapshot.
 
 ---
 
@@ -416,10 +416,10 @@ every project's runtime for a reinstall that costs more time than the space save
 
 ```powershell
 # hardlink-aware check: if this prints 2 paths, deleting one frees nothing
-fsutil hardlink list 'D:\.000_AI\LMStudio\local\Qwen3-VL-8B-NSFW-Caption-V4.5\Qwen3-VL-8B-NSFW-Caption-V4.5.Q5_K_M.gguf'
+fsutil hardlink list 'D:\.000_CUI\LMStudio\local\Qwen3-VL-8B-NSFW-Caption-V4.5\Qwen3-VL-8B-NSFW-Caption-V4.5.Q5_K_M.gguf'
 
 # physical vs logical for the heavy population
-$root='D:\.000_AI'
+$root='D:\.000_CUI'
 $f = Get-ChildItem $root -Recurse -File -Force -EA 0 |
      Where-Object { $_.FullName -notlike "$root\.git\*" -and $_.Length -ge 10MB }
 "logical GB: {0:N1}" -f (($f | Measure-Object Length -Sum).Sum/1GB)
@@ -571,7 +571,7 @@ It was about half wrong, too.
 | `allowDirectories` | 26 dirs | **14 absent** |
 | `parent_standard_ref` | `e:/.00_Chromatic_Systems/CHROMATIC_TREES.md` | the `E:` drive is live (118 GB) but has no `.00_Chromatic_Systems`; the standard is local at `CHROMATIC_TREES.md` |
 | `meta_scopes_ref` | `e:/.00_Chromatic_Systems/09_REGISTRY/meta-scopes.json` | no counterpart on `E:` or `D:` |
-| `review_hub_db` | `D:/.000_AI/AI_REVIEW_HUB/…` | **contradicts** `db_paths.REVIEW_HUB_DB` (`.70_NSFW_Pipeline/AI_REVIEW_HUB/…`); neither exists |
+| `review_hub_db` | `D:/.000_CUI/AI_REVIEW_HUB/…` | **contradicts** `db_paths.REVIEW_HUB_DB` (`.70_NSFW_Pipeline/AI_REVIEW_HUB/…`); neither exists |
 
 `allowDirectories` was the only unique content. It was resynced to the 12 directories that actually
 exist and carried into `PROJECT_INDEX.json`; the 14 dropped names are recorded in
@@ -579,7 +579,7 @@ exist and carried into `PROJECT_INDEX.json`; the 14 dropped names are recorded i
 recoverable).
 
 **The `09_REGISTRY/` folder was kept.** Three scripts resolve `ROOT = Path(__file__).parents[1]` to
-`D:\.000_AI` and write `09_REGISTRY/09.01_ASSET_INGESTION/` under `mkdir(parents=True, exist_ok=True)`
+`D:\.000_CUI` and write `09_REGISTRY/09.01_ASSET_INGESTION/` under `mkdir(parents=True, exist_ok=True)`
 — `scripts/asset_root_scan.py`, `scripts/asset_ingest_pipeline.py`, and
 `scripts/workflow_lineage_engine.py`. It is a designated write target and stays empty until the first
 scan runs. (`png_metadata_normalize.py` writes a *separate* `.70_NSFW_Pipeline/09_REGISTRY/`.) None
