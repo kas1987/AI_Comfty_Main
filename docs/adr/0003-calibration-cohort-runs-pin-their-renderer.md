@@ -1,10 +1,10 @@
 # ADR 0003: A calibration cohort run pins its renderer; a retarget is a new run row
 
-- **Status:** Proposed
-- **Implementation:** Not started
-- **Verified by:** `scripts/audit_adrs.py`, `scripts/audit_workflows.py`
+- **Status:** Accepted
+- **Implementation:** Done (`scripts/calibration_run_spec.py` pin check and hash replay-check; GPU re-render not run)
+- **Verified by:** `python scripts/calibration_run_spec.py validate`, `python scripts/calibration_run_spec.py replay-check`, `pytest scripts/hub_tests/test_calibration_run_spec.py`, `python scripts/audit_adrs.py --strict`
 - **Date:** 2026-12-19
-- **Decision owners:** User + Agent (Gemini Math review, 2026-12-19)
+- **Decision owners:** User + Agent (Gemini Math review, 2026-12-19; accepted 2026-12-21)
 - **Supersedes:** None
 
 ## Context
@@ -57,7 +57,10 @@ rendered by a file that no longer exists.
    recipe is re-rendered and compared by file SHA-256 against `still_id`. A
    mismatch means the renderer changed (driver, node pack, sampler build); it is
    recorded against the run as a named finding, never smoothed over and never
-   "fixed" by replacing the stored row.
+   "fixed" by replacing the stored row. Until a GPU re-render is possible, the
+   CPU `replay-check` compares supplied still files to the stored receipt and
+   names `replay_hash_mismatch`, `replay_media_absent`, or
+   `host_not_rerenderable`.
 4. **The store is a run artifact and stays with its writer.** `cui_realism_calibration.db`
    is written by `D:\.102_Chromatic_Tele\.70_NSFW_Pipeline\scripts\cui_realism_calibration.py`
    and read by `.101` (`D:\.101_Persona_Metadata_Atlas\scripts\schema_catalog.py`;
@@ -79,6 +82,8 @@ rendered by a file that no longer exists.
   simply not re-renderable, which is a fact to record rather than a defect.
 - No column is added in this repository (ADR 0004); the ADR binds the renderer to
   fill the columns the `.102` schema already has.
+- Live GPU replay of one pinned cell stays a later workstation step. The pin
+  validator and hash receipt check are the landed implementation.
 
 ## Validation
 
@@ -87,6 +92,9 @@ rendered by a file that no longer exists.
   `python scripts/audit_adrs.py --strict`.
 - Read-only query of the archived store on 2026-12-19 returned the pins quoted
   above (4 runs, 16 stills, 140 metric rows); re-query before quoting as current.
-- Planned hermetic test: a run-spec validator rejects a run without checkpoint
-  SHA, seed list, or contract version; the replay drift check renders one pinned
-  cell (4 seeds) and reports a hash mismatch as a named finding.
+- Hermetic test: `python scripts/calibration_run_spec.py validate` rejects a run
+  without checkpoint SHA, seed list, or contract version.
+  `python scripts/calibration_run_spec.py replay-check` reports a hash mismatch
+  as `replay_hash_mismatch`. Suite: `pytest scripts/hub_tests/test_calibration_run_spec.py`.
+  The GPU re-render of one pinned cell remains unrun while another holder owns
+  the 4070.

@@ -31,3 +31,9 @@ ComfyUI on this hub: one checkout, multiple **runtime profiles**, saved graphs o
 - **Workflow verdict**: the audit label `OK`, `WARN`, `STALE`, or `BROKEN` from `audit_workflows.py`. `BROKEN` from a missing `LoadImage` plate is often “pick a plate on open,” not a missing **weight**.
 - **Interjection seam**: a typed wire boundary (`MODEL`, `LATENT`, or `IMAGE`) inside a **saved graph** where a **loop template** can be pasted without rewiring the rest of the pipeline.
 - **Loop template**: a small copy-in subgraph under `Studio/Templates/` (for example pause/compare, crop/stitch, BlockLab, or XY sweep). It may intentionally leave outer seam sockets open and is not a **queued prompt** until pasted into an active graph.
+
+## Calibration generation
+
+- **Calibration run spec**: the versioned render recipe for one cohort cell—cell key, framing, pitch, seeds, checkpoint name and SHA-256, sampler pins, workflow hash, and sibling contract versions. A spec missing a pin is a render log, not a calibration cohort.
+- **Renderer pin**: the checkpoint file name and SHA-256, plus the rest of the run-spec recipe, that ties a still to the host that made it. A retarget or precision swap is a new run row.
+- **Replay receipt**: the still file SHA-256 stored as `still_id`. A later hash mismatch is a named finding that the renderer changed.

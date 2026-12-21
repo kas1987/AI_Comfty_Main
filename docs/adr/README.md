@@ -16,9 +16,9 @@ Sibling homes that outrank this repo on their own subjects:
 | Record | Subject | Status/date/owner evidence |
 |---|---|---|
 | `docs/adr/0001-fresh-git-baseline.md` | Fresh git baseline (governance-only object store) | Accepted 2026-11-21; see record |
-| `docs/adr/0002-bust-gravity-generation-cells-and-framing.md` | Bust-gravity generation cells, framing anchors, and prompt targets | Proposed 2026-12-19; User + Agent (Gemini Math review); no implementation yet |
-| `docs/adr/0003-calibration-cohort-runs-pin-their-renderer.md` | A calibration cohort run pins its renderer; a retarget is a new run row | Proposed 2026-12-19; User + Agent (Gemini Math review); no implementation yet |
-| `docs/adr/0004-bust-gravity-boundary-for-the-generation-lane.md` | Bust-gravity boundary: render inputs here, math in .101, ledger in .102 | Proposed 2026-12-19; User + Agent (Gemini Math review); no implementation yet |
+| `docs/adr/0002-bust-gravity-generation-cells-and-framing.md` | Bust-gravity generation cells, framing anchors, and prompt targets | Accepted 2026-12-21; User + Agent (Gemini Math review 2026-12-19); run-spec validator landed, GPU cohort render not run |
+| `docs/adr/0003-calibration-cohort-runs-pin-their-renderer.md` | A calibration cohort run pins its renderer; a retarget is a new run row | Accepted 2026-12-21; User + Agent (Gemini Math review 2026-12-19); pin validator and hash replay-check landed, GPU re-render not run |
+| `docs/adr/0004-bust-gravity-boundary-for-the-generation-lane.md` | Bust-gravity boundary: render inputs here, math in .101, ledger in .102 | Accepted 2026-12-21; User + Agent (Gemini Math review 2026-12-19); generation-boundary audit landed |
 | `docs/adr/0005-workflow-library-lanes-and-museum-placement.md` | Workflow lanes, museum placement, production audit scope | Accepted 2026-12-21; User (auto-accept recommended) + Agent; see record |
 | `docs/adr/0006-krea2-quick-loop-templates-and-seams.md` | Krea-2 quick-loop templates (`Studio/Templates/`) and interjection seams | Accepted 2026-12-21; User (auto-accept recommended) + Agent; see record |
 | `docs/adr/0007-weight-download-integrity-boundary.md` | Verify queued weights before publication | Accepted 2026-12-21; implemented, expanded sidecar suite has an unavailable optional dependency |

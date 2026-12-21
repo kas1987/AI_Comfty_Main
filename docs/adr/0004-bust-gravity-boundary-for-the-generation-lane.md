@@ -1,10 +1,10 @@
 # ADR 0004: Bust-gravity boundary: render inputs here, math in .101, ledger in .102
 
-- **Status:** Proposed
-- **Implementation:** Not started
-- **Verified by:** `scripts/audit_adrs.py`, `scripts/check_knowledge.py`
+- **Status:** Accepted
+- **Implementation:** Done (`scripts/audit_generation_boundary.py`, `scripts/calibration_run_spec.py`)
+- **Verified by:** `python scripts/audit_generation_boundary.py --strict`, `python scripts/audit_adrs.py --strict`, `python scripts/check_knowledge.py`
 - **Date:** 2026-12-19
-- **Decision owners:** User + Agent (Gemini Math review, 2026-12-19)
+- **Decision owners:** User + Agent (Gemini Math review, 2026-12-19; accepted 2026-12-21)
 - **Supersedes:** None
 
 ## Context
@@ -27,6 +27,10 @@ the seed and sampler recipe — is this repository, and it had no written
 decision about any of it. The raw review notes sit untracked in `_per_Gemini/`
 (seven extensionless files, 2026-12-19); they are source material, not a
 contract.
+
+As of 2026-12-21 the bust-gravity ADR-0034 file lives on Atlas branch
+`feat/adr-0027-0034-implementation` and the T3 Atlas worktrees. See ADR 0002
+for the colliding 0028–0034 numbers on `feat/ref-library-slug-link`.
 
 ## Decision
 
@@ -61,12 +65,14 @@ contract.
 - A PR here that adds a metric, a threshold, or a table is redirected to `.101`
   or `.102` rather than absorbed.
 - The hub's existing gates (`check_knowledge.py`, `check_pytest.py`,
-  `check_hygiene.py`) are unchanged by this set except for the ADR audit added
-  alongside it.
+  `check_hygiene.py`) stay in force. ADR 0004 adds
+  `scripts/audit_generation_boundary.py` so a hub script that names a bust
+  metric or copies a sibling threshold fails the generation-boundary check.
 
 ## Validation
 
 - `python scripts/audit_adrs.py --strict`; `python scripts/check_knowledge.py`;
-  `python scripts/check_pytest.py`.
+  `python scripts/check_pytest.py`;
+  `python scripts/audit_generation_boundary.py --strict`.
 - A review of any new PR touching this scope asks one question: does it change a
   render input, or a measurement? The second belongs in a sibling repository.
