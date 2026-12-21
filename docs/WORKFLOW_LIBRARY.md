@@ -1,10 +1,10 @@
 # Workflow library — audit and repair queue
 
-Audited 2026-12-09 against the live Art runtime (`:8188`, 2,268 node classes) and the 200 weight
-files actually on the shelves. Tool: `python scripts/audit_workflows.py`
-([reports → `scripts/artifacts/`](../scripts/audit_workflows.py)).
+Live audit snapshot **2026-12-21** against Art (`:8188`): `python scripts/audit_workflows.py`
+([reports → `scripts/artifacts/`](../scripts/artifacts/workflow_audit_after.json)).
+Governance: [`docs/adr/0005-workflow-library-lanes-and-museum-placement.md`](adr/0005-workflow-library-lanes-and-museum-placement.md).
 
-A saved graph fails in exactly three ways, and they are **not** equally cheap to fix. The audit
+A saved graph fails in more than one way, and they are **not** equally cheap to fix. The audit
 separates them because "broken workflow" is usually misread as "missing download":
 
 | Verdict | Meaning | Cost to fix |
@@ -12,26 +12,160 @@ separates them because "broken workflow" is usually misread as "missing download
 | `OK` | classes resolve, every weight resolves | none |
 | `WARN` | loads, but points at a retired family | decide keep or archive |
 | `STALE` | weight is **on disk** under a different shelf | path rewrite — no download |
-| `BROKEN` | node class or weight file does not exist at all | re-download or archive |
+| `BROKEN` | node class or weight file does not exist, **or** a `LoadImage` plate is not in the live combo | missing class/weight: re-download or archive. Missing plate: pick a plate on open, unless the graph is on the golden path below |
+| `SKIP` | not a UI graph (`RANGES.json`, API-format files) | none |
 
-## Where the graphs live (consolidated 2026-12-09)
+`BROKEN` from a missing `LoadImage` plate is often “pick a plate on open,” not a missing weight
+([ADR 0005](adr/0005-workflow-library-lanes-and-museum-placement.md) verdict semantics).
 
-Four lanes under `ComfyUI-Art/user/default/workflows/` — 88 files, 63 of them graphs:
+## Where the graphs live (2026-12-21)
+
+Lanes under `ComfyUI-Art/user/default/workflows/`. Disk count at this refresh: **109 files, 82 JSON**.
+The live snapshot audited **68** graphs (`OK 58 / BROKEN 8 / SKIP 2`). Default audit skips
+`Studio/Templates/` unless `--templates` is set, and skips in-tree museum markers.
 
 | Lane | Contents |
 |---|---|
-| `Studio/` | `StudioShoot/`, `Chromatic_Studio/` — production stills |
-| `Bench/` | `Krea2_CharacterLoRA_Lab/`, `Krea2_Extras/`, `Pixaroma_Krea2/`, `RLY/` |
-| `Sliders/` | flat shelf — 6 slider graphs + `RANGES.json` (4 archived, see below) |
+| `Studio/StudioShoot/` | Production Krea stills |
+| `Studio/Chromatic_Studio/` | Chromatic production / review graphs |
+| `Studio/Templates/` | Copy-in Krea-2 quick-loop snippets (`--templates`, excluded from `--production`) |
+| `MOSS/` | Live MOSS-Image T2I, edit, CharRef, control, official templates |
+| `Cleanup/` | CPU watermark detect / clean / Atlas-mask preview |
+| `Bench/` | `Krea2_CharacterLoRA_Lab/`, `Krea2_Extras/`, `Pixaroma_Krea2/`, `RLY/`, `Sliders/` |
 | `Reference/` | one-off graphs + `retired-catalogs/` (SDXL-era provenance, not runnable) |
 
-Archived to `user/default/workflows_archive_2026-12-09/` (sibling of `workflows/`, so the sidebar
-stops offering it; nothing deleted — see that folder's `MANIFEST.md`): `workflows_cut/` (574 files,
-387 graphs, 338 broken across 282 distinct issues — Pixaroma Ep01–Ep39 plus superseded StudioShoot
-drafts, needing ~20 custom node packs this runtime never had), `Pixaroma_zips/`,
-`Pixaroma_Showcase/`, `_legacy_studioshoot_archive/`, and the empty `MatrixSeeding/`.
+Museum trees (sidebar off): sibling `workflows_archive_2026-12-09/` (cut pile) and
+`workflows_archive_2026-12-21/dead_pile/` (relocated in-tree `_archive/`). Nothing deleted.
+`audit_workflows.py` no longer scans `workflows_cut` by default.
 
-## What was actually wrong (live folder)
+The 2026-12-09 consolidation archived `workflows_cut/` (574 files, 387 graphs), `Pixaroma_zips/`,
+`Pixaroma_Showcase/`, `_legacy_studioshoot_archive/`, and empty `MatrixSeeding/` into
+`user/default/workflows_archive_2026-12-09/`. See that folder's `MANIFEST.md`.
+
+## Current state (live 2026-12-21)
+
+```
+python scripts/audit_workflows.py
+# snapshot: scripts/artifacts/workflow_audit_after.json
+# provenance: live http://127.0.0.1:8188/object_info
+
+audited 68 graphs    OK 58    BROKEN 8    SKIP 2
+```
+
+Use `python scripts/audit_workflows.py --production --only-broken` before treating red sidebar
+folders as hub failure. Terminology: [`docs/comfyui/GLOSSARY.md`](comfyui/GLOSSARY.md).
+
+Disk has moved since that snapshot. These JSON files exist now and were **not** in
+`workflow_audit_after.json`: `Studio/StudioShoot/Aspen_Blowbang_Depth_3Way.json`,
+`Studio/StudioShoot/Aspen_Storyboard_Beats.json`, `Studio/Templates/Template_Krea2_L9_Pose_Depth_Control.json`,
+`Studio/Templates/Template_Krea2_L10_Depth_3Way_Lab.json`,
+`Bench/Krea2_Extras/PromptManager_SearchList_Starter.json`. Re-run the live audit before treating
+the 68-graph count as current.
+
+### Live `BROKEN` graphs (all 8 are missing `LoadImage` plates)
+
+Keep all 8. None of these failed on a missing node class or missing weight.
+
+| Graph | Lane | Missing plate | Disk fact | Class |
+|---|---|---|---|---|
+| `Cleanup/01_Watermark_Detect_CPU.json` | production | `watermark_lolly_gartner/images/g_0507_019.jpg` | file is under `ComfyUI-Art/input/watermark_lolly_gartner/images/` | nested path; live `LoadImage` combo lists 170 **root** files only |
+| `Cleanup/02_Watermark_Clean_CPU.json` | production | same image | same | same combo miss |
+| `Cleanup/03_Watermark_Preview_AtlasMask.json` | production | image + `watermark_lolly_gartner/masks/g_0507_019.png` | both files on disk under `input/watermark_lolly_gartner/` | same combo miss |
+| `Studio/StudioShoot/Chromatic_Krea2_ControlDrive_AB.json` | production | `chromatic_demo_georgia.jpg`, `chromatic_demo_georgia_depth.png` | not in `ComfyUI-Art/input` | missing demo plates; **off golden path** |
+| `Studio/StudioShoot/StudioShoot_Krea2_RefEdit_Aspen_Oral.json` | production | `ref_anal_front_raw.png` | not in `ComfyUI-Art/input` | missing demo plate; **off golden path** |
+| `Bench/Krea2_Extras/Cyberpunk_Hair_PastelSplit_Krea2Edit.json` | bench | `kendra_g1578_010_src.jpg` | not in `ComfyUI-Art/input` | missing demo plate |
+| `Bench/Krea2_Extras/Lusty Keep Latent.json` | bench | `pigeon_src.png` | not in `ComfyUI-Art/input` | missing demo plate |
+| `Bench/Pixaroma_Krea2/Many Prompts in One Run/4. One Image, Many Edits.json` | bench | `Bunny.jpg` | only copy found: `workflows_archive_2026-12-09/dead_pile/workflows_cut/Pixaroma_Ep38/Media Inputs/Bunny.jpg` | museum-only demo plate |
+
+Cleanup plates are present on disk. The live combo does not offer nested `input/` paths, so the
+audit reports `value not offered`. Restoring a root-level copy is a later operator action; this
+refresh does not copy plates or edit graphs.
+
+### Golden path — `Studio/StudioShoot/` (live audit `OK`)
+
+Rebuilt from the live snapshot. These 9 graphs audit `OK`:
+
+- `StudioShoot_Krea2_ActDepth_Character_Walk.json`
+- `StudioShoot_Krea2_BustLock_BlockLab_XY_Gonzales.json`
+- `StudioShoot_Krea2_DenimCyber_CheckpointLatent.json`
+- `StudioShoot_Krea2_DualChar_XY_Gonzales.json`
+- `StudioShoot_Krea2_3Pass_Iterate_XY.json`
+- `Krea2_Pixaroma_6_LoRA_Test_Bench_v4.json`
+- `Chromatic_Composer_BodyFace_Merge.json`
+- `Chromatic_Merge_Testing_Bench.json`
+- `Chromatic_Sketch_Walkthrough.json`
+
+Off golden path (live `BROKEN` on demo plates): `Chromatic_Krea2_ControlDrive_AB.json`,
+`StudioShoot_Krea2_RefEdit_Aspen_Oral.json`.
+
+Named in the previous golden-path list, **absent from disk** at this refresh:
+
+- `StudioShoot_Krea2.json`
+- `Krea2_Pixaroma_4_CumPlate_InpaintCrop_Stitch.json`
+- `Chromatic_Krea2_Dynamic_CumPlate_Studio.json`
+
+On disk, **absent from the live snapshot**: `Aspen_Blowbang_Depth_3Way.json`,
+`Aspen_Storyboard_Beats.json`. Do not treat them as golden-path until a fresh live audit.
+
+### MOSS VAE (ADR 0005 Q4 closed)
+
+Live MOSS graphs load `Models\vae\flux2-vae_small.safetensors` (249.5 MB, on disk). All 16
+`workflows/MOSS/` graphs in the live snapshot audit `OK`. The 2026-12-09 deletion was the unused
+full `flux2-vae.safetensors`, not this MOSS VAE. No Flux2 VAE retarget wave is open.
+
+### Krea-2 quick-loop templates (`Studio/Templates/`)
+
+Copy-pasteable plug-in loops ([`docs/adr/0006-krea2-quick-loop-templates-and-seams.md`](adr/0006-krea2-quick-loop-templates-and-seams.md)).
+Excluded from `--production`; verify with `python scripts/audit_workflows.py --templates`.
+Disk now also has `L9` and `L10` (see `Studio/Templates/README.md`).
+
+| File | Seam | Role |
+|---|---|---|
+| `Template_Krea2_L1_Pause_Compare_Gate.json` | `IMAGE` -> `IMAGE` | Inline pause + A/B compare |
+| `Template_Krea2_L2_Img2Img_Refine_Loop.json` | `IMAGE` -> `IMAGE` | Pause -> encode -> 12st refine -> compare |
+| `Template_Krea2_L3_Prompt_Sweep_XY.json` | `STRING` -> `IMAGE` grid | Locked seed prompt sweep -> XY plot |
+| `Template_Krea2_L4_NStep_Loop_Wrapper.json` | `FLOW_CONTROL` | N-step feedback loop wrapper |
+| `Template_Krea2_L5_Inpaint_Crop_Stitch.json` | `IMAGE` + `MASK` -> `IMAGE` | Local crop -> refine -> stitch |
+| `Template_Krea2_L6_LoRA_BlockLab_Tuner.json` | `MODEL` -> `MODEL` | Krea-2 LoRA zone isolation (`z1`-`z5`) |
+| `Template_Krea2_L7_RefEdit_Handoff.json` | `IMAGE` -> `MODEL` | T2I winner -> Edit UNET patch |
+| `Template_Krea2_L8_Deterministic_CPU_Gate.json` | `IMAGE` -> scored `IMAGE` | CPU `Chromatic_AnatomyRealismGate` -> pause gate |
+| `Template_Krea2_L9_Pose_Depth_Control.json` | `IMAGE` -> driven `MODEL` | Depth / optional pose -> ControlDrive |
+| `Template_Krea2_L10_Depth_3Way_Lab.json` | standalone lab | Locked-seed A/B/C depth comparator |
+
+### Offline baseline (2026-12-21, cached `/object_info`)
+
+```
+python scripts/audit_workflows.py --offline
+# snapshot: scripts/artifacts/workflow_audit_2026-12-21.json
+
+workflows/   91 graphs    OK 45    STALE 0    BROKEN 35    WARN 7    SKIP 4
+```
+
+That offline count is a dated baseline. Cache age hides live combo changes. Prefer the live
+snapshot above.
+
+## Canonical StudioShoot canvas layout
+
+All new/rebuilt `Studio/StudioShoot/` graphs follow the **5-zone cockpit layout** (measured from
+`Chromatic_Composer_BodyFace_Merge.json`, 2026-12-21) so operators always find controls in the same
+place:
+
+| Zone | Group title | Color | Placement |
+|---|---|---|---|
+| **Guide** | Top `MarkdownNote` | `color: #0a2d33`, `bgcolor: #146876` | Centered directly above `02` |
+| **`01`** | `01 · Input & LoRA Stack` | `#7c3aed` (purple) | Left column |
+| **`02`** | `02 · Prompts (Front & Center)` | `#c77c00` (amber) | Top center |
+| **`03`** | `03 · Review & Previews (Eyes Center)` | `#00838f` (teal) | Center, directly below `02` |
+| **`04`** | `04 · Finalizer & Gates` | `#0277bd` (blue) | Right column |
+| **`05`** | `05 · Backend Plumbing (Collapsed — Rarely Touched)` | `#374151` (slate) | Full-width bottom strip; all nodes collapsed |
+
+Plug-in loop templates (`Studio/Templates/`) splice directly onto the seams between these zones
+(`L1`/`L8` into `03`/`04`, `L2`/`L5`/`L7` into `04`, `L3` into `02`/`03`, `L6` into `01`/`05`).
+
+## What was actually wrong (2026-12-09 live folder)
+
+Audited 2026-12-09 against the live Art runtime (`:8188`, 2,268 node classes) and the 200 weight
+files then on the shelves.
 
 1. **The Krea-2 VAE had been archived as a retired "Qwen-Image" weight.** Krea-2 is
    Qwen-Image-architecture, so `qwen_image_vae.safetensors` is load-bearing: 70 graphs load it.
@@ -87,20 +221,19 @@ All of these moved to `workflows_archive_2026-12-09/dead_pile/` on 2026-12-09:
 | `Pixaroma_zips/` | 44 tutorial `.zip` archives, no graphs — 79.6 MB of museum. |
 | `_legacy_studioshoot_archive/` | duplicate copies of the `StudioShoot/` graphs. |
 
-## Current state (2026-12-09, after `--fix` + `--retarget`)
+### Prior baseline (2026-12-09, after `--fix` + `--retarget`)
 
 ```
 workflows/   63 graphs    OK 45    STALE 0    BROKEN 13    WARN 1    SKIP 4
 ```
 
-Nothing is red for a **model** reason any more: 0 missing node classes, 0 stale paths, 0 deleted
-weights. All 13 remaining failures are one cause — a `LoadImage` slot pointing at a scratch input
-that was never committed:
+At that baseline nothing was red for a **model** reason: 0 missing node classes, 0 stale paths, 0
+deleted weights. The 13 failures were almost all missing demo plates:
 
 | Cause | Findings | Why it stays |
 |---|---|---|
-| Missing input plates | 16 (12 distinct) | `example.png`, `Bunny.jpg`, `source.png`, `ref_anal_front_raw.png` … none are in `ComfyUI-Art\input\` (146 files). Pick a plate on open. `ref_anal_front_raw.png` alone would green three RefEdit graphs. |
-| Widget-order drift | 1 | `PerfectLabStudio#25` stores a JSON blob the audit reads positionally. Cosmetic false positive; that graph is broken only by its plate. |
+| Missing input plates | 16 (12 distinct) | `example.png`, `Bunny.jpg`, `source.png`, `ref_anal_front_raw.png` … pick a plate on open. `ref_anal_front_raw.png` greens three RefEdit graphs. |
+| Widget-order drift | 1 | `PerfectLabStudio#25` JSON blob read positionally. Cosmetic; broken only by its plate. |
 
 `Sliders\RANGES.json` was repaired in the same pass: its `model_lock.unet` pointed at the deleted
 `krea2_turbo_nvfp4` (now `lustify-v10-krea-turbo-fp8`) and 6 of its slider paths predated the
@@ -113,7 +246,7 @@ Everything here was either dead (its weight exists nowhere on D: or E:) or a dup
 
 | Retired | Count | Where it went |
 |---|---|---|
-| `Bench/MOSS-Image/` | 4 graphs | `dead_pile/MOSS-Image/`. All four wanted `moss_image_base_int8_convrot`, which was never on disk. The **weights** went too — 5.61 GB freed, provenance in `Models\_archive\2026-12-09_retired_moss_image\MANIFEST.md`. |
+| `Bench/MOSS-Image/` | 4 graphs | `dead_pile/MOSS-Image/`. All four wanted `moss_image_base_int8_convrot`, which was never on disk. The **weights** went too — 5.61 GB freed, provenance in `Models\_archive\2026-12-09_retired_moss_image\MANIFEST.md`. MOSS-Image later returned as the secondary host; live graphs live under `workflows/MOSS/`. |
 | `Sliders/01,04,06,10` | 4 graphs | `dead_pile/retired_weights_2026-12-09/` — the four LoRAs are gone from disk and absent from `Models\_archive`. |
 | `2. XY Plot - Hang - {Noct,Searing,Tempting}` | 3 graphs | same folder. A variant-comparison graph whose three checkpoints are gone compares nothing. |
 | `SickRealism Keep Latent` | 1 graph | same folder. Its GGUF is gone; **`Lusty Keep Latent` is the same recipe** on a live checkpoint. |
@@ -164,3 +297,5 @@ modes. It mirrors the tree; copy a file back over to revert one graph.
   `Models\loras` reshuffle, before the next shoot.
 - Before retargeting a deleted weight, check the Civitai `modelVersionId` on both sidecars. Same
   version + different `fileId` is a precision swap (safe). Different version is a different model.
+- A live `BROKEN` count of 8 on 2026-12-21 is plate/combo noise. Re-audit after Art's `LoadImage`
+  combo or `input/` layout changes.
