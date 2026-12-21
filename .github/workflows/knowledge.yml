@@ -36,3 +36,6 @@ jobs:
 
       - name: Validate the knowledge plane
         run: python scripts/check_knowledge.py --ci
+
+      - name: Audit the ADR records
+        run: python scripts/audit_adrs.py --strict

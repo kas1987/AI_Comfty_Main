@@ -11,7 +11,7 @@ review and easy to get wrong; these gates make the mechanical part automatic.
 
 | Workflow | Gate | Local equivalent |
 |---|---|---|
-| [`knowledge.yml`](../.github/workflows/knowledge.yml) | JSON/JSONL/YAML parse, `PROJECT_INDEX` shape, relative links, host citations, retired-host tokens | `python scripts/check_knowledge.py` |
+| [`knowledge.yml`](../.github/workflows/knowledge.yml) | JSON/JSONL/YAML parse, `PROJECT_INDEX` shape, relative links, host citations, retired-host tokens; ADR status, catalog and artifact hygiene | `python scripts/check_knowledge.py` · `python scripts/audit_adrs.py --strict` |
 | [`tests.yml`](../.github/workflows/tests.yml) | ComfyUI profile and lifecycle tests (fixtures and an isolated CPU-only fake server; no ComfyUI or GPU) | `python scripts/check_pytest.py` |
 | [`hygiene.yml`](../.github/workflows/hygiene.yml) | no tracked weights/DBs, nothing over 5 MB, no conflict markers, UTF-8 docs | `python scripts/check_hygiene.py` |
 

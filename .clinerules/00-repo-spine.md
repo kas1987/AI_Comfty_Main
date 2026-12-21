@@ -15,6 +15,7 @@
 - Matrix queue: **CLI** `D:\.102_Chromatic_Tele\.70_NSFW_Pipeline\scripts\run_focus_matrix.py` — Hub `:8791` **retired**; metadata lab split to `D:\.102_Chromatic_Tele`.  
 - GPU: `python -m chromatic_router status` before Comfy vs VLM.  
 - Atlas review: Viewer `:8000`.
+- Decisions: `docs/adr/README.md` (hub ADRs; sibling `.101` measurement math and `.102` calibration ledger outrank on their subjects); gate: `python scripts/audit_adrs.py --strict`.
 
 ## Skills
 
