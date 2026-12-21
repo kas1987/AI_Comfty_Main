@@ -21,6 +21,7 @@ Gallery/profile review uses **Atlas Viewer** (`:8000`). Former Matrix Seeding Hu
 | **ComfyUI-Art** | `.00_Starter_BATs\Start_ComfyUI_Art.bat` → `:8188` | Canonical ComfyUI checkout used by production; Studio is an isolated profile of this same install |
 | **LoRA Manager** | Plugin on Art `:8188` when Art is up. No standalone headless starter. |
 | **Atlas Viewer** | http://127.0.0.1:8000 | `D:\.101_Persona_Metadata_Atlas\viewer\api` — uvicorn | Profile + image review (tailnet: `Start_Remote_Review_Stack.ps1`) |
+| **Atlas Calibration Review** | http://127.0.0.1:8765 | `D:\.101_Persona_Metadata_Atlas\.venv\Scripts\python.exe scripts\calibration_review_daemon.py start --slug lolly_gartner` | HITL plate / field-challenge / VLM queue. Loopback only. Stop with `calibration_review_daemon.py stop`. |
 | **Kohya_ss** (char LoRA train) | http://127.0.0.1:7860 | `.00_Starter_BATs\Start_Kohya.bat` | Character LoRA training; datasets → `D:\.003_LoRA_Lab\data\training\`; weights → `Models/loras/Krea2/characters/` — ops: [`../.003_LoRA_Lab/docs/training/`](../.003_LoRA_Lab/docs/training/) |
 
 > **SDXL-era caveat (2026-11-22):** the character-LoRA caption method in
@@ -66,9 +67,9 @@ Manual follow-up: `python scripts/manual_pack.py new --from-exercise <id> --tier
 Stop Art before Audio, and Audio before Art. This 4070 runs one ComfyUI session at a time (image `:8188` or audio `:8187`). **Art Dev (`:8189`/`:8186`) retired 2026-11-30** — [`docs/retired/2026-11-30_comfyui-art-dev.md`](docs/retired/2026-11-30_comfyui-art-dev.md).
 
 MOSS **speech and VL** (TTS, Transcribe-Diarize) are a separate shelf from Krea 2 and untouched.
-The MOSS **image** model was retired 2026-12-09 — 5.61 GB freed, provenance in
-`Models\_archive\2026-12-09_retired_moss_image\MANIFEST.md`, graphs in
-`workflows_archive_2026-12-09\dead_pile\MOSS-Image\`. Family notes: `Models\moss\MOSS_PLAYBOOK.md`.
+MOSS-Image is the live secondary image host. Comfy loader paths sit under `Models\diffusion_models\MOSS\`
+(`INT\` for ConvRot INT8, `FP8 (native 4070)\` for the FP8 seat). Versioned inventory:
+[`MODEL_HOSTS.md`](MODEL_HOSTS.md). Family notes: `Models\moss\MOSS_PLAYBOOK.md`.
 
 **GPU turns (VLMs vs Comfy):** [Chromatic Router](E:/.000_Repos/Chromatic_Router/README.md) is the mutex. `python -m chromatic_router presence` is the always-on waiter (control port `:8795` only). `wait` blocks until `released`. `status` still reads `holder`: `comfy`, `lmstudio`, `ollama`, `mixed`, or `idle`. If `holder` is `lmstudio`, do not start Art or queue stills. If `holder` is `comfy`, do not load a VLM. Cutover in `docs/cutover.md` is **blocked** — do not `serve`, move ports, or `lms unload` to steal the card from a live VLM test. `doctor` staying red is expected until that cutover.
 
@@ -152,6 +153,7 @@ document files that no longer exist. Wan image-to-video is retired: [`Models/VID
 | Need | Run |
 |---|---|
 | Refresh model inventory | `python Models/refresh_model_index.py` |
+| Audit ADR records (status, catalog, artifacts) | `python scripts/audit_adrs.py --strict` — index: [`docs/adr/README.md`](docs/adr/README.md) |
 | Back up `models.db` | `backup_db.ps1` |
 | HF hub cache policy / auth | [`docs/HF_CACHE.md`](docs/HF_CACHE.md) — keep `HuggingFace/token`; **never** cache `krea/Krea-2-Raw` |
 | Folder live vs purge | [`docs/FOLDER_HUB_AUDIT.md`](docs/FOLDER_HUB_AUDIT.md) — all top-level runtime trees |
@@ -175,6 +177,7 @@ Weights for all lanes live in shared `Models/`. Restart ComfyUI-Art after changi
 | Harness doctrine | `HARNESS_DOCTRINE.md` |
 | Folder map | `CHROMATIC_TREES.md` |
 | Agent automation (Art HTTP, printed CLIs) | [`docs/AGENT_SURFACE.md`](docs/AGENT_SURFACE.md) |
+| ADRs (this hub) | [`docs/adr/README.md`](docs/adr/README.md) — bust-gravity generation lane: ADR 0002–0004 (math: `.101` ADR-0028–0034; calibration ledger: `.102` `.70_NSFW_Pipeline`) |
 | Metadata lab repo | `D:\.102_Chromatic_Tele` ([`docs/retired/2026-12-01_lab-split.md`](docs/retired/2026-12-01_lab-split.md)) |
 | Governance hub | **retired 2026-12-04** — no copy remains on D: or E: (verified 2026-12-09; the 2026-12-04 quarantine is gone) |
 

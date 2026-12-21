@@ -19,16 +19,17 @@
 5. March Models quarantine/allowlist meta: **moved off-tree** 2026-11-22 → `D:\_QUARANTINE_2026-11-22_tier1\models-docs\` (`MODEL_RATIONALIZATION_BASELINE_2026-03-23.md`, `MODEL_CATALOG.json`, `ARCHIVE_REVIEW_2026-10.md`). The old `Models` meta subfolder no longer exists. Not active policy.
 6. **Root files only:** hub docs (`COMFYUI_HUB.md`, `AGENTS.md`, …), `models.db`, `backup_db.ps1`, workspace JSON. No `_tmp_*.py` (see `archive/root_scratch_2026-11-22/`; audit in [`docs/ARCHIVE_PROVENANCE.md`](docs/ARCHIVE_PROVENANCE.md)).
 
-## Current generation stack (2026-12-09)
+## Current generation stack (2026-12-20)
 
 | Role | Host | Where | Weights / GB |
 |---|---|---|---|
-| Primary image host | **Krea-2** — NSFW, as FP8 / GGUF / INT8 / NVFP4 | `Models\diffusion_models\Krea-2\` | 10 / 108.33 |
-| LoRAs | `Krea2\` (`.01_NSFW`, `archetype`, `characters`, `control`, `style`) | `Models\loras\` | 169 / 38.22 |
+| Primary image host | **Krea-2** — NSFW, as FP8 / GGUF / INT8 / NVFP4 | `Models\diffusion_models\Krea-2\` | 13 / 146.58 |
+| Secondary image host | **MOSS-Image** — FP8 / INT8 ConvRot | `Models\diffusion_models\MOSS\` | 9 / 45.07 |
+| LoRAs | `Krea2\` (`.01_NSFW`, `archetype`, `characters`, `control`, `style`) and `MOSS\` | `Models\loras\` | 169 / 38.23 Krea-2; 24 / 5.24 MOSS |
 | Audio / Music | minimax-music3 | `Models\diffusion_models\minimax-music3\` (+ its text encoder and `dav` VAE) | 3 / 11.10 * |
 | Voice / TTS | MOSS-TTS, Qwen-TTS, Kokoro, RVC, Seed-VC | `TTS\`, `Models\moss-tts\`, `Models\qwen-tts\` | — |
 
-Measured 2026-12-09. The per-file table, with quantisation, is [`MODEL_HOSTS.md`](MODEL_HOSTS.md).
+Image-host and LoRA counts match [`MODEL_HOSTS.md`](MODEL_HOSTS.md) (measured 2026-12-19; MOSS control pull remeasured 2026-12-20) — treat that file as the canonical routing table rather than duplicating per-file details here. Music row measured 2026-12-09.
 
 \* Music weights are on disk (dit, text encoder, `dav` VAE) but **no workflow JSON in the repo mentions
 `minimax`** (audited 2026-12-09, [`docs/MODELS_STALE_AUDIT_2026-12-09.md`](docs/MODELS_STALE_AUDIT_2026-12-09.md)).

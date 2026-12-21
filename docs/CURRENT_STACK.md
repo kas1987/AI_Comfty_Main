@@ -22,7 +22,7 @@
 - Landing: [`COMFYUI_HUB.md`](../COMFYUI_HUB.md)
 - Rules: [`AGENTS.md`](../AGENTS.md)
 - Lab / pipeline: `D:\.102_Chromatic_Tele\AGENTS.md`, `D:\.102_Chromatic_Tele\.70_NSFW_Pipeline\AGENTS.md` ([`retired/2026-12-01_lab-split.md`](retired/2026-12-01_lab-split.md))
-- Checkpoints: [`MODEL_HOSTS.md`](../MODEL_HOSTS.md) (Krea-2 hosts only)
+- Checkpoints: [`MODEL_HOSTS.md`](../MODEL_HOSTS.md) (Krea-2 primary, MOSS-Image secondary)
 
 ## Archive index (do not resurrect in agents/docs)
 

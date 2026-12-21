@@ -1,4 +1,4 @@
-# Model Hosts — the tracked Krea-2 routing table
+# Model Hosts — the tracked Krea-2 and MOSS-Image routing table
 
 **This file is the one *versioned* statement of which checkpoint hosts the pipeline runs, and in
 which quantisation.** It exists because the deeper owner, `Models/CHECKPOINT_MASTER.md`, lives in a
@@ -7,7 +7,7 @@ changed but nothing in git did, and `AGENTS.md` kept routing new sessions at the
 — a checkpoint gone for weeks (see `TECH_ASSETS.md` §10, items 1–4). A host table that is not in git
 cannot be reviewed.
 
-Measured **2026-12-09**. Re-measure with the commands at the bottom; do not edit the numbers by hand.
+Measured **2026-12-19**. MOSS control pull remeasured **2026-12-20**. Re-measure with the commands at the bottom; do not edit the numbers by hand.
 
 ## Ownership — what answers which question
 
@@ -30,9 +30,10 @@ Rule: **if a doc needs a host path, it cites this file.** Do not restate the inv
 
 | Role | Host | Root | Quants on disk | Weights | GB |
 |---|---|---|---|---:|---:|
-| **Primary (NSFW + photoreal)** | **Krea-2** | `Models\diffusion_models\Krea-2\` | FP8, GGUF, INT8, NVFP4 | 10 | 108.33 |
+| **Primary (NSFW + photoreal + LoRA stack)** | **Krea-2** | `Models\diffusion_models\Krea-2\` | FP8, GGUF, INT8, NVFP4 | 13 | 146.58 |
+| **Secondary (candid realism + fast ideation)** | **MOSS-Image** | `Models\diffusion_models\MOSS\` | FP8, INT8 ConvRot | 9 | 45.07 |
 
-## Krea-2 — all 10 weights
+## Krea-2 — all 13 weights
 
 ComfyUI widget paths are relative to `Models\diffusion_models\`, **single backslash** (a doubled
 separator is an HTTP 400, not a style question):
@@ -48,14 +49,17 @@ for shelf tools.
 
 | GB | Path under `Models\diffusion_models\` | Selected by a live graph |
 |---:|---|---|
-| 12.24 | `Krea-2\NSFW\FP8 (native 4070)\gonzaLomoKrea2_v50_fp8.safetensors` | yes — 15 graphs |
+| 12.24 | `Krea-2\NSFW\FP8 (native 4070)\gonzaLomoKrea2_v50_fp8.safetensors` | yes — 15 graphs (#1 `krea2_xy` quality) |
+| 12.84 | `Krea-2\NSFW\FP8 (native 4070)\GonzalomoRedefinedFp8.safetensors` | no (added 2026-12-18; GonzaLomo + FinePorn v7 merge) |
 | 12.24 | `Krea-2\NSFW\FP8 (native 4070)\Krea2-SAT-DirtyUncut-fp8.safetensors` | no |
 | 12.24 | `Krea-2\NSFW\FP8 (native 4070)\Krea2-Ronin-V1-fp8.safetensors` | no |
 | 12.24 | `Krea-2\NSFW\FP8 (native 4070)\krea2_coloss_turbo_nsfw_fp8_scaled.safetensors` | no |
 | 12.24 | `Krea-2\NSFW\FP8 (native 4070)\Krea2-Serendipity-V3-fp8.safetensors` | no |
 | 11.94 | `Krea-2\NSFW\FP8 (native 4070)\lustify-v10-krea-turbo-fp8.safetensors` | yes — 21 graphs |
 | 7.74 | `Krea-2\NSFW\GGUF\lustifyNSFWCheckpoint_v10Krea2_3002352.gguf` | no |
-| 12.57 | `Krea-2\NSFW\INT\CyberRealistic_Krea2_V4.0_int8_convrot.safetensors` | no |
+| 12.57 | `Krea-2\NSFW\INT\CyberRealistic_Krea2_V4.0_int8_convrot.safetensors` | no (#1 `krea2_xy` speed/quality) |
+| 13.16 | `Krea-2\NSFW\INT\finepornV6TurboNSFW_v6INT8.safetensors` | no (added 2026-12-18; 36–39% faster than V7 NVFP4) |
+| 12.25 | `Krea-2\NSFW\INT\krea2EditSNOFSMerge_v16-int8_convrot.safetensors` | no (added 2026-12-18; v1.6 upgrade over v1.5 NVFP4) |
 | 7.75 | `Krea-2\NSFW\NVFP\FinePorn_V7_NVFP4.safetensors` | no |
 | 7.15 | `Krea-2\NSFW\NVFP\krea2EditSNOFSMerge_v15-nvfp4.safetensors` | yes — 6 graphs |
 
@@ -65,7 +69,32 @@ seat is chosen per run. Do not delete a seat on "no graph selects it" alone — 
 ([`docs/MODELS_STALE_AUDIT_2026-12-09.md`](docs/MODELS_STALE_AUDIT_2026-12-09.md)) separates seats
 that `Models\CHECKPOINT_MASTER.md` owns from weights nothing anywhere mentions.
 
-## LoRA shelf — 169 weights, 38.22 GB (Krea-2)
+## MOSS-Image — 9 weights, 45.07 GB (re-introduced 2026-12-18)
+
+ComfyUI widget paths are relative to `Models\diffusion_models\`, **single backslash**. INT8 ConvRot
+weights sit at the `MOSS\INT\` lane root; the FP8 seat sits at `MOSS\FP8 (native 4070)\`. Sidecars
+live under `Meta\` and `Docs\<stem>\`, matching the Krea-2 layout. Loader paths include the lane
+folder (`MOSS\INT\…` or `MOSS\FP8 (native 4070)\…`).
+
+| GB | Path under `Models\diffusion_models\` | Selected by a live graph |
+|---:|---|---|
+| 5.04 | `MOSS\INT\Dirty-MossV3-CONVROT8.safetensors` | yes — basic graphs `02`/`03` under `workflows\MOSS\` (raw night-flash candid realism; `25st`, `CFG 2.5`, `er_sde`, `30.1s`; `4.5s` w/ 4-step LoRA) |
+| 5.04 | `MOSS\INT\gonzaLomoMoss_v12_dmd_int8_convrot.safetensors` | yes — basic graph `01` under `workflows\MOSS\` (fast DMD ideation; `8st`, `CFG 1.0`, `euler`, `10.6s`) |
+| 5.04 | `MOSS\INT\juggernaut_moss_v1_int8_convrot.safetensors` | no (eval-queue seat) |
+| 4.74 | `MOSS\INT\Moody-Moss-Mix-V7.2_int8_convrot.safetensors` | no (eval-queue seat) |
+| 5.04 | `MOSS\INT\moss_image_sft_int8_convrot.safetensors` | yes — basic graphs `04`/`05` under `workflows\MOSS\` (official Edit r64 and CharRef host) |
+| 5.04 | `MOSS\INT\Moss-PaxSinica_V3_int8_convrot.safetensors` | no (eval-queue seat) |
+| 5.04 | `MOSS\INT\Ray_Moss_Artshoot_v1Re2_int8convrot.safetensors` | no (eval-queue seat) |
+| 5.04 | `MOSS\INT\Realism By Stable Yogi Moss V2.5 Extended INT8-ConvRot C97.safetensors` | no |
+| 5.04 | `MOSS\FP8 (native 4070)\Realism By Stable Yogi Moss V2.5 Extended fp8-scaled C97.safetensors` | no |
+
+The "no" rows are kept seats, not dead weight. Live graphs currently select Dirty-MossV3,
+gonzaLomoMoss v1.2 DMD, and official SFT INT8; the rest of the shelf is available per run. Eval-queue downloads land in
+`MOSS\INT\` (`scripts/download_moss_eval_queue.py`).
+
+Uses `Models\text_encoders\qwen3.5_9b_w4a8_gptq.safetensors` (`CLIPLoader type=moss_image`) for the live T2I/edit/CharRef graphs. The official color/depth template loads `Models\text_encoders\qwen3.5_9b_int8_convrot.safetensors`. VAE is `Models\vae\flux2-vae_small.safetensors`, latent node `EmptyFlux2LatentImage`. Keep MOSS LoRAs under `Models\loras\MOSS\` (separate from `Krea2\`).
+
+## LoRA shelf — 193 weights, 43.47 GB (Krea-2 + MOSS)
 
 | Shelf | Root | Weights | GB |
 |---|---|---:|---:|
@@ -74,10 +103,19 @@ that `Models\CHECKPOINT_MASTER.md` owns from weights nothing anywhere mentions.
 | Krea-2 `characters` | `Models\loras\Krea2\characters\` | 85 | 17.89 |
 | Krea-2 `control` | `Models\loras\Krea2\control\` | 2 | 1.02 |
 | Krea-2 `style` | `Models\loras\Krea2\style\` | 23 | 8.83 |
+| **MOSS** *(edit/control/distill/slider + RLY)* | `Models\loras\MOSS\` | 24 | 5.24 |
 
-`Krea2\characters\` holds 85 weights (17.89 GB) and `Krea2\` is the whole shelf: 169 weights
-(38.22 GB). The 2 MOSS-Image LoRAs were retired with their host on 2026-12-09
-(`Models\_archive\2026-12-09_retired_moss_image\MANIFEST.md`); the MOSS **speech** shelf under
+`Krea2\characters\` holds 85 weights (17.89 GB) and `Krea2\` totals 169 weights (38.23 GB).
+`Models\loras\MOSS\` holds 24 unique weights (5.24 GB): 10 earlier root edit/control/distill/anatomy/eval weights
+(`moss_image_edit_lora_rank_64_bf16`, `moss_image_color_depth_control`,
+`moss_image_sft_4_steps_lora_v2_600_avg_rank_72_bf16`, `moss_image_edit_charref_v2`,
+`breast_size_slider-moss-v1`, `RLY-MOSS-thighgap-v1-trigger-thighgap`,
+`armV5-moss-edit-lora`, `moss_image_edit_hq_armV5`, `lenovo_moss`,
+`Moss-RealismEnhancer-V1`), 7 community map-control LoRAs
+(`moss_image_sft_{pose,depth,canny,lineart,normal,scribble,segmentation}_control_lora`,
+hardlinked at the MOSS root and stored under `MOSS\control\`), plus 7 character LoRAs
+under `Models\loras\MOSS\RLY_Thot\` (0.97 GB: Cora, Bea, Adeline, Irena, Roxy, Helena, Jada —
+kept strictly off `Models\loras\Krea2\characters\RLY_Thot\`). The MOSS **speech** shelf under
 `Models\moss-tts\` is unrelated and untouched. LoRA discovery is dynamic (LoRA Manager) — a LoRA
 missing from a saved workflow is **not** evidence it is unused.
 
@@ -85,8 +123,9 @@ missing from a saved workflow is **not** evidence it is unused.
 
 | Purpose | Root | Weights | GB |
 |---|---|---:|---:|
-| Text encoders (Gemma4 / MiniMax / Qwen3.5 / Qwen3-VL / T5Gemma) | `Models\text_encoders\` | 5 | 29.84 |
-| VAEs (MiniMax music, SD `ae`) | `Models\vae\` | 2 | 0.51 |
+| Text encoders (Gemma4 / MiniMax / Qwen3.5 / Qwen3-VL / T5Gemma + `Krea-2/` heretic INT4/INT8) | `Models\text_encoders\` | 8 | 46.03 |
+| VAEs (MiniMax music, SD `ae`, `qwen_image_vae`, `flux2-vae_small`) | `Models\vae\` | 4 | 0.98 |
+| Geometry estimators (Depth Anything V2/V3 + MoGe 3) | `Models\geometry_estimation\` | 3 | 3.94 |
 | Audio host — MiniMax music3 | `Models\diffusion_models\minimax-music3\` | 1 | 2.33 |
 
 `checkpoints\`, `clip\` and `controlnet\` are **empty by design** as of 2026-12-09 (SDXL dual-CLIP,
@@ -128,6 +167,10 @@ SNOFS (adherence) and Realism Engine (texture) around 0.4–0.6; prompt **"photo
 ```powershell
 # per-host weight count and size
 Get-ChildItem Models\diffusion_models\Krea-2 -Recurse -File |
+  Where-Object { $_.Extension -in '.safetensors','.gguf' } |
+  Measure-Object Length -Sum | Select-Object Count,@{n='GB';e={[math]::Round($_.Sum/1GB,2)}}
+
+Get-ChildItem Models\diffusion_models\MOSS -Recurse -File |
   Where-Object { $_.Extension -in '.safetensors','.gguf' } |
   Measure-Object Length -Sum | Select-Object Count,@{n='GB';e={[math]::Round($_.Sum/1GB,2)}}
 

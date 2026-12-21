@@ -11,6 +11,8 @@ Agents that **automate** Art, Hub, LM Studio, or local CLIs on this drive.
 2. **Mutex** — From any drive: `python -m chromatic_router status`; read `holder` before starting Art or loading a VLM.  
    **Done when:** `holder` is compatible with the action (no Art while `lmstudio`, no VLM load while `comfy`).
 
+   **Ollama (2026-12-19, Atlas ADR-0022):** target client ≥ `0.40.24` (deployed `0.40.24` on 2026-12-19 with User env vars below and winget blocking pin). Set on Ollama startup: `OLLAMA_KV_CACHE_DISK_TTL=12h`, `OLLAMA_KV_CACHE_DISK_SIZE=4GB`. Use **either** Ollama **or** LM Studio for a VLM job after mutex check.
+
 3. **Checkpoints** — Read `MODEL_HOSTS.md` before choosing weights; scoring lanes live under `ComfyUI-Art/library/` + `Models/PIPELINE_CHECKPOINTS.json` (generated).  
    **Done when:** chosen host is Krea-2-era and not a purged SDXL/Pony name.
 
@@ -76,8 +78,9 @@ NSFW automation & metadata lab depth: `D:\.102_Chromatic_Tele\AGENTS.md` and `D:
 |-------|------|-------------|
 | Metadata lab / NSFW pipeline | `D:\.102_Chromatic_Tele` | yes |
 | LoRA Lab | `D:\.003_LoRA_Lab` (compat junction `.000_AI_LoRA_Lab` retired 2026-12-09) | yes |
-| Studio Lib | `D:\.117_Studio_Lib` (compat junction `.000_AI_Studio_Lib` retired 2026-12-09) | yes |
+| Studio Lib | `D:\.122_Studio_Lib` (legacy docs may say `D:\.117_Studio_Lib`; compat junction `.000_AI_Studio_Lib` retired 2026-12-09) | yes |
 | Atlas profiles | `D:\.101_Persona_Metadata_Atlas` | yes |
+| Watermark catalog | `D:\.000_CUI\.80_DBs\watermarks\` | [`docs/WATERMARK_CATALOG.md`](WATERMARK_CATALOG.md) |
 | Chromatic nodes | `D:\.110_Chromatic_Nodes` | yes |
 | Reference studio | `D:\.115_Chromatic_Reference_Studio` | yes |
 | GPU router | `E:\.000_Repos\Chromatic_Router` | yes |
