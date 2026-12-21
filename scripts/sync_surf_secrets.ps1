@@ -5,8 +5,11 @@ $ErrorActionPreference = "Stop"
 $SecretsScript = Join-Path $PSScriptRoot "hub_secrets.py"
 $HubRoot = Split-Path -Parent $PSScriptRoot
 $HfDir = Join-Path $HubRoot "HuggingFace"
+# pandas/openpyxl live in the dedicated hub-scripts venv (was the global Python311 site-packages).
+$PyTools = Join-Path $HubRoot 'tools\hub-scripts\.venv\Scripts\python.exe'
+if (-not (Test-Path -LiteralPath $PyTools)) { $PyTools = 'python' }
 
-$jsonOutput = & python $SecretsScript sync --hub-root $HubRoot
+$jsonOutput = & $PyTools $SecretsScript sync --hub-root $HubRoot
 if ($LASTEXITCODE -ne 0) {
     Write-Error "Nothing synced — is Surf.xlsx at $env:USERPROFILE\OneDrive\Desktop\Surf.xlsx?"
 }

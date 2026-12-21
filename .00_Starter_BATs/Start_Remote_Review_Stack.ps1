@@ -6,8 +6,10 @@ $ErrorActionPreference = 'Stop'
 $Root = Split-Path -Parent $PSScriptRoot
 $Tailscale = 'C:\Program Files\Tailscale\tailscale.exe'
 $PyArt = "$Root\ComfyUI-Art\.venv\Scripts\python.exe"
-$Py311 = 'C:\Users\kas41\AppData\Local\Programs\Python\Python311\python.exe'
-if (-not (Test-Path -LiteralPath $Py311)) { $Py311 = 'python' }
+# Atlas Viewer API has its own venv (fastapi + uvicorn[standard]) — was previously run from
+# the ad-hoc global Python311 site-packages, removed 2026-12-09.
+$PyAtlasApi = 'D:\.101_Persona_Metadata_Atlas\viewer\api\.venv\Scripts\python.exe'
+if (-not (Test-Path -LiteralPath $PyAtlasApi)) { $PyAtlasApi = 'python' }
 
 function Test-Http200([string]$Url) {
     try {
@@ -36,7 +38,7 @@ if ($LASTEXITCODE -ne 0 -or $ArtPort -notmatch '^\d+$') { throw 'Could not read 
 Write-Host '2) Atlas Viewer :8000...'
 if (-not (Test-Http200 'http://127.0.0.1:8000/api/health')) {
     $log = 'D:\.101_Persona_Metadata_Atlas\viewer\api\atlas_viewer_headless.log'
-    $atlasPid = Start-DetachedPython $Py311 @('-m', 'uvicorn', 'main:app', '--host', '127.0.0.1', '--port', '8000') `
+    $atlasPid = Start-DetachedPython $PyAtlasApi @('-m', 'uvicorn', 'main:app', '--host', '127.0.0.1', '--port', '8000') `
         'D:\.101_Persona_Metadata_Atlas\viewer\api' $log
     $deadline = (Get-Date).AddSeconds(30)
     while ((Get-Date) -lt $deadline) {

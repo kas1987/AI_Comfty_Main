@@ -310,6 +310,7 @@ def write_checkpoint_sidecar(
     dest_dir: Path,
     *,
     mirror_dir: Path | None = META_MIRROR,
+    sub_type: str = "checkpoint",
 ) -> dict[str, Path]:
     """Fetch metadata via ``provider`` and write LoRA-Manager + raw sidecar files."""
     dest_dir.mkdir(parents=True, exist_ok=True)
@@ -390,7 +391,7 @@ def write_checkpoint_sidecar(
         "hash_status": "completed" if info.sha256 else ("pending" if not weight_path.is_file() else "unknown"),
         "autov3": None,
         "quantization": info.quantization,
-        "sub_type": "checkpoint",
+        "sub_type": sub_type,
     }
     lm_meta.update(extra)
 
@@ -407,7 +408,10 @@ def write_checkpoint_sidecar(
     return paths
 
 
-def fetch_sidecar_for_target(target: Any, dest_dir: Path) -> dict[str, Path]:
+def fetch_sidecar_for_target(
+    target: Any, dest_dir: Path, *, mirror_dir: Path | None = META_MIRROR,
+    sub_type: str = "checkpoint",
+) -> dict[str, Path]:
     """Write sidecars for a ``WeightTarget``-like object (``weights_fetch`` hook)."""
     stem = target.local_name.removesuffix(".safetensors")
     if target.kind == "hf":
@@ -420,4 +424,4 @@ def fetch_sidecar_for_target(target: Any, dest_dir: Path) -> dict[str, Path]:
         )
     else:
         raise ValueError(f"unknown target kind: {target.kind}")
-    return write_checkpoint_sidecar(provider, stem, dest_dir)
+    return write_checkpoint_sidecar(provider, stem, dest_dir, mirror_dir=mirror_dir, sub_type=sub_type)

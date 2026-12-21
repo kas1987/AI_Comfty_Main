@@ -34,9 +34,9 @@ else {
     Log "OK: no krea/Krea-2-Raw HF cache dir"
 }
 
-$py = "python"
-if (Test-Path "C:\Users\kas41\AppData\Local\Programs\Python\Python311\python.exe") {
-    $py = "C:\Users\kas41\AppData\Local\Programs\Python\Python311\python.exe"
+$py = Join-Path $Root 'tools\hub-scripts\.venv\Scripts\python.exe'
+if (-not (Test-Path -LiteralPath $py)) {
+    $py = "python"
 }
 
 Log "--- check_knowledge ---"
@@ -47,8 +47,9 @@ if ($knExit -ne 0) {
 }
 
 if (Get-Command hf -ErrorAction SilentlyContinue) {
-    Log "--- hf cache scan ---"
-    hf cache scan *>&1 | ForEach-Object { Log $_ }
+    # huggingface_hub 1.x CLI: `cache scan` no longer exists; `cache list` is the read-only scan.
+    Log "--- hf cache list ---"
+    hf cache list *>&1 | ForEach-Object { Log $_ }
 }
 
 Log "=== weekly_hub_maintenance end ==="
