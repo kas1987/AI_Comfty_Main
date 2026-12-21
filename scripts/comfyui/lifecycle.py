@@ -52,8 +52,8 @@ def port_available(profile):
     except OSError:
         return False
 
-def ensure(profile, *, timeout=180.0, status_only=False):
-    """Start one profile in a visible console. Return (exit code, report, process)."""
+def ensure(profile, *, timeout=180.0, status_only=False, all_custom_nodes=False, headless=False):
+    """Start one profile (windowed or headless daemon). Return (exit code, report, process)."""
     report = probe_profile(profile)
     if report.ready:
         return 0, {'detail': 'already running', 'spawned': False, **asdict(report)}, None
@@ -80,8 +80,27 @@ def ensure(profile, *, timeout=180.0, status_only=False):
                 profile.output_directory.mkdir(parents=True, exist_ok=True)
                 if profile.user_directory:
                     profile.user_directory.mkdir(parents=True, exist_ok=True)
-                proc = subprocess.Popen(build_argv(profile), cwd=ART_ROOT,
-                                        env=build_environment(dict(os.environ), profile))
+                argv = build_argv(profile, all_custom_nodes=all_custom_nodes, headless=headless)
+                popen_kwargs: dict[str, object] = {
+                    'cwd': ART_ROOT,
+                    'env': build_environment(dict(os.environ), profile),
+                }
+                log_handle = None
+                if headless:
+                    log_dir = ART_ROOT / 'user' / 'logs'
+                    log_dir.mkdir(parents=True, exist_ok=True)
+                    log_path = log_dir / f'{profile.name}_daemon.log'
+                    log_handle = log_path.open('ab')
+                    popen_kwargs['stdout'] = log_handle
+                    popen_kwargs['stderr'] = subprocess.STDOUT
+                    popen_kwargs['stdin'] = subprocess.DEVNULL
+                    if sys.platform == 'win32':
+                        popen_kwargs['creationflags'] = getattr(subprocess, 'CREATE_NO_WINDOW', 0x08000000)
+                try:
+                    proc = subprocess.Popen(argv, **popen_kwargs)
+                finally:
+                    if log_handle is not None:
+                        log_handle.close()
                 lease.process_started()
                 deadline = time.monotonic() + timeout
                 while time.monotonic() < deadline:

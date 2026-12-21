@@ -22,6 +22,8 @@ def main(argv=None):
     mode.add_argument('--stop', action='store_true')
     mode.add_argument('--port', action='store_true')
     parser.add_argument('--timeout', type=float, default=180.0)
+    parser.add_argument('--all-custom-nodes', action='store_true', help='Load every installed custom node without whitelisting.')
+    parser.add_argument('--headless', action='store_true', help='Run without opening a browser or console window, logging to user/logs/<profile>_daemon.log.')
     args = parser.parse_args(argv)
     os.environ["CHROMATIC_ROUTER_DISABLED"] = "1"
     profile = get_profile(args.profile)
@@ -29,7 +31,8 @@ def main(argv=None):
         print(profile.port)
         return 0
     if args.print_argv:
-        print(json.dumps({'profile': profile.name, 'argv': build_argv(profile)}, indent=2))
+        argv_out = build_argv(profile, all_custom_nodes=args.all_custom_nodes, headless=args.headless)
+        print(json.dumps({'profile': profile.name, 'argv': argv_out}, indent=2))
         return 0
     if args.check:
         report = probe_profile(profile, timeout=min(args.timeout, 10.0))
@@ -39,7 +42,7 @@ def main(argv=None):
         code, result = stop(profile)
         print(json.dumps(result, indent=2))
         return code
-    code, result, proc = ensure(profile, timeout=args.timeout)
+    code, result, proc = ensure(profile, timeout=args.timeout, all_custom_nodes=args.all_custom_nodes, headless=args.headless)
     print(json.dumps(result, indent=2), flush=True)
     if code == 0 and proc is not None:
         return proc.wait()

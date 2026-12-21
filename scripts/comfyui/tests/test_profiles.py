@@ -65,6 +65,20 @@ def test_launch_plan_uses_profile_data() -> None:
     ]
 
 
+def test_launch_plan_all_custom_nodes_omits_whitelist() -> None:
+    args = build_argv(ART, all_custom_nodes=True)
+    assert "--disable-all-custom-nodes" not in args
+    assert "--whitelist-custom-nodes" not in args
+    assert "--port" in args and "8188" in args
+
+
+def test_launch_plan_headless_omits_auto_launch() -> None:
+    args = build_argv(ART, headless=True)
+    assert "--auto-launch" not in args
+    assert "--port" in args and "8188" in args
+    assert "--whitelist-custom-nodes" in args
+
+
 def test_studio_environment_is_profile_scoped() -> None:
     base = {"PATH": "unchanged"}
     env = build_environment(base, STUDIO)

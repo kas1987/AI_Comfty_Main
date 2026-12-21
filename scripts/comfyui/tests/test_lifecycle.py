@@ -175,7 +175,7 @@ def test_isolated_real_process_start_and_guarded_stop(monkeypatch, tmp_path):
     monkeypatch.setattr(life, 'LOCK_PATH', tmp_path / 'start.lock')
     monkeypatch.setattr(life, 'PROFILES', {'fixture': profile})
     monkeypatch.setattr(life, 'startup_lease', lambda: nullcontext(FakeLease()))
-    monkeypatch.setattr(life, 'build_argv', lambda p: [sys.executable, str(main), '--port', str(p.port), '--output-directory', str(p.output_directory)])
+    monkeypatch.setattr(life, 'build_argv', lambda p, **_kwargs: [sys.executable, str(main), '--port', str(p.port), '--output-directory', str(p.output_directory)])
     proc = None
     try:
         code, result, proc = life.ensure(profile, timeout=15)

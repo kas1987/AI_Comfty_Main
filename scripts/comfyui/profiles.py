@@ -19,7 +19,7 @@ DRIVE_ROOT = Path(ROOT.anchor)
 ART_ROOT = ROOT / "ComfyUI-Art"
 ART_PYTHON = ART_ROOT / ".venv" / "Scripts" / "python.exe"
 MEDIA_ROOT = DRIVE_ROOT / ".121_Studio_Media"
-STUDIO_ROOT = DRIVE_ROOT / ".117_Studio_Lib"
+STUDIO_ROOT = DRIVE_ROOT / ".122_Studio_Lib"
 
 
 @dataclass(frozen=True)
@@ -73,6 +73,8 @@ ART = RuntimeProfile(
         "comfyui-krea2edit",
         "comfyui-krea2-controlnet",
         "ComfyUI-LivePortraitKJ",
+        "moss_image_charref",
+        "comfyui_controlnet_aux",
     ),
     expected_nodes=(
         "UnetLoaderGGUF",
@@ -88,6 +90,9 @@ ART = RuntimeProfile(
         "Chromatic_PromptSlot",
         "PerfectLabStudio",
         "RedNightStudio",
+        "MossCharRefLayout",
+        "DWPreprocessor",
+        "DepthAnythingV2Preprocessor",
     ),
     expected_node_modules=(
         "custom_nodes.ComfyUI-GGUF",
@@ -102,6 +107,8 @@ ART = RuntimeProfile(
         "custom_nodes.Chromatic_Nodes",
         "custom_nodes.Chromatic_Photo_Studio",
         "custom_nodes.RedNight_Studio",
+        "custom_nodes.moss_image_charref",
+        "custom_nodes.comfyui_controlnet_aux",
     ),
     expected_extensions=(
         "Atlas",
@@ -188,8 +195,13 @@ def get_profile(name: str) -> RuntimeProfile:
         raise ValueError(f"unknown ComfyUI profile {name!r}; choose from: {choices}") from exc
 
 
-def build_argv(profile: RuntimeProfile) -> list[str]:
-    """Build the foreground main.py command used by the windowed launchers."""
+def build_argv(
+    profile: RuntimeProfile,
+    *,
+    all_custom_nodes: bool = False,
+    headless: bool = False,
+) -> list[str]:
+    """Build the main.py command used by windowed or headless launchers."""
     args = [
         str(ART_PYTHON),
         str(ART_ROOT / "main.py"),
@@ -200,14 +212,15 @@ def build_argv(profile: RuntimeProfile) -> list[str]:
     ]
     if profile.user_directory is not None:
         args.extend(("--user-directory", str(profile.user_directory)))
-    if profile.auto_launch:
+    if profile.auto_launch and not headless:
         args.append("--auto-launch")
     if profile.enable_manager:
         args.append("--enable-manager")
     args.extend(("--output-directory", str(profile.output_directory)))
-    args.append("--disable-all-custom-nodes")
-    args.append("--whitelist-custom-nodes")
-    args.extend(profile.whitelist)
+    if not all_custom_nodes:
+        args.append("--disable-all-custom-nodes")
+        args.append("--whitelist-custom-nodes")
+        args.extend(profile.whitelist)
     return args
 
 
