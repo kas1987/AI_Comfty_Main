@@ -23,6 +23,7 @@ Reads the canonical hub profile JSONs and author plates live on disk and compute
 
 - Local-only workstation tool: Vite dev UI on `http://127.0.0.1:5174`, Rust API on `http://127.0.0.1:8788`, launched via `.00_Starter_BATs\Start_RLY_HITL_Viewer.ps1` or `npm run server` + `npm run dev` from `apps/rly-hitl/`.
 - Per-character review notes persist directly to `docs/rly/hitl_notes/{slug}.txt` (`Ctrl+\``).
+- Per-character analysis history is read from `docs/rly/analysis/characters/{slug}.json` when that sidecar exists. Missing sidecars are treated as absent.
 - Images start blurred by default (`B` toggles) to match the sibling Atlas review apps.
 - Cached 440px WebP thumbnails are generated read-only into `apps/rly-hitl/.cache/thumbs/` via `python apps/rly-hitl/scripts/build_thumbs.py`; the hero still serves original full-resolution files.
 - Workspace layout preferences (theme, blur, open cards, drawer widths, minimized state) persist locally in browser `localStorage`.
@@ -35,13 +36,17 @@ Reads the canonical hub profile JSONs and author plates live on disk and compute
   - Consolidated summary cards with inline contradiction highlights, flag digests, and a pop-out detail review view supporting `Review`/`JSON` toggle, `←`/`→` card navigation, `Esc` close, and `Lived week` group filtering.
   - Resizable, minimizable side drawers (`[` and `]`), full-canvas gallery mode (double-clicking the character name tab), bottom auto-saving notes panel (`Ctrl+\``), and 3 chrome themes (`blue`, `purple`, `dark`).
   - Read-only on profiles and source media: viewer computes flags as a review aid and does not mutate `review_status` or author profile JSONs.
+  - Read-only analysis history on the dossier: pass ids, still-pass final direction, population bust action and cup, and family match. The viewer never writes analysis files.
 - Technical constraints:
   - Local loopback binding only (`127.0.0.1`).
   - Author plates only (no LoRA preview substitution); handles `.jpg` files that are actually PNG, WebP, or MP4 by sniffing magic bytes.
   - Source media can exceed 37 MB per file; thumbnails must remain cached/lazy-loaded to stay responsive.
+  - Notes `PUT` remains the only viewer write.
+- Decided product facts:
+  - Reviewers do not edit profile fields in the UI. Canon stays single-source; notes save separately.
+  - Flipping `review_status` from `unreviewed` stays outside this app. Sign-off remains a validated CLI pass.
+  - Analysis history is read-only in the viewer.
 - Explicitly undecided product facts:
-  - Whether reviewers will ever edit profile fields directly in the UI (currently read-only aid; notes save separately).
-  - Whether a workflow to flip `review_status` from `unreviewed` belongs inside this app (`open decision`).
   - Whether `buildPath` for future Impeccable visual work should be `comp` or `code` (unset in `.impeccable/config.json`).
 
 ## Brand Commitments
@@ -58,8 +63,9 @@ Reads the canonical hub profile JSONs and author plates live on disk and compute
 
 - 78 live adult character profiles under `docs/rly/profiles/*_profile.json` with uniform schema (`background`, `personality`, `personality_layers`, `vitals`, `veil_bond`, `social`, `desire`, `lifestyle`, `lived`, `mbti`, `health`, `service`, `prompt_clauses`).
 - 1,054 author plate files (`Models/loras/Krea2/characters/RLY_Thot/*/author/`, ~3.8 GB source; 1,017 cached 440px WebP thumbs totaling 31.96 MB).
-- Rust unit tests (`apps/rly-hitl/server/src/flags.rs`, `photos.rs`): 3 passing tests (`aspen_is_not_p0`, `winnie_gets_p0_age_and_car_flags`, `rejects_path_escape_and_non_author_names`).
-- ADR context: `docs/adr/0028-rly-hitl-lived-in-review.md` and `docs/adr/0029-rly-hitl-profile-viewer.md` (`apps/rly-hitl/README.md` and ADR 0029 are currently behind the latest chrome).
+- 78 analysis history sidecars under `docs/rly/analysis/characters/{slug}.json`.
+- Rust unit tests (`apps/rly-hitl/server/src/flags.rs`, `photos.rs`, `main.rs`): flag, media-name, and analysis-sidecar path checks, including path-escape rejection.
+- ADR context: `docs/adr/0028-rly-hitl-lived-in-review.md`, `docs/adr/0029-rly-hitl-profile-viewer.md`, `docs/adr/0037-rly-hitl-viewer-contract-and-notes-boundary.md`, and `docs/adr/0040-rly-analysis-findings-as-historical-metadata.md`.
 - Absent (must not be fabricated): external user accounts, deployment URLs, telemetry dashboards, pricing, legal pages, or public marketing copy.
 
 ## Product Principles
@@ -67,7 +73,7 @@ Reads the canonical hub profile JSONs and author plates live on disk and compute
 1. **Canon stays single-source:** compute flags live from `docs/rly/profiles/` and read author plates directly—never fork character data into a second store.
 2. **Surface contradictions immediately:** default to Core Review cards and highlight disagreements (age vs. bracket, car vs. commute, under-21 gates) before deep prose.
 3. **Keep media private-by-default and fast:** start blurred, serve cached thumbnails for grids, and keep full-resolution originals for the active hero.
-4. **Separate review from authoring:** log human findings to `hitl_notes/{slug}.txt` rather than silently overwriting canon.
+4. **Separate review from authoring:** log human findings to `hitl_notes/{slug}.txt` rather than silently overwriting canon. Analysis history stays a read-only sidecar beside the live profile.
 5. **Respect desktop workbench ergonomics:** keyboard-first toggles (`B`, `Ctrl+\``, `[`, `]`, `Esc`, `←`/`→`), hidden scrollbars, and reversible focus views.
 
 ## Accessibility & Inclusion

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import type { Flag, PhotoSet } from "./types";
+import type { AnalysisHistory, AnalysisPass, Flag, PhotoSet } from "./types";
 
 function asObj(value: unknown): Record<string, unknown> {
   return value && typeof value === "object" && !Array.isArray(value)
@@ -19,6 +19,58 @@ function asText(value: unknown): string {
 
 function hasFlag(flags: Flag[], prefix: string): boolean {
   return flags.some((f) => f.path === prefix || f.path.startsWith(`${prefix}.`));
+}
+
+function nonemptyText(value: unknown): string {
+  return typeof value === "string" ? value.trim() : "";
+}
+
+function isAnalysisPass(value: unknown): value is AnalysisPass {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return false;
+  const pass = value as Record<string, unknown>;
+  return (
+    nonemptyText(pass.pass_id) !== "" &&
+    nonemptyText(pass.kind) !== "" &&
+    nonemptyText(pass.source) !== "" &&
+    nonemptyText(pass.status) !== "" &&
+    !!pass.finding &&
+    typeof pass.finding === "object" &&
+    !Array.isArray(pass.finding)
+  );
+}
+
+function analysisPasses(history: AnalysisHistory | null | undefined): AnalysisPass[] {
+  if (!Array.isArray(history?.passes)) return [];
+  return history.passes.filter(isAnalysisPass);
+}
+
+function passFindingSummary(pass: AnalysisPass): string {
+  const finding = asObj(pass.finding);
+  const stillPass = asObj(finding.still_pass);
+  const crossTeam = asObj(finding.cross_team);
+  return (
+    [
+      asText(pass.status),
+      asText(finding.bust_action),
+      asText(finding.cup_est),
+      asText(stillPass.final_direction),
+      crossTeam.family_match === true || crossTeam.family_match === false
+        ? `family match ${familyMatchText(crossTeam.family_match)}`
+        : "",
+    ]
+      .filter(Boolean)
+      .join(" · ") || "—"
+  );
+}
+
+function passFamilyMismatch(pass: AnalysisPass): boolean {
+  return asObj(asObj(pass.finding).cross_team).family_match === false;
+}
+
+function familyMatchText(value: unknown): string {
+  if (value === true) return "yes";
+  if (value === false) return "no";
+  return "—";
 }
 
 // Curated handwriting fonts installed locally on Windows, tuned for paper stock.
@@ -136,6 +188,7 @@ export default function DossierSheet({
   flags,
   priority,
   photos,
+  analysis,
   activePhoto,
   onSelectPhoto,
   onOpenLightbox,
@@ -145,6 +198,7 @@ export default function DossierSheet({
   flags: Flag[];
   priority: string;
   photos?: PhotoSet;
+  analysis?: AnalysisHistory | null;
   activePhoto: string | null;
   onSelectPhoto: (url: string) => void;
   onOpenLightbox: () => void;
@@ -311,6 +365,7 @@ export default function DossierSheet({
 
   const hasTuning = Object.keys(tuning).length > 0;
   const obsText = asText(layers.tertiary) || personality || "No margin observation recorded.";
+  const historyPasses = analysisPasses(analysis);
 
   return (
     <article className="dossier-sheet">
@@ -505,6 +560,26 @@ export default function DossierSheet({
           {withheld ? (
             <p className="spectrum-note">Desire measures withheld (under-21 gate or unauthored).</p>
           ) : null}
+        </section>
+      ) : null}
+
+      {historyPasses.length ? (
+        <section className="analysis-history-band" aria-label="Analysis history">
+          <h2 className="section-kicker">Analysis History</h2>
+          <p className="analysis-history-note">Read-only sidecar findings. Canon and review status stay unchanged.</p>
+          <div className="analysis-history-grid">
+            {historyPasses.map((pass, index) => (
+              <div
+                className={passFamilyMismatch(pass) ? "analysis-history-row mismatch" : "analysis-history-row"}
+                key={`${pass.pass_id}-${index}`}
+              >
+                <span className="analysis-history-k">Pass</span>
+                <span className="analysis-history-v">
+                  {pass.pass_id} · {passFindingSummary(pass)}
+                </span>
+              </div>
+            ))}
+          </div>
         </section>
       ) : null}
 

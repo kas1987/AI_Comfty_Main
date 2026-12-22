@@ -345,6 +345,7 @@ export default function App() {
               flags={flags}
               priority={payload.priority}
               photos={payload.photos}
+              analysis={payload.analysis}
               activePhoto={activePhoto}
               onSelectPhoto={setActivePhoto}
               onOpenLightbox={() => setLightboxOpen(true)}

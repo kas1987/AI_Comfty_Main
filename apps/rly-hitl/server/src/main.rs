@@ -51,6 +51,7 @@ struct ProfilePayload {
     flags: Vec<Flag>,
     priority: String,
     photos: PhotoSet,
+    analysis: Option<Value>,
 }
 
 fn hub_root() -> PathBuf {
@@ -66,6 +67,69 @@ fn hub_root() -> PathBuf {
 
 fn profiles_dir(root: &FsPath) -> PathBuf {
     root.join("docs").join("rly").join("profiles")
+}
+
+fn analysis_dir(root: &FsPath) -> PathBuf {
+    root.join("docs")
+        .join("rly")
+        .join("analysis")
+        .join("characters")
+}
+
+fn analysis_path(root: &FsPath, slug: &str) -> Option<PathBuf> {
+    if !photos::valid_slug(slug) {
+        return None;
+    }
+    let dir = analysis_dir(root);
+    let file_name = format!("{slug}.json");
+    let path = dir.join(&file_name);
+    if path.file_name().and_then(|name| name.to_str()) != Some(file_name.as_str()) {
+        return None;
+    }
+    let canon_dir = std::fs::canonicalize(&dir).ok()?;
+    let canon_path = std::fs::canonicalize(&path).ok()?;
+    if !canon_path.starts_with(&canon_dir) || !canon_path.is_file() {
+        return None;
+    }
+    Some(canon_path)
+}
+
+fn nonempty_str(value: &Value, key: &str) -> bool {
+    value
+        .get(key)
+        .and_then(Value::as_str)
+        .is_some_and(|text| !text.trim().is_empty())
+}
+
+fn history_pass_ok(value: &Value) -> bool {
+    value.is_object()
+        && nonempty_str(value, "pass_id")
+        && nonempty_str(value, "kind")
+        && nonempty_str(value, "source")
+        && nonempty_str(value, "status")
+        && value.get("finding").is_some_and(Value::is_object)
+}
+
+fn analysis_history_ok(value: &Value, slug: &str) -> bool {
+    value.get("schema").and_then(Value::as_str) == Some("rly.character_analysis_history.v1")
+        && value.get("slug").and_then(Value::as_str) == Some(slug)
+        && value.get("canon_overwrite").and_then(Value::as_bool) == Some(false)
+        && value.get("review_status_unchanged").and_then(Value::as_bool) == Some(true)
+        && value.get("passes").and_then(Value::as_array).is_some_and(|rows| {
+            !rows.is_empty() && rows.iter().all(history_pass_ok)
+        })
+}
+
+fn load_analysis(root: &FsPath, slug: &str) -> Option<Value> {
+    let path = analysis_path(root, slug)?;
+    let text = fs::read_to_string(path).ok()?;
+    let value: Value = serde_json::from_str(&text).ok()?;
+    if analysis_history_ok(&value, slug) {
+        Some(value)
+    } else {
+        eprintln!("warning: omitting malformed analysis history for {slug}");
+        None
+    }
 }
 
 fn thumb_cache_path(root: &FsPath, slug: &str, src_path: &FsPath) -> Option<PathBuf> {
@@ -178,6 +242,7 @@ async fn profile(
             priority: priority_for(&flags),
             flags,
             photos: photo_set(&root, &slug, Some(&profile)),
+            analysis: load_analysis(&root, &slug),
             profile,
         })
     })
@@ -336,4 +401,103 @@ async fn main() {
         .await
         .expect("bind HITL port");
     axum::serve(listener, app).await.expect("serve HITL API");
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn analysis_sidecar_loads_asha_and_rejects_path_escape() {
+        let root = hub_root();
+        let path = analysis_path(&root, "asha").expect("asha sidecar path");
+        assert_eq!(
+            path.file_name().and_then(|name| name.to_str()),
+            Some("asha.json")
+        );
+        let normalized = path.to_string_lossy().replace('\\', "/");
+        assert!(
+            normalized.ends_with("docs/rly/analysis/characters/asha.json"),
+            "unexpected sidecar path: {normalized}"
+        );
+
+        let history = load_analysis(&root, "asha").expect("real asha sidecar");
+        assert_eq!(
+            history.get("schema").and_then(Value::as_str),
+            Some("rly.character_analysis_history.v1")
+        );
+        assert_eq!(history.get("slug").and_then(Value::as_str), Some("asha"));
+
+        for escaped in ["../asha", "asha/../phoenix", "..\\asha", "asha.json", ""] {
+            assert!(
+                analysis_path(&root, escaped).is_none(),
+                "path escape should be rejected: {escaped}"
+            );
+            assert!(load_analysis(&root, escaped).is_none());
+        }
+
+        assert!(load_analysis(&root, "nosuchcharactersidecar").is_none());
+
+        let mut bad = history.clone();
+        bad["canon_overwrite"] = Value::Bool(true);
+        assert!(!analysis_history_ok(&bad, "asha"));
+        bad["canon_overwrite"] = Value::Bool(false);
+        bad["slug"] = Value::String("bea".to_string());
+        assert!(!analysis_history_ok(&bad, "asha"));
+    }
+
+    #[test]
+    fn analysis_history_rejects_null_and_incomplete_passes() {
+        let root = hub_root();
+        let history = load_analysis(&root, "asha").expect("real asha sidecar");
+        assert!(analysis_history_ok(&history, "asha"));
+
+        let mut null_pass = history.clone();
+        null_pass["passes"] = serde_json::json!([null]);
+        assert!(!analysis_history_ok(&null_pass, "asha"));
+
+        let mut missing_pass_id = history.clone();
+        missing_pass_id["passes"] = serde_json::json!([{
+            "kind": "holistic_body_hypothesis",
+            "source": "docs/rly/population_alignment.json",
+            "status": "estimated_hypothesis",
+            "finding": {}
+        }]);
+        assert!(!analysis_history_ok(&missing_pass_id, "asha"));
+
+        let mut missing_kind = history.clone();
+        missing_kind["passes"] = serde_json::json!([{
+            "pass_id": "population_alignment.v1",
+            "source": "docs/rly/population_alignment.json",
+            "status": "estimated_hypothesis",
+            "finding": {}
+        }]);
+        assert!(!analysis_history_ok(&missing_kind, "asha"));
+
+        let mut empty_required = history.clone();
+        empty_required["passes"] = serde_json::json!([{
+            "pass_id": "",
+            "kind": "holistic_body_hypothesis",
+            "source": "docs/rly/population_alignment.json",
+            "status": "estimated_hypothesis",
+            "finding": {}
+        }]);
+        assert!(!analysis_history_ok(&empty_required, "asha"));
+
+        let mut missing_finding = history.clone();
+        missing_finding["passes"] = serde_json::json!([{
+            "pass_id": "population_alignment.v1",
+            "kind": "holistic_body_hypothesis",
+            "source": "docs/rly/population_alignment.json",
+            "status": "estimated_hypothesis"
+        }]);
+        assert!(!analysis_history_ok(&missing_finding, "asha"));
+
+        let mut mixed = history.clone();
+        mixed["passes"] = serde_json::json!([
+            history["passes"][0].clone(),
+            null
+        ]);
+        assert!(!analysis_history_ok(&mixed, "asha"));
+    }
 }

@@ -29,9 +29,26 @@ export type RosterItem = {
   personality: string;
 };
 
+export type AnalysisPass = {
+  pass_id: string;
+  kind: string;
+  source: string;
+  status: string;
+  finding: Record<string, unknown>;
+};
+
+export type AnalysisHistory = {
+  schema: string;
+  slug: string;
+  canon_overwrite: boolean;
+  review_status_unchanged: boolean;
+  passes: AnalysisPass[];
+};
+
 export type ProfilePayload = {
   profile: Record<string, unknown>;
   flags: Flag[];
   priority: string;
   photos: PhotoSet;
+  analysis?: AnalysisHistory | null;
 };
