@@ -137,7 +137,7 @@ def test_aspen_is_tied_to_solenne() -> None:
 
 def test_full_roster_is_authored_and_sister_tied() -> None:
     profiles = sorted((REPO_ROOT / "docs" / "rly" / "profiles").glob("*_profile.json"))
-    assert len(profiles) == 82
+    assert len(profiles) == 78
     sisters = set()
     for path in profiles:
         profile = json.loads(path.read_text(encoding="utf-8"))
@@ -210,6 +210,7 @@ def test_desire_is_authored_for_adults_and_withheld_under_21() -> None:
         profile = json.loads(path.read_text(encoding="utf-8"))
         age = profile["vitals"]["age_years"]
         desire = profile["desire"]
+        assert age >= 21
         if age < 21:
             assert desire["status"] == "withheld"
             assert desire["experience"] is None
@@ -221,8 +222,15 @@ def test_desire_is_authored_for_adults_and_withheld_under_21() -> None:
             assert desire["measures"]["romance"] is not None
             if desire["experience"] == "virgin":
                 virgins.append(profile["slug"])
-    assert set(withheld) == {"georgia", "ione", "taliya", "winnie"}
+    assert withheld == []
     assert set(virgins) == {"esha", "jessi", "nairne"}
+    archived = sorted((REPO_ROOT / "docs" / "rly" / "archive" / "under_21" / "profiles").glob("*_profile.json"))
+    assert {path.name for path in archived} == {
+        "georgia_profile.json",
+        "ione_profile.json",
+        "taliya_profile.json",
+        "winnie_profile.json",
+    }
 
 
 def test_lifestyle_is_authored_for_the_full_roster() -> None:
@@ -359,7 +367,7 @@ def test_voice_accents_are_specific_for_tts() -> None:
     assert len(accents) >= 40
     assert {"en", "es", "fr", "de", "it", "pt", "cs", "ru", "zh-cn", "ar", "hi"} <= languages
     roster = json.loads((REPO_ROOT / "docs" / "rly" / "voice_roster.json").read_text(encoding="utf-8"))
-    assert len(roster["characters"]) == 82
+    assert len(roster["characters"]) == 78
 
 
 def test_visual_accent_alignment_allows_lived_exceptions() -> None:

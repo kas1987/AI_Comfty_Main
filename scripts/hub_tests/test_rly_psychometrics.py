@@ -92,8 +92,8 @@ def test_live_psychometrics_rebuild_matches_tracked_report() -> None:
     profiles = load_profiles()
     report = json.loads(REPORT_PATH.read_text(encoding="utf-8"))
     assert validate_report(report, profiles) == []
-    assert len(report["micro"]) == 82
-    assert report["macro"]["roster"]["extraversion"]["n"] == 82
+    assert len(report["micro"]) == 78
+    assert report["macro"]["roster"]["extraversion"]["n"] == 78
 
 
 def test_build_report_uses_v2_schema_and_formula() -> None:
@@ -108,11 +108,10 @@ def test_build_report_uses_v2_schema_and_formula() -> None:
 def test_under_21_desire_stays_null() -> None:
     report = build_report(load_profiles())
     withheld = set(report["macro"]["withheld_desire"])
-    assert withheld == {"georgia", "ione", "taliya", "winnie"}
-    for row in report["micro"]:
-        if row["slug"] in withheld:
-            assert row["desire"]["status"] == "withheld"
-            assert row["desire"]["dominance"] is None
+    assert withheld == set()
+    assert {row["slug"] for row in report["micro"]}.isdisjoint(
+        {"georgia", "ione", "taliya", "winnie"}
+    )
 
 
 def test_macro_groups_cover_sisters_and_styles() -> None:
@@ -129,7 +128,7 @@ def test_macro_groups_cover_sisters_and_styles() -> None:
         "witness",
     }
     assert set(report["macro"]["by_social_style"]) == {"ambivert", "extrovert", "introvert"}
-    assert report["macro"]["by_sister"]["mira"]["n"] == 10
+    assert report["macro"]["by_sister"]["mira"]["n"] == 9
     assert report["macro"]["desire_authored"]["romance"]["n"] == 78
     neuroticism = report["macro"]["roster"]["neuroticism"]
     assert neuroticism["max"] - neuroticism["min"] >= 20
@@ -301,4 +300,4 @@ def test_cli_show_and_macro(capsys: pytest.CaptureFixture[str]) -> None:
 
     assert main(["macro"]) == 0
     macro = json.loads(capsys.readouterr().out)
-    assert macro["roster"]["extraversion"]["n"] == 82
+    assert macro["roster"]["extraversion"]["n"] == 78

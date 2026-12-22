@@ -33,9 +33,10 @@ def _by_slug(payload: dict, slug: str) -> dict:
 def test_live_prompt_alignment_roster_passes() -> None:
     payload = _roster()
     assert validate_roster(payload, workstation=True) == []
-    assert payload["counts"]["characters"] == 82
-    assert payload["counts"]["never_ran"] == 62
+    assert payload["counts"]["characters"] == 78
+    assert payload["counts"]["never_ran"] == 58
     assert payload["counts"]["studio_ran"] == 7
+    assert payload["counts"]["under_21"] == 0
 
 
 def test_aspen_first_run_keeps_author_small_bust() -> None:
@@ -67,7 +68,9 @@ def test_thin_cards_stay_trigger_only() -> None:
 def test_under_21_studio_first_run_is_withheld() -> None:
     payload = _roster()
     withheld = [row["slug"] for row in payload["characters"] if row["studio_first_run"] == "withheld_under_21"]
-    assert withheld == ["georgia", "ione", "taliya", "winnie"]
+    assert withheld == []
+    live = {row["slug"] for row in payload["characters"]}
+    assert live.isdisjoint({"georgia", "ione", "taliya", "winnie"})
 
 
 def test_wrong_trigger_is_rejected() -> None:

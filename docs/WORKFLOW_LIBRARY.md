@@ -20,9 +20,10 @@ separates them because "broken workflow" is usually misread as "missing download
 
 ## Where the graphs live (2026-12-21)
 
-Lanes under `ComfyUI-Art/user/default/workflows/`. Disk count at this refresh: **109 files, 82 JSON**.
-The live snapshot audited **68** graphs (`OK 58 / BROKEN 8 / SKIP 2`). Default audit skips
-`Studio/Templates/` unless `--templates` is set, and skips in-tree museum markers.
+Lanes under `ComfyUI-Art/user/default/workflows/`. Disk count at this refresh: **94 files, 87 JSON**.
+The live snapshot audited **86** graphs (`OK 81 / BROKEN 3 / SKIP 2`). `.index.json` is not a graph.
+Default audit includes `Studio/Templates/` and skips in-tree museum markers. `--templates` audits
+that lane only.
 
 | Lane | Contents |
 |---|---|
@@ -49,63 +50,104 @@ python scripts/audit_workflows.py
 # snapshot: scripts/artifacts/workflow_audit_after.json
 # provenance: live http://127.0.0.1:8188/object_info
 
-audited 68 graphs    OK 58    BROKEN 8    SKIP 2
+audited 86 graphs    OK 81    BROKEN 3    SKIP 2
 ```
 
 Use `python scripts/audit_workflows.py --production --only-broken` before treating red sidebar
 folders as hub failure. Terminology: [`docs/comfyui/GLOSSARY.md`](comfyui/GLOSSARY.md).
 
-Disk has moved since that snapshot. These JSON files exist now and were **not** in
-`workflow_audit_after.json`: `Studio/StudioShoot/Aspen_Blowbang_Depth_3Way.json`,
-`Studio/StudioShoot/Aspen_Storyboard_Beats.json`, `Studio/Templates/Template_Krea2_L9_Pose_Depth_Control.json`,
-`Studio/Templates/Template_Krea2_L10_Depth_3Way_Lab.json`,
-`Bench/Krea2_Extras/PromptManager_SearchList_Starter.json`. Re-run the live audit before treating
-the 68-graph count as current.
+`python scripts/audit_workflows.py --templates` audited **10** template graphs, all `OK`.
 
-### Live `BROKEN` graphs (all 8 are missing `LoadImage` plates)
+### Live `BROKEN` graphs (all 3 are missing bench demo plates)
 
-Keep all 8. None of these failed on a missing node class or missing weight.
+Keep all 3. None of these failed on a missing node class or missing weight. They are one-off
+bench graphs, so this pass left the missing plates alone.
 
 | Graph | Lane | Missing plate | Disk fact | Class |
 |---|---|---|---|---|
-| `Cleanup/01_Watermark_Detect_CPU.json` | production | `watermark_lolly_gartner/images/g_0507_019.jpg` | file is under `ComfyUI-Art/input/watermark_lolly_gartner/images/` | nested path; live `LoadImage` combo lists 170 **root** files only |
-| `Cleanup/02_Watermark_Clean_CPU.json` | production | same image | same | same combo miss |
-| `Cleanup/03_Watermark_Preview_AtlasMask.json` | production | image + `watermark_lolly_gartner/masks/g_0507_019.png` | both files on disk under `input/watermark_lolly_gartner/` | same combo miss |
-| `Studio/StudioShoot/Chromatic_Krea2_ControlDrive_AB.json` | production | `chromatic_demo_georgia.jpg`, `chromatic_demo_georgia_depth.png` | not in `ComfyUI-Art/input` | missing demo plates; **off golden path** |
-| `Studio/StudioShoot/StudioShoot_Krea2_RefEdit_Aspen_Oral.json` | production | `ref_anal_front_raw.png` | not in `ComfyUI-Art/input` | missing demo plate; **off golden path** |
 | `Bench/Krea2_Extras/Cyberpunk_Hair_PastelSplit_Krea2Edit.json` | bench | `kendra_g1578_010_src.jpg` | not in `ComfyUI-Art/input` | missing demo plate |
 | `Bench/Krea2_Extras/Lusty Keep Latent.json` | bench | `pigeon_src.png` | not in `ComfyUI-Art/input` | missing demo plate |
 | `Bench/Pixaroma_Krea2/Many Prompts in One Run/4. One Image, Many Edits.json` | bench | `Bunny.jpg` | only copy found: `workflows_archive_2026-12-09/dead_pile/workflows_cut/Pixaroma_Ep38/Media Inputs/Bunny.jpg` | museum-only demo plate |
 
-Cleanup plates are present on disk. The live combo does not offer nested `input/` paths, so the
-audit reports `value not offered`. Restoring a root-level copy is a later operator action; this
-refresh does not copy plates or edit graphs.
+Cleanup graphs now load root copies `g_0507_019.jpg` and `g_0507_019_mask.png`. Nested originals
+stay under `input/watermark_lolly_gartner/`.
+
+### Smoke test — 2026-12-21 evening
+
+Live tree still has **zero** quarantined Chromatic nodes. Useful graphs were converted and queued
+on Art. Smoke stills used 4 sampler steps and landed in
+`D:\.121_Studio_Media\.01_StudioShoot\workflow_smoke\`.
+
+Ran and produced images:
+
+- Cleanup `01` / `02` / `03`
+- `07_Krea2_Still_Studio`, `08_Bust_Hang_Studio`, `Chromatic_Krea2_Studio_Showcase`
+- `01_RefLib_Control_Studio`, `02_BodyFace_Merge_Studio`, `04_RefLib_Control_AB_Bench`,
+  `05_Aspen_Plate112_Bust`, `06_DualStream_Choreography_Studio`
+- `RLY_Character_Still`, `RLY_Storyboard_Krea2`, `RLY_Bust_Shelf_XY_Lab` (one API cell; the 4×3 sweep is a frontend Queue), `RLY_Bust_Ref_Compare`
+- `StudioShoot_Krea2_RefEdit_Aspen_Oral`, `Chromatic_Krea2_ControlDrive_AB`,
+  `StudioShoot_Krea2_ActDepth_Character_Walk`, `Aspen_Storyboard_Beats`
+- `StudioShoot_Krea2_DenimCyber_CheckpointLatent`, `Chromatic_Composer_BodyFace_Merge`,
+  `Chromatic_Merge_Testing_Bench`, `03_BodyFace_Testing_Bench`
+- `01_RefLib_Control_Studio_AnalCowgirl_Example`, `02_BodyFace_Merge_Studio_Kendra_Example`
+- `StudioShoot_Krea2_3Pass_Iterate_XY`, `Aspen_Blowbang_Depth_3Way`, `L10`
+- `StudioShoot_Krea2_DualChar_XY_Gonzales` (one API cell; the 5x5 sweep is a frontend Queue)
+- `MOSS/01_MOSS_T2I_DMD`, `02_MOSS_T2I_DirtyV3`, `03_MOSS_Img2Img_DirtyV3`, `04_MOSS_Edit_r64`,
+  `05_MOSS_CharRef`, and all seven `MOSS/control/` graphs
+- `Krea2_CharacterLoRA_Starter`, `krea2_turbo_edit`, `Krea2_Turbo_T2I_GGUF`
+- all six `Bench/Sliders/` graphs
+
+`Krea2_Pixaroma_6_LoRA_Test_Bench_v4` queued and stopped on its pause gate, which is the intended
+first-frame review.
+
+`PromptManager_SearchList_Starter` queued and completed; it has no SaveImage node.
+
+Held off:
+
+- Pixaroma tutorial folders
+- MOSS official templates (same recipes as the live MOSS graphs)
+- `Chrome Framing` (bench extra; nested subgraph VAE wiring needs a UI open, not this API smoke)
+- archived quarantined-node graphs; live replacements already cover those jobs
+
+Widget repairs on the live tree:
+
+- `Chromatic_RLYCharacter` order is now `character`, `strength`, `plate`
+- review-sheet `Chromatic_WatermarkCleanV2` uses live required-then-optional order
+- leftover empty slots dropped from `Chromatic_Krea2ControlDrive` / `Chromatic_ControlPacker`
+- `UNETLoader.widgets_values_named` now includes `weight_dtype`
+- `StudioShoot_Krea2_ActDepth_Character_Walk` now opens with `077_0145fab1655f.jpg` and
+  `denim_cyber_x2y2_00001.png`
+- `StudioShoot_Krea2_DualChar_XY_Gonzales` now loads Aspen on Y and Farrah on X at 0.55 / 0.55
 
 ### Golden path — `Studio/StudioShoot/` (live audit `OK`)
 
-Rebuilt from the live snapshot. These 9 graphs audit `OK`:
+Rebuilt from the live snapshot. These graphs audit `OK`:
 
 - `StudioShoot_Krea2_ActDepth_Character_Walk.json`
-- `StudioShoot_Krea2_BustLock_BlockLab_XY_Gonzales.json`
 - `StudioShoot_Krea2_DenimCyber_CheckpointLatent.json`
 - `StudioShoot_Krea2_DualChar_XY_Gonzales.json`
 - `StudioShoot_Krea2_3Pass_Iterate_XY.json`
+- `StudioShoot_Krea2_RefEdit_Aspen_Oral.json`
 - `Krea2_Pixaroma_6_LoRA_Test_Bench_v4.json`
 - `Chromatic_Composer_BodyFace_Merge.json`
 - `Chromatic_Merge_Testing_Bench.json`
 - `Chromatic_Sketch_Walkthrough.json`
+- `Chromatic_Krea2_ControlDrive_AB.json`
+- `Aspen_Blowbang_Depth_3Way.json`
+- `Aspen_Storyboard_Beats.json`
 
-Off golden path (live `BROKEN` on demo plates): `Chromatic_Krea2_ControlDrive_AB.json`,
-`StudioShoot_Krea2_RefEdit_Aspen_Oral.json`.
+Chromatic production replacements now live in `Studio/Chromatic_Studio/`:
+`07_Krea2_Still_Studio.json`, `08_Bust_Hang_Studio.json`,
+`Chromatic_Krea2_Studio_Showcase.json`. RLY replacements live in `Bench/RLY/`:
+`RLY_Character_Still.json`, `RLY_Storyboard_Krea2.json`,
+`RLY_Bust_Shelf_XY_Lab.json`, `RLY_Bust_Ref_Compare.json`.
 
 Named in the previous golden-path list, **absent from disk** at this refresh:
 
 - `StudioShoot_Krea2.json`
+- `StudioShoot_Krea2_BustLock_BlockLab_XY_Gonzales.json`
 - `Krea2_Pixaroma_4_CumPlate_InpaintCrop_Stitch.json`
 - `Chromatic_Krea2_Dynamic_CumPlate_Studio.json`
-
-On disk, **absent from the live snapshot**: `Aspen_Blowbang_Depth_3Way.json`,
-`Aspen_Storyboard_Beats.json`. Do not treat them as golden-path until a fresh live audit.
 
 ### MOSS VAE (ADR 0005 Q4 closed)
 
@@ -297,5 +339,5 @@ modes. It mirrors the tree; copy a file back over to revert one graph.
   `Models\loras` reshuffle, before the next shoot.
 - Before retargeting a deleted weight, check the Civitai `modelVersionId` on both sidecars. Same
   version + different `fileId` is a precision swap (safe). Different version is a different model.
-- A live `BROKEN` count of 8 on 2026-12-21 is plate/combo noise. Re-audit after Art's `LoadImage`
-  combo or `input/` layout changes.
+- A live `BROKEN` count of 3 on 2026-12-21 evening is missing bench demo plates. Re-audit after
+  Art's `LoadImage` combo or `input/` layout changes.

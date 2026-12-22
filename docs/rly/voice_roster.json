@@ -1,6 +1,6 @@
 {
   "schema": "rly.voice_roster.v1",
-  "measured": "2026-12-21",
+  "measured": "2026-12-22",
   "note": "Accent and TTS language map for the RLY roster. Visual alignment records whether the author-card look matches the accent. People can grow up anywhere, so a mismatch is allowed.",
   "xtts_languages": {
     "en": "English",
@@ -32,7 +32,7 @@
       "dialect": "Berlin",
       "tts_language": "de",
       "moss_language": "German",
-      "sample": "Die Bibliothek schließt gleich, aber ich bleibe noch.",
+      "sample": "Die Bibliothek schlie\u00dft gleich, aber ich bleibe noch.",
       "sample_language": "de",
       "clone_note": "XTTS can speak German. Accent still follows the speaker clip.",
       "visual_alignment": "aligned",
@@ -248,7 +248,7 @@
       "dialect": "Montreal",
       "tts_language": "fr",
       "moss_language": "French",
-      "sample": "Je ne reste pas. Tu le sais déjà.",
+      "sample": "Je ne reste pas. Tu le sais d\u00e9j\u00e0.",
       "sample_language": "fr",
       "clone_note": "XTTS can speak French. Use a Quebec reference if the accent matters.",
       "visual_alignment": "aligned",
@@ -297,7 +297,7 @@
       "dialect": "Guangzhou",
       "tts_language": "zh-cn",
       "moss_language": "Chinese",
-      "sample": "这页还没画完，分手的事以后再说。",
+      "sample": "\u8fd9\u9875\u8fd8\u6ca1\u753b\u5b8c\uff0c\u5206\u624b\u7684\u4e8b\u4ee5\u540e\u518d\u8bf4\u3002",
       "sample_language": "zh-cn",
       "clone_note": "XTTS Chinese is Mandarin. Cantonese needs a clone reference.",
       "visual_alignment": "aligned",
@@ -328,7 +328,7 @@
       "dialect": "India, living in Chapel Hill",
       "tts_language": "hi",
       "moss_language": "Hindi",
-      "sample": "आज क्लास के बाद लाइब्रेरी में मिलते हैं।",
+      "sample": "\u0906\u091c \u0915\u094d\u0932\u093e\u0938 \u0915\u0947 \u092c\u093e\u0926 \u0932\u093e\u0907\u092c\u094d\u0930\u0947\u0930\u0940 \u092e\u0947\u0902 \u092e\u093f\u0932\u0924\u0947 \u0939\u0948\u0902\u0964",
       "sample_language": "hi",
       "clone_note": "XTTS can speak Hindi. Clone from an Indian English reference for English lines.",
       "visual_alignment": "lived_elsewhere",
@@ -344,7 +344,7 @@
       "dialect": "Frankfurt",
       "tts_language": "de",
       "moss_language": "German",
-      "sample": "Bitte fassen Sie die Zahlen nicht an. Ich erkläre sie selbst.",
+      "sample": "Bitte fassen Sie die Zahlen nicht an. Ich erkl\u00e4re sie selbst.",
       "sample_language": "de",
       "clone_note": "XTTS can speak German. Accent still follows the speaker clip.",
       "visual_alignment": "aligned",
@@ -360,7 +360,7 @@
       "dialect": "Prague",
       "tts_language": "cs",
       "moss_language": "Czech",
-      "sample": "Nejdřív dodělám figurku. Potom můžeme mluvit.",
+      "sample": "Nejd\u0159\u00edv dod\u011bl\u00e1m figurku. Potom m\u016f\u017eeme mluvit.",
       "sample_language": "cs",
       "clone_note": "XTTS can speak Czech. Accent still follows the speaker clip.",
       "visual_alignment": "aligned",
@@ -467,26 +467,11 @@
       "dialect": "Lisbon",
       "tts_language": "pt",
       "moss_language": "Portuguese",
-      "sample": "No campo eu não peço desculpa. Fora dele, falamos depois.",
+      "sample": "No campo eu n\u00e3o pe\u00e7o desculpa. Fora dele, falamos depois.",
       "sample_language": "pt",
       "clone_note": "XTTS can speak Portuguese. Use a European Portuguese reference, not Brazilian.",
       "visual_alignment": "aligned",
       "visual_note": "Look, origin, and accent agree. Author look: a young woman (rlygenoveva), blonde long hair, brown eyes, light skin, white/caucasian, oval face, almond eyes"
-    },
-    {
-      "slug": "georgia",
-      "accent": "Mancunian English",
-      "languages": [
-        "English"
-      ],
-      "dialect": "Manchester",
-      "tts_language": "en",
-      "moss_language": "English",
-      "sample": "The shop is shut. I am done paying for someone else's limit.",
-      "sample_language": "en",
-      "clone_note": "Use a Manchester reference clip.",
-      "visual_alignment": "aligned",
-      "visual_note": "Look, origin, and accent agree. Author look: a young woman (rlygeorgia), blonde long hair, green eyes, light skin, white/caucasian, oval face, almond eyes"
     },
     {
       "slug": "haley",
@@ -536,21 +521,6 @@
       "visual_note": "Swedish origin and Scandinavian look, living in Los Angeles. Accent stays Swedish English."
     },
     {
-      "slug": "ione",
-      "accent": "Perth Australian English",
-      "languages": [
-        "English"
-      ],
-      "dialect": "Perth",
-      "tts_language": "en",
-      "moss_language": "English",
-      "sample": "The bench is set. The jokes can wait until the cut is done.",
-      "sample_language": "en",
-      "clone_note": "Use an Australian reference clip.",
-      "visual_alignment": "aligned",
-      "visual_note": "Look, origin, and accent agree. Author look: a young woman (rlyione), brown long hair, brown eyes, light skin, white/caucasian, oval face, almond eyes"
-    },
-    {
       "slug": "irena",
       "accent": "Upper Midwest English",
       "languages": [
@@ -590,7 +560,7 @@
       "dialect": "rural Mexico, learning San Antonio",
       "tts_language": "es",
       "moss_language": "Spanish",
-      "sample": "Todavía estoy aprendiendo la ciudad. No me apures.",
+      "sample": "Todav\u00eda estoy aprendiendo la ciudad. No me apures.",
       "sample_language": "es",
       "clone_note": "XTTS can speak Spanish. Use a Mexican Spanish reference.",
       "visual_alignment": "look_differs",
@@ -637,7 +607,7 @@
       "dialect": "raised between Sudan and Malaysia, living in New York",
       "tts_language": "ar",
       "moss_language": "Arabic",
-      "sample": "أنا بخير. المدينة عالية، لكنني ما زلت هنا.",
+      "sample": "\u0623\u0646\u0627 \u0628\u062e\u064a\u0631. \u0627\u0644\u0645\u062f\u064a\u0646\u0629 \u0639\u0627\u0644\u064a\u0629\u060c \u0644\u0643\u0646\u0646\u064a \u0645\u0627 \u0632\u0644\u062a \u0647\u0646\u0627.",
       "sample_language": "ar",
       "clone_note": "XTTS can speak Arabic. Clone English from a Sudanese or Malaysian English reference.",
       "visual_alignment": "lived_elsewhere",
@@ -744,7 +714,7 @@
       "dialect": "Spain",
       "tts_language": "es",
       "moss_language": "Spanish",
-      "sample": "El escenario puede esperar. Primero la canción.",
+      "sample": "El escenario puede esperar. Primero la canci\u00f3n.",
       "sample_language": "es",
       "clone_note": "XTTS can speak Spanish. Use a Spain Spanish reference, not Latin American.",
       "visual_alignment": "look_differs",
@@ -882,7 +852,7 @@
       "dialect": "Shanghai, studying in Oxford",
       "tts_language": "zh-cn",
       "moss_language": "Chinese",
-      "sample": "今晚不想被安排。我们换个地方说话。",
+      "sample": "\u4eca\u665a\u4e0d\u60f3\u88ab\u5b89\u6392\u3002\u6211\u4eec\u6362\u4e2a\u5730\u65b9\u8bf4\u8bdd\u3002",
       "sample_language": "zh-cn",
       "clone_note": "XTTS can speak Mandarin and French. Clone English from a Shanghai reference.",
       "visual_alignment": "lived_elsewhere",
@@ -913,7 +883,7 @@
       "dialect": "rural Peru, modeling circuit",
       "tts_language": "es",
       "moss_language": "Spanish",
-      "sample": "Sigo siendo la misma. La fama no cambió la finca.",
+      "sample": "Sigo siendo la misma. La fama no cambi\u00f3 la finca.",
       "sample_language": "es",
       "clone_note": "XTTS can speak Spanish. Use a Peruvian Spanish reference.",
       "visual_alignment": "lived_elsewhere",
@@ -1005,7 +975,7 @@
       "dialect": "Lebanese family, living in Miami",
       "tts_language": "ar",
       "moss_language": "Arabic",
-      "sample": "بعد المناوبة أدرس. لا تنتظرني في المطعم.",
+      "sample": "\u0628\u0639\u062f \u0627\u0644\u0645\u0646\u0627\u0648\u0628\u0629 \u0623\u062f\u0631\u0633. \u0644\u0627 \u062a\u0646\u062a\u0638\u0631\u0646\u064a \u0641\u064a \u0627\u0644\u0645\u0637\u0639\u0645.",
       "sample_language": "ar",
       "clone_note": "XTTS can speak Arabic. Clone English from a Lebanese-American reference.",
       "visual_alignment": "lived_elsewhere",
@@ -1081,7 +1051,7 @@
       "dialect": "Paris",
       "tts_language": "fr",
       "moss_language": "French",
-      "sample": "Je ne fais pas les choses à moitié. Ni les relations.",
+      "sample": "Je ne fais pas les choses \u00e0 moiti\u00e9. Ni les relations.",
       "sample_language": "fr",
       "clone_note": "XTTS can speak French. Use a Paris reference clip.",
       "visual_alignment": "aligned",
@@ -1118,23 +1088,6 @@
       "visual_note": "Look, origin, and accent agree. Author look: trigger rlysteph"
     },
     {
-      "slug": "taliya",
-      "accent": "Italian campus English, Roma family cadence",
-      "languages": [
-        "Italian",
-        "English",
-        "Romani"
-      ],
-      "dialect": "Eastern European Roma community, studying in Bologna",
-      "tts_language": "it",
-      "moss_language": "Italian",
-      "sample": "Non racconto il passato. Sono qui, e questo basta.",
-      "sample_language": "it",
-      "clone_note": "XTTS can speak Italian. Romani needs a clone reference.",
-      "visual_alignment": "look_differs",
-      "visual_note": "Roma bio and Italian campus voice. The card label latin american does not match the origin story."
-    },
-    {
       "slug": "tanya",
       "accent": "Roman Italian",
       "languages": [
@@ -1144,7 +1097,7 @@
       "dialect": "Rome, living in Milan",
       "tts_language": "it",
       "moss_language": "Italian",
-      "sample": "Il licenziamento è la prima frase. Il resto lo costruisco io.",
+      "sample": "Il licenziamento \u00e8 la prima frase. Il resto lo costruisco io.",
       "sample_language": "it",
       "clone_note": "XTTS can speak Italian. Use a Rome reference clip.",
       "visual_alignment": "aligned",
@@ -1227,21 +1180,6 @@
       "visual_note": "Look, origin, and accent agree. Author look: a young woman (rlyvaleria), dark brown long hair, brown eyes, light skin, white/caucasian, oval face, almond eyes"
     },
     {
-      "slug": "winnie",
-      "accent": "California English",
-      "languages": [
-        "English"
-      ],
-      "dialect": "Santa Barbara",
-      "tts_language": "en",
-      "moss_language": "English",
-      "sample": "The usual? I already started it.",
-      "sample_language": "en",
-      "clone_note": "Use a California English reference clip.",
-      "visual_alignment": "aligned",
-      "visual_note": "Look, origin, and accent agree. Author look: a young woman (rlywinnie), brown long hair, blue eyes, light skin, white/caucasian, oval face, almond eyes"
-    },
-    {
       "slug": "xara",
       "accent": "Dublin English",
       "languages": [
@@ -1267,7 +1205,7 @@
       "dialect": "Russia, studying in Cambridge",
       "tts_language": "ru",
       "moss_language": "Russian",
-      "sample": "Сначала доказательство. Потом можно говорить о прошлом.",
+      "sample": "\u0421\u043d\u0430\u0447\u0430\u043b\u0430 \u0434\u043e\u043a\u0430\u0437\u0430\u0442\u0435\u043b\u044c\u0441\u0442\u0432\u043e. \u041f\u043e\u0442\u043e\u043c \u043c\u043e\u0436\u043d\u043e \u0433\u043e\u0432\u043e\u0440\u0438\u0442\u044c \u043e \u043f\u0440\u043e\u0448\u043b\u043e\u043c.",
       "sample_language": "ru",
       "clone_note": "XTTS can speak Russian. Clone English from a Russian reference.",
       "visual_alignment": "lived_elsewhere",

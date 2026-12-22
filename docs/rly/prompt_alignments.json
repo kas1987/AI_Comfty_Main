@@ -3,13 +3,13 @@
   "measured": "2026-12-21",
   "note": "First-run identity prompts use the author-card trigger, appearance, and body clause. The Veil large heavy-teardrop body stays intended. Repeatable body, host, and LoRA strength stay unlocked until a controlled prompt pass.",
   "counts": {
-    "characters": 82,
-    "never_ran": 62,
+    "characters": 78,
+    "never_ran": 58,
     "examples_only": 13,
     "studio_ran": 7,
     "trigger_only": 4,
-    "under_21": 4,
-    "identity_vs_veil_body": 78
+    "under_21": 0,
+    "identity_vs_veil_body": 74
   },
   "characters": [
     {
@@ -1070,42 +1070,6 @@
       ]
     },
     {
-      "slug": "georgia",
-      "name": "Georgia",
-      "trigger": "rlygeorgia",
-      "helper_words": [
-        "sideswept blonde hair"
-      ],
-      "lora_relpath": "Krea2\\characters\\RLY_Thot\\Georgia\\RLY-thot_shot-KREA2-georgia-v1-trigger-rlygeorgia.safetensors",
-      "alternate_loras": [],
-      "lock_status": "ready",
-      "age_years": 20,
-      "age_gate": "under_21",
-      "appearance_status": "author_card",
-      "appearance_clause": "a young woman (rlygeorgia), blonde long hair, green eyes, light skin, white/caucasian, oval face, almond eyes",
-      "identity_body_clause": "hourglass build. medium bust, natural teardrop. wide hips. full curvy. natural breasts.",
-      "veil_body_clause": "hourglass build. large bust, heavy teardrop. natural breasts.",
-      "first_run_prompt": "a young woman (rlygeorgia), blonde long hair, green eyes, light skin, white/caucasian, oval face, almond eyes. hourglass build. medium bust, natural teardrop. wide hips. full curvy. natural breasts.",
-      "veil_prompt": "a young woman (rlygeorgia), blonde long hair, green eyes, light skin, white/caucasian, oval face, almond eyes. hourglass build. large bust, heavy teardrop. natural breasts.",
-      "run_status": "never_ran",
-      "studio_stills": 0,
-      "example_stills": 0,
-      "generated_consensus": false,
-      "repeatable_status": "unlocked",
-      "host": null,
-      "lora_strength": null,
-      "clip_strength": null,
-      "studio_first_run": "withheld_under_21",
-      "conflicts": [
-        {
-          "source": "docs/rly/profiles/georgia_profile.json#prompt_clauses.body",
-          "field": "body",
-          "lock_value": "hourglass build. medium bust, natural teardrop. wide hips. full curvy. natural breasts.",
-          "other_value": "hourglass build. large bust, heavy teardrop. natural breasts."
-        }
-      ]
-    },
-    {
       "slug": "haley",
       "name": "Haley",
       "trigger": "rlyhaley",
@@ -1205,40 +1169,6 @@
           "source": "docs/rly/profiles/helga_profile.json#prompt_clauses.body",
           "field": "body",
           "lock_value": "hourglass build. small bust, natural teardrop. wide hips. full curvy.",
-          "other_value": "hourglass build. large bust, heavy teardrop. natural breasts."
-        }
-      ]
-    },
-    {
-      "slug": "ione",
-      "name": "Ione",
-      "trigger": "rlyione",
-      "helper_words": [],
-      "lora_relpath": "Krea2\\characters\\RLY_Thot\\Ione\\RLY-thot_shot-KREA2-ione-v1-trigger-rlyione.safetensors",
-      "alternate_loras": [],
-      "lock_status": "ready",
-      "age_years": 20,
-      "age_gate": "under_21",
-      "appearance_status": "author_card",
-      "appearance_clause": "a young woman (rlyione), brown long hair, brown eyes, light skin, white/caucasian, oval face, almond eyes",
-      "identity_body_clause": "hourglass build. small bust, natural teardrop. wide hips. full curvy. natural breasts.",
-      "veil_body_clause": "hourglass build. large bust, heavy teardrop. natural breasts.",
-      "first_run_prompt": "a young woman (rlyione), brown long hair, brown eyes, light skin, white/caucasian, oval face, almond eyes. hourglass build. small bust, natural teardrop. wide hips. full curvy. natural breasts.",
-      "veil_prompt": "a young woman (rlyione), brown long hair, brown eyes, light skin, white/caucasian, oval face, almond eyes. hourglass build. large bust, heavy teardrop. natural breasts.",
-      "run_status": "never_ran",
-      "studio_stills": 0,
-      "example_stills": 0,
-      "generated_consensus": false,
-      "repeatable_status": "unlocked",
-      "host": null,
-      "lora_strength": null,
-      "clip_strength": null,
-      "studio_first_run": "withheld_under_21",
-      "conflicts": [
-        {
-          "source": "docs/rly/profiles/ione_profile.json#prompt_clauses.body",
-          "field": "body",
-          "lock_value": "hourglass build. small bust, natural teardrop. wide hips. full curvy. natural breasts.",
           "other_value": "hourglass build. large bust, heavy teardrop. natural breasts."
         }
       ]
@@ -2578,40 +2508,6 @@
       ]
     },
     {
-      "slug": "taliya",
-      "name": "Taliya",
-      "trigger": "rlytaliya",
-      "helper_words": [],
-      "lora_relpath": "Krea2\\characters\\RLY_Thot\\Taliya\\RLY-thot_shot-KREA2-taliya-v1-trigger-rlytaliya.safetensors",
-      "alternate_loras": [],
-      "lock_status": "ready",
-      "age_years": 20,
-      "age_gate": "under_21",
-      "appearance_status": "author_card",
-      "appearance_clause": "a young woman (rlytaliya), black long hair, brown eyes, light skin, latin american, oval face, almond eyes",
-      "identity_body_clause": "hourglass build. medium bust, natural teardrop. wide hips. full curvy. natural breasts.",
-      "veil_body_clause": "hourglass build. large bust, heavy teardrop. natural breasts.",
-      "first_run_prompt": "a young woman (rlytaliya), black long hair, brown eyes, light skin, latin american, oval face, almond eyes. hourglass build. medium bust, natural teardrop. wide hips. full curvy. natural breasts.",
-      "veil_prompt": "a young woman (rlytaliya), black long hair, brown eyes, light skin, latin american, oval face, almond eyes. hourglass build. large bust, heavy teardrop. natural breasts.",
-      "run_status": "never_ran",
-      "studio_stills": 0,
-      "example_stills": 0,
-      "generated_consensus": false,
-      "repeatable_status": "unlocked",
-      "host": null,
-      "lora_strength": null,
-      "clip_strength": null,
-      "studio_first_run": "withheld_under_21",
-      "conflicts": [
-        {
-          "source": "docs/rly/profiles/taliya_profile.json#prompt_clauses.body",
-          "field": "body",
-          "lock_value": "hourglass build. medium bust, natural teardrop. wide hips. full curvy. natural breasts.",
-          "other_value": "hourglass build. large bust, heavy teardrop. natural breasts."
-        }
-      ]
-    },
-    {
       "slug": "tanya",
       "name": "Tanya",
       "trigger": "rlytanya",
@@ -2818,42 +2714,6 @@
           "field": "body",
           "lock_value": "slim build. small bust, natural teardrop. narrow hips. round medium. natural breasts.",
           "other_value": "slim build. large bust, heavy teardrop. natural breasts."
-        }
-      ]
-    },
-    {
-      "slug": "winnie",
-      "name": "Winnie",
-      "trigger": "rlywinnie",
-      "helper_words": [
-        "light brown hair"
-      ],
-      "lora_relpath": "Krea2\\characters\\RLY_Thot\\Winnie\\RLY-thot_shot-KREA2-winnie-v1-trigger-rlywinnie.safetensors",
-      "alternate_loras": [],
-      "lock_status": "ready",
-      "age_years": 19,
-      "age_gate": "under_21",
-      "appearance_status": "author_card",
-      "appearance_clause": "a young woman (rlywinnie), brown long hair, blue eyes, light skin, white/caucasian, oval face, almond eyes",
-      "identity_body_clause": "hourglass build. small bust, natural teardrop. wide hips. full curvy. natural breasts.",
-      "veil_body_clause": "hourglass build. large bust, heavy teardrop. natural breasts.",
-      "first_run_prompt": "a young woman (rlywinnie), brown long hair, blue eyes, light skin, white/caucasian, oval face, almond eyes. hourglass build. small bust, natural teardrop. wide hips. full curvy. natural breasts.",
-      "veil_prompt": "a young woman (rlywinnie), brown long hair, blue eyes, light skin, white/caucasian, oval face, almond eyes. hourglass build. large bust, heavy teardrop. natural breasts.",
-      "run_status": "never_ran",
-      "studio_stills": 0,
-      "example_stills": 0,
-      "generated_consensus": false,
-      "repeatable_status": "unlocked",
-      "host": null,
-      "lora_strength": null,
-      "clip_strength": null,
-      "studio_first_run": "withheld_under_21",
-      "conflicts": [
-        {
-          "source": "docs/rly/profiles/winnie_profile.json#prompt_clauses.body",
-          "field": "body",
-          "lock_value": "hourglass build. small bust, natural teardrop. wide hips. full curvy. natural breasts.",
-          "other_value": "hourglass build. large bust, heavy teardrop. natural breasts."
         }
       ]
     },

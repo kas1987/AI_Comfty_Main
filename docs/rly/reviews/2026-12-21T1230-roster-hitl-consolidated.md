@@ -1,5 +1,7 @@
 # Roster HITL consolidated report
 
+> **Historical 82-card snapshot.** Under ADR 0033 (`docs/adr/0033-rly-under-21-cards-are-archived.md`), Georgia, Ione, Taliya, and Winnie were archived later on 2026-12-21/22. Active roster work covers the 78 adult cards only.
+
 - **Measured:** 2026-12-21 12:30 EST
 - **Reviewer:** User + Agent
 - **Scope:** all 82 hub profiles, reviewed five at a time

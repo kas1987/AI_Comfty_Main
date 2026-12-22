@@ -8,12 +8,12 @@ web
 
 ## Users
 
-- Primary user: The studio owner / sole reviewer performing human-in-the-loop (HITL) quality passes across the 82 RLY Veil character profiles (`inferred` — derived from ADR 0029 and repo context; no multi-user roles or auth exist).
-- Situation & job: Rapidly scanning author plates alongside structured profile metadata to catch contradictions (e.g., age vs. age bracket, car vs. commute), thin prose, template seams, and under-21 safety gates, then jotting per-character fix notes.
+- Primary user: The studio owner / sole reviewer performing human-in-the-loop (HITL) quality passes across the 78 active adult RLY Veil character profiles (`inferred` — derived from ADR 0029 and repo context; no multi-user roles or auth exist).
+- Situation & job: Rapidly scanning author plates alongside structured profile metadata to catch contradictions (e.g., age vs. age bracket, car vs. commute), thin prose, template seams, and archived under-21 cards, then jotting per-character fix notes.
 
 ## Product Purpose
 
-A local Vite + React + Rust review workbench that reads the live hub profiles in `docs/rly/profiles/` and pairs them with each character's author plates in `Models\loras\Krea2\characters\RLY_Thot\{Name}\author\`. Success means spotting and logging every P0–P3 issue across all 82 profiles quickly without switching between raw JSON files and image folders.
+A local Vite + React + Rust review workbench that reads the live hub profiles in `docs/rly/profiles/` and pairs them with each character's author plates in `Models\loras\Krea2\characters\RLY_Thot\{Name}\author\`. Success means spotting and logging every P0–P3 issue across all 78 active profiles quickly without switching between raw JSON files and image folders.
 
 ## Positioning
 
@@ -56,7 +56,7 @@ Reads the canonical hub profile JSONs and author plates live on disk and compute
 
 ## Evidence on Hand
 
-- 82 live character profiles under `docs/rly/profiles/*_profile.json` with uniform schema (`background`, `personality`, `personality_layers`, `vitals`, `veil_bond`, `social`, `desire`, `lifestyle`, `lived`, `mbti`, `health`, `service`, `prompt_clauses`).
+- 78 live adult character profiles under `docs/rly/profiles/*_profile.json` with uniform schema (`background`, `personality`, `personality_layers`, `vitals`, `veil_bond`, `social`, `desire`, `lifestyle`, `lived`, `mbti`, `health`, `service`, `prompt_clauses`).
 - 1,054 author plate files (`Models/loras/Krea2/characters/RLY_Thot/*/author/`, ~3.8 GB source; 1,017 cached 440px WebP thumbs totaling 31.96 MB).
 - Rust unit tests (`apps/rly-hitl/server/src/flags.rs`, `photos.rs`): 3 passing tests (`aspen_is_not_p0`, `winnie_gets_p0_age_and_car_flags`, `rejects_path_escape_and_non_author_names`).
 - ADR context: `docs/adr/0028-rly-hitl-lived-in-review.md` and `docs/adr/0029-rly-hitl-profile-viewer.md` (`apps/rly-hitl/README.md` and ADR 0029 are currently behind the latest chrome).

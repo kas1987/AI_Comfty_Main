@@ -1,0 +1,2042 @@
+{
+  "schema": "rly.bust_baseline.roster.v1",
+  "recipe_id": "house_lean_front_prompt_only_v1",
+  "measured": "2026-12-21",
+  "counts": {
+    "characters": 78,
+    "adult": 78,
+    "withheld": 0,
+    "author_cup_present": 0,
+    "batches": 8
+  },
+  "characters": [
+    {
+      "slug": "adeline",
+      "name": "Adeline",
+      "trigger": "rlyadeline",
+      "age_years": 25,
+      "age_gate": "adult",
+      "lock_status": "ready",
+      "appearance_clause": "a young woman (rlyadeline), brown long hair, brown eyes, light skin, white/caucasian, oval face, almond eyes",
+      "batch_id": "batch_01",
+      "withheld": false,
+      "author": {
+        "bust_size_class": "small",
+        "bust_shape_hang": "natural_teardrop",
+        "breast_status": "natural",
+        "body_type": "slim",
+        "cup": null,
+        "band": null,
+        "body_clause": "slim build. small bust, natural teardrop. wide hips. full curvy. natural breasts.",
+        "bust_shelf_call": "soft_full_weight"
+      },
+      "veil_target": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "heavy_teardrop",
+        "breast_status": "natural"
+      }
+    },
+    {
+      "slug": "alessia",
+      "name": "Alessia",
+      "trigger": "rlyalessia",
+      "age_years": 24,
+      "age_gate": "adult",
+      "lock_status": "ready",
+      "appearance_clause": "a young woman (rlyalessia), black long hair, brown eyes, light skin, white/caucasian, oval face, almond eyes",
+      "batch_id": "batch_01",
+      "withheld": false,
+      "author": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "natural_teardrop",
+        "breast_status": "natural",
+        "body_type": "hourglass",
+        "cup": null,
+        "band": null,
+        "body_clause": "hourglass build. large bust, natural teardrop. wide hips. full curvy. natural breasts.",
+        "bust_shelf_call": "relaxed_heavy_drop"
+      },
+      "veil_target": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "heavy_teardrop",
+        "breast_status": "natural"
+      }
+    },
+    {
+      "slug": "amara",
+      "name": "Amara",
+      "trigger": "rlyamara",
+      "age_years": 23,
+      "age_gate": "adult",
+      "lock_status": "blocked",
+      "appearance_clause": "a young woman (rlyamara), black long hair, brown eyes, dark skin, african american, oval face, almond eyes",
+      "batch_id": "batch_01",
+      "withheld": false,
+      "author": {
+        "bust_size_class": "medium",
+        "bust_shape_hang": "natural_teardrop",
+        "breast_status": null,
+        "body_type": "hourglass",
+        "cup": null,
+        "band": null,
+        "body_clause": "hourglass build. medium bust, natural teardrop.",
+        "bust_shelf_call": "soft_full_weight"
+      },
+      "veil_target": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "heavy_teardrop",
+        "breast_status": "natural"
+      }
+    },
+    {
+      "slug": "amelia",
+      "name": "Amelia",
+      "trigger": "rlyamelia",
+      "age_years": 22,
+      "age_gate": "adult",
+      "lock_status": "ready",
+      "appearance_clause": "a young woman (rlyamelia), brown medium hair, brown eyes, light skin, white/caucasian, oval face, almond eyes",
+      "batch_id": "batch_01",
+      "withheld": false,
+      "author": {
+        "bust_size_class": "small",
+        "bust_shape_hang": "natural_teardrop",
+        "breast_status": "natural",
+        "body_type": "hourglass",
+        "cup": null,
+        "band": null,
+        "body_clause": "hourglass build. small bust, natural teardrop. wide hips. full curvy. natural breasts.",
+        "bust_shelf_call": "soft_full_weight"
+      },
+      "veil_target": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "heavy_teardrop",
+        "breast_status": "natural"
+      }
+    },
+    {
+      "slug": "annika",
+      "name": "Annika",
+      "trigger": "rllyannika",
+      "age_years": 24,
+      "age_gate": "adult",
+      "lock_status": "blocked",
+      "appearance_clause": "a young woman (rllyannika), blonde long hair, blue eyes, light skin, white/caucasian, oval face, almond eyes",
+      "batch_id": "batch_01",
+      "withheld": false,
+      "author": {
+        "bust_size_class": "medium",
+        "bust_shape_hang": "natural_teardrop",
+        "breast_status": null,
+        "body_type": "hourglass",
+        "cup": null,
+        "band": null,
+        "body_clause": "hourglass build. medium bust, natural teardrop. wide hips. full curvy.",
+        "bust_shelf_call": "soft_full_weight"
+      },
+      "veil_target": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "heavy_teardrop",
+        "breast_status": "natural"
+      }
+    },
+    {
+      "slug": "asha",
+      "name": "Asha",
+      "trigger": "rlyasha",
+      "age_years": 22,
+      "age_gate": "adult",
+      "lock_status": "ready",
+      "appearance_clause": "a young woman (rlyasha), dark brown long hair, brown eyes, tan skin, mixed, oval face, almond eyes",
+      "batch_id": "batch_01",
+      "withheld": false,
+      "author": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "natural_teardrop",
+        "breast_status": "natural",
+        "body_type": "hourglass",
+        "cup": null,
+        "band": null,
+        "body_clause": "hourglass build. large bust, natural teardrop. wide hips. full curvy. natural breasts.",
+        "bust_shelf_call": "relaxed_heavy_drop"
+      },
+      "veil_target": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "heavy_teardrop",
+        "breast_status": "natural"
+      }
+    },
+    {
+      "slug": "aspen",
+      "name": "Aspen",
+      "trigger": "rlyaspen",
+      "age_years": 23,
+      "age_gate": "adult",
+      "lock_status": "ready",
+      "appearance_clause": "a young woman (rlyaspen), blonde long hair, green eyes, light skin, white/caucasian, oval face, almond eyes",
+      "batch_id": "batch_01",
+      "withheld": false,
+      "author": {
+        "bust_size_class": "small",
+        "bust_shape_hang": "natural_teardrop",
+        "breast_status": "natural",
+        "body_type": "hourglass",
+        "cup": null,
+        "band": null,
+        "body_clause": "hourglass build. small bust, natural teardrop. wide hips. full curvy. natural breasts.",
+        "bust_shelf_call": "soft_full_weight"
+      },
+      "veil_target": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "heavy_teardrop",
+        "breast_status": "natural"
+      }
+    },
+    {
+      "slug": "bea",
+      "name": "Bea",
+      "trigger": "rlybea",
+      "age_years": 21,
+      "age_gate": "adult",
+      "lock_status": "ready",
+      "appearance_clause": "a young woman (rlybea), brown long hair, brown eyes, light skin, white/caucasian, oval face, almond eyes",
+      "batch_id": "batch_01",
+      "withheld": false,
+      "author": {
+        "bust_size_class": "small",
+        "bust_shape_hang": "natural_teardrop",
+        "breast_status": "natural",
+        "body_type": "hourglass",
+        "cup": null,
+        "band": null,
+        "body_clause": "hourglass build. small bust, natural teardrop. wide hips. full curvy. natural breasts.",
+        "bust_shelf_call": "soft_full_weight"
+      },
+      "veil_target": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "heavy_teardrop",
+        "breast_status": "natural"
+      }
+    },
+    {
+      "slug": "briana",
+      "name": "Briana",
+      "trigger": "rlybriana",
+      "age_years": 23,
+      "age_gate": "adult",
+      "lock_status": "blocked",
+      "appearance_clause": "a young woman (rlybriana), black long hair, brown eyes, deep brown skin, african american, oval face, almond eyes",
+      "batch_id": "batch_01",
+      "withheld": false,
+      "author": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "natural_teardrop",
+        "breast_status": null,
+        "body_type": "hourglass",
+        "cup": null,
+        "band": null,
+        "body_clause": "hourglass build. large bust, natural teardrop. wide hips. full curvy.",
+        "bust_shelf_call": "relaxed_heavy_drop"
+      },
+      "veil_target": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "heavy_teardrop",
+        "breast_status": "natural"
+      }
+    },
+    {
+      "slug": "bristol",
+      "name": "Bristol",
+      "trigger": "rlybristol",
+      "age_years": 26,
+      "age_gate": "adult",
+      "lock_status": "blocked",
+      "appearance_clause": "a young woman (rlybristol), blonde long hair, green eyes, light skin, white/caucasian, oval face, almond eyes",
+      "batch_id": "batch_01",
+      "withheld": false,
+      "author": {
+        "bust_size_class": "small",
+        "bust_shape_hang": "natural_teardrop",
+        "breast_status": null,
+        "body_type": "hourglass",
+        "cup": null,
+        "band": null,
+        "body_clause": "hourglass build. small bust, natural teardrop. wide hips. full curvy.",
+        "bust_shelf_call": "soft_full_weight"
+      },
+      "veil_target": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "heavy_teardrop",
+        "breast_status": "natural"
+      }
+    },
+    {
+      "slug": "carla",
+      "name": "Carla",
+      "trigger": "rlycarla",
+      "age_years": 24,
+      "age_gate": "adult",
+      "lock_status": "ready",
+      "appearance_clause": "a young woman (rlycarla), brown long hair, brown eyes, light skin, white/caucasian, oval face, almond eyes",
+      "batch_id": "batch_02",
+      "withheld": false,
+      "author": {
+        "bust_size_class": "small",
+        "bust_shape_hang": "natural_teardrop",
+        "breast_status": "natural",
+        "body_type": "hourglass",
+        "cup": null,
+        "band": null,
+        "body_clause": "hourglass build. small bust, natural teardrop. wide hips. full curvy. natural breasts.",
+        "bust_shelf_call": "soft_full_weight"
+      },
+      "veil_target": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "heavy_teardrop",
+        "breast_status": "natural"
+      }
+    },
+    {
+      "slug": "carolina",
+      "name": "Carolina",
+      "trigger": "rlycarolina",
+      "age_years": 23,
+      "age_gate": "adult",
+      "lock_status": "blocked",
+      "appearance_clause": "a young woman (rlycarolina), red long hair, blue eyes, fair skin, white/caucasian, oval face, almond eyes",
+      "batch_id": "batch_02",
+      "withheld": false,
+      "author": {
+        "bust_size_class": "small",
+        "bust_shape_hang": "natural_teardrop",
+        "breast_status": null,
+        "body_type": "hourglass",
+        "cup": null,
+        "band": null,
+        "body_clause": "hourglass build. small bust, natural teardrop. wide hips. full curvy.",
+        "bust_shelf_call": "soft_full_weight"
+      },
+      "veil_target": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "heavy_teardrop",
+        "breast_status": "natural"
+      }
+    },
+    {
+      "slug": "charlie",
+      "name": "Charlie",
+      "trigger": "rlycharlie",
+      "age_years": 24,
+      "age_gate": "adult",
+      "lock_status": "ready",
+      "appearance_clause": "a young woman (rlycharlie), brown long hair, brown eyes, light skin, white/caucasian, oval face, almond eyes",
+      "batch_id": "batch_02",
+      "withheld": false,
+      "author": {
+        "bust_size_class": "medium",
+        "bust_shape_hang": "natural_teardrop",
+        "breast_status": "natural",
+        "body_type": "hourglass",
+        "cup": null,
+        "band": null,
+        "body_clause": "hourglass build. medium bust, natural teardrop. wide hips. full curvy. natural breasts.",
+        "bust_shelf_call": "soft_full_weight"
+      },
+      "veil_target": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "heavy_teardrop",
+        "breast_status": "natural"
+      }
+    },
+    {
+      "slug": "chelsea",
+      "name": "Chelsea",
+      "trigger": "rlychelsea",
+      "age_years": 24,
+      "age_gate": "adult",
+      "lock_status": "blocked",
+      "appearance_clause": "trigger rlychelsea",
+      "batch_id": "batch_02",
+      "withheld": false,
+      "author": {
+        "bust_size_class": null,
+        "bust_shape_hang": null,
+        "breast_status": null,
+        "body_type": null,
+        "cup": null,
+        "band": null,
+        "body_clause": null,
+        "bust_shelf_call": ""
+      },
+      "veil_target": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "heavy_teardrop",
+        "breast_status": "natural"
+      }
+    },
+    {
+      "slug": "chloe",
+      "name": "Chloe",
+      "trigger": "rlychloe",
+      "age_years": 23,
+      "age_gate": "adult",
+      "lock_status": "blocked",
+      "appearance_clause": "a young woman (rlychloe), black with blonde streaks long hair, brown eyes, light skin, white/caucasian, oval face, almond eyes",
+      "batch_id": "batch_02",
+      "withheld": false,
+      "author": {
+        "bust_size_class": "medium",
+        "bust_shape_hang": "natural_teardrop",
+        "breast_status": "natural",
+        "body_type": "hourglass",
+        "cup": null,
+        "band": null,
+        "body_clause": "hourglass build. medium bust, natural teardrop. wide hips. full curvy. natural breasts.",
+        "bust_shelf_call": "soft_full_weight"
+      },
+      "veil_target": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "heavy_teardrop",
+        "breast_status": "natural"
+      }
+    },
+    {
+      "slug": "christine",
+      "name": "Christine",
+      "trigger": "rlychristine",
+      "age_years": 22,
+      "age_gate": "adult",
+      "lock_status": "blocked",
+      "appearance_clause": "a young woman (rlychristine), blonde long hair, brown eyes, light skin, white/caucasian, oval face, almond eyes",
+      "batch_id": "batch_02",
+      "withheld": false,
+      "author": {
+        "bust_size_class": "small",
+        "bust_shape_hang": "natural_teardrop",
+        "breast_status": null,
+        "body_type": "hourglass",
+        "cup": null,
+        "band": null,
+        "body_clause": "hourglass build. small bust, natural teardrop. wide hips. full curvy.",
+        "bust_shelf_call": "soft_full_weight"
+      },
+      "veil_target": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "heavy_teardrop",
+        "breast_status": "natural"
+      }
+    },
+    {
+      "slug": "cora",
+      "name": "Cora",
+      "trigger": "rlycora",
+      "age_years": 24,
+      "age_gate": "adult",
+      "lock_status": "blocked",
+      "appearance_clause": "trigger rlycora",
+      "batch_id": "batch_02",
+      "withheld": false,
+      "author": {
+        "bust_size_class": null,
+        "bust_shape_hang": null,
+        "breast_status": null,
+        "body_type": null,
+        "cup": null,
+        "band": null,
+        "body_clause": null,
+        "bust_shelf_call": ""
+      },
+      "veil_target": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "heavy_teardrop",
+        "breast_status": "natural"
+      }
+    },
+    {
+      "slug": "daxia",
+      "name": "Daxia",
+      "trigger": "rlydaxia",
+      "age_years": 22,
+      "age_gate": "adult",
+      "lock_status": "ready",
+      "appearance_clause": "a young woman (rlydaxia), black long hair, brown eyes, light skin, asian, oval face, almond eyes",
+      "batch_id": "batch_02",
+      "withheld": false,
+      "author": {
+        "bust_size_class": "small",
+        "bust_shape_hang": "natural_teardrop",
+        "breast_status": "natural",
+        "body_type": "hourglass",
+        "cup": null,
+        "band": null,
+        "body_clause": "hourglass build. small bust, natural teardrop. wide hips. full curvy. natural breasts.",
+        "bust_shelf_call": "soft_full_weight"
+      },
+      "veil_target": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "heavy_teardrop",
+        "breast_status": "natural"
+      }
+    },
+    {
+      "slug": "emersyn",
+      "name": "Emersyn",
+      "trigger": "rlyemersyn",
+      "age_years": 25,
+      "age_gate": "adult",
+      "lock_status": "ready",
+      "appearance_clause": "a young woman (rlyemersyn), blonde long hair, brown eyes, light skin, white/caucasian, oval face, almond eyes",
+      "batch_id": "batch_02",
+      "withheld": false,
+      "author": {
+        "bust_size_class": "small",
+        "bust_shape_hang": "natural_teardrop",
+        "breast_status": "natural",
+        "body_type": "hourglass",
+        "cup": null,
+        "band": null,
+        "body_clause": "hourglass build. small bust, natural teardrop. wide hips. full curvy. natural breasts.",
+        "bust_shelf_call": "soft_full_weight"
+      },
+      "veil_target": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "heavy_teardrop",
+        "breast_status": "natural"
+      }
+    },
+    {
+      "slug": "esha",
+      "name": "Esha",
+      "trigger": "rlyesha",
+      "age_years": 21,
+      "age_gate": "adult",
+      "lock_status": "ready",
+      "appearance_clause": "a young woman (rlyesha), black long hair, brown eyes, medium skin, south asian, oval face, almond eyes",
+      "batch_id": "batch_02",
+      "withheld": false,
+      "author": {
+        "bust_size_class": "medium",
+        "bust_shape_hang": "natural_teardrop",
+        "breast_status": "natural",
+        "body_type": "hourglass",
+        "cup": null,
+        "band": null,
+        "body_clause": "hourglass build. medium bust, natural teardrop. wide hips. full curvy. natural breasts.",
+        "bust_shelf_call": "soft_full_weight"
+      },
+      "veil_target": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "heavy_teardrop",
+        "breast_status": "natural"
+      }
+    },
+    {
+      "slug": "esme",
+      "name": "Esme",
+      "trigger": "rlyesme",
+      "age_years": 24,
+      "age_gate": "adult",
+      "lock_status": "ready",
+      "appearance_clause": "a young woman (rlyesme), brown long hair, brown eyes, light skin, white/caucasian, oval face, almond eyes",
+      "batch_id": "batch_03",
+      "withheld": false,
+      "author": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "natural_teardrop",
+        "breast_status": "natural",
+        "body_type": "hourglass",
+        "cup": null,
+        "band": null,
+        "body_clause": "hourglass build. large bust, natural teardrop. wide hips. full curvy. natural breasts.",
+        "bust_shelf_call": "relaxed_heavy_drop"
+      },
+      "veil_target": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "heavy_teardrop",
+        "breast_status": "natural"
+      }
+    },
+    {
+      "slug": "evelina",
+      "name": "Evelina",
+      "trigger": "rlyevelina",
+      "age_years": 24,
+      "age_gate": "adult",
+      "lock_status": "ready",
+      "appearance_clause": "a young woman (rlyevelina), blonde long hair, brown eyes, light skin, white/caucasian, oval face, almond eyes",
+      "batch_id": "batch_03",
+      "withheld": false,
+      "author": {
+        "bust_size_class": "medium",
+        "bust_shape_hang": "natural_teardrop",
+        "breast_status": "natural",
+        "body_type": "hourglass",
+        "cup": null,
+        "band": null,
+        "body_clause": "hourglass build. medium bust, natural teardrop. wide hips. full curvy. natural breasts.",
+        "bust_shelf_call": "soft_full_weight"
+      },
+      "veil_target": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "heavy_teardrop",
+        "breast_status": "natural"
+      }
+    },
+    {
+      "slug": "fallon",
+      "name": "Fallon",
+      "trigger": "rlyfallon",
+      "age_years": 24,
+      "age_gate": "adult",
+      "lock_status": "ready",
+      "appearance_clause": "a young woman (rlyfallon), brown long hair, brown eyes, light skin, white/caucasian, oval face, almond eyes",
+      "batch_id": "batch_03",
+      "withheld": false,
+      "author": {
+        "bust_size_class": "small",
+        "bust_shape_hang": "natural_teardrop",
+        "breast_status": "natural",
+        "body_type": "hourglass",
+        "cup": null,
+        "band": null,
+        "body_clause": "hourglass build. small bust, natural teardrop. wide hips. full curvy. natural breasts.",
+        "bust_shelf_call": "soft_full_weight"
+      },
+      "veil_target": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "heavy_teardrop",
+        "breast_status": "natural"
+      }
+    },
+    {
+      "slug": "farrah",
+      "name": "Farrah",
+      "trigger": "rlyfarrah",
+      "age_years": 22,
+      "age_gate": "adult",
+      "lock_status": "ready",
+      "appearance_clause": "a young woman (rlyfarrah), black long hair, brown eyes, light skin, white/caucasian, oval face, almond eyes",
+      "batch_id": "batch_03",
+      "withheld": false,
+      "author": {
+        "bust_size_class": "small",
+        "bust_shape_hang": "natural_teardrop",
+        "breast_status": "natural",
+        "body_type": "hourglass",
+        "cup": null,
+        "band": null,
+        "body_clause": "hourglass build. small bust, natural teardrop. wide hips. full curvy. natural breasts.",
+        "bust_shelf_call": "soft_full_weight"
+      },
+      "veil_target": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "heavy_teardrop",
+        "breast_status": "natural"
+      }
+    },
+    {
+      "slug": "finlay",
+      "name": "Finlay",
+      "trigger": "rlyfinlay",
+      "age_years": 24,
+      "age_gate": "adult",
+      "lock_status": "ready",
+      "appearance_clause": "a young woman (rlyfinlay), brown long hair, blue eyes, light skin, white/caucasian, oval face, almond eyes",
+      "batch_id": "batch_03",
+      "withheld": false,
+      "author": {
+        "bust_size_class": "small",
+        "bust_shape_hang": "natural_teardrop",
+        "breast_status": "natural",
+        "body_type": "hourglass",
+        "cup": null,
+        "band": null,
+        "body_clause": "hourglass build. small bust, natural teardrop. wide hips. full curvy. natural breasts.",
+        "bust_shelf_call": "soft_full_weight"
+      },
+      "veil_target": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "heavy_teardrop",
+        "breast_status": "natural"
+      }
+    },
+    {
+      "slug": "fiona",
+      "name": "Fiona",
+      "trigger": "rlyfiona",
+      "age_years": 24,
+      "age_gate": "adult",
+      "lock_status": "ready",
+      "appearance_clause": "a young woman (rlyfiona), brown long hair, brown eyes, light skin, white/caucasian, oval face, almond eyes",
+      "batch_id": "batch_03",
+      "withheld": false,
+      "author": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "natural_teardrop",
+        "breast_status": "natural",
+        "body_type": "hourglass",
+        "cup": null,
+        "band": null,
+        "body_clause": "hourglass build. large bust, natural teardrop. wide hips. full curvy. natural breasts.",
+        "bust_shelf_call": "relaxed_heavy_drop"
+      },
+      "veil_target": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "heavy_teardrop",
+        "breast_status": "natural"
+      }
+    },
+    {
+      "slug": "freya",
+      "name": "Freya",
+      "trigger": "rlyfreya",
+      "age_years": 24,
+      "age_gate": "adult",
+      "lock_status": "ready",
+      "appearance_clause": "a young woman (rlyfreya), blonde long hair, blue eyes, light skin, white/caucasian, oval face, almond eyes",
+      "batch_id": "batch_03",
+      "withheld": false,
+      "author": {
+        "bust_size_class": "small",
+        "bust_shape_hang": "natural_teardrop",
+        "breast_status": "natural",
+        "body_type": "hourglass",
+        "cup": null,
+        "band": null,
+        "body_clause": "hourglass build. small bust, natural teardrop. wide hips. full curvy. natural breasts.",
+        "bust_shelf_call": "soft_full_weight"
+      },
+      "veil_target": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "heavy_teardrop",
+        "breast_status": "natural"
+      }
+    },
+    {
+      "slug": "gabbie",
+      "name": "Gabbie",
+      "trigger": "rlygabbie",
+      "age_years": 23,
+      "age_gate": "adult",
+      "lock_status": "ready",
+      "appearance_clause": "a young woman (rlygabbie), brown long hair, blue eyes, light skin, white/caucasian, oval face, almond eyes",
+      "batch_id": "batch_03",
+      "withheld": false,
+      "author": {
+        "bust_size_class": "small",
+        "bust_shape_hang": "natural_teardrop",
+        "breast_status": "natural",
+        "body_type": "hourglass",
+        "cup": null,
+        "band": null,
+        "body_clause": "hourglass build. small bust, natural teardrop. wide hips. full curvy. natural breasts.",
+        "bust_shelf_call": "soft_full_weight"
+      },
+      "veil_target": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "heavy_teardrop",
+        "breast_status": "natural"
+      }
+    },
+    {
+      "slug": "genoveva",
+      "name": "Genoveva",
+      "trigger": "rlygenoveva",
+      "age_years": 24,
+      "age_gate": "adult",
+      "lock_status": "ready",
+      "appearance_clause": "a young woman (rlygenoveva), blonde long hair, brown eyes, light skin, white/caucasian, oval face, almond eyes",
+      "batch_id": "batch_03",
+      "withheld": false,
+      "author": {
+        "bust_size_class": "small",
+        "bust_shape_hang": "natural_teardrop",
+        "breast_status": "natural",
+        "body_type": "hourglass",
+        "cup": null,
+        "band": null,
+        "body_clause": "hourglass build. small bust, natural teardrop. wide hips. full curvy. natural breasts.",
+        "bust_shelf_call": "soft_full_weight"
+      },
+      "veil_target": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "heavy_teardrop",
+        "breast_status": "natural"
+      }
+    },
+    {
+      "slug": "haley",
+      "name": "Haley",
+      "trigger": "rlyhaley",
+      "age_years": 21,
+      "age_gate": "adult",
+      "lock_status": "ready",
+      "appearance_clause": "a young woman (rlyhaley), dark brown long hair, brown eyes, light skin, latin american, oval face, almond eyes",
+      "batch_id": "batch_03",
+      "withheld": false,
+      "author": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "natural_teardrop",
+        "breast_status": "natural",
+        "body_type": "hourglass",
+        "cup": null,
+        "band": null,
+        "body_clause": "hourglass build. large bust, natural teardrop. wide hips. full curvy. natural breasts.",
+        "bust_shelf_call": "relaxed_heavy_drop"
+      },
+      "veil_target": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "heavy_teardrop",
+        "breast_status": "natural"
+      }
+    },
+    {
+      "slug": "helena",
+      "name": "Helena",
+      "trigger": "rlyhelena",
+      "age_years": 24,
+      "age_gate": "adult",
+      "lock_status": "blocked",
+      "appearance_clause": "a young woman (rlyhelena), blonde long hair, blue eyes, light skin, white/caucasian, oval face, almond eyes",
+      "batch_id": "batch_04",
+      "withheld": false,
+      "author": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "natural_teardrop",
+        "breast_status": null,
+        "body_type": "hourglass",
+        "cup": null,
+        "band": null,
+        "body_clause": "hourglass build. large bust, natural teardrop. wide hips. full curvy.",
+        "bust_shelf_call": "relaxed_heavy_drop"
+      },
+      "veil_target": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "heavy_teardrop",
+        "breast_status": "natural"
+      }
+    },
+    {
+      "slug": "helga",
+      "name": "Helga",
+      "trigger": "rlyhelga",
+      "age_years": 23,
+      "age_gate": "adult",
+      "lock_status": "blocked",
+      "appearance_clause": "a young woman (rlyhelga), blonde long hair, brown eyes, light skin, white/caucasian, oval face, almond eyes",
+      "batch_id": "batch_04",
+      "withheld": false,
+      "author": {
+        "bust_size_class": "small",
+        "bust_shape_hang": "natural_teardrop",
+        "breast_status": null,
+        "body_type": "hourglass",
+        "cup": null,
+        "band": null,
+        "body_clause": "hourglass build. small bust, natural teardrop. wide hips. full curvy.",
+        "bust_shelf_call": "soft_full_weight"
+      },
+      "veil_target": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "heavy_teardrop",
+        "breast_status": "natural"
+      }
+    },
+    {
+      "slug": "irena",
+      "name": "Irena",
+      "trigger": "rlyirena",
+      "age_years": 24,
+      "age_gate": "adult",
+      "lock_status": "ready",
+      "appearance_clause": "a young woman (rlyirena), blonde medium hair, blue eyes, fair skin, white/caucasian, oval face, almond eyes",
+      "batch_id": "batch_04",
+      "withheld": false,
+      "author": {
+        "bust_size_class": "small",
+        "bust_shape_hang": "natural_teardrop",
+        "breast_status": "natural",
+        "body_type": "hourglass",
+        "cup": null,
+        "band": null,
+        "body_clause": "hourglass build. small bust, natural teardrop. wide hips. full curvy. natural breasts.",
+        "bust_shelf_call": "soft_full_weight"
+      },
+      "veil_target": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "heavy_teardrop",
+        "breast_status": "natural"
+      }
+    },
+    {
+      "slug": "jada",
+      "name": "Jada",
+      "trigger": "rlyjada",
+      "age_years": 22,
+      "age_gate": "adult",
+      "lock_status": "blocked",
+      "appearance_clause": "a young woman (rlyjada), black long hair, brown eyes, light skin, mixed, oval face, almond eyes",
+      "batch_id": "batch_04",
+      "withheld": false,
+      "author": {
+        "bust_size_class": "small",
+        "bust_shape_hang": "natural_teardrop",
+        "breast_status": null,
+        "body_type": "hourglass",
+        "cup": null,
+        "band": null,
+        "body_clause": "hourglass build. small bust, natural teardrop. round medium.",
+        "bust_shelf_call": "soft_full_weight"
+      },
+      "veil_target": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "heavy_teardrop",
+        "breast_status": "natural"
+      }
+    },
+    {
+      "slug": "jessi",
+      "name": "Jessi",
+      "trigger": "rlyjessi",
+      "age_years": 22,
+      "age_gate": "adult",
+      "lock_status": "blocked",
+      "appearance_clause": "a young woman (rlyjessi), blonde long hair, blue eyes, light skin, white/caucasian, oval face, almond eyes",
+      "batch_id": "batch_04",
+      "withheld": false,
+      "author": {
+        "bust_size_class": "small",
+        "bust_shape_hang": "natural_teardrop",
+        "breast_status": null,
+        "body_type": "hourglass",
+        "cup": null,
+        "band": null,
+        "body_clause": "hourglass build. small bust, natural teardrop. wide hips. full curvy.",
+        "bust_shelf_call": "soft_full_weight"
+      },
+      "veil_target": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "heavy_teardrop",
+        "breast_status": "natural"
+      }
+    },
+    {
+      "slug": "kat",
+      "name": "Kat",
+      "trigger": "rlykat",
+      "age_years": 21,
+      "age_gate": "adult",
+      "lock_status": "ready",
+      "appearance_clause": "a young woman (rlykat), blonde long hair, green eyes, light skin, white/caucasian, oval face, almond eyes",
+      "batch_id": "batch_04",
+      "withheld": false,
+      "author": {
+        "bust_size_class": "small",
+        "bust_shape_hang": "natural_teardrop",
+        "breast_status": "natural",
+        "body_type": "hourglass",
+        "cup": null,
+        "band": null,
+        "body_clause": "hourglass build. small bust, natural teardrop. wide hips. full curvy. natural breasts.",
+        "bust_shelf_call": "soft_full_weight"
+      },
+      "veil_target": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "heavy_teardrop",
+        "breast_status": "natural"
+      }
+    },
+    {
+      "slug": "kendall",
+      "name": "Kendall",
+      "trigger": "rlykendall",
+      "age_years": 21,
+      "age_gate": "adult",
+      "lock_status": "ready",
+      "appearance_clause": "a young woman (rlykendall), blonde long hair, brown eyes, light skin, white/caucasian, oval face, almond eyes",
+      "batch_id": "batch_04",
+      "withheld": false,
+      "author": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "natural_teardrop",
+        "breast_status": "natural",
+        "body_type": "hourglass",
+        "cup": null,
+        "band": null,
+        "body_clause": "hourglass build. large bust, natural teardrop. wide hips. full curvy. natural breasts.",
+        "bust_shelf_call": "relaxed_heavy_drop"
+      },
+      "veil_target": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "heavy_teardrop",
+        "breast_status": "natural"
+      }
+    },
+    {
+      "slug": "khaira",
+      "name": "Khaira",
+      "trigger": "rlykhaira",
+      "age_years": 23,
+      "age_gate": "adult",
+      "lock_status": "blocked",
+      "appearance_clause": "a young woman (rlykhaira), dark brown long hair, brown eyes, medium skin, mixed, oval face, almond eyes",
+      "batch_id": "batch_04",
+      "withheld": false,
+      "author": {
+        "bust_size_class": "medium",
+        "bust_shape_hang": "natural_teardrop",
+        "breast_status": null,
+        "body_type": "hourglass",
+        "cup": null,
+        "band": null,
+        "body_clause": "hourglass build. medium bust, natural teardrop. wide hips. full curvy.",
+        "bust_shelf_call": "soft_full_weight"
+      },
+      "veil_target": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "heavy_teardrop",
+        "breast_status": "natural"
+      }
+    },
+    {
+      "slug": "kiana",
+      "name": "Kiana",
+      "trigger": "rlykiana",
+      "age_years": 21,
+      "age_gate": "adult",
+      "lock_status": "ready",
+      "appearance_clause": "a young woman (rlykiana), black long hair, brown eyes, tan skin, mixed, oval face, almond eyes",
+      "batch_id": "batch_04",
+      "withheld": false,
+      "author": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "natural_teardrop",
+        "breast_status": "natural",
+        "body_type": "hourglass",
+        "cup": null,
+        "band": null,
+        "body_clause": "hourglass build. large bust, natural teardrop. wide hips. full curvy. natural breasts.",
+        "bust_shelf_call": "relaxed_heavy_drop"
+      },
+      "veil_target": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "heavy_teardrop",
+        "breast_status": "natural"
+      }
+    },
+    {
+      "slug": "layla",
+      "name": "Layla",
+      "trigger": "rlylayla",
+      "age_years": 21,
+      "age_gate": "adult",
+      "lock_status": "ready",
+      "appearance_clause": "a young woman (rlylayla), black long hair, brown eyes, light skin, latin american, oval face, almond eyes",
+      "batch_id": "batch_04",
+      "withheld": false,
+      "author": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "natural_teardrop",
+        "breast_status": "natural",
+        "body_type": "hourglass",
+        "cup": null,
+        "band": null,
+        "body_clause": "hourglass build. large bust, natural teardrop. wide hips. full curvy. natural breasts.",
+        "bust_shelf_call": "relaxed_heavy_drop"
+      },
+      "veil_target": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "heavy_teardrop",
+        "breast_status": "natural"
+      }
+    },
+    {
+      "slug": "leona",
+      "name": "Leona",
+      "trigger": "rlyleona",
+      "age_years": 23,
+      "age_gate": "adult",
+      "lock_status": "ready",
+      "appearance_clause": "a young woman (rlyleona), brown long hair, brown eyes, light skin, white/caucasian, oval face, almond eyes",
+      "batch_id": "batch_05",
+      "withheld": false,
+      "author": {
+        "bust_size_class": "medium",
+        "bust_shape_hang": "natural_teardrop",
+        "breast_status": "natural",
+        "body_type": "hourglass",
+        "cup": null,
+        "band": null,
+        "body_clause": "hourglass build. medium bust, natural teardrop. wide hips. full curvy. natural breasts.",
+        "bust_shelf_call": "soft_full_weight"
+      },
+      "veil_target": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "heavy_teardrop",
+        "breast_status": "natural"
+      }
+    },
+    {
+      "slug": "luna",
+      "name": "Luna",
+      "trigger": "rlyluna",
+      "age_years": 24,
+      "age_gate": "adult",
+      "lock_status": "blocked",
+      "appearance_clause": "a young woman (rlyluna), blonde long hair, blue eyes, light skin, white/caucasian, oval face, almond eyes",
+      "batch_id": "batch_05",
+      "withheld": false,
+      "author": {
+        "bust_size_class": "medium",
+        "bust_shape_hang": "natural_teardrop",
+        "breast_status": null,
+        "body_type": "hourglass",
+        "cup": null,
+        "band": null,
+        "body_clause": "hourglass build. medium bust, natural teardrop. wide hips. full curvy.",
+        "bust_shelf_call": "soft_full_weight"
+      },
+      "veil_target": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "heavy_teardrop",
+        "breast_status": "natural"
+      }
+    },
+    {
+      "slug": "mabel",
+      "name": "Mabel",
+      "trigger": "rlymabel",
+      "age_years": 24,
+      "age_gate": "adult",
+      "lock_status": "blocked",
+      "appearance_clause": "a young woman (rlymabel), black long hair, brown eyes, light skin, white/caucasian, oval face, almond eyes",
+      "batch_id": "batch_05",
+      "withheld": false,
+      "author": {
+        "bust_size_class": "small",
+        "bust_shape_hang": "natural_teardrop",
+        "breast_status": null,
+        "body_type": "hourglass",
+        "cup": null,
+        "band": null,
+        "body_clause": "hourglass build. small bust, natural teardrop. wide hips. full curvy.",
+        "bust_shelf_call": "soft_full_weight"
+      },
+      "veil_target": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "heavy_teardrop",
+        "breast_status": "natural"
+      }
+    },
+    {
+      "slug": "marin",
+      "name": "Marin",
+      "trigger": "rlymarin",
+      "age_years": 22,
+      "age_gate": "adult",
+      "lock_status": "blocked",
+      "appearance_clause": "a young woman (rlymarin), blonde long hair, brown eyes, fair skin, white/caucasian, oval face, almond eyes",
+      "batch_id": "batch_05",
+      "withheld": false,
+      "author": {
+        "bust_size_class": "small",
+        "bust_shape_hang": "natural_teardrop",
+        "breast_status": null,
+        "body_type": "hourglass",
+        "cup": null,
+        "band": null,
+        "body_clause": "hourglass build. small bust, natural teardrop. wide hips. full curvy.",
+        "bust_shelf_call": "soft_full_weight"
+      },
+      "veil_target": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "heavy_teardrop",
+        "breast_status": "natural"
+      }
+    },
+    {
+      "slug": "marisol",
+      "name": "Marisol",
+      "trigger": "rlymarisol",
+      "age_years": 25,
+      "age_gate": "adult",
+      "lock_status": "blocked",
+      "appearance_clause": "a young woman (rlymarisol), dark brown long hair, brown eyes, light skin, latin american, oval face, almond eyes",
+      "batch_id": "batch_05",
+      "withheld": false,
+      "author": {
+        "bust_size_class": "small",
+        "bust_shape_hang": "natural_teardrop",
+        "breast_status": null,
+        "body_type": "hourglass",
+        "cup": null,
+        "band": null,
+        "body_clause": "hourglass build. small bust, natural teardrop. wide hips. full curvy.",
+        "bust_shelf_call": "soft_full_weight"
+      },
+      "veil_target": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "heavy_teardrop",
+        "breast_status": "natural"
+      }
+    },
+    {
+      "slug": "marley",
+      "name": "Marley",
+      "trigger": "rlymarley",
+      "age_years": 23,
+      "age_gate": "adult",
+      "lock_status": "blocked",
+      "appearance_clause": "a young woman (rlymarley), blonde long hair, blue eyes, light skin, white/caucasian, oval face, almond eyes",
+      "batch_id": "batch_05",
+      "withheld": false,
+      "author": {
+        "bust_size_class": "medium",
+        "bust_shape_hang": "natural_teardrop",
+        "breast_status": null,
+        "body_type": "hourglass",
+        "cup": null,
+        "band": null,
+        "body_clause": "hourglass build. medium bust, natural teardrop. wide hips. full curvy.",
+        "bust_shelf_call": "soft_full_weight"
+      },
+      "veil_target": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "heavy_teardrop",
+        "breast_status": "natural"
+      }
+    },
+    {
+      "slug": "melanie",
+      "name": "Melanie",
+      "trigger": "rlymelanie",
+      "age_years": 22,
+      "age_gate": "adult",
+      "lock_status": "blocked",
+      "appearance_clause": "a young woman (rlymelanie), blonde long hair, green eyes, light skin, white/caucasian, oval face, almond eyes",
+      "batch_id": "batch_05",
+      "withheld": false,
+      "author": {
+        "bust_size_class": "medium",
+        "bust_shape_hang": "natural_teardrop",
+        "breast_status": null,
+        "body_type": "hourglass",
+        "cup": null,
+        "band": null,
+        "body_clause": "hourglass build. medium bust, natural teardrop. wide hips. full curvy.",
+        "bust_shelf_call": "soft_full_weight"
+      },
+      "veil_target": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "heavy_teardrop",
+        "breast_status": "natural"
+      }
+    },
+    {
+      "slug": "nairne",
+      "name": "Nairne",
+      "trigger": "rlynairne",
+      "age_years": 21,
+      "age_gate": "adult",
+      "lock_status": "ready",
+      "appearance_clause": "a young woman (rlynairne), brown long hair, blue eyes, light skin, white/caucasian, oval face, almond eyes",
+      "batch_id": "batch_05",
+      "withheld": false,
+      "author": {
+        "bust_size_class": "small",
+        "bust_shape_hang": "natural_teardrop",
+        "breast_status": "natural",
+        "body_type": "hourglass",
+        "cup": null,
+        "band": null,
+        "body_clause": "hourglass build. small bust, natural teardrop. wide hips. full curvy. natural breasts.",
+        "bust_shelf_call": "soft_full_weight"
+      },
+      "veil_target": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "heavy_teardrop",
+        "breast_status": "natural"
+      }
+    },
+    {
+      "slug": "nell",
+      "name": "Nell",
+      "trigger": "rlynell",
+      "age_years": 23,
+      "age_gate": "adult",
+      "lock_status": "ready",
+      "appearance_clause": "a young woman (rlynell), red long hair, blue eyes, light skin, white/caucasian, oval face, almond eyes",
+      "batch_id": "batch_05",
+      "withheld": false,
+      "author": {
+        "bust_size_class": "small",
+        "bust_shape_hang": "natural_teardrop",
+        "breast_status": "natural",
+        "body_type": "hourglass",
+        "cup": null,
+        "band": null,
+        "body_clause": "hourglass build. small bust, natural teardrop. wide hips. full curvy. natural breasts.",
+        "bust_shelf_call": "soft_full_weight"
+      },
+      "veil_target": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "heavy_teardrop",
+        "breast_status": "natural"
+      }
+    },
+    {
+      "slug": "nevaeh",
+      "name": "Nevaeh",
+      "trigger": "rlynevaeh",
+      "age_years": 23,
+      "age_gate": "adult",
+      "lock_status": "ready",
+      "appearance_clause": "a young woman (rlynevaeh), black long hair, brown eyes, dark skin, african american, oval face, almond eyes",
+      "batch_id": "batch_05",
+      "withheld": false,
+      "author": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "natural_teardrop",
+        "breast_status": "natural",
+        "body_type": "hourglass",
+        "cup": null,
+        "band": null,
+        "body_clause": "hourglass build. large bust, natural teardrop. wide hips. full curvy. natural breasts.",
+        "bust_shelf_call": "relaxed_heavy_drop"
+      },
+      "veil_target": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "heavy_teardrop",
+        "breast_status": "natural"
+      }
+    },
+    {
+      "slug": "noelle",
+      "name": "Noelle",
+      "trigger": "rlynoelle",
+      "age_years": 24,
+      "age_gate": "adult",
+      "lock_status": "ready",
+      "appearance_clause": "a young woman (rlynoelle), black long hair, brown eyes, light skin, latin american, oval face, almond eyes",
+      "batch_id": "batch_06",
+      "withheld": false,
+      "author": {
+        "bust_size_class": "medium",
+        "bust_shape_hang": "natural_teardrop",
+        "breast_status": "natural",
+        "body_type": "hourglass",
+        "cup": null,
+        "band": null,
+        "body_clause": "hourglass build. medium bust, natural teardrop. wide hips. full curvy. natural breasts.",
+        "bust_shelf_call": "soft_full_weight"
+      },
+      "veil_target": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "heavy_teardrop",
+        "breast_status": "natural"
+      }
+    },
+    {
+      "slug": "paige",
+      "name": "Paige",
+      "trigger": "rlypaige",
+      "age_years": 22,
+      "age_gate": "adult",
+      "lock_status": "blocked",
+      "appearance_clause": "a young woman (rlypaige), black long hair, brown eyes, light skin, white/caucasian, oval face, almond eyes",
+      "batch_id": "batch_06",
+      "withheld": false,
+      "author": {
+        "bust_size_class": "medium",
+        "bust_shape_hang": "natural_teardrop",
+        "breast_status": "natural",
+        "body_type": "hourglass",
+        "cup": null,
+        "band": null,
+        "body_clause": "hourglass build. medium bust, natural teardrop. wide hips. full curvy. natural breasts.",
+        "bust_shelf_call": "soft_full_weight"
+      },
+      "veil_target": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "heavy_teardrop",
+        "breast_status": "natural"
+      }
+    },
+    {
+      "slug": "phoenix",
+      "name": "Phoenix",
+      "trigger": "rlyphoenix",
+      "age_years": 23,
+      "age_gate": "adult",
+      "lock_status": "ready",
+      "appearance_clause": "a young woman (rlyphoenix), blonde long hair, green eyes, light skin, white/caucasian, oval face, almond eyes",
+      "batch_id": "batch_06",
+      "withheld": false,
+      "author": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "natural_teardrop",
+        "breast_status": "natural",
+        "body_type": "hourglass",
+        "cup": null,
+        "band": null,
+        "body_clause": "hourglass build. large bust, natural teardrop. wide hips. full curvy. natural breasts.",
+        "bust_shelf_call": "relaxed_heavy_drop"
+      },
+      "veil_target": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "heavy_teardrop",
+        "breast_status": "natural"
+      }
+    },
+    {
+      "slug": "qingyi",
+      "name": "Qingyi",
+      "trigger": "rlyqingyi",
+      "age_years": 23,
+      "age_gate": "adult",
+      "lock_status": "ready",
+      "appearance_clause": "a young woman (rlyqingyi), black long hair, brown eyes, light skin, asian, oval face, almond eyes",
+      "batch_id": "batch_06",
+      "withheld": false,
+      "author": {
+        "bust_size_class": "small",
+        "bust_shape_hang": "natural_teardrop",
+        "breast_status": "natural",
+        "body_type": "hourglass",
+        "cup": null,
+        "band": null,
+        "body_clause": "hourglass build. small bust, natural teardrop. narrow hips. full curvy. natural breasts.",
+        "bust_shelf_call": "soft_full_weight"
+      },
+      "veil_target": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "heavy_teardrop",
+        "breast_status": "natural"
+      }
+    },
+    {
+      "slug": "raegan",
+      "name": "Raegan",
+      "trigger": "rlyraegan",
+      "age_years": 21,
+      "age_gate": "adult",
+      "lock_status": "blocked",
+      "appearance_clause": "trigger rlyraegan",
+      "batch_id": "batch_06",
+      "withheld": false,
+      "author": {
+        "bust_size_class": null,
+        "bust_shape_hang": null,
+        "breast_status": null,
+        "body_type": null,
+        "cup": null,
+        "band": null,
+        "body_clause": null,
+        "bust_shelf_call": ""
+      },
+      "veil_target": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "heavy_teardrop",
+        "breast_status": "natural"
+      }
+    },
+    {
+      "slug": "raquel",
+      "name": "Raquel",
+      "trigger": "rlyraquel",
+      "age_years": 24,
+      "age_gate": "adult",
+      "lock_status": "ready",
+      "appearance_clause": "a young woman (rlyraquel), black long hair, brown eyes, medium skin, latin american, oval face, almond eyes",
+      "batch_id": "batch_06",
+      "withheld": false,
+      "author": {
+        "bust_size_class": "medium",
+        "bust_shape_hang": "natural_teardrop",
+        "breast_status": "natural",
+        "body_type": "hourglass",
+        "cup": null,
+        "band": null,
+        "body_clause": "hourglass build. medium bust, natural teardrop. wide hips. full curvy. natural breasts.",
+        "bust_shelf_call": "soft_full_weight"
+      },
+      "veil_target": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "heavy_teardrop",
+        "breast_status": "natural"
+      }
+    },
+    {
+      "slug": "rayven",
+      "name": "Rayven",
+      "trigger": "rlyrayven",
+      "age_years": 23,
+      "age_gate": "adult",
+      "lock_status": "ready",
+      "appearance_clause": "a young woman (rlyrayven), black long hair, blue eyes, light skin, white/caucasian, oval face, almond eyes",
+      "batch_id": "batch_06",
+      "withheld": false,
+      "author": {
+        "bust_size_class": "small",
+        "bust_shape_hang": "natural_teardrop",
+        "breast_status": "natural",
+        "body_type": "hourglass",
+        "cup": null,
+        "band": null,
+        "body_clause": "hourglass build. small bust, natural teardrop. wide hips. full curvy. natural breasts.",
+        "bust_shelf_call": "soft_full_weight"
+      },
+      "veil_target": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "heavy_teardrop",
+        "breast_status": "natural"
+      }
+    },
+    {
+      "slug": "rowan",
+      "name": "Rowan",
+      "trigger": "rlyrowan",
+      "age_years": 25,
+      "age_gate": "adult",
+      "lock_status": "ready",
+      "appearance_clause": "a young woman (rlyrowan), brown long hair, brown eyes, light skin, white/caucasian, oval face, almond eyes",
+      "batch_id": "batch_06",
+      "withheld": false,
+      "author": {
+        "bust_size_class": "small",
+        "bust_shape_hang": "natural_teardrop",
+        "breast_status": "natural",
+        "body_type": "hourglass",
+        "cup": null,
+        "band": null,
+        "body_clause": "hourglass build. small bust, natural teardrop. wide hips. full curvy. natural breasts.",
+        "bust_shelf_call": "soft_full_weight"
+      },
+      "veil_target": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "heavy_teardrop",
+        "breast_status": "natural"
+      }
+    },
+    {
+      "slug": "roxy",
+      "name": "Roxy",
+      "trigger": "rlyroxy",
+      "age_years": 24,
+      "age_gate": "adult",
+      "lock_status": "blocked",
+      "appearance_clause": "a young woman (rlyroxy), brown long hair, brown eyes, light skin, white/caucasian, oval face, almond eyes",
+      "batch_id": "batch_06",
+      "withheld": false,
+      "author": {
+        "bust_size_class": "medium",
+        "bust_shape_hang": "natural_teardrop",
+        "breast_status": null,
+        "body_type": "hourglass",
+        "cup": null,
+        "band": null,
+        "body_clause": "hourglass build. medium bust, natural teardrop. wide hips. full curvy.",
+        "bust_shelf_call": "soft_full_weight"
+      },
+      "veil_target": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "heavy_teardrop",
+        "breast_status": "natural"
+      }
+    },
+    {
+      "slug": "sable",
+      "name": "Sable",
+      "trigger": "rlysable",
+      "age_years": 22,
+      "age_gate": "adult",
+      "lock_status": "blocked",
+      "appearance_clause": "a young woman (rlysable), pink blue long hair, brown eyes, light skin, asian, oval face, almond eyes",
+      "batch_id": "batch_06",
+      "withheld": false,
+      "author": {
+        "bust_size_class": "small",
+        "bust_shape_hang": "natural_teardrop",
+        "breast_status": "natural",
+        "body_type": "hourglass",
+        "cup": null,
+        "band": null,
+        "body_clause": "hourglass build. small bust, natural teardrop. wide hips. full curvy. natural breasts.",
+        "bust_shelf_call": "soft_full_weight"
+      },
+      "veil_target": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "heavy_teardrop",
+        "breast_status": "natural"
+      }
+    },
+    {
+      "slug": "sam",
+      "name": "Sam",
+      "trigger": "rlysam",
+      "age_years": 22,
+      "age_gate": "adult",
+      "lock_status": "blocked",
+      "appearance_clause": "a young woman (rlysam), brown long hair, brown eyes, light skin, white/caucasian, oval face, almond eyes",
+      "batch_id": "batch_07",
+      "withheld": false,
+      "author": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "natural_teardrop",
+        "breast_status": "natural",
+        "body_type": "hourglass",
+        "cup": null,
+        "band": null,
+        "body_clause": "hourglass build. large bust, natural teardrop. wide hips. full curvy. natural breasts.",
+        "bust_shelf_call": "relaxed_heavy_drop"
+      },
+      "veil_target": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "heavy_teardrop",
+        "breast_status": "natural"
+      }
+    },
+    {
+      "slug": "shiloh",
+      "name": "Shiloh",
+      "trigger": "rlyshiloh",
+      "age_years": 22,
+      "age_gate": "adult",
+      "lock_status": "blocked",
+      "appearance_clause": "a young woman (rlyshiloh), brown long hair, brown eyes, light skin, latin american, oval face, almond eyes",
+      "batch_id": "batch_07",
+      "withheld": false,
+      "author": {
+        "bust_size_class": "medium",
+        "bust_shape_hang": "natural_teardrop",
+        "breast_status": null,
+        "body_type": "hourglass",
+        "cup": null,
+        "band": null,
+        "body_clause": "hourglass build. medium bust, natural teardrop. wide hips. full curvy.",
+        "bust_shelf_call": "soft_full_weight"
+      },
+      "veil_target": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "heavy_teardrop",
+        "breast_status": "natural"
+      }
+    },
+    {
+      "slug": "sienna",
+      "name": "Sienna",
+      "trigger": "rlysienna",
+      "age_years": 22,
+      "age_gate": "adult",
+      "lock_status": "ready",
+      "appearance_clause": "a young woman (rlysienna), brown long hair, brown eyes, light skin, white/caucasian, oval face, almond eyes",
+      "batch_id": "batch_07",
+      "withheld": false,
+      "author": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "natural_teardrop",
+        "breast_status": "natural",
+        "body_type": "hourglass",
+        "cup": null,
+        "band": null,
+        "body_clause": "hourglass build. large bust, natural teardrop. wide hips. full curvy. natural breasts.",
+        "bust_shelf_call": "relaxed_heavy_drop"
+      },
+      "veil_target": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "heavy_teardrop",
+        "breast_status": "natural"
+      }
+    },
+    {
+      "slug": "skye",
+      "name": "Skye",
+      "trigger": "rlyskye",
+      "age_years": 23,
+      "age_gate": "adult",
+      "lock_status": "ready",
+      "appearance_clause": "a young woman (rlyskye), brown long hair, brown eyes, light skin, white/caucasian, oval face, almond eyes",
+      "batch_id": "batch_07",
+      "withheld": false,
+      "author": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "natural_teardrop",
+        "breast_status": "natural",
+        "body_type": "hourglass",
+        "cup": null,
+        "band": null,
+        "body_clause": "hourglass build. large bust, natural teardrop. wide hips. full curvy. natural breasts.",
+        "bust_shelf_call": "relaxed_heavy_drop"
+      },
+      "veil_target": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "heavy_teardrop",
+        "breast_status": "natural"
+      }
+    },
+    {
+      "slug": "sloan",
+      "name": "Sloan",
+      "trigger": "rlysloan",
+      "age_years": 23,
+      "age_gate": "adult",
+      "lock_status": "ready",
+      "appearance_clause": "a young woman (rlysloan), blonde long hair, blue eyes, light skin, white/caucasian, oval face, almond eyes",
+      "batch_id": "batch_07",
+      "withheld": false,
+      "author": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "natural_teardrop",
+        "breast_status": "natural",
+        "body_type": "hourglass",
+        "cup": null,
+        "band": null,
+        "body_clause": "hourglass build. large bust, natural teardrop. wide hips. full curvy. natural breasts.",
+        "bust_shelf_call": "relaxed_heavy_drop"
+      },
+      "veil_target": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "heavy_teardrop",
+        "breast_status": "natural"
+      }
+    },
+    {
+      "slug": "solana",
+      "name": "Solana",
+      "trigger": "rlysolana",
+      "age_years": 22,
+      "age_gate": "adult",
+      "lock_status": "blocked",
+      "appearance_clause": "a young woman (rlysolana), black long hair, brown eyes, light skin, white/caucasian, oval face, almond eyes",
+      "batch_id": "batch_07",
+      "withheld": false,
+      "author": {
+        "bust_size_class": "small",
+        "bust_shape_hang": "natural_teardrop",
+        "breast_status": null,
+        "body_type": "hourglass",
+        "cup": null,
+        "band": null,
+        "body_clause": "hourglass build. small bust, natural teardrop. wide hips. full curvy.",
+        "bust_shelf_call": "soft_full_weight"
+      },
+      "veil_target": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "heavy_teardrop",
+        "breast_status": "natural"
+      }
+    },
+    {
+      "slug": "soleil",
+      "name": "Soleil",
+      "trigger": "rlysoleil",
+      "age_years": 24,
+      "age_gate": "adult",
+      "lock_status": "ready",
+      "appearance_clause": "a young woman (rlysoleil), blonde long hair, green eyes, light skin, white/caucasian, oval face, almond eyes",
+      "batch_id": "batch_07",
+      "withheld": false,
+      "author": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "natural_teardrop",
+        "breast_status": "natural",
+        "body_type": "hourglass",
+        "cup": null,
+        "band": null,
+        "body_clause": "hourglass build. large bust, natural teardrop. wide hips. full curvy. natural breasts.",
+        "bust_shelf_call": "relaxed_heavy_drop"
+      },
+      "veil_target": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "heavy_teardrop",
+        "breast_status": "natural"
+      }
+    },
+    {
+      "slug": "starr",
+      "name": "Starr",
+      "trigger": "rlystarr",
+      "age_years": 27,
+      "age_gate": "adult",
+      "lock_status": "ready",
+      "appearance_clause": "a young woman (rlystarr), blonde long hair, brown eyes, light skin, white/caucasian, oval face, almond eyes",
+      "batch_id": "batch_07",
+      "withheld": false,
+      "author": {
+        "bust_size_class": "small",
+        "bust_shape_hang": "natural_teardrop",
+        "breast_status": "natural",
+        "body_type": "hourglass",
+        "cup": null,
+        "band": null,
+        "body_clause": "hourglass build. small bust, natural teardrop. wide hips. full curvy. natural breasts.",
+        "bust_shelf_call": "soft_full_weight"
+      },
+      "veil_target": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "heavy_teardrop",
+        "breast_status": "natural"
+      }
+    },
+    {
+      "slug": "steph",
+      "name": "Steph",
+      "trigger": "rlysteph",
+      "age_years": 24,
+      "age_gate": "adult",
+      "lock_status": "blocked",
+      "appearance_clause": "trigger rlysteph",
+      "batch_id": "batch_07",
+      "withheld": false,
+      "author": {
+        "bust_size_class": null,
+        "bust_shape_hang": null,
+        "breast_status": null,
+        "body_type": null,
+        "cup": null,
+        "band": null,
+        "body_clause": null,
+        "bust_shelf_call": ""
+      },
+      "veil_target": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "heavy_teardrop",
+        "breast_status": "natural"
+      }
+    },
+    {
+      "slug": "tanya",
+      "name": "Tanya",
+      "trigger": "rlytanya",
+      "age_years": 22,
+      "age_gate": "adult",
+      "lock_status": "blocked",
+      "appearance_clause": "a young woman (rlytanya), brown medium hair, brown eyes, light skin, white/caucasian, oval face, almond eyes",
+      "batch_id": "batch_07",
+      "withheld": false,
+      "author": {
+        "bust_size_class": "small",
+        "bust_shape_hang": "natural_teardrop",
+        "breast_status": "natural",
+        "body_type": "hourglass",
+        "cup": null,
+        "band": null,
+        "body_clause": "hourglass build. small bust, natural teardrop. wide hips. full curvy. natural breasts.",
+        "bust_shelf_call": "soft_full_weight"
+      },
+      "veil_target": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "heavy_teardrop",
+        "breast_status": "natural"
+      }
+    },
+    {
+      "slug": "taryn",
+      "name": "Taryn",
+      "trigger": "rlytaryn",
+      "age_years": 23,
+      "age_gate": "adult",
+      "lock_status": "blocked",
+      "appearance_clause": "a young woman (rlytaryn), purple long hair, brown eyes, light skin, mixed, oval face, almond eyes",
+      "batch_id": "batch_08",
+      "withheld": false,
+      "author": {
+        "bust_size_class": "small",
+        "bust_shape_hang": "natural_teardrop",
+        "breast_status": null,
+        "body_type": "hourglass",
+        "cup": null,
+        "band": null,
+        "body_clause": "hourglass build. small bust, natural teardrop. wide hips. full curvy.",
+        "bust_shelf_call": "soft_full_weight"
+      },
+      "veil_target": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "heavy_teardrop",
+        "breast_status": "natural"
+      }
+    },
+    {
+      "slug": "tessa",
+      "name": "Tessa",
+      "trigger": "rlytessa",
+      "age_years": 24,
+      "age_gate": "adult",
+      "lock_status": "ready",
+      "appearance_clause": "a young woman (rlytessa), blonde long hair, blue eyes, light skin, white/caucasian, oval face, almond eyes",
+      "batch_id": "batch_08",
+      "withheld": false,
+      "author": {
+        "bust_size_class": "small",
+        "bust_shape_hang": "natural_teardrop",
+        "breast_status": "natural",
+        "body_type": "hourglass",
+        "cup": null,
+        "band": null,
+        "body_clause": "hourglass build. small bust, natural teardrop. wide hips. full curvy. natural breasts.",
+        "bust_shelf_call": "soft_full_weight"
+      },
+      "veil_target": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "heavy_teardrop",
+        "breast_status": "natural"
+      }
+    },
+    {
+      "slug": "trinity",
+      "name": "Trinity",
+      "trigger": "rlytrinity",
+      "age_years": 26,
+      "age_gate": "adult",
+      "lock_status": "blocked",
+      "appearance_clause": "a young woman (rlytrinity), black long hair, brown eyes, light skin, latin american, oval face, almond eyes",
+      "batch_id": "batch_08",
+      "withheld": false,
+      "author": {
+        "bust_size_class": "medium",
+        "bust_shape_hang": "natural_teardrop",
+        "breast_status": null,
+        "body_type": "hourglass",
+        "cup": null,
+        "band": null,
+        "body_clause": "hourglass build. medium bust, natural teardrop. wide hips. full curvy.",
+        "bust_shelf_call": "soft_full_weight"
+      },
+      "veil_target": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "heavy_teardrop",
+        "breast_status": "natural"
+      }
+    },
+    {
+      "slug": "trish",
+      "name": "Trish",
+      "trigger": "rlytrish",
+      "age_years": 23,
+      "age_gate": "adult",
+      "lock_status": "ready",
+      "appearance_clause": "a young woman (rlytrish), blonde long hair, blue eyes, light skin, white/caucasian, oval face, almond eyes",
+      "batch_id": "batch_08",
+      "withheld": false,
+      "author": {
+        "bust_size_class": "small",
+        "bust_shape_hang": "natural_teardrop",
+        "breast_status": "natural",
+        "body_type": "hourglass",
+        "cup": null,
+        "band": null,
+        "body_clause": "hourglass build. small bust, natural teardrop. wide hips. full curvy. natural breasts.",
+        "bust_shelf_call": "soft_full_weight"
+      },
+      "veil_target": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "heavy_teardrop",
+        "breast_status": "natural"
+      }
+    },
+    {
+      "slug": "valeria",
+      "name": "Valeria",
+      "trigger": "rlyvaleria",
+      "age_years": 23,
+      "age_gate": "adult",
+      "lock_status": "ready",
+      "appearance_clause": "a young woman (rlyvaleria), dark brown long hair, brown eyes, light skin, white/caucasian, oval face, almond eyes",
+      "batch_id": "batch_08",
+      "withheld": false,
+      "author": {
+        "bust_size_class": "small",
+        "bust_shape_hang": "natural_teardrop",
+        "breast_status": "natural",
+        "body_type": "slim",
+        "cup": null,
+        "band": null,
+        "body_clause": "slim build. small bust, natural teardrop. narrow hips. round medium. natural breasts.",
+        "bust_shelf_call": "soft_full_weight"
+      },
+      "veil_target": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "heavy_teardrop",
+        "breast_status": "natural"
+      }
+    },
+    {
+      "slug": "xara",
+      "name": "Xara",
+      "trigger": "rlyxara",
+      "age_years": 22,
+      "age_gate": "adult",
+      "lock_status": "ready",
+      "appearance_clause": "a young woman (rlyxara), red long hair, green eyes, fair skin, white/caucasian, oval face, almond eyes",
+      "batch_id": "batch_08",
+      "withheld": false,
+      "author": {
+        "bust_size_class": "small",
+        "bust_shape_hang": "natural_teardrop",
+        "breast_status": "natural",
+        "body_type": "hourglass",
+        "cup": null,
+        "band": null,
+        "body_clause": "hourglass build. small bust, natural teardrop. wide hips. full curvy. natural breasts.",
+        "bust_shelf_call": "soft_full_weight"
+      },
+      "veil_target": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "heavy_teardrop",
+        "breast_status": "natural"
+      }
+    },
+    {
+      "slug": "yelena",
+      "name": "Yelena",
+      "trigger": "rlyyelena",
+      "age_years": 23,
+      "age_gate": "adult",
+      "lock_status": "ready",
+      "appearance_clause": "a young woman (rlyyelena), blonde long hair, blue eyes, light skin, white/caucasian, oval face, almond eyes",
+      "batch_id": "batch_08",
+      "withheld": false,
+      "author": {
+        "bust_size_class": "small",
+        "bust_shape_hang": "natural_teardrop",
+        "breast_status": "natural",
+        "body_type": "hourglass",
+        "cup": null,
+        "band": null,
+        "body_clause": "hourglass build. small bust, natural teardrop. wide hips. full curvy. natural breasts.",
+        "bust_shelf_call": "soft_full_weight"
+      },
+      "veil_target": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "heavy_teardrop",
+        "breast_status": "natural"
+      }
+    },
+    {
+      "slug": "zoe",
+      "name": "Zoe",
+      "trigger": "rlyzoe",
+      "age_years": 24,
+      "age_gate": "adult",
+      "lock_status": "ready",
+      "appearance_clause": "a young woman (rlyzoe), blonde long hair, brown eyes, light skin, white/caucasian, oval face, almond eyes",
+      "batch_id": "batch_08",
+      "withheld": false,
+      "author": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "natural_teardrop",
+        "breast_status": "natural",
+        "body_type": "hourglass",
+        "cup": null,
+        "band": null,
+        "body_clause": "hourglass build. large bust, natural teardrop. wide hips. full curvy. natural breasts.",
+        "bust_shelf_call": "relaxed_heavy_drop"
+      },
+      "veil_target": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "heavy_teardrop",
+        "breast_status": "natural"
+      }
+    }
+  ]
+}

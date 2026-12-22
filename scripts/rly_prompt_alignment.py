@@ -28,6 +28,7 @@ SCHEMA_PATH = RLY_DIR / "prompt_alignment.schema.json"
 ROSTER_PATH = RLY_DIR / "prompt_alignments.json"
 ROSTER_INDEX_PATH = RLY_DIR / "roster_index.json"
 SHELF = REPO_ROOT / "Models" / "loras" / "Krea2" / "characters" / "RLY_Thot"
+from rly_active_roster import is_archived_folder, is_archived_slug  # noqa: E402
 _DEFAULT_MEDIA = (
     REPO_ROOT.parent
     / ".121_Studio_Media"
@@ -306,11 +307,15 @@ def build_roster(*, measure_media: bool = True) -> dict[str, Any]:
     lock_status = _lock_status_map()
     rows: list[dict[str, Any]] = []
     for folder in sorted(path for path in SHELF.iterdir() if path.is_dir()):
+        if is_archived_folder(folder.name):
+            continue
         card_path = folder / "character.json"
         if not card_path.is_file():
             continue
         card = _load_json(card_path)
         slug = str(card.get("slug") or folder.name.lower())
+        if is_archived_slug(slug):
+            continue
         profile_path = PROFILE_DIR / f"{slug}_profile.json"
         profile = _load_json(profile_path)
         rows.append(

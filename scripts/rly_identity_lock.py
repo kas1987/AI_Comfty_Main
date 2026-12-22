@@ -33,6 +33,7 @@ DEFAULT_LOCK = LOCK_DIR / "aspen_identity_lock.json"
 DEFAULT_SCHEMA = LOCK_DIR / "aspen_identity_lock.schema.json"
 ROSTER_INDEX = LOCK_DIR / "roster_index.json"
 SHELF = REPO_ROOT / "Models" / "loras" / "Krea2" / "characters" / "RLY_Thot"
+from rly_active_roster import is_archived_folder  # noqa: E402
 PHOTOBOARD_DIR = (
     Path(os.environ["RLY_PHOTOBOARD_DIR"])
     if os.environ.get("RLY_PHOTOBOARD_DIR")
@@ -672,7 +673,11 @@ def census_roster(shelf: Path | None = None) -> list[dict[str, Any]]:
     root = shelf or SHELF
     if not root.is_dir():
         return []
-    return [census_folder(path) for path in sorted(root.iterdir()) if path.is_dir()]
+    return [
+        census_folder(path)
+        for path in sorted(root.iterdir())
+        if path.is_dir() and not is_archived_folder(path.name)
+    ]
 
 
 def _conflict(source: str, field: str, lock_value: str, other_value: str) -> dict[str, str]:

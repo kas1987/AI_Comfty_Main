@@ -33,6 +33,7 @@ SISTERS_PATH = REPO_ROOT / "docs" / "rly" / "veil_sisters.json"
 SISTER_MAP_PATH = REPO_ROOT / "docs" / "rly" / "veil_sister_map.json"
 SOCIAL_GRAPH_PATH = REPO_ROOT / "docs" / "rly" / "social_graph.json"
 SHELF = REPO_ROOT / "Models" / "loras" / "Krea2" / "characters" / "RLY_Thot"
+from rly_active_roster import is_archived_folder  # noqa: E402
 _DEFAULT_ASPEN_GENERATED = (
     REPO_ROOT.parent
     / ".121_Studio_Media"
@@ -1729,6 +1730,8 @@ def emit_all_profiles() -> tuple[int, list[str]]:
     written = 0
     errors: list[str] = []
     for folder in sorted(path for path in SHELF.iterdir() if path.is_dir()):
+        if is_archived_folder(folder.name):
+            continue
         card_path = folder / "character.json"
         if not card_path.is_file():
             errors.append(f"{folder.name}: missing character.json")

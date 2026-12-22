@@ -15,9 +15,9 @@
       "acquaintances": [
         "luna",
         "leona",
+        "khaira",
         "daxia",
-        "charlie",
-        "marisol"
+        "charlie"
       ],
       "exes": []
     },
@@ -38,7 +38,7 @@
         "starr",
         "solana",
         "sable",
-        "kiana"
+        "marisol"
       ],
       "exes": []
     },
@@ -53,9 +53,9 @@
       ],
       "acquaintances": [
         "briana",
-        "steph",
         "khaira",
         "evelina",
+        "marisol",
         "daxia"
       ],
       "exes": []
@@ -69,8 +69,8 @@
         "yelena"
       ],
       "acquaintances": [
-        "soleil",
-        "esme"
+        "esme",
+        "qingyi"
       ],
       "exes": []
     },
@@ -94,12 +94,12 @@
       "extraversion": 47,
       "circle_size": 4,
       "friends": [
-        "georgia",
         "aspen",
-        "shiloh"
+        "shiloh",
+        "nell"
       ],
       "acquaintances": [
-        "nell"
+        "soleil"
       ],
       "exes": []
     },
@@ -127,10 +127,10 @@
         "sloan",
         "roxy",
         "kendall",
-        "finlay"
+        "freya"
       ],
       "acquaintances": [
-        "raquel",
+        "finlay",
         "mabel",
         "skye",
         "sable",
@@ -161,12 +161,12 @@
       "circle_size": 5,
       "friends": [
         "aspen",
-        "xara",
-        "shiloh"
+        "shiloh",
+        "kat"
       ],
       "acquaintances": [
-        "kat",
-        "noelle"
+        "noelle",
+        "charlie"
       ],
       "exes": []
     },
@@ -180,8 +180,8 @@
         "annika"
       ],
       "acquaintances": [
-        "esme",
-        "charlie"
+        "layla",
+        "chloe"
       ],
       "exes": []
     },
@@ -200,8 +200,8 @@
         "irena",
         "skye",
         "fiona",
-        "winnie",
         "mabel",
+        "kiana",
         "farrah",
         "sable",
         "fallon",
@@ -221,8 +221,8 @@
       "acquaintances": [
         "raegan",
         "adeline",
-        "jessi",
-        "carla"
+        "helena",
+        "bristol"
       ],
       "exes": []
     },
@@ -248,7 +248,7 @@
         "qingyi"
       ],
       "acquaintances": [
-        "taliya"
+        "carla"
       ],
       "exes": []
     },
@@ -287,11 +287,11 @@
       "friends": [
         "khaira",
         "raegan",
-        "adeline"
+        "leona"
       ],
       "acquaintances": [
-        "winnie",
-        "ione",
+        "adeline",
+        "marisol",
         "amara"
       ],
       "exes": []
@@ -331,9 +331,9 @@
         "layla"
       ],
       "acquaintances": [
-        "carla",
         "amelia",
-        "ione"
+        "evelina",
+        "skye"
       ],
       "exes": []
     },
@@ -349,7 +349,7 @@
       "acquaintances": [
         "amara",
         "rowan",
-        "sable"
+        "esme"
       ],
       "exes": []
     },
@@ -407,8 +407,8 @@
       "acquaintances": [
         "rayven",
         "bea",
-        "marisol",
-        "skye"
+        "rowan",
+        "sable"
       ],
       "exes": []
     },
@@ -421,12 +421,12 @@
         "skye",
         "mabel",
         "carolina",
-        "zoe"
+        "sable"
       ],
       "acquaintances": [
-        "winnie",
-        "sable",
+        "raquel",
         "paige",
+        "kiana",
         "starr"
       ],
       "exes": []
@@ -445,7 +445,7 @@
         "rayven",
         "kendall",
         "genoveva",
-        "helena"
+        "bea"
       ],
       "exes": []
     },
@@ -481,21 +481,6 @@
       ],
       "exes": []
     },
-    "georgia": {
-      "style": "ambivert",
-      "extraversion": 44,
-      "circle_size": 5,
-      "friends": [
-        "asha",
-        "shiloh",
-        "marin"
-      ],
-      "acquaintances": [
-        "kat",
-        "helena"
-      ],
-      "exes": []
-    },
     "haley": {
       "style": "ambivert",
       "extraversion": 52,
@@ -523,8 +508,8 @@
         "cora",
         "zoe",
         "alessia",
-        "georgia",
-        "freya"
+        "jessi",
+        "charlie"
       ],
       "exes": []
     },
@@ -538,24 +523,7 @@
       ],
       "acquaintances": [
         "zoe",
-        "phoenix"
-      ],
-      "exes": []
-    },
-    "ione": {
-      "style": "ambivert",
-      "extraversion": 61,
-      "circle_size": 7,
-      "friends": [
-        "khaira",
-        "raegan",
-        "leona"
-      ],
-      "acquaintances": [
-        "rowan",
-        "marisol",
-        "esme",
-        "daxia"
+        "qingyi"
       ],
       "exes": []
     },
@@ -566,30 +534,29 @@
       "friends": [
         "helena",
         "aspen",
-        "winnie",
         "solana",
-        "raquel"
+        "raquel",
+        "mabel"
       ],
       "acquaintances": [
-        "mabel",
         "kiana",
         "carolina",
         "skye",
-        "sable"
+        "sable",
+        "paige"
       ],
       "exes": []
     },
     "jada": {
       "style": "introvert",
       "extraversion": 28,
-      "circle_size": 6,
+      "circle_size": 5,
       "friends": [
         "gabbie",
         "carolina"
       ],
       "acquaintances": [
         "taryn",
-        "taliya",
         "qingyi",
         "phoenix"
       ],
@@ -605,7 +572,7 @@
         "sienna"
       ],
       "acquaintances": [
-        "charlie"
+        "helena"
       ],
       "exes": []
     },
@@ -615,11 +582,11 @@
       "circle_size": 5,
       "friends": [
         "shiloh",
-        "georgia",
-        "bristol"
+        "bristol",
+        "aspen"
       ],
       "acquaintances": [
-        "aspen",
+        "sienna",
         "marin"
       ],
       "exes": []
@@ -655,10 +622,10 @@
       ],
       "acquaintances": [
         "luna",
-        "ione",
         "daxia",
-        "layla",
-        "amara"
+        "phoenix",
+        "amara",
+        "adeline"
       ],
       "exes": []
     },
@@ -674,11 +641,11 @@
         "irena"
       ],
       "acquaintances": [
-        "winnie",
+        "zoe",
         "sable",
         "mabel",
-        "luna",
-        "alessia"
+        "fiona",
+        "carolina"
       ],
       "exes": []
     },
@@ -692,8 +659,8 @@
         "leona"
       ],
       "acquaintances": [
-        "khaira",
-        "esme"
+        "esme",
+        "carla"
       ],
       "exes": [
         "chelsea"
@@ -710,7 +677,7 @@
       ],
       "acquaintances": [
         "layla",
-        "ione",
+        "daxia",
         "adeline"
       ],
       "exes": []
@@ -725,9 +692,9 @@
         "adeline"
       ],
       "acquaintances": [
+        "raegan",
         "melanie",
         "marisol",
-        "kiana",
         "farrah"
       ],
       "exes": []
@@ -741,11 +708,11 @@
         "paige",
         "irena",
         "fiona",
-        "winnie"
+        "solana"
       ],
       "acquaintances": [
-        "solana",
         "sable",
+        "raquel",
         "kiana",
         "carolina",
         "bea"
@@ -758,7 +725,7 @@
       "circle_size": 3,
       "friends": [
         "xara",
-        "georgia"
+        "tessa"
       ],
       "acquaintances": [
         "kat"
@@ -777,9 +744,9 @@
       "acquaintances": [
         "rayven",
         "luna",
-        "ione",
-        "finlay",
-        "adeline"
+        "daxia",
+        "amara",
+        "alessia"
       ],
       "exes": []
     },
@@ -803,9 +770,9 @@
       "friends": [
         "zoe",
         "alessia",
+        "steph",
         "sienna",
-        "cora",
-        "starr"
+        "cora"
       ],
       "acquaintances": [
         "skye",
@@ -835,7 +802,7 @@
         "asha"
       ],
       "acquaintances": [
-        "qingyi"
+        "shiloh"
       ],
       "exes": []
     },
@@ -879,12 +846,12 @@
         "raquel",
         "mabel",
         "carolina",
-        "winnie"
+        "sienna"
       ],
       "acquaintances": [
-        "sienna",
         "solana",
         "skye",
+        "irena",
         "fiona",
         "starr",
         "fallon",
@@ -896,15 +863,14 @@
     "phoenix": {
       "style": "introvert",
       "extraversion": 25,
-      "circle_size": 5,
+      "circle_size": 4,
       "friends": [
         "jada",
-        "helga"
+        "esha"
       ],
       "acquaintances": [
-        "esha",
         "xara",
-        "taliya"
+        "khaira"
       ],
       "exes": []
     },
@@ -913,12 +879,12 @@
       "extraversion": 31,
       "circle_size": 4,
       "friends": [
-        "taliya",
-        "jada"
+        "jada",
+        "helga"
       ],
       "acquaintances": [
         "chloe",
-        "nell"
+        "amelia"
       ],
       "exes": []
     },
@@ -935,7 +901,7 @@
       ],
       "acquaintances": [
         "marisol",
-        "ione",
+        "luna",
         "daxia",
         "charlie",
         "roxy",
@@ -948,19 +914,19 @@
       "extraversion": 76,
       "circle_size": 11,
       "friends": [
-        "winnie",
         "solana",
         "paige",
         "kiana",
-        "khaira"
+        "khaira",
+        "irena"
       ],
       "acquaintances": [
-        "irena",
         "carolina",
         "skye",
         "zoe",
         "noelle",
-        "bea"
+        "mabel",
+        "fiona"
       ],
       "exes": []
     },
@@ -977,7 +943,7 @@
         "genoveva",
         "freya",
         "finlay",
-        "sienna",
+        "starr",
         "marisol"
       ],
       "exes": []
@@ -993,7 +959,7 @@
       ],
       "acquaintances": [
         "sienna",
-        "ione",
+        "finlay",
         "evelina"
       ],
       "exes": []
@@ -1021,22 +987,21 @@
     "sable": {
       "style": "extrovert",
       "extraversion": 86,
-      "circle_size": 13,
+      "circle_size": 12,
       "friends": [
         "fallon",
-        "winnie",
         "melanie",
         "mabel",
-        "kiana"
+        "kiana",
+        "irena"
       ],
       "acquaintances": [
-        "irena",
         "fiona",
         "alessia",
-        "evelina",
+        "finlay",
         "carolina",
         "bea",
-        "starr",
+        "skye",
         "paige"
       ],
       "exes": []
@@ -1067,9 +1032,9 @@
         "aspen"
       ],
       "acquaintances": [
-        "georgia",
         "bristol",
-        "asha"
+        "asha",
+        "nell"
       ],
       "exes": []
     },
@@ -1086,7 +1051,7 @@
         "melanie",
         "alessia",
         "rowan",
-        "rayven",
+        "kat",
         "jessi"
       ],
       "exes": []
@@ -1105,14 +1070,14 @@
       "acquaintances": [
         "fiona",
         "carolina",
-        "winnie",
         "starr",
         "paige",
         "melanie",
         "farrah",
-        "finlay",
         "fallon",
-        "bea"
+        "esme",
+        "bea",
+        "sable"
       ],
       "exes": [
         "zoe"
@@ -1147,11 +1112,11 @@
       ],
       "acquaintances": [
         "carolina",
-        "winnie",
         "skye",
         "paige",
         "mabel",
-        "alessia"
+        "alessia",
+        "starr"
       ],
       "exes": []
     },
@@ -1165,7 +1130,7 @@
       ],
       "acquaintances": [
         "valeria",
-        "amelia"
+        "asha"
       ],
       "exes": []
     },
@@ -1184,12 +1149,12 @@
         "freya",
         "zoe",
         "skye",
-        "melanie",
+        "rayven",
         "fallon",
         "alessia",
+        "solana",
         "paige",
-        "fiona",
-        "sable"
+        "fiona"
       ],
       "exes": []
     },
@@ -1203,23 +1168,9 @@
         "tanya"
       ],
       "acquaintances": [
+        "melanie",
         "emersyn",
-        "amara",
         "noelle"
-      ],
-      "exes": []
-    },
-    "taliya": {
-      "style": "introvert",
-      "extraversion": 18,
-      "circle_size": 4,
-      "friends": [
-        "qingyi",
-        "jada"
-      ],
-      "acquaintances": [
-        "phoenix",
-        "chloe"
       ],
       "exes": []
     },
@@ -1254,12 +1205,14 @@
     "tessa": {
       "style": "introvert",
       "extraversion": 34,
-      "circle_size": 2,
+      "circle_size": 3,
       "friends": [
         "marley",
         "jessi"
       ],
-      "acquaintances": [],
+      "acquaintances": [
+        "marin"
+      ],
       "exes": []
     },
     "trinity": {
@@ -1307,31 +1260,10 @@
       ],
       "exes": []
     },
-    "winnie": {
-      "style": "extrovert",
-      "extraversion": 78,
-      "circle_size": 11,
-      "friends": [
-        "irena",
-        "raquel",
-        "solana",
-        "paige",
-        "kiana"
-      ],
-      "acquaintances": [
-        "skye",
-        "sable",
-        "mabel",
-        "fiona",
-        "daxia",
-        "carolina"
-      ],
-      "exes": []
-    },
     "xara": {
       "style": "ambivert",
       "extraversion": 52,
-      "circle_size": 6,
+      "circle_size": 5,
       "friends": [
         "cora",
         "shiloh",
@@ -1339,8 +1271,7 @@
       ],
       "acquaintances": [
         "phoenix",
-        "marin",
-        "bristol"
+        "marin"
       ],
       "exes": []
     },
@@ -1374,7 +1305,7 @@
         "fallon",
         "starr",
         "raquel",
-        "fiona",
+        "kiana",
         "cora"
       ],
       "exes": [

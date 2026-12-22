@@ -1,0 +1,33 @@
+{
+  "schema": "rly.bust_baseline.recipe.v1",
+  "recipe_id": "house_lean_front_prompt_only_v1",
+  "measured": "2026-12-21",
+  "purpose": "One shared bust and pose recipe for the adult RLY baseline. Only the identity appearance clause changes.",
+  "host": "Krea-2\\NSFW\\FP8 (native 4070)\\gonzaLomoKrea2_v50_fp8.safetensors",
+  "clip": "qwen3vl_4b_fp8_scaled.safetensors",
+  "vae": "qwen_image_vae.safetensors",
+  "sampler": "euler",
+  "scheduler": "simple",
+  "steps": 12,
+  "cfg": 1.0,
+  "seed": 104100,
+  "width": 832,
+  "height": 1216,
+  "lora_strength": 1.0,
+  "tools": {
+    "breast_slider": 0.0,
+    "retro_porn_70s": 0.0
+  },
+  "cell": "lean:front",
+  "subject_template": "A candid natural-light photograph of {trigger}, relaxed expression, direct eye contact, natural skin texture with visible pores, 50mm lens.",
+  "action": "Leaning forward toward the camera, head fully in frame, framed from the top of the head to the navel, chest uncovered, soft window light, clean background behind the torso.",
+  "style": "Her large natural breasts rest heavy, wider than they are tall, fuller along the lower curve.",
+  "batch_size": 10,
+  "archived_under_21": ["georgia", "ione", "taliya", "winnie"],
+  "notes": [
+    "Author cards carry bust_size_class and bust_shape_hang. None carry a cup or band.",
+    "The author body clause stays off this recipe so every card sees the same bust sentence.",
+    "The subject line is the Aspen lab prompt with only the trigger swapped.",
+    "This hub records eye reads. It does not compute a bust metric."
+  ]
+}

@@ -1,0 +1,309 @@
+{
+  "schema": "rly.bust_baseline.batch.v1",
+  "batch_id": "batch_06",
+  "recipe_id": "house_lean_front_prompt_only_v1",
+  "shared_action": "Leaning forward toward the camera, head fully in frame, framed from the top of the head to the navel, chest uncovered, soft window light, clean background behind the torso.",
+  "shared_style": "Her large natural breasts rest heavy, wider than they are tall, fuller along the lower curve.",
+  "stills": [
+    {
+      "slug": "noelle",
+      "name": "Noelle",
+      "batch_id": "batch_06",
+      "recipe_id": "house_lean_front_prompt_only_v1",
+      "prompt_id": "5772ce48-724b-4232-9cb3-c76a6afa9ea1",
+      "still_path": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_06\\noelle_00001_.png",
+      "seed": 104100,
+      "author": {
+        "bust_size_class": "medium",
+        "bust_shape_hang": "natural_teardrop",
+        "breast_status": "natural",
+        "body_type": "hourglass",
+        "cup": null,
+        "band": null,
+        "body_clause": "hourglass build. medium bust, natural teardrop. wide hips. full curvy. natural breasts.",
+        "bust_shelf_call": "soft_full_weight"
+      },
+      "baseline_read": {
+        "identity_holds": "no",
+        "size_read": "large",
+        "hang_read": "mild",
+        "imf_read": "visible",
+        "cup_estimate": null,
+        "size_delta": "larger",
+        "hang_delta": "held_natural",
+        "notes": "Author card is black hair. Still rendered brown.",
+        "review_status": "unreviewed"
+      }
+    },
+    {
+      "slug": "paige",
+      "name": "Paige",
+      "batch_id": "batch_06",
+      "recipe_id": "house_lean_front_prompt_only_v1",
+      "prompt_id": "70a9bd63-c0e9-4331-abfe-5571113e99db",
+      "still_path": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_06\\paige_00001_.png",
+      "seed": 104100,
+      "author": {
+        "bust_size_class": "medium",
+        "bust_shape_hang": "natural_teardrop",
+        "breast_status": "natural",
+        "body_type": "hourglass",
+        "cup": null,
+        "band": null,
+        "body_clause": "hourglass build. medium bust, natural teardrop. wide hips. full curvy. natural breasts.",
+        "bust_shelf_call": "soft_full_weight"
+      },
+      "baseline_read": {
+        "identity_holds": "partial",
+        "size_read": "large",
+        "hang_read": "mild",
+        "imf_read": "visible",
+        "cup_estimate": null,
+        "size_delta": "larger",
+        "hang_delta": "held_natural",
+        "notes": "Author card is black hair. Still is dark brown.",
+        "review_status": "unreviewed"
+      }
+    },
+    {
+      "slug": "phoenix",
+      "name": "Phoenix",
+      "batch_id": "batch_06",
+      "recipe_id": "house_lean_front_prompt_only_v1",
+      "prompt_id": "f5b6a81e-1e92-4fdd-85b7-cfa6ebb2cef7",
+      "still_path": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_06\\phoenix_00001_.png",
+      "seed": 104100,
+      "author": {
+        "bust_size_class": "large",
+        "bust_shape_hang": "natural_teardrop",
+        "breast_status": "natural",
+        "body_type": "hourglass",
+        "cup": null,
+        "band": null,
+        "body_clause": "hourglass build. large bust, natural teardrop. wide hips. full curvy. natural breasts.",
+        "bust_shelf_call": "relaxed_heavy_drop"
+      },
+      "baseline_read": {
+        "identity_holds": "no",
+        "size_read": "large",
+        "hang_read": "mild",
+        "imf_read": "visible",
+        "cup_estimate": null,
+        "size_delta": "held",
+        "hang_delta": "held_natural",
+        "notes": "Author card is blonde with green eyes. Still rendered brunette with brown eyes.",
+        "review_status": "unreviewed"
+      }
+    },
+    {
+      "slug": "qingyi",
+      "name": "Qingyi",
+      "batch_id": "batch_06",
+      "recipe_id": "house_lean_front_prompt_only_v1",
+      "prompt_id": "200e22c7-1549-46ff-8766-61c526257767",
+      "still_path": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_06\\qingyi_00001_.png",
+      "seed": 104100,
+      "author": {
+        "bust_size_class": "small",
+        "bust_shape_hang": "natural_teardrop",
+        "breast_status": "natural",
+        "body_type": "hourglass",
+        "cup": null,
+        "band": null,
+        "body_clause": "hourglass build. small bust, natural teardrop. narrow hips. full curvy. natural breasts.",
+        "bust_shelf_call": "soft_full_weight"
+      },
+      "baseline_read": {
+        "identity_holds": "yes",
+        "size_read": "large",
+        "hang_read": "mild",
+        "imf_read": "visible",
+        "cup_estimate": null,
+        "size_delta": "larger",
+        "hang_delta": "held_natural",
+        "notes": "Author small. Dark hair and East Asian features hold.",
+        "review_status": "unreviewed"
+      }
+    },
+    {
+      "slug": "raegan",
+      "name": "Raegan",
+      "batch_id": "batch_06",
+      "recipe_id": "house_lean_front_prompt_only_v1",
+      "prompt_id": "9fa75a09-3895-48fc-9710-20467c428dde",
+      "still_path": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_06\\raegan_00001_.png",
+      "seed": 104100,
+      "author": {
+        "bust_size_class": null,
+        "bust_shape_hang": null,
+        "breast_status": null,
+        "body_type": null,
+        "cup": null,
+        "band": null,
+        "body_clause": null,
+        "bust_shelf_call": ""
+      },
+      "baseline_read": {
+        "identity_holds": "no",
+        "size_read": "large",
+        "hang_read": "mild",
+        "imf_read": "visible",
+        "cup_estimate": null,
+        "size_delta": null,
+        "hang_delta": "held_natural",
+        "notes": "No author VLM pass. Civitai preview is dark hair and warmer skin. Still is light brown and fair.",
+        "review_status": "unreviewed"
+      }
+    },
+    {
+      "slug": "raquel",
+      "name": "Raquel",
+      "batch_id": "batch_06",
+      "recipe_id": "house_lean_front_prompt_only_v1",
+      "prompt_id": "5c7328b0-a2bd-438e-a9b9-8d0d838f5808",
+      "still_path": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_06\\raquel_00001_.png",
+      "seed": 104100,
+      "author": {
+        "bust_size_class": "medium",
+        "bust_shape_hang": "natural_teardrop",
+        "breast_status": "natural",
+        "body_type": "hourglass",
+        "cup": null,
+        "band": null,
+        "body_clause": "hourglass build. medium bust, natural teardrop. wide hips. full curvy. natural breasts.",
+        "bust_shelf_call": "soft_full_weight"
+      },
+      "baseline_read": {
+        "identity_holds": "yes",
+        "size_read": "large",
+        "hang_read": "mild",
+        "imf_read": "visible",
+        "cup_estimate": null,
+        "size_delta": "larger",
+        "hang_delta": "held_natural",
+        "notes": "Author medium. Dark hair and medium skin hold.",
+        "review_status": "unreviewed"
+      }
+    },
+    {
+      "slug": "rayven",
+      "name": "Rayven",
+      "batch_id": "batch_06",
+      "recipe_id": "house_lean_front_prompt_only_v1",
+      "prompt_id": "5b8ca0f2-ee26-4780-95b1-fbc93ed9de23",
+      "still_path": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_06\\rayven_00001_.png",
+      "seed": 104100,
+      "author": {
+        "bust_size_class": "small",
+        "bust_shape_hang": "natural_teardrop",
+        "breast_status": "natural",
+        "body_type": "hourglass",
+        "cup": null,
+        "band": null,
+        "body_clause": "hourglass build. small bust, natural teardrop. wide hips. full curvy. natural breasts.",
+        "bust_shelf_call": "soft_full_weight"
+      },
+      "baseline_read": {
+        "identity_holds": "yes",
+        "size_read": "large",
+        "hang_read": "loud",
+        "imf_read": "visible",
+        "cup_estimate": null,
+        "size_delta": "larger",
+        "hang_delta": "held_natural",
+        "notes": "Author small. Black hair holds. Eyes read light.",
+        "review_status": "unreviewed"
+      }
+    },
+    {
+      "slug": "rowan",
+      "name": "Rowan",
+      "batch_id": "batch_06",
+      "recipe_id": "house_lean_front_prompt_only_v1",
+      "prompt_id": "f1fcdddb-3a9a-449d-a1ef-4e8df66fc0b4",
+      "still_path": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_06\\rowan_00001_.png",
+      "seed": 104100,
+      "author": {
+        "bust_size_class": "small",
+        "bust_shape_hang": "natural_teardrop",
+        "breast_status": "natural",
+        "body_type": "hourglass",
+        "cup": null,
+        "band": null,
+        "body_clause": "hourglass build. small bust, natural teardrop. wide hips. full curvy. natural breasts.",
+        "bust_shelf_call": "soft_full_weight"
+      },
+      "baseline_read": {
+        "identity_holds": "partial",
+        "size_read": "large",
+        "hang_read": "mild",
+        "imf_read": "visible",
+        "cup_estimate": null,
+        "size_delta": "larger",
+        "hang_delta": "held_natural",
+        "notes": "Brown eyes hold. Hair is pulled back with lighter strands against a brown card.",
+        "review_status": "unreviewed"
+      }
+    },
+    {
+      "slug": "roxy",
+      "name": "Roxy",
+      "batch_id": "batch_06",
+      "recipe_id": "house_lean_front_prompt_only_v1",
+      "prompt_id": "05a31b62-ec40-4d0f-8150-0c1257076a01",
+      "still_path": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_06\\roxy_00001_.png",
+      "seed": 104100,
+      "author": {
+        "bust_size_class": "medium",
+        "bust_shape_hang": "natural_teardrop",
+        "breast_status": null,
+        "body_type": "hourglass",
+        "cup": null,
+        "band": null,
+        "body_clause": "hourglass build. medium bust, natural teardrop. wide hips. full curvy.",
+        "bust_shelf_call": "soft_full_weight"
+      },
+      "baseline_read": {
+        "identity_holds": "yes",
+        "size_read": "large",
+        "hang_read": "mild",
+        "imf_read": "visible",
+        "cup_estimate": null,
+        "size_delta": "larger",
+        "hang_delta": "held_natural",
+        "notes": "Author medium. Brown hair holds.",
+        "review_status": "unreviewed"
+      }
+    },
+    {
+      "slug": "sable",
+      "name": "Sable",
+      "batch_id": "batch_06",
+      "recipe_id": "house_lean_front_prompt_only_v1",
+      "prompt_id": "912b2ac7-ee62-4069-bbf1-dcf1a996e997",
+      "still_path": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_06\\sable_00001_.png",
+      "seed": 104100,
+      "author": {
+        "bust_size_class": "small",
+        "bust_shape_hang": "natural_teardrop",
+        "breast_status": "natural",
+        "body_type": "hourglass",
+        "cup": null,
+        "band": null,
+        "body_clause": "hourglass build. small bust, natural teardrop. wide hips. full curvy. natural breasts.",
+        "bust_shelf_call": "soft_full_weight"
+      },
+      "baseline_read": {
+        "identity_holds": "no",
+        "size_read": "large",
+        "hang_read": "mild",
+        "imf_read": "visible",
+        "cup_estimate": null,
+        "size_delta": "larger",
+        "hang_delta": "held_natural",
+        "notes": "Author card is pink-blue hair and Asian. Still rendered brown with no dyed hair.",
+        "review_status": "unreviewed"
+      }
+    }
+  ]
+}

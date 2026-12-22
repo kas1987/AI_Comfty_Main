@@ -75,3 +75,6 @@ Other public shape files, also not on disk: Moss Natural Breasts
 
 No adult A/B has scored trigger-only against a plain size word against a
 low slider. Until that pass, repeatable body and host stay unlocked.
+The Krea 2 sandbox for that pass is
+[`bust_shelf_lab.md`](bust_shelf_lab.md) and
+`Bench/RLY/RLY_Bust_Shelf_XY_Lab.json`.

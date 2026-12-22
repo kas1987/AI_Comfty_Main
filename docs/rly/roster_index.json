@@ -1,6 +1,6 @@
 {
   "schema": "rly.roster_index.v1",
-  "measured": "2026-12-21",
+  "measured": "2026-12-22",
   "shelf": "Models\\loras\\Krea2\\characters\\RLY_Thot",
   "ready": [
     "adeline",
@@ -23,9 +23,7 @@
     "freya",
     "gabbie",
     "genoveva",
-    "georgia",
     "haley",
-    "ione",
     "irena",
     "kat",
     "kendall",
@@ -46,11 +44,9 @@
     "sloan",
     "soleil",
     "starr",
-    "taliya",
     "tessa",
     "trish",
     "valeria",
-    "winnie",
     "xara",
     "yelena",
     "zoe"

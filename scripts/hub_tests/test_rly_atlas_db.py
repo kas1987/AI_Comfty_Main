@@ -44,12 +44,12 @@ def test_build_and_verify_are_clean_and_byte_deterministic(tmp_path: Path) -> No
     assert r1["ddl_sha256"] == r2["ddl_sha256"]
     assert r1["db_sha256"] == r2["db_sha256"], "frozen SQLite builds must be byte-deterministic"
     assert r1["counts"] == {
-        "profiles": 82,
-        "locks": 51,
-        "ready": 51,
+        "profiles": 78,
+        "locks": 47,
+        "ready": 47,
         "blocked": 31,
         "sisters": 9,
-        "psychometrics": 82,
+        "psychometrics": 78,
         "edges": r1["counts"]["edges"],
     }
 
@@ -94,7 +94,7 @@ def test_readonly_uri_opens_and_views_work(tmp_path: Path) -> None:
         ).fetchone()
         assert aspen == ("small", None, None, None)
         psych_count = conn.execute("SELECT COUNT(*) FROM rly_psychometrics").fetchone()[0]
-        assert psych_count == 82
+        assert psych_count == 78
         macro_kinds = {
             row[0] for row in conn.execute("SELECT DISTINCT group_kind FROM v_psychometrics_macro").fetchall()
         }

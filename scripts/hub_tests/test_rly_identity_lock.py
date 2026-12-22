@@ -298,7 +298,7 @@ def test_lock_path_for_slug_rejects_invalid_slug(bad_slug: str) -> None:
 def test_all_tracked_locks_validate_without_workstation() -> None:
     schema = _default_schema()
     paths = iter_lock_paths()
-    assert len(paths) == 51
+    assert len(paths) == 47
     for lock_path in paths:
         lock = json.loads(lock_path.read_text(encoding="utf-8"))
         assert validate_lock(lock, schema) == [], f"lock failed: {lock_path.name}"

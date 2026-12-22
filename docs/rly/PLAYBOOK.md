@@ -1,6 +1,6 @@
 # RLY Veil character playbook
 
-Cookbook for taking the 82 RLY Thot LoRA cards and turning them into working
+Cookbook for taking the active adult RLY Thot LoRA cards (78 active, 4 under-21 archived per ADR 0033) and turning them into working
 Veil characters. Measured 2026-12-21 on `D:\.000_CUI`.
 
 Read this when you need to rebuild, extend, or explain the roster. The
@@ -27,8 +27,8 @@ The Veil itself lives at `E:\.30_Veil`. Sister lore comes from
 | Layer | Path | Rule |
 |---|---|---|
 | Author card | `Models\loras\Krea2\characters\RLY_Thot\{Name}\character.json` | Frozen. Do not rewrite. |
-| Identity lock | `docs/rly/{slug}_identity_lock.json` | Face and body-class pin from author plates. 51 lock-ready, 31 blocked. |
-| Prompt alignment | `docs/rly/prompt_alignments.json` | First-run identity prompt per LoRA. Author-card trigger, appearance, and body. |
+| Identity lock | `docs/rly/{slug}_identity_lock.json` | Face and body-class pin from author plates. 47 lock-ready, 31 blocked (4 under-21 archived). |
+| Prompt alignment | `docs/rly/prompt_alignments.json` | First-run identity prompt per active LoRA (78). Author-card trigger, appearance, and body. |
 | Hub profile | `docs/rly/profiles/{slug}_profile.json` | Veil working canon. |
 | Canon store | `docs/rly/veil_canon_build_set.json` | Source applied by `author --all`. |
 | Schema | `docs/rly/character_profile.schema.json` | `rly.character_profile.v2`. |
@@ -50,7 +50,11 @@ desire, lifestyle, lived, and MBTI.
 | `docs/rly/reviews/` | Timestamped five-profile HITL lived-in reviews. |
 | `apps/rly-hitl/` | Vite + Rust HITL profile viewer. |
 | `docs/rly/roster_index.json` | Lock-ready vs blocked cards. |
-| `docs/rly/prompt_alignments.json` | First-run identity prompts for all 82 LoRAs. |
+| `docs/rly/prompt_alignments.json` | First-run identity prompts for all 78 active adult LoRAs. |
+| `docs/rly/bust_shelf_lab.md` | Sandbox process for C / D cup, hang, pole, and IMF prompting. |
+| `docs/rly/bust_baseline.md` | Shared-prompt adult bust baseline ledger and eye reads. |
+| `docs/rly/population_alignment.md` | Holistic 78-card body-hypothesis, look-drift, and psychometric alignment report. |
+| `docs/rly/atlas_bust_references.md` | Atlas band/cup visual baselines for adult RLY bust comparison. |
 | `scripts/rly_character_profile.py` | Validate, emit, author. |
 | `scripts/rly_identity_lock.py` | Identity-lock census and emit. |
 | `scripts/rly_prompt_alignment.py` | Prompt-alignment census, emit, and validate. |
@@ -212,8 +216,8 @@ These are the facts that changed the work.
    fields were present and generic: 75 still texted at a normal phone pace,
    72 still had default height and weekday hair, 64 still had accent
    `local` before the voice pass.
-9. **Under-21 sexual metadata is out of bounds.** Georgia, Ione, Taliya,
-   and Winnie stay `desire.status: withheld`.
+9. **Under-21 cards are archived.** Georgia, Ione, Taliya, and Winnie
+   left the active roster on 2026-12-22. See ADR 0033.
 10. **Numeric score systems, a full religion engine, and rigid city
     reconciliations were left out on purpose.**
 
@@ -223,12 +227,12 @@ Measured 2026-12-21 after ADR 0022.
 
 | Item | Result |
 |---|---|
-| Profiles | 82 authored, validate 82/82 |
+| Profiles | 78 active adult cards; 4 under-21 cards archived |
 | Sister counts | Mira 10, Vael 10, Solenne 9, Lyra 9, Shadow 9, Nyth 9, Thessa 9, Witness 9, Ashara 8 |
 | Social styles | 43 ambivert, 21 extrovert, 18 introvert |
 | Circle size | 2 to 15, mutual edges |
 | Ex pairs | Skye/Zoe, Layla/Chelsea, Farrah/Bea |
-| Desire | 78 authored, 4 withheld |
+| Desire | 78 authored on the active adult roster |
 | Virgins, 21+ | Esha, Jessi, Nairne |
 | Lifestyle class | 39 middle, 21 working, 11 upper middle, 5 wealthy, 5 elite, 1 lower middle |
 | Religious upbringing | 12 characters, a minority on purpose |
@@ -237,9 +241,10 @@ Measured 2026-12-21 after ADR 0022.
 | Accents | 69 distinct; none say `local` |
 | XTTS languages | en 65, es 3, de 2, fr 2, zh-cn 2, ar 2, it 2, hi 1, cs 1, pt 1, ru 1 |
 | Visual alignment | 62 aligned, 15 lived elsewhere, 5 look differs |
-| Review | 82 still `unreviewed` |
-| Identity locks | 51 ready, 31 blocked |
-| Veil body target | intended natural, large, heavy teardrop; not yet proven by a prompt pass |
+| Review | 78 active still `unreviewed` |
+| Identity locks | 47 ready, 31 blocked (4 under-21 archived) |
+| Bust baseline (Round 1) | 78/78 rendered & eye-read: 78 large (56 larger, 18 held, 4 null); identity 37 yes / 19 partial / 22 no |
+| Veil body target | intended natural, large, heavy teardrop; holistic per-character review queued before locking |
 
 ### Allowed visual exceptions
 
@@ -328,22 +333,17 @@ Keep these when the next person extends the roster.
 
 ## Still open
 
-- All 82 profiles are `review_status: unreviewed`.
-- Lived texture still has generic leftovers on the thinner cards: texting
-  pace, housing, debt, height, weekday hair, pets, weekend, sleep.
-- The 2026-12-21 12:26 EST five-profile review queued Mabel, Phoenix,
-  Winnie, and Jessi for the next human lived-in pass.
+- All 78 active profiles (and all 78 Round 1 `bust_baseline` rows) are `review_status: unreviewed`.
+- Overnight Wave C1+C2+C2b de-templated all 78 active profiles (measured 2026-12-21): all 13 template seams are **`0/78`**, P0 contradictions fixed on 16/16 active cards (Winnie archived), Christine leak test green, and `C_pre` mean rose **`0.65 → 0.86`** (`high` 48, `medium` 26, `low` 1 [`steph` 0.53], `below_floor` 3 [`chelsea`, `cora`, `raegan` 0.35 — missing author VLM/bust data]). See [`population_alignment.md`](population_alignment.md) and [`reviews/2026-12-21T2235-five-profile-hitl-review.md`](reviews/2026-12-21T2235-five-profile-hitl-review.md).
+- The 2026-12-21 12:26 EST five-profile review queued Mabel, Phoenix, and Jessi (Winnie archived under ADR 0033); all three were upgraded in Wave C1+C2.
 - The 2026-12-21 12:30 EST consolidated report ranks P0 contradictions,
-  P1 thin cards, and P2 roster-wide template seams.
+  P1 thin cards, and P2 roster-wide template seams (historical 82-card snapshot; skip archived under-21 cards).
 - No TTS WAVs have been generated from the voice roster.
-- No controlled prompt pass has locked the Veil body target. Host wording is in [`host_bust_prompting.md`](host_bust_prompting.md). Four candidate Moss hang files are still in Downloads and unscored.
-- 62 cards have never been rendered. 13 have only Civitai example stills. First-run identity prompts are pinned in `prompt_alignments.json`.
+- No controlled prompt pass has locked the Veil body target. Host wording is in [`host_bust_prompting.md`](host_bust_prompting.md). The adult sandbox for that pass is [`bust_shelf_lab.md`](bust_shelf_lab.md). The shared-prompt adult slice is complete in [`bust_baseline.md`](bust_baseline.md): all 78 active cards rendered large on the same Aspen lab prompt (identity 37 yes / 19 partial / 22 no; `.80_DBs/rly_bust_baseline/rly_bust_baseline.db` synced). Eye reads stay unreviewed. Visual baselines from Atlas band/cup references are in [`atlas_bust_references.md`](atlas_bust_references.md). Four candidate Moss hang files are still in Downloads and unscored.
+- First-run identity prompts are pinned in `prompt_alignments.json` for all 78 active adult cards. The baseline stills are a bust slice, not a locked identity pass.
 - Four cards stay trigger-only: Chelsea, Cora, Raegan, Steph.
 - Annika's trained trigger is `rllyannika`. The filename says `rlyannika`.
 - 31 cards remain identity-lock blocked.
-- The RLY hub files from this loop were still untracked or uncommitted at
-  the time of writing. Session end still wants `check_knowledge`, commit,
-  pull, and push when tracked files change.
 
 ## Command card
 
