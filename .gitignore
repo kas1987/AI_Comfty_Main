@@ -76,6 +76,9 @@ __pycache__/
 .venv/
 venv/
 node_modules/
+apps/rly-hitl/.cache/
+apps/rly-hitl/dist/
+apps/rly-hitl/server/target/
 *.egg-info/
 
 # Ephemeral agent / tool snapshots (large JSON, joblibs)

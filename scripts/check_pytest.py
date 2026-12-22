@@ -27,7 +27,7 @@ QUARANTINE_DIR = REPO_ROOT / "ci" / "quarantine"
 # Metadata-lab suites live at D:\.102_Chromatic_Tele\scripts\check_pytest.py.
 SUITES: dict[str, tuple[str, str]] = {
     "comfyui-profiles": ("scripts/comfyui/tests", ""),
-    "hub-scripts": ("scripts/hub_tests", ""),
+    "hub-scripts": ("scripts/hub_tests", "pandas"),
 }
 
 
