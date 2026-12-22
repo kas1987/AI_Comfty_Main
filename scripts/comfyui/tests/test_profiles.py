@@ -36,7 +36,6 @@ def test_launch_plan_uses_profile_data() -> None:
     main = str(ART_ROOT / 'main.py')
     common = [python, main, "--listen", "127.0.0.1"]
     art_common = [
-        "--enable-manager",
         "--output-directory", str(MEDIA_ROOT / ".01_StudioShoot"),
         "--disable-all-custom-nodes", "--whitelist-custom-nodes", *ART.whitelist,
     ]
@@ -45,7 +44,6 @@ def test_launch_plan_uses_profile_data() -> None:
         "--port",
         "8187",
         "--auto-launch",
-        "--enable-manager",
         "--output-directory",
         str(MEDIA_ROOT / ".02_Audio"),
         "--disable-all-custom-nodes",
@@ -72,6 +70,12 @@ def test_launch_plan_all_custom_nodes_omits_whitelist() -> None:
     assert "--port" in args and "8188" in args
 
 
+def test_launch_plan_opt_in_enable_manager() -> None:
+    assert "--enable-manager" not in build_argv(ART)
+    assert "--enable-manager" not in build_argv(AUDIO)
+    assert "--enable-manager" in build_argv(ART, enable_manager=True)
+
+
 def test_launch_plan_headless_omits_auto_launch() -> None:
     args = build_argv(ART, headless=True)
     assert "--auto-launch" not in args
@@ -86,6 +90,14 @@ def test_studio_environment_is_profile_scoped() -> None:
     assert env["PATH"] == "unchanged"
     assert env["LORA_MANAGER_UI_MODE"] == "dev"
     assert build_environment(base, ART).get("LORA_MANAGER_UI_MODE") is None
+
+
+def test_build_environment_sets_narrowed_tailnet_suffix_and_respects_override() -> None:
+    env = build_environment({})
+    assert env["COMFYUI_TRUST_TAILNET_SUFFIX"] == ".tail88a74b.ts.net"
+
+    override = build_environment({"COMFYUI_TRUST_TAILNET_SUFFIX": ".custom.ts.net"})
+    assert override["COMFYUI_TRUST_TAILNET_SUFFIX"] == ".custom.ts.net"
 
 
 def test_missing_installed_whitelist_entries_are_reported(tmp_path: Path) -> None:

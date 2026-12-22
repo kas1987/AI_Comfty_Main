@@ -53,12 +53,8 @@ ART = RuntimeProfile(
         "websocket_image_save.py",
         "ComfyUI-GGUF",
         "ComfyUI-Pixaroma",
-        "ComfyUI-Lora-Manager",
         "ComfyUI_PromptManager",
-        "lora-manager-ui-dev",
         "comfyui-image-browser",
-        "rgthree-comfy",
-        "cg-use-everywhere",
         "ComfyUI_essentials",
         "ComfyUI-Impact-Pack",
         "ComfyUI-Impact-Subpack",
@@ -103,7 +99,6 @@ ART = RuntimeProfile(
         "custom_nodes.comfyui-reactor-node",
         "custom_nodes.Atlas",
         "custom_nodes.SesquiLSR",
-        "custom_nodes.cg-use-everywhere",
         "custom_nodes.Chromatic_Nodes",
         "custom_nodes.Chromatic_Photo_Studio",
         "custom_nodes.RedNight_Studio",
@@ -114,16 +109,12 @@ ART = RuntimeProfile(
         "Atlas",
         "Chromatic_Nodes",
         "Chromatic_Photo_Studio",
-        "ComfyUI-Lora-Manager",
         "ComfyUI_PromptManager",
-        "cg-use-everywhere",
         "comfyui-image-browser",
-        "rgthree-comfy",
         "RedNight_Studio",
     ),
-    enable_manager=True,
+    enable_manager=False,
     withheld_packs=("chromatic_guard",),
-    optional_packs=("lora-manager-ui-dev",),
 )
 
 AUDIO = RuntimeProfile(
@@ -151,7 +142,7 @@ AUDIO = RuntimeProfile(
         "custom_nodes.ComfyUI-DeepExtract",
     ),
     expected_extensions=("ComfyUI-Pixaroma",),
-    enable_manager=True,
+    enable_manager=False,
 )
 
 STUDIO = RuntimeProfile(
@@ -200,6 +191,7 @@ def build_argv(
     *,
     all_custom_nodes: bool = False,
     headless: bool = False,
+    enable_manager: bool = False,
 ) -> list[str]:
     """Build the main.py command used by windowed or headless launchers."""
     args = [
@@ -214,7 +206,7 @@ def build_argv(
         args.extend(("--user-directory", str(profile.user_directory)))
     if profile.auto_launch and not headless:
         args.append("--auto-launch")
-    if profile.enable_manager:
+    if profile.enable_manager or enable_manager:
         args.append("--enable-manager")
     args.extend(("--output-directory", str(profile.output_directory)))
     if not all_custom_nodes:
@@ -229,6 +221,8 @@ def build_environment(base: dict[str, str] | None = None, profile: RuntimeProfil
     env = dict(base or {})
     env["PYTHONUTF8"] = "1"
     env["PYTHONIOENCODING"] = "utf-8"
+    # Tailscale Serve may present loopback Host while the browser Origin is the tailnet DNS name.
+    env.setdefault("COMFYUI_TRUST_TAILNET_SUFFIX", ".tail88a74b.ts.net")
     if profile is not None:
         env.update(dict(profile.environment))
     return env
