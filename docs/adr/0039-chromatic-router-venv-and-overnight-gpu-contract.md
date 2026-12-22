@@ -1,10 +1,10 @@
 # ADR 0039: Canonical Chromatic Router venv and unattended GPU coexistence contract
 
-- **Status:** Proposed
-- **Implementation:** Partially verified (router venv probed live 2026-12-21)
-- **Verified by:** `python scripts/audit_adrs.py --strict`
+- **Status:** Accepted
+- **Implementation:** Done (`scripts/rly_bust_round2.py` fail-closed router preflight)
+- **Verified by:** `E:\.000_Repos\Chromatic_Router\.venv\Scripts\python.exe -m chromatic_router status`, `python scripts/audit_adrs.py --strict`
 - **Date:** 2026-12-21
-- **Decision owners:** Not recorded (proposed during overnight orchestration 2026-12-21/22)
+- **Decision owners:** User (auto-accept recommended) + Agent
 - **Supersedes:** None
 
 ## Context
@@ -40,6 +40,13 @@ need an unambiguous preflight check and yield rule.
 - Eliminates silent `No module named chromatic_router` blind spots.
 - Prevents RTX 4070 (12 GB) OOM collisions between ComfyUI-Art and
   XTTS/MOSS/LatentSync queues.
+
+## Grilling Decisions (Auto-Accepted)
+
+- **Decision owners:** User (auto-accept recommended) + Agent
+- **Q1 — Fail closed on router parse errors:** Yes. *Rationale:*
+  `parse_skipped` currently lets a GPU queue continue without holder
+  evidence. *Rejected:* keep the fail-open skip.
 
 ## Validation
 

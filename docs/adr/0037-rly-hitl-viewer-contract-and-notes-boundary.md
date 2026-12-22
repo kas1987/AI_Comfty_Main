@@ -1,10 +1,10 @@
 # ADR 0037: RLY HITL viewer remains read-only canon with sidecar notes
 
-- **Status:** Proposed
-- **Implementation:** Partially done (`apps/rly-hitl/PRODUCT.md`, `docs/adr/0029-rly-hitl-profile-viewer.md`)
-- **Verified by:** `python scripts/audit_adrs.py --strict`
+- **Status:** Accepted
+- **Implementation:** Done (`apps/rly-hitl/`; analysis history is read-only on the profile payload)
+- **Verified by:** `cargo test --manifest-path apps/rly-hitl/server/Cargo.toml`, `python scripts/audit_adrs.py --strict`
 - **Date:** 2026-12-21
-- **Decision owners:** Not recorded (proposed during overnight orchestration 2026-12-21/22)
+- **Decision owners:** User (auto-accept recommended) + Agent
 - **Supersedes:** None (clarifies `docs/adr/0029-rly-hitl-profile-viewer.md`)
 
 ## Context
@@ -26,6 +26,20 @@ lag the current 4-stage chrome and note-taking workbench.
    canon edits from HITL notes happens via explicit validated CLI passes
    (`rly_character_profile.py author` / validate / pytest / audit), keeping
    a clean git diff and avoiding accidental UI overwrites.
+4. **History is read-only in the viewer.** The profile payload may include
+   `docs/rly/analysis/characters/{slug}.json`. The viewer never writes
+   analysis files.
+
+## Grilling Decisions (Auto-Accepted)
+
+- **Decision owners:** User (auto-accept recommended) + Agent
+- **Q1 — Edit profiles in the UI:** No. *Rationale:* canon stays
+  single-source. *Rejected:* inline profile editing.
+- **Q2 — Flip `review_status` in the app:** No. *Rationale:* CLI sign-off
+  keeps the git diff clean. *Rejected:* a viewer toggle.
+- **Q3 — Show analysis history:** Yes, read-only. *Rationale:* ADR 0040
+  needs a per-character review surface. *Rejected:* leave history as
+  files only.
 
 ## Consequences
 

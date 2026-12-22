@@ -1,0 +1,77 @@
+{
+  "schema": "rly.character_analysis_history.v1",
+  "slug": "irena",
+  "canon_overwrite": false,
+  "review_status_unchanged": true,
+  "passes": [
+    {
+      "pass_id": "population_alignment.v1",
+      "kind": "holistic_body_hypothesis",
+      "source": "docs/rly/population_alignment.json",
+      "status": "estimated_hypothesis",
+      "finding": {
+        "reviewer": "team1_holistic_population_review",
+        "bust_action": "scale_larger",
+        "cup_est": "34D",
+        "band_est": "34",
+        "frame_build": "curvy",
+        "hang_target": "natural_full_drop",
+        "rationale": "Irena reads as a curvy frame in local work and home life. Author bust class is small. Round 1 size read large (larger). Hourglass/curvy non-athletic frame can carry fuller natural volume than the author class; propose 34D.",
+        "c_pre": 1.0,
+        "confidence_band": "high"
+      }
+    },
+    {
+      "pass_id": "2026-12-21T2311-bust-eval",
+      "kind": "bust_baseline_hitl",
+      "source": "docs/rly/analysis/passes/2026-12-21T2311-bust-eval.json",
+      "status": "hitl_data_point",
+      "finding": {
+        "still_pass": {
+          "reviewer": "four_batch_subagent_pass",
+          "visual_hold": 4,
+          "visual_direction": "holds_baseline",
+          "final_direction": "stay_og",
+          "shifted_after_metadata": true,
+          "calibration_note": "Batches 01-02 and 07-08 used a stricter visual threshold than 03-06."
+        },
+        "cross_team": {
+          "family_match": false,
+          "mapping": "stay_og and smaller_controlled fold to slightly_smaller; holds_baseline maps to hold_adjust_shape; larger_louder maps to scale_larger"
+        },
+        "media": {
+          "author_first_plate_is_video": false,
+          "author_has_video_plate": false,
+          "author_plates_missing": false
+        }
+      }
+    },
+    {
+      "pass_id": "2026-12-22T0045-band-skeleton-v2",
+      "kind": "band_skeleton_v2",
+      "source": "docs/rly/analysis/passes/2026-12-22T0045-band-skeleton-v2.json",
+      "status": "estimated_hypothesis",
+      "finding": {
+        "status": "estimated_hypothesis",
+        "evidence_source": "skeleton_band_v2_review",
+        "atlas_stage1": false,
+        "canon_overwrite": false,
+        "height_in_est": 65,
+        "waist_in_est": 24,
+        "frame_build": "curvy",
+        "bust_action": "scale_larger",
+        "author_bust_size_class": "small",
+        "v1_band_est": "34",
+        "v1_cup_est": "34D",
+        "v2_band_est": "32",
+        "v2_cup_est": "32D",
+        "band_est": "32",
+        "cup_est": "32D",
+        "band_shifted": true,
+        "band_delta": -2,
+        "waist_band_coherent": true,
+        "rationale": "Irena keeps a curvy skeleton at 65in / 24in waist. v1 read 34D; skeleton-anchored v2 reads 32D. Cup volume does not change the band."
+      }
+    }
+  ]
+}

@@ -1,8 +1,8 @@
 # ADR 0034: RLY bust baseline Round 2 restores author appearance clause
 
 - **Status:** Proposed
-- **Implementation:** In progress (`scripts/rly_bust_round2.py`, `docs/rly/bust_round2/plan.json`)
-- **Verified by:** `python scripts/rly_bust_round2.py status`, `python scripts/audit_generation_boundary.py --strict`, `python scripts/audit_adrs.py --strict`
+- **Implementation:** Rendered 41/41 identity-recovery stills, HITL open (`scripts/rly_bust_round2.py`, `docs/rly/bust_round2/plan.json`)
+- **Verified by:** `python scripts/rly_bust_round2.py status`, `pytest scripts/hub_tests/test_rly_bust_round2.py`, `python scripts/audit_generation_boundary.py --strict`, `python scripts/audit_adrs.py --strict`
 - **Date:** 2026-12-21
 - **Decision owners:** Not recorded (proposed during overnight orchestration 2026-12-21/22)
 - **Supersedes:** None (extends `docs/adr/0032-rly-bust-baseline-ledger.md`)
@@ -34,7 +34,8 @@ appearance clause.
    (hair, eyes, skin, ethnicity/marks — with bust/body terms stripped).
 3. **Trigger-only cards remain explicit.** Chelsea, Cora, and Raegan have
    no author VLM face pass; Round 2 marks `is_trigger_only: true` and does
-   not invent appearance descriptors.
+   not invent appearance descriptors. A clause of `trigger {slug}` counts
+   as trigger-only.
 4. **No canon mutation.** Round 2 PNGs land in
    `D:\.121_Studio_Media\.01_StudioShoot\rly_bust_round2\` and stay
    `review_status: unreviewed` until morning HITL sign-off.
@@ -48,6 +49,7 @@ appearance clause.
 ## Validation
 
 - `python scripts/rly_bust_round2.py status`
+- `python -m pytest scripts/hub_tests/test_rly_bust_round2.py`
 - `python scripts/audit_generation_boundary.py --strict`
 - `python scripts/audit_adrs.py --strict`
 - Morning human eye review comparing Round 1 vs Round 2 pairs.

@@ -24,40 +24,27 @@ It does not compute bust metrics, modify author cards, or overwrite profiles.
 from __future__ import annotations
 
 import argparse
-import json
-import subprocess
 import sys
-import time
-import urllib.error
-import urllib.request
 from pathlib import Path
 from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS_DIR = Path(__file__).resolve().parent
-SCRATCH = REPO_ROOT / ".scratch"
-for _p in (SCRATCH, SCRIPTS_DIR):
-    if str(_p) not in sys.path:
-        sys.path.insert(0, str(_p))
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
 
+import rly_bust_render_kernel as render_kernel  # noqa: E402
 from rly_active_roster import ARCHIVED_UNDER_21  # noqa: E402
 from rly_bust_baseline import (  # noqa: E402
-    ART,
     BASE_DIR,
     ROSTER_PATH,
-    convert_workflow,
-    first_valid_plate,
     load_batches,
     load_json,
-    output_paths,
-    post_prompt,
-    wait_prompt,
     write_json,
 )
 
 ROUND2_DIR = REPO_ROOT / "docs" / "rly" / "bust_round2"
 MEDIA_ROOT = REPO_ROOT.parent / ".121_Studio_Media" / ".01_StudioShoot" / "rly_bust_round2"
-ROUTER_PYTHON = Path(r"E:\.000_Repos\Chromatic_Router\.venv\Scripts\python.exe")
 
 RECIPE_V2_ID = "house_lean_front_identity_recovery_v2"
 SIDE_RECIPE_ID = "lean_side_pole_imf_sweep_v1"
@@ -79,40 +66,6 @@ SIDE_RECIPES: dict[str, str] = {
 }
 
 WITHHELD = set(ARCHIVED_UNDER_21)
-
-
-def check_comfy_idle() -> dict[str, Any]:
-    """Verify ComfyUI-Art :8188 queue is idle and check router status if present."""
-    queue = json.loads(urllib.request.urlopen(f"{ART}/queue", timeout=10).read().decode())
-    running = len(queue.get("queue_running") or [])
-    pending = len(queue.get("queue_pending") or [])
-    if running or pending:
-        raise RuntimeError(f"ComfyUI-Art :8188 is busy (running={running}, pending={pending})")
-    router_holder = "unavailable"
-    router_vram_mib = None
-    if ROUTER_PYTHON.is_file():
-        try:
-            proc = subprocess.run(
-                [str(ROUTER_PYTHON), "-m", "chromatic_router", "status"],
-                capture_output=True,
-                text=True,
-                timeout=30,
-                check=False,
-            )
-            if proc.returncode == 0 and proc.stdout.strip():
-                data = json.loads(proc.stdout)
-                router_holder = data.get("holder", "unknown")
-                router_vram_mib = (data.get("device") or {}).get("memory_used_mib")
-                if router_holder not in {"idle", "comfy", None}:
-                    raise RuntimeError(f"Chromatic_Router holder is busy: {router_holder}")
-        except (OSError, subprocess.SubprocessError, json.JSONDecodeError):
-            router_holder = "parse_skipped"
-    return {
-        "queue_running": running,
-        "queue_pending": pending,
-        "router_holder": router_holder,
-        "device_vram_used_mib": router_vram_mib,
-    }
 
 
 def sanitize_appearance_clause(clause: str | None, trigger: str) -> str:
@@ -149,6 +102,21 @@ def sanitize_appearance_clause(clause: str | None, trigger: str) -> str:
     return ", ".join(kept)
 
 
+def is_trigger_only_clause(
+    clause: str | None,
+    *,
+    slug: str,
+    trigger: str,
+) -> bool:
+    """ADR 0034: None, empty, or exactly 'trigger {slug}' / 'trigger {trigger}'."""
+    if clause is None:
+        return True
+    text = clause.strip()
+    if not text:
+        return True
+    return text in {f"trigger {slug}", f"trigger {trigger}"}
+
+
 def load_round1_index() -> dict[str, dict[str, Any]]:
     idx: dict[str, dict[str, Any]] = {}
     for batch in load_batches():
@@ -181,7 +149,11 @@ def build_plan() -> dict[str, Any]:
                 "round1_identity": id_holds,
                 "round1_notes": r1_read.get("notes"),
                 "appearance_clause_used": clean_appearance,
-                "is_trigger_only": char.get("appearance_clause") in (None, ""),
+                "is_trigger_only": is_trigger_only_clause(
+                    char.get("appearance_clause"),
+                    slug=slug,
+                    trigger=char["trigger"],
+                ),
                 "seed": recipe["seed"],
             }
         )
@@ -220,50 +192,14 @@ def build_plan() -> dict[str, Any]:
         "side_pole_sweep_count": len(side_items),
         "side_pole_sweep": side_items,
     }
-    write_json(ROUND2_DIR / "plan.json", plan)
     return plan
 
 
-def patch_prompt(
-    prompt: dict[str, Any],
-    *,
-    name: str,
-    subject: str,
-    action: str,
-    filename_prefix: str,
-    recipe: dict[str, Any],
-) -> dict[str, Any]:
-    for node in prompt.values():
-        class_type = node.get("class_type")
-        inputs = node.setdefault("inputs", {})
-        if class_type == "Chromatic_RLYCharacter":
-            inputs["character"] = name
-            inputs["strength"] = recipe["lora_strength"]
-            inputs["plate"] = first_valid_plate(name)
-        elif class_type == "Chromatic_PromptSlot":
-            slot = inputs.get("slot")
-            if slot == "subject":
-                inputs["text"] = subject
-            elif slot == "action":
-                inputs["text"] = action
-        elif class_type == "KSampler":
-            inputs["seed"] = recipe["seed"]
-            inputs["steps"] = recipe["steps"]
-            inputs["cfg"] = recipe["cfg"]
-            inputs["sampler_name"] = recipe["sampler"]
-            inputs["scheduler"] = recipe["scheduler"]
-        elif class_type == "EmptySD3LatentImage":
-            inputs["width"] = recipe["width"]
-            inputs["height"] = recipe["height"]
-        elif class_type == "SaveImage":
-            inputs["filename_prefix"] = filename_prefix
-    return prompt
-
-
 def run_identity_recovery(*, limit: int | None = None, only_slug: str | None = None) -> dict[str, Any]:
-    guard = check_comfy_idle()
+    guard = render_kernel.check_comfy_idle()
     recipe = load_json(BASE_DIR / "recipe.json")
     plan = build_plan()
+    write_json(ROUND2_DIR / "plan.json", plan)
     items = plan["identity_recovery"]
     if only_slug:
         items = [x for x in items if x["slug"] == only_slug]
@@ -276,51 +212,47 @@ def run_identity_recovery(*, limit: int | None = None, only_slug: str | None = N
         for row in load_json(out_path).get("stills") or []:
             existing_rows[row["slug"]] = row
 
-    base_prompt = convert_workflow()
     for i, item in enumerate(items, 1):
         slug = item["slug"]
         out_dir = MEDIA_ROOT / "identity_recovery"
-        matches = sorted(out_dir.glob(f"{slug}_*.png")) if out_dir.is_dir() else []
-        if matches and matches[-1].is_file():
-            existing_rows[slug] = {
-                **item,
-                "still_path": str(matches[-1]),
-                "reused": True,
-                "review_status": "unreviewed",
-            }
-            print(f"[{i}/{len(items)}] reuse {slug} -> {matches[-1]}", flush=True)
-            continue
-
         subject = (
             f"A candid natural-light photograph of {item['appearance_clause_used']}, "
             "relaxed expression, direct eye contact, natural skin texture with visible pores, 50mm lens."
         )
         action = f"{recipe['action']} {recipe['style']}"
-        prompt = patch_prompt(
-            json.loads(json.dumps(base_prompt)),
+        result = render_kernel.render_still(
             name=item["name"],
             subject=subject,
             action=action,
             filename_prefix=f"rly_bust_round2/identity_recovery/{slug}",
             recipe=recipe,
+            reuse_dir=out_dir,
+            reuse_stem=slug,
+            client_id="rly-bust-round2",
         )
-        t0 = time.time()
-        queued = post_prompt(prompt)
-        if queued.get("error") or queued.get("node_errors"):
-            raise RuntimeError(json.dumps(queued)[:2000])
-        entry = wait_prompt(queued["prompt_id"])
-        paths = output_paths(entry)
-        dt = round(time.time() - t0, 1)
+        if result.reused:
+            existing_rows[slug] = {
+                **item,
+                "still_path": str(result.path),
+                "reused": True,
+                "review_status": "unreviewed",
+            }
+            print(f"[{i}/{len(items)}] reuse {slug} -> {result.path}", flush=True)
+            continue
+
         existing_rows[slug] = {
             **item,
-            "prompt_id": queued["prompt_id"],
-            "still_path": str(paths[0]) if paths else None,
-            "elapsed_s": dt,
+            "prompt_id": result.prompt_id,
+            "still_path": str(result.path),
+            "elapsed_s": result.elapsed_s,
             "subject_prompt": subject,
             "reused": False,
             "review_status": "unreviewed",
         }
-        print(f"[{i}/{len(items)}] rendered {slug} ({dt}s) -> {existing_rows[slug]['still_path']}", flush=True)
+        print(
+            f"[{i}/{len(items)}] rendered {slug} ({result.elapsed_s}s) -> {result.path}",
+            flush=True,
+        )
         write_json(
             out_path,
             {
@@ -344,9 +276,10 @@ def run_identity_recovery(*, limit: int | None = None, only_slug: str | None = N
 
 
 def run_side_pole_sweep(*, limit: int | None = None, only_slug: str | None = None) -> dict[str, Any]:
-    guard = check_comfy_idle()
+    guard = render_kernel.check_comfy_idle()
     recipe = load_json(BASE_DIR / "recipe.json")
     plan = build_plan()
+    write_json(ROUND2_DIR / "plan.json", plan)
     items = plan["side_pole_sweep"]
     if only_slug:
         items = [x for x in items if x["slug"] == only_slug]
@@ -360,53 +293,49 @@ def run_side_pole_sweep(*, limit: int | None = None, only_slug: str | None = Non
             key = f"{row['slug']}__{row['style_id']}"
             existing_rows[key] = row
 
-    base_prompt = convert_workflow()
     for i, item in enumerate(items, 1):
         slug = item["slug"]
         style_id = item["style_id"]
         key = f"{slug}__{style_id}"
         out_dir = MEDIA_ROOT / "side_pole_sweep" / slug
-        matches = sorted(out_dir.glob(f"{style_id}_*.png")) if out_dir.is_dir() else []
-        if matches and matches[-1].is_file():
-            existing_rows[key] = {
-                **item,
-                "still_path": str(matches[-1]),
-                "reused": True,
-                "review_status": "unreviewed",
-            }
-            print(f"[{i}/{len(items)}] reuse {key} -> {matches[-1]}", flush=True)
-            continue
-
         subject = (
             f"A candid natural-light photograph of {item['appearance_clause_used']}, "
             "relaxed expression, looking straight ahead in profile, natural skin texture with visible pores, 50mm lens."
         )
         action = f"{SIDE_ACTION} {item['style_sentence']}"
-        prompt = patch_prompt(
-            json.loads(json.dumps(base_prompt)),
+        result = render_kernel.render_still(
             name=item["name"],
             subject=subject,
             action=action,
             filename_prefix=f"rly_bust_round2/side_pole_sweep/{slug}/{style_id}",
             recipe=recipe,
+            reuse_dir=out_dir,
+            reuse_stem=style_id,
+            client_id="rly-bust-round2",
         )
-        t0 = time.time()
-        queued = post_prompt(prompt)
-        if queued.get("error") or queued.get("node_errors"):
-            raise RuntimeError(json.dumps(queued)[:2000])
-        entry = wait_prompt(queued["prompt_id"])
-        paths = output_paths(entry)
-        dt = round(time.time() - t0, 1)
+        if result.reused:
+            existing_rows[key] = {
+                **item,
+                "still_path": str(result.path),
+                "reused": True,
+                "review_status": "unreviewed",
+            }
+            print(f"[{i}/{len(items)}] reuse {key} -> {result.path}", flush=True)
+            continue
+
         existing_rows[key] = {
             **item,
-            "prompt_id": queued["prompt_id"],
-            "still_path": str(paths[0]) if paths else None,
-            "elapsed_s": dt,
+            "prompt_id": result.prompt_id,
+            "still_path": str(result.path),
+            "elapsed_s": result.elapsed_s,
             "subject_prompt": subject,
             "reused": False,
             "review_status": "unreviewed",
         }
-        print(f"[{i}/{len(items)}] rendered {key} ({dt}s) -> {existing_rows[key]['still_path']}", flush=True)
+        print(
+            f"[{i}/{len(items)}] rendered {key} ({result.elapsed_s}s) -> {result.path}",
+            flush=True,
+        )
         write_json(
             out_path,
             {
@@ -447,6 +376,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     if args.command == "plan":
         p = build_plan()
+        write_json(ROUND2_DIR / "plan.json", p)
         print(f"plan written: identity_recovery={p['identity_recovery_count']}, side_pole_sweep={p['side_pole_sweep_count']}")
         return 0
     if args.command == "status":

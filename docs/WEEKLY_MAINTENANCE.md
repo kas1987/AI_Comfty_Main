@@ -12,7 +12,10 @@ Automated hygiene only — **no weight deletes**, no `Models/` lane changes.
 | Junk + backup retention | `scripts/prune_hub_caches.ps1` → `prune_backups.ps1` |
 | HF ban probe | Fail log line if `HuggingFace/models--krea--Krea-2-Raw` exists |
 | Governance gate | `python scripts/check_knowledge.py` |
-| HF inventory | `hf cache scan` (when `hf` on PATH) |
+| ADR hygiene (read-only) | `python scripts/audit_adrs.py --strict` — log output; WARN on nonzero. Proposed warnings are not a hard fail unless the script exits nonzero |
+| Workflow audit (read-only) | Probe `http://127.0.0.1:8188/object_info`; live `python scripts/audit_workflows.py --production --only-broken` and `--templates`, else `--offline` (log cache age). A live audit may refresh the gitignored `scripts/artifacts/comfy_object_info.json` cache. Missing `LoadImage` demo plates are informational, not weekly failures |
+| Allowlist drift (read-only) | `python scripts/audit_comfy_allowlist.py --json` — logs pack classification; does not move or archive packs |
+| HF inventory | `hf cache list` (when `hf` on PATH) |
 
 **Log:** `logs/weekly_hub_maintenance.log` (git-ignored via `logs/`).
 
@@ -40,7 +43,7 @@ Remove: `Unregister-ScheduledTask -TaskName 000_AI_WeeklyHubMaintenance -Confirm
 
 ## Agents
 
-- **Weekly:** run or verify the scheduled task ran; read the log tail if `check_knowledge` failed.
+- **Weekly:** run or verify the scheduled task ran; read the log tail if `check_knowledge` failed or an ADR/workflow/allowlist audit logged `WARN`. Missing `LoadImage` demo plates are `INFO`, not a weekly failure.
 - **Session end** (DB writes): still use `backup_db.ps1` — not part of the weekly job unless you add it.
 - **Before `hf download`:** read `HF_CACHE.md`; never fetch `krea/Krea-2-Raw`.
 

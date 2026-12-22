@@ -23,34 +23,25 @@ cards, or edit canon profiles / ``review_status``.
 from __future__ import annotations
 
 import argparse
-import json
 import sys
-import time
 from pathlib import Path
 from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS_DIR = Path(__file__).resolve().parent
-SCRATCH = REPO_ROOT / ".scratch"
-for _p in (SCRATCH, SCRIPTS_DIR):
-    if str(_p) not in sys.path:
-        sys.path.insert(0, str(_p))
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
 
+import rly_bust_render_kernel as render_kernel  # noqa: E402
 from rly_active_roster import ARCHIVED_UNDER_21  # noqa: E402
 from rly_bust_baseline import (  # noqa: E402
     BASE_DIR,
     ROSTER_PATH,
-    convert_workflow,
     load_json,
-    output_paths,
-    post_prompt,
-    wait_prompt,
     write_json,
 )
 from rly_bust_round2 import (  # noqa: E402
     ANCHOR_SLUGS,
-    check_comfy_idle,
-    patch_prompt,
     sanitize_appearance_clause,
 )
 
@@ -141,7 +132,6 @@ def build_plan(cohort: str = "priority20") -> dict[str, Any]:
         "seed": recipe["seed"],
         "items": items,
     }
-    write_json(ANGLES_DIR / "plan.json", plan)
     return plan
 
 
@@ -152,9 +142,10 @@ def run_angle(
     only_slug: str | None = None,
     limit: int | None = None,
 ) -> dict[str, Any]:
-    guard = check_comfy_idle()
+    guard = render_kernel.check_comfy_idle()
     recipe = load_json(BASE_DIR / "recipe.json")
     plan = build_plan(cohort=cohort)
+    write_json(ANGLES_DIR / "plan.json", plan)
     items = [x for x in plan["items"] if x["angle_id"] == angle_id]
     if only_slug:
         items = [x for x in items if x["slug"] == only_slug]
@@ -167,47 +158,43 @@ def run_angle(
         for row in load_json(out_path).get("stills") or []:
             existing_rows[row["slug"]] = row
 
-    base_prompt = convert_workflow()
     for i, item in enumerate(items, 1):
         slug = item["slug"]
         out_dir = MEDIA_ROOT / angle_id
-        matches = sorted(out_dir.glob(f"{slug}_*.png")) if out_dir.is_dir() else []
-        if matches and matches[-1].is_file():
-            existing_rows[slug] = {
-                **item,
-                "still_path": str(matches[-1]),
-                "reused": True,
-                "review_status": "unreviewed",
-            }
-            print(f"[{i}/{len(items)}] reuse {angle_id}/{slug} -> {matches[-1]}", flush=True)
-            continue
-
         subject = f"A candid natural-light photograph of {item['appearance_clause_used']}, {item['subject_pose']}"
         action = f"{item['action']} {item['style']}"
-        prompt = patch_prompt(
-            json.loads(json.dumps(base_prompt)),
+        result = render_kernel.render_still(
             name=item["name"],
             subject=subject,
             action=action,
             filename_prefix=f"rly_bust_angles/{angle_id}/{slug}",
             recipe=recipe,
+            reuse_dir=out_dir,
+            reuse_stem=slug,
+            client_id="rly-bust-angles",
         )
-        t0 = time.time()
-        queued = post_prompt(prompt)
-        if queued.get("error") or queued.get("node_errors"):
-            raise RuntimeError(json.dumps(queued)[:2000])
-        entry = wait_prompt(queued["prompt_id"])
-        paths = output_paths(entry)
-        dt = round(time.time() - t0, 1)
+        if result.reused:
+            existing_rows[slug] = {
+                **item,
+                "still_path": str(result.path),
+                "reused": True,
+                "review_status": "unreviewed",
+            }
+            print(f"[{i}/{len(items)}] reuse {angle_id}/{slug} -> {result.path}", flush=True)
+            continue
+
         existing_rows[slug] = {
             **item,
-            "prompt_id": queued["prompt_id"],
-            "still_path": str(paths[0]) if paths else None,
-            "elapsed_s": dt,
+            "prompt_id": result.prompt_id,
+            "still_path": str(result.path),
+            "elapsed_s": result.elapsed_s,
             "reused": False,
             "review_status": "unreviewed",
         }
-        print(f"[{i}/{len(items)}] rendered {angle_id}/{slug} ({dt}s) -> {existing_rows[slug]['still_path']}", flush=True)
+        print(
+            f"[{i}/{len(items)}] rendered {angle_id}/{slug} ({result.elapsed_s}s) -> {result.path}",
+            flush=True,
+        )
         write_json(
             out_path,
             {
@@ -250,6 +237,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     if args.command == "plan":
         p = build_plan(cohort=args.cohort)
+        write_json(ANGLES_DIR / "plan.json", p)
         print(f"plan written: cohort={p['cohort']} slugs={p['slug_count']} total={p['total_stills']}")
         return 0
     if args.command == "status":

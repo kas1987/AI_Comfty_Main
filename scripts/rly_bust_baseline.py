@@ -20,17 +20,11 @@ import argparse
 import json
 import sqlite3
 import sys
-import time
-import urllib.error
-import urllib.request
 from pathlib import Path
 from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS_DIR = Path(__file__).resolve().parent
-SCRATCH = REPO_ROOT / ".scratch"
-if str(SCRATCH) not in sys.path:
-    sys.path.insert(0, str(SCRATCH))
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
@@ -56,6 +50,7 @@ WORKFLOW = (
 )
 ART = "http://127.0.0.1:8188"
 MEDIA_ROOT = REPO_ROOT.parent / ".121_Studio_Media" / ".01_StudioShoot" / "rly_bust_baseline"
+import rly_bust_render_kernel as render_kernel  # noqa: E402
 from rly_active_roster import ARCHIVED_UNDER_21  # noqa: E402
 
 WITHHELD = set(ARCHIVED_UNDER_21)
@@ -146,84 +141,23 @@ def emit_roster() -> dict[str, Any]:
 
 
 def fetch_info() -> dict[str, Any]:
-    return json.loads(urllib.request.urlopen(f"{ART}/object_info", timeout=30).read().decode())
+    return render_kernel._get_json("object_info", timeout=30)
 
 
 def convert_workflow() -> dict[str, Any]:
-    from workflow_ui_to_api import convert_path
-
-    return convert_path(WORKFLOW, fetch_info())
+    return render_kernel.convert_rly_still_workflow(WORKFLOW, object_info=fetch_info())
 
 
 def post_prompt(prompt: dict[str, Any]) -> dict[str, Any]:
-    payload = json.dumps({"prompt": prompt, "client_id": "rly-bust-baseline"}).encode()
-    req = urllib.request.Request(
-        f"{ART}/prompt",
-        data=payload,
-        headers={"Content-Type": "application/json"},
-    )
-    try:
-        with urllib.request.urlopen(req, timeout=60) as resp:
-            return json.loads(resp.read().decode())
-    except urllib.error.HTTPError as exc:
-        body = exc.read().decode("utf-8", errors="replace")
-        raise RuntimeError(body[:2000]) from exc
+    return render_kernel._post_prompt(prompt, client_id="rly-bust-baseline")
 
 
 def wait_prompt(prompt_id: str, timeout: float = 900.0) -> dict[str, Any]:
-    t0 = time.time()
-    while time.time() - t0 < timeout:
-        hist = json.loads(
-            urllib.request.urlopen(f"{ART}/history/{prompt_id}", timeout=30).read().decode()
-        )
-        if prompt_id in hist:
-            entry = hist[prompt_id]
-            status = entry.get("status") or {}
-            if status.get("status_str") == "error":
-                raise RuntimeError(json.dumps(status)[:2000])
-            if status.get("completed") or entry.get("outputs"):
-                return entry
-        time.sleep(2)
-    raise TimeoutError(prompt_id)
+    return render_kernel._wait_prompt(prompt_id, timeout=timeout)
 
 
-def output_paths(entry: dict[str, Any]) -> list[Path]:
-    paths: list[Path] = []
-    media = REPO_ROOT.parent / ".121_Studio_Media" / ".01_StudioShoot"
-    comfy_out = REPO_ROOT / "ComfyUI-Art" / "output"
-    for node_out in (entry.get("outputs") or {}).values():
-        for item in node_out.get("images") or []:
-            rel = Path(item.get("subfolder") or "") / item["filename"]
-            for root in (media, comfy_out):
-                candidate = root / rel
-                if candidate.is_file():
-                    paths.append(candidate)
-                    break
-            else:
-                paths.append(media / rel)
-    return paths
-
-
-def first_valid_plate(name: str) -> str:
-    author = SHELF / name / "author"
-    if not author.is_dir():
-        return "01.jpg"
-    try:
-        from PIL import Image
-    except ImportError:
-        Image = None  # type: ignore[assignment]
-    for path in sorted(author.iterdir()):
-        if path.suffix.lower() not in {".jpg", ".jpeg", ".png", ".webp"}:
-            continue
-        if Image is None:
-            return path.name
-        try:
-            with Image.open(path) as image:
-                image.verify()
-            return path.name
-        except Exception:
-            continue
-    return "01.jpg"
+output_paths = render_kernel._output_paths
+first_valid_plate = render_kernel._first_valid_plate
 
 
 def patch_baseline_prompt(
@@ -232,31 +166,15 @@ def patch_baseline_prompt(
     recipe: dict[str, Any],
     batch_id: str,
 ) -> dict[str, Any]:
-    subject = recipe["subject_template"].format(trigger=character["trigger"])
-    for node in prompt.values():
-        class_type = node.get("class_type")
-        inputs = node.setdefault("inputs", {})
-        if class_type == "Chromatic_RLYCharacter":
-            inputs["character"] = character["name"]
-            inputs["strength"] = recipe["lora_strength"]
-            inputs["plate"] = first_valid_plate(character["name"])
-        elif class_type == "Chromatic_PromptSlot":
-            slot = inputs.get("slot")
-            if slot == "subject":
-                inputs["text"] = subject
-            elif slot == "action":
-                inputs["text"] = f"{recipe['action']} {recipe['style']}"
-        elif class_type == "KSampler":
-            inputs["seed"] = recipe["seed"]
-            inputs["steps"] = recipe["steps"]
-            inputs["cfg"] = recipe["cfg"]
-            inputs["sampler_name"] = recipe["sampler"]
-            inputs["scheduler"] = recipe["scheduler"]
-        elif class_type == "EmptySD3LatentImage":
-            inputs["width"] = recipe["width"]
-            inputs["height"] = recipe["height"]
-        elif class_type == "SaveImage":
-            inputs["filename_prefix"] = f"rly_bust_baseline/{batch_id}/{character['slug']}"
+    patched = render_kernel.patch_rly_still(
+        prompt,
+        name=character["name"],
+        subject=recipe["subject_template"].format(trigger=character["trigger"]),
+        action=f"{recipe['action']} {recipe['style']}",
+        filename_prefix=f"rly_bust_baseline/{batch_id}/{character['slug']}",
+        recipe={**recipe, "plate": first_valid_plate(character["name"])},
+    )
+    prompt.update(patched)
     return prompt
 
 
@@ -266,52 +184,29 @@ def render_batch(batch_id: str) -> dict[str, Any]:
     members = [c for c in roster["characters"] if c.get("batch_id") == batch_id]
     if len(members) == 0:
         raise SystemExit(f"no characters in {batch_id}")
-    base_prompt = convert_workflow()
+    render_kernel.check_comfy_idle()
     stills = []
     batch_path = BATCH_DIR / f"{batch_id}.json"
     for character in members:
-        existing_matches = sorted((MEDIA_ROOT / batch_id).glob(f"{character['slug']}_*.png"))
-        existing = existing_matches[-1] if existing_matches else None
-        if existing is not None and existing.is_file():
-            stills.append(
-                {
-                    "slug": character["slug"],
-                    "name": character["name"],
-                    "batch_id": batch_id,
-                    "recipe_id": recipe["recipe_id"],
-                    "prompt_id": None,
-                    "still_path": str(existing),
-                    "seed": recipe["seed"],
-                    "author": character["author"],
-                    "baseline_read": {
-                        "identity_holds": None,
-                        "size_read": None,
-                        "hang_read": None,
-                        "imf_read": None,
-                        "cup_estimate": None,
-                        "size_delta": None,
-                        "hang_delta": None,
-                        "review_status": "unreviewed",
-                        "notes": None,
-                    },
-                }
-            )
-            print(f"reuse {character['slug']} -> {existing}", flush=True)
-            continue
-        prompt = patch_baseline_prompt(json.loads(json.dumps(base_prompt)), character, recipe, batch_id)
-        queued = post_prompt(prompt)
-        if queued.get("error") or queued.get("node_errors"):
-            raise RuntimeError(json.dumps(queued)[:2000])
-        entry = wait_prompt(queued["prompt_id"])
-        paths = output_paths(entry)
+        slug = character["slug"]
+        result = render_kernel.render_still(
+            name=character["name"],
+            subject=recipe["subject_template"].format(trigger=character["trigger"]),
+            action=f"{recipe['action']} {recipe['style']}",
+            filename_prefix=f"rly_bust_baseline/{batch_id}/{slug}",
+            recipe=recipe,
+            reuse_dir=MEDIA_ROOT / batch_id,
+            reuse_stem=slug,
+            client_id="rly-bust-baseline",
+        )
         stills.append(
             {
                 "slug": character["slug"],
                 "name": character["name"],
                 "batch_id": batch_id,
                 "recipe_id": recipe["recipe_id"],
-                "prompt_id": queued["prompt_id"],
-                "still_path": str(paths[0]) if paths else None,
+                "prompt_id": result.prompt_id,
+                "still_path": str(result.path),
                 "seed": recipe["seed"],
                 "author": character["author"],
                 "baseline_read": {
@@ -327,7 +222,10 @@ def render_batch(batch_id: str) -> dict[str, Any]:
                 },
             }
         )
-        print(f"rendered {character['slug']} -> {stills[-1]['still_path']}", flush=True)
+        if result.reused:
+            print(f"reuse {slug} -> {result.path}", flush=True)
+            continue
+        print(f"rendered {slug} -> {result.path}", flush=True)
         write_json(
             batch_path,
             {

@@ -1,0 +1,77 @@
+{
+  "schema": "rly.character_analysis_history.v1",
+  "slug": "solana",
+  "canon_overwrite": false,
+  "review_status_unchanged": true,
+  "passes": [
+    {
+      "pass_id": "population_alignment.v1",
+      "kind": "holistic_body_hypothesis",
+      "source": "docs/rly/population_alignment.json",
+      "status": "estimated_hypothesis",
+      "finding": {
+        "reviewer": "team1_holistic_population_review",
+        "bust_action": "slightly_smaller",
+        "cup_est": "30B",
+        "band_est": "30",
+        "frame_build": "petite",
+        "hang_target": "natural_soft",
+        "rationale": "Solana reads as a petite frame in cat-cafe volunteer and odd jobs. Author bust class is small. Round 1 size read large (larger). A house-large baseline looks heavy on this frame; propose 30B with natural support.",
+        "c_pre": 0.9,
+        "confidence_band": "high"
+      }
+    },
+    {
+      "pass_id": "2026-12-21T2311-bust-eval",
+      "kind": "bust_baseline_hitl",
+      "source": "docs/rly/analysis/passes/2026-12-21T2311-bust-eval.json",
+      "status": "hitl_data_point",
+      "finding": {
+        "still_pass": {
+          "reviewer": "four_batch_subagent_pass",
+          "visual_hold": 3,
+          "visual_direction": "smaller_controlled",
+          "final_direction": "stay_og",
+          "shifted_after_metadata": true,
+          "calibration_note": "Batches 01-02 and 07-08 used a stricter visual threshold than 03-06."
+        },
+        "cross_team": {
+          "family_match": true,
+          "mapping": "stay_og and smaller_controlled fold to slightly_smaller; holds_baseline maps to hold_adjust_shape; larger_louder maps to scale_larger"
+        },
+        "media": {
+          "author_first_plate_is_video": false,
+          "author_has_video_plate": false,
+          "author_plates_missing": false
+        }
+      }
+    },
+    {
+      "pass_id": "2026-12-22T0045-band-skeleton-v2",
+      "kind": "band_skeleton_v2",
+      "source": "docs/rly/analysis/passes/2026-12-22T0045-band-skeleton-v2.json",
+      "status": "estimated_hypothesis",
+      "finding": {
+        "status": "estimated_hypothesis",
+        "evidence_source": "skeleton_band_v2_review",
+        "atlas_stage1": false,
+        "canon_overwrite": false,
+        "height_in_est": 63,
+        "waist_in_est": 23,
+        "frame_build": "petite",
+        "bust_action": "slightly_smaller",
+        "author_bust_size_class": "small",
+        "v1_band_est": "30",
+        "v1_cup_est": "30B",
+        "v2_band_est": "30",
+        "v2_cup_est": "30B",
+        "band_est": "30",
+        "cup_est": "30B",
+        "band_shifted": false,
+        "band_delta": 0,
+        "waist_band_coherent": true,
+        "rationale": "Solana keeps a petite skeleton at 63in / 23in waist. v1 read 30B; skeleton-anchored v2 reads 30B. Cup volume does not change the band."
+      }
+    }
+  ]
+}

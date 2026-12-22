@@ -51,12 +51,14 @@ Sibling homes that outrank this repo on their own subjects:
 | `docs/adr/0031-rly-atlas-bust-reference-compare.md` | RLY bust alignment compares against Atlas band and cup references | Accepted 2026-12-22; User + Agent; catalog, census, and compare graph landed |
 | `docs/adr/0032-rly-bust-baseline-ledger.md` | Adult RLY bust baseline uses one shared prompt and a rebuildable ledger | Accepted 2026-12-21; User + Agent; recipe, ledger, and projection landed |
 | `docs/adr/0033-rly-under-21-cards-are-archived.md` | Under-21 RLY cards leave the active roster | Accepted 2026-12-22; User + Agent; four cards archived |
-| `docs/adr/0034-rly-bust-baseline-round2-identity-clause-pin.md` | Round 2 bust baseline restores sanitized author appearance clause | Proposed 2026-12-21; overnight runner staged |
-| `docs/adr/0035-rly-lean-side-pole-imf-gate-before-body-lock.md` | Lean-side pole and IMF gate before locking any RLY Veil body | Proposed 2026-12-21; 5-recipe anchor sweep staged |
-| `docs/adr/0036-rly-lived-in-de-templating-and-confidence-gate.md` | Holistic population review, template-seam tracking, and `C_pre` gating | Proposed 2026-12-21; analyzer in flight |
-| `docs/adr/0037-rly-hitl-viewer-contract-and-notes-boundary.md` | RLY HITL viewer stays read-only canon with sidecar notes | Proposed 2026-12-21; clarifies ADR 0029 |
-| `docs/adr/0038-weekly-hub-maintenance-read-only-audit-hooks.md` | Weekly hub maintenance adds read-only ADR, workflow, and allowlist audits | Proposed 2026-12-21; allowlist auditor in flight |
-| `docs/adr/0039-chromatic-router-venv-and-overnight-gpu-contract.md` | Canonical Chromatic Router venv and overnight GPU coexistence contract | Proposed 2026-12-21; router venv verified live |
+| `docs/adr/0034-rly-bust-baseline-round2-identity-clause-pin.md` | Round 2 bust baseline restores sanitized author appearance clause | Proposed 2026-12-21; 41/41 identity-recovery stills rendered; HITL open |
+| `docs/adr/0035-rly-lean-side-pole-imf-gate-before-body-lock.md` | Lean-side pole and IMF gate before locking any RLY Veil body | Proposed 2026-12-21; 30/30 side-pole + 57/57 pure-side stills rendered; dual-view lock open |
+| `docs/adr/0036-rly-lived-in-de-templating-and-confidence-gate.md` | Holistic population review, template-seam tracking, and `C_pre` gating | Accepted 2026-12-21; User (auto-accept recommended) + Agent; validate and pytest landed |
+| `docs/adr/0037-rly-hitl-viewer-contract-and-notes-boundary.md` | RLY HITL viewer stays read-only canon with sidecar notes | Accepted 2026-12-21; User (auto-accept recommended) + Agent; history read path landed |
+| `docs/adr/0038-weekly-hub-maintenance-read-only-audit-hooks.md` | Weekly hub maintenance adds read-only ADR, workflow, and allowlist audits | Accepted 2026-12-21; User (auto-accept recommended) + Agent; weekly hooks landed |
+| `docs/adr/0039-chromatic-router-venv-and-overnight-gpu-contract.md` | Canonical Chromatic Router venv and overnight GPU coexistence contract | Accepted 2026-12-21; User (auto-accept recommended) + Agent; fail-closed parse landed |
+| `docs/adr/0040-rly-analysis-findings-as-historical-metadata.md` | RLY analysis findings persist as historical per-character metadata | Accepted 2026-12-21; User (auto-accept recommended) + Agent; history module and viewer read path landed |
+| `docs/adr/0041-rly-shared-bust-render-kernel.md` | Adult RLY bust lanes share one render kernel | Accepted 2026-12-22; User (auto-accept recommended) + Agent; four runners migrated and verified with CPU fixtures |
 
 ## Template
 

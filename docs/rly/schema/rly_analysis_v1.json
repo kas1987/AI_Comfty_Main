@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rly.analysis.v1",
+  "title": "RLY analysis history documents",
+  "description": "Pass files are append-only source of truth. Character sidecars and the index are rebuildable projections. Analysis never overwrites canon.",
+  "$defs": {
+    "pass": {
+      "title": "RLY analysis pass",
+      "type": "object",
+      "required": [
+        "schema",
+        "pass_id",
+        "measured_at",
+        "kind",
+        "status",
+        "canon_overwrite",
+        "adult_only",
+        "sources",
+        "roster_summary",
+        "characters"
+      ],
+      "properties": {
+        "schema": { "const": "rly.analysis_pass.v1" },
+        "pass_id": { "type": "string", "minLength": 1 },
+        "measured_at": { "type": "string", "minLength": 1 },
+        "kind": { "type": "string", "minLength": 1 },
+        "status": { "type": "string", "minLength": 1 },
+        "canon_overwrite": { "const": false },
+        "author_card_edits": { "const": false },
+        "review_status_unchanged": { "const": true },
+        "adult_only": { "const": true },
+        "active_count": { "type": "integer", "minimum": 0 },
+        "disclaimer": { "type": "string" },
+        "reviewer": { "type": "string", "minLength": 1 },
+        "sources": { "type": "object" },
+        "roster_summary": { "type": "object" },
+        "roster_app_review": { "type": "object" },
+        "characters": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/pass_character" }
+        }
+      }
+    },
+    "pass_character": {
+      "type": "object",
+      "required": ["slug", "age_years"],
+      "properties": {
+        "slug": { "type": "string", "minLength": 1 },
+        "age_years": { "type": "integer", "minimum": 21 },
+        "canon_overwrite": { "const": false },
+        "finding": { "type": "object" }
+      }
+    },
+    "history": {
+      "title": "RLY character analysis history sidecar",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "slug",
+        "canon_overwrite",
+        "review_status_unchanged",
+        "passes"
+      ],
+      "properties": {
+        "schema": { "const": "rly.character_analysis_history.v1" },
+        "slug": { "type": "string", "minLength": 1 },
+        "canon_overwrite": { "const": false },
+        "review_status_unchanged": { "const": true },
+        "passes": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/history_pass" }
+        }
+      }
+    },
+    "history_pass": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pass_id", "kind", "source", "status", "finding"],
+      "properties": {
+        "pass_id": { "type": "string", "minLength": 1 },
+        "kind": { "type": "string", "minLength": 1 },
+        "source": { "type": "string", "minLength": 1 },
+        "status": { "type": "string", "minLength": 1 },
+        "finding": { "type": "object" }
+      }
+    },
+    "index": {
+      "title": "RLY analysis index",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema", "canon_overwrite", "passes", "characters"],
+      "properties": {
+        "schema": { "const": "rly.analysis_index.v1" },
+        "canon_overwrite": { "const": false },
+        "passes": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/index_pass" }
+        },
+        "characters": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "index_pass": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pass_id", "path", "kind"],
+      "properties": {
+        "pass_id": { "type": "string", "minLength": 1 },
+        "path": { "type": "string", "minLength": 1 },
+        "kind": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

@@ -1,10 +1,10 @@
 # ADR 0038: Weekly hub maintenance adds read-only ADR, workflow, and allowlist audits
 
-- **Status:** Proposed
-- **Implementation:** In progress (`scripts/audit_comfy_allowlist.py` in flight; `scripts/weekly_hub_maintenance.ps1` not yet edited)
-- **Verified by:** `python scripts/audit_adrs.py --strict`
+- **Status:** Accepted
+- **Implementation:** Done (`scripts/weekly_hub_maintenance.ps1`, `scripts/audit_comfy_allowlist.py`)
+- **Verified by:** `python scripts/audit_comfy_allowlist.py --json`, `pytest scripts/hub_tests/test_audit_comfy_allowlist.py`, `python scripts/audit_adrs.py --strict`
 - **Date:** 2026-12-21
-- **Decision owners:** Not recorded (proposed during overnight orchestration 2026-12-21/22)
+- **Decision owners:** User (auto-accept recommended) + Agent
 - **Supersedes:** None
 
 ## Context
@@ -34,8 +34,16 @@ ban probe, `check_knowledge.py`, and `hf cache list`, but does not yet run:
   risk of unattended mutations.
 - Keeps custom-node archival a human-approved step.
 
+## Grilling Decisions (Auto-Accepted)
+
+- **Decision owners:** User (auto-accept recommended) + Agent
+- **Q1 — Wire weekly hooks now:** Yes, read-only. *Rationale:* auditor
+  and pytest already exist; the weekly script still skips them.
+  *Rejected:* leave the Sunday task without ADR/workflow/allowlist logs.
+
 ## Validation
 
 - `python scripts/audit_adrs.py --strict`
 - `python scripts/audit_workflows.py --offline`
-- Planned: `python scripts/audit_comfy_allowlist.py --json` and its pytest.
+- `python scripts/audit_comfy_allowlist.py --json`
+- `pytest scripts/hub_tests/test_audit_comfy_allowlist.py`

@@ -1,0 +1,3383 @@
+{
+  "schema": "rly.analysis_pass.v1",
+  "pass_id": "2026-12-21T2311-bust-eval",
+  "measured_at": "2026-12-21T23:11:00-05:00",
+  "kind": "bust_baseline_hitl",
+  "status": "hitl_data_point",
+  "canon_overwrite": false,
+  "author_card_edits": false,
+  "review_status_unchanged": true,
+  "adult_only": true,
+  "active_count": 78,
+  "disclaimer": "Agent HITL data points for independent human evaluation. Not canon, not author-card edits, not Atlas Stage-1 measurements.",
+  "sources": {
+    "stills": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline",
+    "population_alignment": "docs/rly/population_alignment.json",
+    "profiles": "docs/rly/profiles",
+    "psychometrics": "docs/rly/psychometrics.json",
+    "bust_baseline": "docs/rly/bust_baseline.md"
+  },
+  "roster_summary": {
+    "still_pass_final": {
+      "holds_baseline": 19,
+      "larger_louder": 8,
+      "smaller_controlled": 18,
+      "stay_og": 33
+    },
+    "population_pass": {
+      "scale_larger": 19,
+      "hold_adjust_shape": 24,
+      "slightly_smaller": 35
+    },
+    "family_agree": 39,
+    "family_disagree": 39,
+    "visual_threshold_split": "Batches 03-06 mostly scored holds; batches 01-02 and 07-08 mostly scored strain.",
+    "priority_hitl_queue": [
+      "amelia",
+      "aspen",
+      "bea",
+      "bristol",
+      "carla",
+      "christine",
+      "finlay",
+      "freya",
+      "irena",
+      "jada",
+      "marin",
+      "nairne",
+      "qingyi",
+      "taryn",
+      "yelena"
+    ],
+    "priority_reason": "population scale_larger vs still-pass stay_og"
+  },
+  "roster_app_review": {
+    "app": "apps/rly-hitl",
+    "author_first_plate_video_count": 28,
+    "author_first_plate_video": [
+      "asha",
+      "briana",
+      "charlie",
+      "emersyn",
+      "esme",
+      "evelina",
+      "farrah",
+      "fiona",
+      "freya",
+      "genoveva",
+      "haley",
+      "helena",
+      "kat",
+      "layla",
+      "luna",
+      "mabel",
+      "marin",
+      "nell",
+      "noelle",
+      "raquel",
+      "roxy",
+      "sable",
+      "sam",
+      "sienna",
+      "sloan",
+      "starr",
+      "xara",
+      "zoe"
+    ],
+    "author_later_video": [
+      "bea",
+      "daxia",
+      "melanie",
+      "nairne",
+      "skye",
+      "tessa",
+      "trish"
+    ],
+    "missing_author_plates": [
+      "chelsea",
+      "cora",
+      "raegan",
+      "steph"
+    ],
+    "viewer_behavior": "Rust sniffs magic bytes. Hero prefers the first still. Roster thumb uses the first still. Video plates play in the contact sheet.",
+    "gap": "Viewer does not yet load bust baseline stills, population hypotheses, or analysis history sidecars."
+  },
+  "characters": [
+    {
+      "slug": "adeline",
+      "age_years": 25,
+      "batch": "batch_01",
+      "still": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_01\\adeline_00002_.png",
+      "author_bust_size_class": "small",
+      "author_body": "slim",
+      "sister": "lyra",
+      "exhibition": 55,
+      "intensity": 68,
+      "dominance": 62,
+      "still_pass": {
+        "reviewer": "four_batch_subagent_pass",
+        "visual_hold": 4,
+        "visual_direction": "holds_baseline",
+        "final_direction": "stay_og",
+        "shifted_after_metadata": true,
+        "calibration_note": "Batches 01-02 and 07-08 used a stricter visual threshold than 03-06."
+      },
+      "population_pass": {
+        "reviewer": "team1_holistic_population_review",
+        "bust_action": "slightly_smaller",
+        "cup_est": "32C",
+        "band_est": "32",
+        "frame_build": "slim",
+        "hang_target": "natural_soft",
+        "rationale": "Adeline reads as a slim frame in librarian. Author bust class is small. Round 1 size read large (larger). A house-large baseline looks heavy on this frame; propose 32C with natural support.",
+        "c_pre": 1.0,
+        "confidence_band": "high"
+      },
+      "cross_team": {
+        "family_match": true,
+        "mapping": "stay_og and smaller_controlled fold to slightly_smaller; holds_baseline maps to hold_adjust_shape; larger_louder maps to scale_larger"
+      },
+      "media": {
+        "author_first_plate_is_video": false,
+        "author_has_video_plate": false,
+        "author_plates_missing": false
+      },
+      "canon_overwrite": false,
+      "review_status": "unreviewed"
+    },
+    {
+      "slug": "alessia",
+      "age_years": 24,
+      "batch": "batch_01",
+      "still": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_01\\alessia_00002_.png",
+      "author_bust_size_class": "large",
+      "author_body": "hourglass",
+      "sister": "witness",
+      "exhibition": 66,
+      "intensity": 60,
+      "dominance": 58,
+      "still_pass": {
+        "reviewer": "four_batch_subagent_pass",
+        "visual_hold": 3,
+        "visual_direction": "smaller_controlled",
+        "final_direction": "holds_baseline",
+        "shifted_after_metadata": true,
+        "calibration_note": "Batches 01-02 and 07-08 used a stricter visual threshold than 03-06."
+      },
+      "population_pass": {
+        "reviewer": "team1_holistic_population_review",
+        "bust_action": "hold_adjust_shape",
+        "cup_est": "34D",
+        "band_est": "34",
+        "frame_build": "curvy",
+        "hang_target": "relaxed_heavy_drop",
+        "rationale": "Alessia reads as a curvy frame in socialite between relationships. Author bust class is large. Round 1 size read large (held). Size class is already close; keep 34D and spend the pass on hang, pole, and IMF.",
+        "c_pre": 1.0,
+        "confidence_band": "high"
+      },
+      "cross_team": {
+        "family_match": true,
+        "mapping": "stay_og and smaller_controlled fold to slightly_smaller; holds_baseline maps to hold_adjust_shape; larger_louder maps to scale_larger"
+      },
+      "media": {
+        "author_first_plate_is_video": false,
+        "author_has_video_plate": false,
+        "author_plates_missing": false
+      },
+      "canon_overwrite": false,
+      "review_status": "unreviewed"
+    },
+    {
+      "slug": "amara",
+      "age_years": 23,
+      "batch": "batch_01",
+      "still": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_01\\amara_00002_.png",
+      "author_bust_size_class": "medium",
+      "author_body": "hourglass",
+      "sister": "thessa",
+      "exhibition": 62,
+      "intensity": 64,
+      "dominance": 55,
+      "still_pass": {
+        "reviewer": "four_batch_subagent_pass",
+        "visual_hold": 3,
+        "visual_direction": "smaller_controlled",
+        "final_direction": "smaller_controlled",
+        "shifted_after_metadata": false,
+        "calibration_note": "Batches 01-02 and 07-08 used a stricter visual threshold than 03-06."
+      },
+      "population_pass": {
+        "reviewer": "team1_holistic_population_review",
+        "bust_action": "hold_adjust_shape",
+        "cup_est": "36D",
+        "band_est": "36",
+        "frame_build": "curvy",
+        "hang_target": "natural_soft",
+        "rationale": "Amara reads as a curvy frame in law student and model. Author bust class is medium. Round 1 size read large (larger). Size class is already close; keep 36D and spend the pass on hang, pole, and IMF.",
+        "c_pre": 0.67,
+        "confidence_band": "medium"
+      },
+      "cross_team": {
+        "family_match": false,
+        "mapping": "stay_og and smaller_controlled fold to slightly_smaller; holds_baseline maps to hold_adjust_shape; larger_louder maps to scale_larger"
+      },
+      "media": {
+        "author_first_plate_is_video": false,
+        "author_has_video_plate": false,
+        "author_plates_missing": false
+      },
+      "canon_overwrite": false,
+      "review_status": "unreviewed"
+    },
+    {
+      "slug": "amelia",
+      "age_years": 22,
+      "batch": "batch_01",
+      "still": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_01\\amelia_00002_.png",
+      "author_bust_size_class": "small",
+      "author_body": "hourglass",
+      "sister": "nyth",
+      "exhibition": 12,
+      "intensity": 40,
+      "dominance": 28,
+      "still_pass": {
+        "reviewer": "four_batch_subagent_pass",
+        "visual_hold": 3,
+        "visual_direction": "smaller_controlled",
+        "final_direction": "stay_og",
+        "shifted_after_metadata": true,
+        "calibration_note": "Batches 01-02 and 07-08 used a stricter visual threshold than 03-06."
+      },
+      "population_pass": {
+        "reviewer": "team1_holistic_population_review",
+        "bust_action": "scale_larger",
+        "cup_est": "34D",
+        "band_est": "34",
+        "frame_build": "curvy",
+        "hang_target": "natural_full_drop",
+        "rationale": "Amelia reads as a curvy frame in pro Valorant captain and streamer. Author bust class is small. Round 1 size read large (larger). Hourglass/curvy non-athletic frame can carry fuller natural volume than the author class; propose 34D.",
+        "c_pre": 1.0,
+        "confidence_band": "high"
+      },
+      "cross_team": {
+        "family_match": false,
+        "mapping": "stay_og and smaller_controlled fold to slightly_smaller; holds_baseline maps to hold_adjust_shape; larger_louder maps to scale_larger"
+      },
+      "media": {
+        "author_first_plate_is_video": false,
+        "author_has_video_plate": false,
+        "author_plates_missing": false
+      },
+      "canon_overwrite": false,
+      "review_status": "unreviewed"
+    },
+    {
+      "slug": "annika",
+      "age_years": 24,
+      "batch": "batch_01",
+      "still": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_01\\annika_00002_.png",
+      "author_bust_size_class": "medium",
+      "author_body": "hourglass",
+      "sister": "nyth",
+      "exhibition": 30,
+      "intensity": 70,
+      "dominance": 74,
+      "still_pass": {
+        "reviewer": "four_batch_subagent_pass",
+        "visual_hold": 4,
+        "visual_direction": "holds_baseline",
+        "final_direction": "smaller_controlled",
+        "shifted_after_metadata": true,
+        "calibration_note": "Batches 01-02 and 07-08 used a stricter visual threshold than 03-06."
+      },
+      "population_pass": {
+        "reviewer": "team1_holistic_population_review",
+        "bust_action": "hold_adjust_shape",
+        "cup_est": "36D",
+        "band_est": "36",
+        "frame_build": "curvy",
+        "hang_target": "natural_soft",
+        "rationale": "Annika reads as a curvy frame in cryptographer and supermodel. Author bust class is medium. Round 1 size read large (larger). Size class is already close; keep 36D and spend the pass on hang, pole, and IMF.",
+        "c_pre": 0.9,
+        "confidence_band": "high"
+      },
+      "cross_team": {
+        "family_match": false,
+        "mapping": "stay_og and smaller_controlled fold to slightly_smaller; holds_baseline maps to hold_adjust_shape; larger_louder maps to scale_larger"
+      },
+      "media": {
+        "author_first_plate_is_video": false,
+        "author_has_video_plate": false,
+        "author_plates_missing": false
+      },
+      "canon_overwrite": false,
+      "review_status": "unreviewed"
+    },
+    {
+      "slug": "asha",
+      "age_years": 22,
+      "batch": "batch_01",
+      "still": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_01\\asha_00001_.png",
+      "author_bust_size_class": "large",
+      "author_body": "hourglass",
+      "sister": "solenne",
+      "exhibition": 22,
+      "intensity": 42,
+      "dominance": 34,
+      "still_pass": {
+        "reviewer": "four_batch_subagent_pass",
+        "visual_hold": 3,
+        "visual_direction": "smaller_controlled",
+        "final_direction": "smaller_controlled",
+        "shifted_after_metadata": false,
+        "calibration_note": "Batches 01-02 and 07-08 used a stricter visual threshold than 03-06."
+      },
+      "population_pass": {
+        "reviewer": "team1_holistic_population_review",
+        "bust_action": "slightly_smaller",
+        "cup_est": "32C",
+        "band_est": "32",
+        "frame_build": "athletic",
+        "hang_target": "athletic_supported_natural",
+        "rationale": "Asha reads as a athletic frame in former Olympic gymnast and creator. Author bust class is large. Lifestyle includes regular athletic or dance training. Round 1 size read large (held). A house-large baseline looks heavy on this frame; propose 32C with natural support.",
+        "c_pre": 0.87,
+        "confidence_band": "high"
+      },
+      "cross_team": {
+        "family_match": true,
+        "mapping": "stay_og and smaller_controlled fold to slightly_smaller; holds_baseline maps to hold_adjust_shape; larger_louder maps to scale_larger"
+      },
+      "media": {
+        "author_first_plate_is_video": true,
+        "author_has_video_plate": true,
+        "author_plates_missing": false
+      },
+      "canon_overwrite": false,
+      "review_status": "unreviewed"
+    },
+    {
+      "slug": "aspen",
+      "age_years": 23,
+      "batch": "batch_01",
+      "still": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_01\\aspen_00001_.png",
+      "author_bust_size_class": "small",
+      "author_body": "hourglass",
+      "sister": "solenne",
+      "exhibition": 50,
+      "intensity": 46,
+      "dominance": 30,
+      "still_pass": {
+        "reviewer": "four_batch_subagent_pass",
+        "visual_hold": 3,
+        "visual_direction": "smaller_controlled",
+        "final_direction": "stay_og",
+        "shifted_after_metadata": true,
+        "calibration_note": "Batches 01-02 and 07-08 used a stricter visual threshold than 03-06."
+      },
+      "population_pass": {
+        "reviewer": "team1_holistic_population_review",
+        "bust_action": "scale_larger",
+        "cup_est": "36D",
+        "band_est": "36",
+        "frame_build": "curvy",
+        "hang_target": "natural_full_drop",
+        "rationale": "Aspen reads as a curvy frame in model and yacht guest. Author bust class is small. Round 1 size read large (larger). Hourglass/curvy non-athletic frame can carry fuller natural volume than the author class; propose 36D.",
+        "c_pre": 1.0,
+        "confidence_band": "high"
+      },
+      "cross_team": {
+        "family_match": false,
+        "mapping": "stay_og and smaller_controlled fold to slightly_smaller; holds_baseline maps to hold_adjust_shape; larger_louder maps to scale_larger"
+      },
+      "media": {
+        "author_first_plate_is_video": false,
+        "author_has_video_plate": false,
+        "author_plates_missing": false
+      },
+      "canon_overwrite": false,
+      "review_status": "unreviewed"
+    },
+    {
+      "slug": "bea",
+      "age_years": 21,
+      "batch": "batch_01",
+      "still": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_01\\bea_00001_.png",
+      "author_bust_size_class": "small",
+      "author_body": "hourglass",
+      "sister": "vael",
+      "exhibition": 82,
+      "intensity": 86,
+      "dominance": 60,
+      "still_pass": {
+        "reviewer": "four_batch_subagent_pass",
+        "visual_hold": 3,
+        "visual_direction": "smaller_controlled",
+        "final_direction": "stay_og",
+        "shifted_after_metadata": true,
+        "calibration_note": "Batches 01-02 and 07-08 used a stricter visual threshold than 03-06."
+      },
+      "population_pass": {
+        "reviewer": "team1_holistic_population_review",
+        "bust_action": "scale_larger",
+        "cup_est": "34D",
+        "band_est": "34",
+        "frame_build": "curvy",
+        "hang_target": "natural_full_drop",
+        "rationale": "Bea reads as a curvy frame in DJ. Author bust class is small. Round 1 size read large (larger). Hourglass/curvy non-athletic frame can carry fuller natural volume than the author class; propose 34D.",
+        "c_pre": 1.0,
+        "confidence_band": "high"
+      },
+      "cross_team": {
+        "family_match": false,
+        "mapping": "stay_og and smaller_controlled fold to slightly_smaller; holds_baseline maps to hold_adjust_shape; larger_louder maps to scale_larger"
+      },
+      "media": {
+        "author_first_plate_is_video": false,
+        "author_has_video_plate": true,
+        "author_plates_missing": false
+      },
+      "canon_overwrite": false,
+      "review_status": "unreviewed"
+    },
+    {
+      "slug": "briana",
+      "age_years": 23,
+      "batch": "batch_01",
+      "still": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_01\\briana_00001_.png",
+      "author_bust_size_class": "large",
+      "author_body": "hourglass",
+      "sister": "thessa",
+      "exhibition": 78,
+      "intensity": 58,
+      "dominance": 52,
+      "still_pass": {
+        "reviewer": "four_batch_subagent_pass",
+        "visual_hold": 3,
+        "visual_direction": "smaller_controlled",
+        "final_direction": "holds_baseline",
+        "shifted_after_metadata": true,
+        "calibration_note": "Batches 01-02 and 07-08 used a stricter visual threshold than 03-06."
+      },
+      "population_pass": {
+        "reviewer": "team1_holistic_population_review",
+        "bust_action": "hold_adjust_shape",
+        "cup_est": "34D",
+        "band_est": "34",
+        "frame_build": "curvy",
+        "hang_target": "relaxed_heavy_drop",
+        "rationale": "Briana reads as a curvy frame in meteorologist and creator. Author bust class is large. Round 1 size read large (held). Size class is already close; keep 34D and spend the pass on hang, pole, and IMF.",
+        "c_pre": 0.67,
+        "confidence_band": "medium"
+      },
+      "cross_team": {
+        "family_match": true,
+        "mapping": "stay_og and smaller_controlled fold to slightly_smaller; holds_baseline maps to hold_adjust_shape; larger_louder maps to scale_larger"
+      },
+      "media": {
+        "author_first_plate_is_video": true,
+        "author_has_video_plate": true,
+        "author_plates_missing": false
+      },
+      "canon_overwrite": false,
+      "review_status": "unreviewed"
+    },
+    {
+      "slug": "bristol",
+      "age_years": 26,
+      "batch": "batch_01",
+      "still": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_01\\bristol_00001_.png",
+      "author_bust_size_class": "small",
+      "author_body": "hourglass",
+      "sister": "solenne",
+      "exhibition": 40,
+      "intensity": 38,
+      "dominance": 32,
+      "still_pass": {
+        "reviewer": "four_batch_subagent_pass",
+        "visual_hold": 4,
+        "visual_direction": "holds_baseline",
+        "final_direction": "stay_og",
+        "shifted_after_metadata": true,
+        "calibration_note": "Batches 01-02 and 07-08 used a stricter visual threshold than 03-06."
+      },
+      "population_pass": {
+        "reviewer": "team1_holistic_population_review",
+        "bust_action": "scale_larger",
+        "cup_est": "34D",
+        "band_est": "34",
+        "frame_build": "curvy",
+        "hang_target": "natural_full_drop",
+        "rationale": "Bristol reads as a curvy frame in school teacher. Author bust class is small. Round 1 size read large (larger). Hourglass/curvy non-athletic frame can carry fuller natural volume than the author class; propose 34D.",
+        "c_pre": 0.72,
+        "confidence_band": "medium"
+      },
+      "cross_team": {
+        "family_match": false,
+        "mapping": "stay_og and smaller_controlled fold to slightly_smaller; holds_baseline maps to hold_adjust_shape; larger_louder maps to scale_larger"
+      },
+      "media": {
+        "author_first_plate_is_video": false,
+        "author_has_video_plate": false,
+        "author_plates_missing": false
+      },
+      "canon_overwrite": false,
+      "review_status": "unreviewed"
+    },
+    {
+      "slug": "carla",
+      "age_years": 24,
+      "batch": "batch_02",
+      "still": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_02\\carla_00001_.png",
+      "author_bust_size_class": "small",
+      "author_body": "hourglass",
+      "sister": "nyth",
+      "exhibition": 44,
+      "intensity": 70,
+      "dominance": 48,
+      "still_pass": {
+        "reviewer": "four_batch_subagent_pass",
+        "visual_hold": 3,
+        "visual_direction": "smaller_controlled",
+        "final_direction": "stay_og",
+        "shifted_after_metadata": true,
+        "calibration_note": "Batches 01-02 and 07-08 used a stricter visual threshold than 03-06."
+      },
+      "population_pass": {
+        "reviewer": "team1_holistic_population_review",
+        "bust_action": "scale_larger",
+        "cup_est": "34D",
+        "band_est": "34",
+        "frame_build": "curvy",
+        "hang_target": "natural_full_drop",
+        "rationale": "Carla reads as a curvy frame in EPA field chemist. Author bust class is small. Round 1 size read large (larger). Hourglass/curvy non-athletic frame can carry fuller natural volume than the author class; propose 34D.",
+        "c_pre": 1.0,
+        "confidence_band": "high"
+      },
+      "cross_team": {
+        "family_match": false,
+        "mapping": "stay_og and smaller_controlled fold to slightly_smaller; holds_baseline maps to hold_adjust_shape; larger_louder maps to scale_larger"
+      },
+      "media": {
+        "author_first_plate_is_video": false,
+        "author_has_video_plate": false,
+        "author_plates_missing": false
+      },
+      "canon_overwrite": false,
+      "review_status": "unreviewed"
+    },
+    {
+      "slug": "carolina",
+      "age_years": 23,
+      "batch": "batch_02",
+      "still": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_02\\carolina_00001_.png",
+      "author_bust_size_class": "small",
+      "author_body": "hourglass",
+      "sister": "mira",
+      "exhibition": 38,
+      "intensity": 48,
+      "dominance": 36,
+      "still_pass": {
+        "reviewer": "four_batch_subagent_pass",
+        "visual_hold": 3,
+        "visual_direction": "smaller_controlled",
+        "final_direction": "stay_og",
+        "shifted_after_metadata": true,
+        "calibration_note": "Batches 01-02 and 07-08 used a stricter visual threshold than 03-06."
+      },
+      "population_pass": {
+        "reviewer": "team1_holistic_population_review",
+        "bust_action": "slightly_smaller",
+        "cup_est": "30B",
+        "band_est": "30",
+        "frame_build": "petite",
+        "hang_target": "natural_soft",
+        "rationale": "Carolina reads as a petite frame in violinist and host. Author bust class is small. Round 1 size read large (larger). A house-large baseline looks heavy on this frame; propose 30B with natural support.",
+        "c_pre": 0.72,
+        "confidence_band": "medium"
+      },
+      "cross_team": {
+        "family_match": true,
+        "mapping": "stay_og and smaller_controlled fold to slightly_smaller; holds_baseline maps to hold_adjust_shape; larger_louder maps to scale_larger"
+      },
+      "media": {
+        "author_first_plate_is_video": false,
+        "author_has_video_plate": false,
+        "author_plates_missing": false
+      },
+      "canon_overwrite": false,
+      "review_status": "unreviewed"
+    },
+    {
+      "slug": "charlie",
+      "age_years": 24,
+      "batch": "batch_02",
+      "still": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_02\\charlie_00001_.png",
+      "author_bust_size_class": "medium",
+      "author_body": "hourglass",
+      "sister": "lyra",
+      "exhibition": 42,
+      "intensity": 52,
+      "dominance": 40,
+      "still_pass": {
+        "reviewer": "four_batch_subagent_pass",
+        "visual_hold": 3,
+        "visual_direction": "smaller_controlled",
+        "final_direction": "smaller_controlled",
+        "shifted_after_metadata": false,
+        "calibration_note": "Batches 01-02 and 07-08 used a stricter visual threshold than 03-06."
+      },
+      "population_pass": {
+        "reviewer": "team1_holistic_population_review",
+        "bust_action": "hold_adjust_shape",
+        "cup_est": "36D",
+        "band_est": "36",
+        "frame_build": "curvy",
+        "hang_target": "natural_soft",
+        "rationale": "Charlie reads as a curvy frame in saxophonist, model, actress. Author bust class is medium. Round 1 size read large (larger). Size class is already close; keep 36D and spend the pass on hang, pole, and IMF.",
+        "c_pre": 1.0,
+        "confidence_band": "high"
+      },
+      "cross_team": {
+        "family_match": false,
+        "mapping": "stay_og and smaller_controlled fold to slightly_smaller; holds_baseline maps to hold_adjust_shape; larger_louder maps to scale_larger"
+      },
+      "media": {
+        "author_first_plate_is_video": true,
+        "author_has_video_plate": true,
+        "author_plates_missing": false
+      },
+      "canon_overwrite": false,
+      "review_status": "unreviewed"
+    },
+    {
+      "slug": "chelsea",
+      "age_years": 24,
+      "batch": "batch_02",
+      "still": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_02\\chelsea_00001_.png",
+      "author_bust_size_class": null,
+      "author_body": null,
+      "sister": "ashara",
+      "exhibition": 28,
+      "intensity": 50,
+      "dominance": 44,
+      "still_pass": {
+        "reviewer": "four_batch_subagent_pass",
+        "visual_hold": 4,
+        "visual_direction": "holds_baseline",
+        "final_direction": "smaller_controlled",
+        "shifted_after_metadata": true,
+        "calibration_note": "Batches 01-02 and 07-08 used a stricter visual threshold than 03-06."
+      },
+      "population_pass": {
+        "reviewer": "team1_holistic_population_review",
+        "bust_action": "hold_adjust_shape",
+        "cup_est": "32C",
+        "band_est": "32",
+        "frame_build": "average",
+        "hang_target": "natural_soft",
+        "rationale": "Chelsea reads as a average frame in fantasy author and script consultant. Author bust class is unrecorded. Round 1 size read large. Size class is already close; keep 32C and spend the pass on hang, pole, and IMF.",
+        "c_pre": 0.35,
+        "confidence_band": "below_floor"
+      },
+      "cross_team": {
+        "family_match": false,
+        "mapping": "stay_og and smaller_controlled fold to slightly_smaller; holds_baseline maps to hold_adjust_shape; larger_louder maps to scale_larger"
+      },
+      "media": {
+        "author_first_plate_is_video": false,
+        "author_has_video_plate": false,
+        "author_plates_missing": true
+      },
+      "canon_overwrite": false,
+      "review_status": "unreviewed"
+    },
+    {
+      "slug": "chloe",
+      "age_years": 23,
+      "batch": "batch_02",
+      "still": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_02\\chloe_00001_.png",
+      "author_bust_size_class": "medium",
+      "author_body": "hourglass",
+      "sister": "shadow",
+      "exhibition": 48,
+      "intensity": 66,
+      "dominance": 46,
+      "still_pass": {
+        "reviewer": "four_batch_subagent_pass",
+        "visual_hold": 3,
+        "visual_direction": "smaller_controlled",
+        "final_direction": "smaller_controlled",
+        "shifted_after_metadata": false,
+        "calibration_note": "Batches 01-02 and 07-08 used a stricter visual threshold than 03-06."
+      },
+      "population_pass": {
+        "reviewer": "team1_holistic_population_review",
+        "bust_action": "hold_adjust_shape",
+        "cup_est": "34D",
+        "band_est": "34",
+        "frame_build": "curvy",
+        "hang_target": "natural_soft",
+        "rationale": "Chloe reads as a curvy frame in between jobs, nights out. Author bust class is medium. Round 1 size read large (larger). Size class is already close; keep 34D and spend the pass on hang, pole, and IMF.",
+        "c_pre": 0.67,
+        "confidence_band": "medium"
+      },
+      "cross_team": {
+        "family_match": false,
+        "mapping": "stay_og and smaller_controlled fold to slightly_smaller; holds_baseline maps to hold_adjust_shape; larger_louder maps to scale_larger"
+      },
+      "media": {
+        "author_first_plate_is_video": false,
+        "author_has_video_plate": false,
+        "author_plates_missing": false
+      },
+      "canon_overwrite": false,
+      "review_status": "unreviewed"
+    },
+    {
+      "slug": "christine",
+      "age_years": 22,
+      "batch": "batch_02",
+      "still": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_02\\christine_00001_.png",
+      "author_bust_size_class": "small",
+      "author_body": "hourglass",
+      "sister": "ashara",
+      "exhibition": 20,
+      "intensity": 44,
+      "dominance": 38,
+      "still_pass": {
+        "reviewer": "four_batch_subagent_pass",
+        "visual_hold": 3,
+        "visual_direction": "smaller_controlled",
+        "final_direction": "stay_og",
+        "shifted_after_metadata": true,
+        "calibration_note": "Batches 01-02 and 07-08 used a stricter visual threshold than 03-06."
+      },
+      "population_pass": {
+        "reviewer": "team1_holistic_population_review",
+        "bust_action": "scale_larger",
+        "cup_est": "36D",
+        "band_est": "36",
+        "frame_build": "curvy",
+        "hang_target": "natural_full_drop",
+        "rationale": "Christine reads as a curvy frame in model. Author bust class is small. Round 1 size read large (larger). Hourglass/curvy non-athletic frame can carry fuller natural volume than the author class; propose 36D.",
+        "c_pre": 0.72,
+        "confidence_band": "medium"
+      },
+      "cross_team": {
+        "family_match": false,
+        "mapping": "stay_og and smaller_controlled fold to slightly_smaller; holds_baseline maps to hold_adjust_shape; larger_louder maps to scale_larger"
+      },
+      "media": {
+        "author_first_plate_is_video": false,
+        "author_has_video_plate": false,
+        "author_plates_missing": false
+      },
+      "canon_overwrite": false,
+      "review_status": "unreviewed"
+    },
+    {
+      "slug": "cora",
+      "age_years": 24,
+      "batch": "batch_02",
+      "still": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_02\\cora_00001_.png",
+      "author_bust_size_class": null,
+      "author_body": null,
+      "sister": "witness",
+      "exhibition": 60,
+      "intensity": 52,
+      "dominance": 42,
+      "still_pass": {
+        "reviewer": "four_batch_subagent_pass",
+        "visual_hold": 3,
+        "visual_direction": "smaller_controlled",
+        "final_direction": "smaller_controlled",
+        "shifted_after_metadata": false,
+        "calibration_note": "Batches 01-02 and 07-08 used a stricter visual threshold than 03-06."
+      },
+      "population_pass": {
+        "reviewer": "team1_holistic_population_review",
+        "bust_action": "hold_adjust_shape",
+        "cup_est": "32C",
+        "band_est": "32",
+        "frame_build": "average",
+        "hang_target": "natural_soft",
+        "rationale": "Cora reads as a average frame in events and fashion photographer. Author bust class is unrecorded. Round 1 size read large. Size class is already close; keep 32C and spend the pass on hang, pole, and IMF.",
+        "c_pre": 0.35,
+        "confidence_band": "below_floor"
+      },
+      "cross_team": {
+        "family_match": false,
+        "mapping": "stay_og and smaller_controlled fold to slightly_smaller; holds_baseline maps to hold_adjust_shape; larger_louder maps to scale_larger"
+      },
+      "media": {
+        "author_first_plate_is_video": false,
+        "author_has_video_plate": false,
+        "author_plates_missing": true
+      },
+      "canon_overwrite": false,
+      "review_status": "unreviewed"
+    },
+    {
+      "slug": "daxia",
+      "age_years": 22,
+      "batch": "batch_02",
+      "still": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_02\\daxia_00001_.png",
+      "author_bust_size_class": "small",
+      "author_body": "hourglass",
+      "sister": "lyra",
+      "exhibition": 24,
+      "intensity": 40,
+      "dominance": 34,
+      "still_pass": {
+        "reviewer": "four_batch_subagent_pass",
+        "visual_hold": 3,
+        "visual_direction": "smaller_controlled",
+        "final_direction": "stay_og",
+        "shifted_after_metadata": true,
+        "calibration_note": "Batches 01-02 and 07-08 used a stricter visual threshold than 03-06."
+      },
+      "population_pass": {
+        "reviewer": "team1_holistic_population_review",
+        "bust_action": "slightly_smaller",
+        "cup_est": "30B",
+        "band_est": "30",
+        "frame_build": "petite",
+        "hang_target": "natural_soft",
+        "rationale": "Daxia reads as a petite frame in cartoonist. Author bust class is small. Round 1 size read large (larger). A house-large baseline looks heavy on this frame; propose 30B with natural support.",
+        "c_pre": 0.87,
+        "confidence_band": "high"
+      },
+      "cross_team": {
+        "family_match": true,
+        "mapping": "stay_og and smaller_controlled fold to slightly_smaller; holds_baseline maps to hold_adjust_shape; larger_louder maps to scale_larger"
+      },
+      "media": {
+        "author_first_plate_is_video": false,
+        "author_has_video_plate": true,
+        "author_plates_missing": false
+      },
+      "canon_overwrite": false,
+      "review_status": "unreviewed"
+    },
+    {
+      "slug": "emersyn",
+      "age_years": 25,
+      "batch": "batch_02",
+      "still": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_02\\emersyn_00001_.png",
+      "author_bust_size_class": "small",
+      "author_body": "hourglass",
+      "sister": "thessa",
+      "exhibition": 36,
+      "intensity": 62,
+      "dominance": 50,
+      "still_pass": {
+        "reviewer": "four_batch_subagent_pass",
+        "visual_hold": 3,
+        "visual_direction": "smaller_controlled",
+        "final_direction": "stay_og",
+        "shifted_after_metadata": true,
+        "calibration_note": "Batches 01-02 and 07-08 used a stricter visual threshold than 03-06."
+      },
+      "population_pass": {
+        "reviewer": "team1_holistic_population_review",
+        "bust_action": "slightly_smaller",
+        "cup_est": "34C",
+        "band_est": "34",
+        "frame_build": "tall_athletic",
+        "hang_target": "athletic_supported_natural",
+        "rationale": "Emersyn reads as a tall_athletic frame in yoga instructor. Author bust class is small. Lifestyle includes regular athletic or dance training. Round 1 size read large (larger). A house-large baseline looks heavy on this frame; propose 34C with natural support.",
+        "c_pre": 0.92,
+        "confidence_band": "high"
+      },
+      "cross_team": {
+        "family_match": true,
+        "mapping": "stay_og and smaller_controlled fold to slightly_smaller; holds_baseline maps to hold_adjust_shape; larger_louder maps to scale_larger"
+      },
+      "media": {
+        "author_first_plate_is_video": true,
+        "author_has_video_plate": true,
+        "author_plates_missing": false
+      },
+      "canon_overwrite": false,
+      "review_status": "unreviewed"
+    },
+    {
+      "slug": "esha",
+      "age_years": 21,
+      "batch": "batch_02",
+      "still": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_02\\esha_00001_.png",
+      "author_bust_size_class": "medium",
+      "author_body": "hourglass",
+      "sister": "shadow",
+      "exhibition": 10,
+      "intensity": 28,
+      "dominance": 30,
+      "still_pass": {
+        "reviewer": "four_batch_subagent_pass",
+        "visual_hold": 4,
+        "visual_direction": "holds_baseline",
+        "final_direction": "stay_og",
+        "shifted_after_metadata": true,
+        "calibration_note": "Batches 01-02 and 07-08 used a stricter visual threshold than 03-06."
+      },
+      "population_pass": {
+        "reviewer": "team1_holistic_population_review",
+        "bust_action": "slightly_smaller",
+        "cup_est": "30B",
+        "band_est": "30",
+        "frame_build": "petite",
+        "hang_target": "natural_soft",
+        "rationale": "Esha reads as a petite frame in college student. Author bust class is medium. Round 1 size read large (larger). A house-large baseline looks heavy on this frame; propose 30B with natural support.",
+        "c_pre": 0.95,
+        "confidence_band": "high"
+      },
+      "cross_team": {
+        "family_match": true,
+        "mapping": "stay_og and smaller_controlled fold to slightly_smaller; holds_baseline maps to hold_adjust_shape; larger_louder maps to scale_larger"
+      },
+      "media": {
+        "author_first_plate_is_video": false,
+        "author_has_video_plate": false,
+        "author_plates_missing": false
+      },
+      "canon_overwrite": false,
+      "review_status": "unreviewed"
+    },
+    {
+      "slug": "esme",
+      "age_years": 24,
+      "batch": "batch_03",
+      "still": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_03\\esme_00001_.png",
+      "author_bust_size_class": "large",
+      "author_body": "hourglass",
+      "sister": "nyth",
+      "exhibition": 50,
+      "intensity": 64,
+      "dominance": 68,
+      "still_pass": {
+        "reviewer": "four_batch_subagent_pass",
+        "visual_hold": 3,
+        "visual_direction": "smaller_controlled",
+        "final_direction": "holds_baseline",
+        "shifted_after_metadata": true,
+        "calibration_note": "Batches 01-02 and 07-08 used a stricter visual threshold than 03-06."
+      },
+      "population_pass": {
+        "reviewer": "team1_holistic_population_review",
+        "bust_action": "hold_adjust_shape",
+        "cup_est": "36D",
+        "band_est": "36",
+        "frame_build": "curvy",
+        "hang_target": "relaxed_heavy_drop",
+        "rationale": "Esme reads as a curvy frame in data analytics consultant. Author bust class is large. Round 1 size read large (held). Size class is already close; keep 36D and spend the pass on hang, pole, and IMF.",
+        "c_pre": 1.0,
+        "confidence_band": "high"
+      },
+      "cross_team": {
+        "family_match": true,
+        "mapping": "stay_og and smaller_controlled fold to slightly_smaller; holds_baseline maps to hold_adjust_shape; larger_louder maps to scale_larger"
+      },
+      "media": {
+        "author_first_plate_is_video": true,
+        "author_has_video_plate": true,
+        "author_plates_missing": false
+      },
+      "canon_overwrite": false,
+      "review_status": "unreviewed"
+    },
+    {
+      "slug": "evelina",
+      "age_years": 24,
+      "batch": "batch_03",
+      "still": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_03\\evelina_00001_.png",
+      "author_bust_size_class": "medium",
+      "author_body": "hourglass",
+      "sister": "thessa",
+      "exhibition": 18,
+      "intensity": 46,
+      "dominance": 48,
+      "still_pass": {
+        "reviewer": "four_batch_subagent_pass",
+        "visual_hold": 4,
+        "visual_direction": "holds_baseline",
+        "final_direction": "smaller_controlled",
+        "shifted_after_metadata": true,
+        "calibration_note": "Batches 01-02 and 07-08 used a stricter visual threshold than 03-06."
+      },
+      "population_pass": {
+        "reviewer": "team1_holistic_population_review",
+        "bust_action": "slightly_smaller",
+        "cup_est": "34C",
+        "band_est": "34",
+        "frame_build": "tall_athletic",
+        "hang_target": "athletic_supported_natural",
+        "rationale": "Evelina reads as a tall_athletic frame in stop-motion fabricator and part-time model. Author bust class is medium. Lifestyle includes regular athletic or dance training. Round 1 size read large (larger). A house-large baseline looks heavy on this frame; propose 34C with natural support.",
+        "c_pre": 0.92,
+        "confidence_band": "high"
+      },
+      "cross_team": {
+        "family_match": true,
+        "mapping": "stay_og and smaller_controlled fold to slightly_smaller; holds_baseline maps to hold_adjust_shape; larger_louder maps to scale_larger"
+      },
+      "media": {
+        "author_first_plate_is_video": true,
+        "author_has_video_plate": true,
+        "author_plates_missing": false
+      },
+      "canon_overwrite": false,
+      "review_status": "unreviewed"
+    },
+    {
+      "slug": "fallon",
+      "age_years": 24,
+      "batch": "batch_03",
+      "still": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_03\\fallon_00001_.png",
+      "author_bust_size_class": "small",
+      "author_body": "hourglass",
+      "sister": "witness",
+      "exhibition": 76,
+      "intensity": 62,
+      "dominance": 64,
+      "still_pass": {
+        "reviewer": "four_batch_subagent_pass",
+        "visual_hold": 4,
+        "visual_direction": "larger_louder",
+        "final_direction": "larger_louder",
+        "shifted_after_metadata": false,
+        "calibration_note": "Batches 01-02 and 07-08 used a stricter visual threshold than 03-06."
+      },
+      "population_pass": {
+        "reviewer": "team1_holistic_population_review",
+        "bust_action": "scale_larger",
+        "cup_est": "34D",
+        "band_est": "34",
+        "frame_build": "curvy",
+        "hang_target": "natural_full_drop",
+        "rationale": "Fallon reads as a curvy frame in no job; family money. Author bust class is small. Round 1 size read large (larger). Hourglass/curvy non-athletic frame can carry fuller natural volume than the author class; propose 34D.",
+        "c_pre": 1.0,
+        "confidence_band": "high"
+      },
+      "cross_team": {
+        "family_match": true,
+        "mapping": "stay_og and smaller_controlled fold to slightly_smaller; holds_baseline maps to hold_adjust_shape; larger_louder maps to scale_larger"
+      },
+      "media": {
+        "author_first_plate_is_video": false,
+        "author_has_video_plate": false,
+        "author_plates_missing": false
+      },
+      "canon_overwrite": false,
+      "review_status": "unreviewed"
+    },
+    {
+      "slug": "farrah",
+      "age_years": 22,
+      "batch": "batch_03",
+      "still": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_03\\farrah_00001_.png",
+      "author_bust_size_class": "small",
+      "author_body": "hourglass",
+      "sister": "shadow",
+      "exhibition": 84,
+      "intensity": 78,
+      "dominance": 50,
+      "still_pass": {
+        "reviewer": "four_batch_subagent_pass",
+        "visual_hold": 4,
+        "visual_direction": "holds_baseline",
+        "final_direction": "larger_louder",
+        "shifted_after_metadata": true,
+        "calibration_note": "Batches 01-02 and 07-08 used a stricter visual threshold than 03-06."
+      },
+      "population_pass": {
+        "reviewer": "team1_holistic_population_review",
+        "bust_action": "scale_larger",
+        "cup_est": "34D",
+        "band_est": "34",
+        "frame_build": "curvy",
+        "hang_target": "natural_full_drop",
+        "rationale": "Farrah reads as a curvy frame in creator, no 9-5. Author bust class is small. Round 1 size read large (larger). Hourglass/curvy non-athletic frame can carry fuller natural volume than the author class; propose 34D.",
+        "c_pre": 0.82,
+        "confidence_band": "medium"
+      },
+      "cross_team": {
+        "family_match": true,
+        "mapping": "stay_og and smaller_controlled fold to slightly_smaller; holds_baseline maps to hold_adjust_shape; larger_louder maps to scale_larger"
+      },
+      "media": {
+        "author_first_plate_is_video": true,
+        "author_has_video_plate": true,
+        "author_plates_missing": false
+      },
+      "canon_overwrite": false,
+      "review_status": "unreviewed"
+    },
+    {
+      "slug": "finlay",
+      "age_years": 24,
+      "batch": "batch_03",
+      "still": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_03\\finlay_00001_.png",
+      "author_bust_size_class": "small",
+      "author_body": "hourglass",
+      "sister": "vael",
+      "exhibition": 34,
+      "intensity": 80,
+      "dominance": 70,
+      "still_pass": {
+        "reviewer": "four_batch_subagent_pass",
+        "visual_hold": 3,
+        "visual_direction": "smaller_controlled",
+        "final_direction": "stay_og",
+        "shifted_after_metadata": true,
+        "calibration_note": "Batches 01-02 and 07-08 used a stricter visual threshold than 03-06."
+      },
+      "population_pass": {
+        "reviewer": "team1_holistic_population_review",
+        "bust_action": "scale_larger",
+        "cup_est": "34D",
+        "band_est": "34",
+        "frame_build": "curvy",
+        "hang_target": "natural_full_drop",
+        "rationale": "Finlay reads as a curvy frame in football commentator. Author bust class is small. Round 1 size read large (larger). Hourglass/curvy non-athletic frame can carry fuller natural volume than the author class; propose 34D.",
+        "c_pre": 1.0,
+        "confidence_band": "high"
+      },
+      "cross_team": {
+        "family_match": false,
+        "mapping": "stay_og and smaller_controlled fold to slightly_smaller; holds_baseline maps to hold_adjust_shape; larger_louder maps to scale_larger"
+      },
+      "media": {
+        "author_first_plate_is_video": false,
+        "author_has_video_plate": false,
+        "author_plates_missing": false
+      },
+      "canon_overwrite": false,
+      "review_status": "unreviewed"
+    },
+    {
+      "slug": "fiona",
+      "age_years": 24,
+      "batch": "batch_03",
+      "still": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_03\\fiona_00001_.png",
+      "author_bust_size_class": "large",
+      "author_body": "hourglass",
+      "sister": "mira",
+      "exhibition": 36,
+      "intensity": 44,
+      "dominance": 38,
+      "still_pass": {
+        "reviewer": "four_batch_subagent_pass",
+        "visual_hold": 3,
+        "visual_direction": "smaller_controlled",
+        "final_direction": "holds_baseline",
+        "shifted_after_metadata": true,
+        "calibration_note": "Batches 01-02 and 07-08 used a stricter visual threshold than 03-06."
+      },
+      "population_pass": {
+        "reviewer": "team1_holistic_population_review",
+        "bust_action": "hold_adjust_shape",
+        "cup_est": "34D",
+        "band_est": "34",
+        "frame_build": "curvy",
+        "hang_target": "relaxed_heavy_drop",
+        "rationale": "Fiona reads as a curvy frame in donut-shop owner and investor. Author bust class is large. Round 1 size read large (held). Size class is already close; keep 34D and spend the pass on hang, pole, and IMF.",
+        "c_pre": 1.0,
+        "confidence_band": "high"
+      },
+      "cross_team": {
+        "family_match": true,
+        "mapping": "stay_og and smaller_controlled fold to slightly_smaller; holds_baseline maps to hold_adjust_shape; larger_louder maps to scale_larger"
+      },
+      "media": {
+        "author_first_plate_is_video": true,
+        "author_has_video_plate": true,
+        "author_plates_missing": false
+      },
+      "canon_overwrite": false,
+      "review_status": "unreviewed"
+    },
+    {
+      "slug": "freya",
+      "age_years": 24,
+      "batch": "batch_03",
+      "still": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_03\\freya_00001_.png",
+      "author_bust_size_class": "small",
+      "author_body": "hourglass",
+      "sister": "vael",
+      "exhibition": 28,
+      "intensity": 68,
+      "dominance": 66,
+      "still_pass": {
+        "reviewer": "four_batch_subagent_pass",
+        "visual_hold": 4,
+        "visual_direction": "holds_baseline",
+        "final_direction": "stay_og",
+        "shifted_after_metadata": true,
+        "calibration_note": "Batches 01-02 and 07-08 used a stricter visual threshold than 03-06."
+      },
+      "population_pass": {
+        "reviewer": "team1_holistic_population_review",
+        "bust_action": "scale_larger",
+        "cup_est": "36D",
+        "band_est": "36",
+        "frame_build": "curvy",
+        "hang_target": "natural_full_drop",
+        "rationale": "Freya reads as a curvy frame in e-waste robotics engineer. Author bust class is small. Round 1 size read large (larger). Hourglass/curvy non-athletic frame can carry fuller natural volume than the author class; propose 36D.",
+        "c_pre": 0.92,
+        "confidence_band": "high"
+      },
+      "cross_team": {
+        "family_match": false,
+        "mapping": "stay_og and smaller_controlled fold to slightly_smaller; holds_baseline maps to hold_adjust_shape; larger_louder maps to scale_larger"
+      },
+      "media": {
+        "author_first_plate_is_video": true,
+        "author_has_video_plate": true,
+        "author_plates_missing": false
+      },
+      "canon_overwrite": false,
+      "review_status": "unreviewed"
+    },
+    {
+      "slug": "gabbie",
+      "age_years": 23,
+      "batch": "batch_03",
+      "still": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_03\\gabbie_00001_.png",
+      "author_bust_size_class": "small",
+      "author_body": "hourglass",
+      "sister": "thessa",
+      "exhibition": 72,
+      "intensity": 56,
+      "dominance": 42,
+      "still_pass": {
+        "reviewer": "four_batch_subagent_pass",
+        "visual_hold": 4,
+        "visual_direction": "holds_baseline",
+        "final_direction": "larger_louder",
+        "shifted_after_metadata": true,
+        "calibration_note": "Batches 01-02 and 07-08 used a stricter visual threshold than 03-06."
+      },
+      "population_pass": {
+        "reviewer": "team1_holistic_population_review",
+        "bust_action": "slightly_smaller",
+        "cup_est": "30B",
+        "band_est": "30",
+        "frame_build": "petite",
+        "hang_target": "natural_soft",
+        "rationale": "Gabbie reads as a petite frame in design master's student and creator. Author bust class is small. Round 1 size read large (larger). A house-large baseline looks heavy on this frame; propose 30B with natural support.",
+        "c_pre": 1.0,
+        "confidence_band": "high"
+      },
+      "cross_team": {
+        "family_match": false,
+        "mapping": "stay_og and smaller_controlled fold to slightly_smaller; holds_baseline maps to hold_adjust_shape; larger_louder maps to scale_larger"
+      },
+      "media": {
+        "author_first_plate_is_video": false,
+        "author_has_video_plate": false,
+        "author_plates_missing": false
+      },
+      "canon_overwrite": false,
+      "review_status": "unreviewed"
+    },
+    {
+      "slug": "genoveva",
+      "age_years": 24,
+      "batch": "batch_03",
+      "still": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_03\\genoveva_00001_.png",
+      "author_bust_size_class": "small",
+      "author_body": "hourglass",
+      "sister": "vael",
+      "exhibition": 48,
+      "intensity": 78,
+      "dominance": 76,
+      "still_pass": {
+        "reviewer": "four_batch_subagent_pass",
+        "visual_hold": 3,
+        "visual_direction": "smaller_controlled",
+        "final_direction": "stay_og",
+        "shifted_after_metadata": true,
+        "calibration_note": "Batches 01-02 and 07-08 used a stricter visual threshold than 03-06."
+      },
+      "population_pass": {
+        "reviewer": "team1_holistic_population_review",
+        "bust_action": "slightly_smaller",
+        "cup_est": "30B",
+        "band_est": "30",
+        "frame_build": "athletic",
+        "hang_target": "athletic_supported_natural",
+        "rationale": "Genoveva reads as a athletic frame in SL Benfica footballer and model. Author bust class is small. Lifestyle includes regular athletic or dance training. Round 1 size read large (larger). A house-large baseline looks heavy on this frame; propose 30B with natural support.",
+        "c_pre": 0.92,
+        "confidence_band": "high"
+      },
+      "cross_team": {
+        "family_match": true,
+        "mapping": "stay_og and smaller_controlled fold to slightly_smaller; holds_baseline maps to hold_adjust_shape; larger_louder maps to scale_larger"
+      },
+      "media": {
+        "author_first_plate_is_video": true,
+        "author_has_video_plate": true,
+        "author_plates_missing": false
+      },
+      "canon_overwrite": false,
+      "review_status": "unreviewed"
+    },
+    {
+      "slug": "haley",
+      "age_years": 21,
+      "batch": "batch_03",
+      "still": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_03\\haley_00001_.png",
+      "author_bust_size_class": "large",
+      "author_body": "hourglass",
+      "sister": "vael",
+      "exhibition": 22,
+      "intensity": 54,
+      "dominance": 46,
+      "still_pass": {
+        "reviewer": "four_batch_subagent_pass",
+        "visual_hold": 4,
+        "visual_direction": "holds_baseline",
+        "final_direction": "holds_baseline",
+        "shifted_after_metadata": false,
+        "calibration_note": "Batches 01-02 and 07-08 used a stricter visual threshold than 03-06."
+      },
+      "population_pass": {
+        "reviewer": "team1_holistic_population_review",
+        "bust_action": "slightly_smaller",
+        "cup_est": "32C",
+        "band_est": "32",
+        "frame_build": "athletic",
+        "hang_target": "athletic_supported_natural",
+        "rationale": "Haley reads as a athletic frame in amateur boxer. Author bust class is large. Lifestyle includes regular athletic or dance training. Round 1 size read large (held). A house-large baseline looks heavy on this frame; propose 32C with natural support.",
+        "c_pre": 0.95,
+        "confidence_band": "high"
+      },
+      "cross_team": {
+        "family_match": false,
+        "mapping": "stay_og and smaller_controlled fold to slightly_smaller; holds_baseline maps to hold_adjust_shape; larger_louder maps to scale_larger"
+      },
+      "media": {
+        "author_first_plate_is_video": true,
+        "author_has_video_plate": true,
+        "author_plates_missing": false
+      },
+      "canon_overwrite": false,
+      "review_status": "unreviewed"
+    },
+    {
+      "slug": "helena",
+      "age_years": 24,
+      "batch": "batch_04",
+      "still": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_04\\helena_00001_.png",
+      "author_bust_size_class": "large",
+      "author_body": "hourglass",
+      "sister": "witness",
+      "exhibition": 52,
+      "intensity": 64,
+      "dominance": 58,
+      "still_pass": {
+        "reviewer": "four_batch_subagent_pass",
+        "visual_hold": 4,
+        "visual_direction": "holds_baseline",
+        "final_direction": "larger_louder",
+        "shifted_after_metadata": true,
+        "calibration_note": "Batches 01-02 and 07-08 used a stricter visual threshold than 03-06."
+      },
+      "population_pass": {
+        "reviewer": "team1_holistic_population_review",
+        "bust_action": "hold_adjust_shape",
+        "cup_est": "36D",
+        "band_est": "36",
+        "frame_build": "curvy",
+        "hang_target": "relaxed_heavy_drop",
+        "rationale": "Helena reads as a curvy frame in Vogue model. Author bust class is large. Round 1 size read large (held). Size class is already close; keep 36D and spend the pass on hang, pole, and IMF.",
+        "c_pre": 0.82,
+        "confidence_band": "medium"
+      },
+      "cross_team": {
+        "family_match": false,
+        "mapping": "stay_og and smaller_controlled fold to slightly_smaller; holds_baseline maps to hold_adjust_shape; larger_louder maps to scale_larger"
+      },
+      "media": {
+        "author_first_plate_is_video": true,
+        "author_has_video_plate": true,
+        "author_plates_missing": false
+      },
+      "canon_overwrite": false,
+      "review_status": "unreviewed"
+    },
+    {
+      "slug": "helga",
+      "age_years": 23,
+      "batch": "batch_04",
+      "still": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_04\\helga_00001_.png",
+      "author_bust_size_class": "small",
+      "author_body": "hourglass",
+      "sister": "shadow",
+      "exhibition": 14,
+      "intensity": 58,
+      "dominance": 54,
+      "still_pass": {
+        "reviewer": "four_batch_subagent_pass",
+        "visual_hold": 4,
+        "visual_direction": "holds_baseline",
+        "final_direction": "stay_og",
+        "shifted_after_metadata": true,
+        "calibration_note": "Batches 01-02 and 07-08 used a stricter visual threshold than 03-06."
+      },
+      "population_pass": {
+        "reviewer": "team1_holistic_population_review",
+        "bust_action": "slightly_smaller",
+        "cup_est": "34C",
+        "band_est": "34",
+        "frame_build": "tall_athletic",
+        "hang_target": "athletic_supported_natural",
+        "rationale": "Helga reads as a tall_athletic frame in private; public face is gym and parties. Author bust class is small. Lifestyle includes regular athletic or dance training. Round 1 size read large (larger). A house-large baseline looks heavy on this frame; propose 34C with natural support.",
+        "c_pre": 0.82,
+        "confidence_band": "medium"
+      },
+      "cross_team": {
+        "family_match": true,
+        "mapping": "stay_og and smaller_controlled fold to slightly_smaller; holds_baseline maps to hold_adjust_shape; larger_louder maps to scale_larger"
+      },
+      "media": {
+        "author_first_plate_is_video": false,
+        "author_has_video_plate": false,
+        "author_plates_missing": false
+      },
+      "canon_overwrite": false,
+      "review_status": "unreviewed"
+    },
+    {
+      "slug": "irena",
+      "age_years": 24,
+      "batch": "batch_04",
+      "still": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_04\\irena_00001_.png",
+      "author_bust_size_class": "small",
+      "author_body": "hourglass",
+      "sister": "mira",
+      "exhibition": 28,
+      "intensity": 50,
+      "dominance": 40,
+      "still_pass": {
+        "reviewer": "four_batch_subagent_pass",
+        "visual_hold": 4,
+        "visual_direction": "holds_baseline",
+        "final_direction": "stay_og",
+        "shifted_after_metadata": true,
+        "calibration_note": "Batches 01-02 and 07-08 used a stricter visual threshold than 03-06."
+      },
+      "population_pass": {
+        "reviewer": "team1_holistic_population_review",
+        "bust_action": "scale_larger",
+        "cup_est": "34D",
+        "band_est": "34",
+        "frame_build": "curvy",
+        "hang_target": "natural_full_drop",
+        "rationale": "Irena reads as a curvy frame in local work and home life. Author bust class is small. Round 1 size read large (larger). Hourglass/curvy non-athletic frame can carry fuller natural volume than the author class; propose 34D.",
+        "c_pre": 1.0,
+        "confidence_band": "high"
+      },
+      "cross_team": {
+        "family_match": false,
+        "mapping": "stay_og and smaller_controlled fold to slightly_smaller; holds_baseline maps to hold_adjust_shape; larger_louder maps to scale_larger"
+      },
+      "media": {
+        "author_first_plate_is_video": false,
+        "author_has_video_plate": false,
+        "author_plates_missing": false
+      },
+      "canon_overwrite": false,
+      "review_status": "unreviewed"
+    },
+    {
+      "slug": "jada",
+      "age_years": 22,
+      "batch": "batch_04",
+      "still": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_04\\jada_00001_.png",
+      "author_bust_size_class": "small",
+      "author_body": "hourglass",
+      "sister": "shadow",
+      "exhibition": 16,
+      "intensity": 48,
+      "dominance": 62,
+      "still_pass": {
+        "reviewer": "four_batch_subagent_pass",
+        "visual_hold": 4,
+        "visual_direction": "holds_baseline",
+        "final_direction": "stay_og",
+        "shifted_after_metadata": true,
+        "calibration_note": "Batches 01-02 and 07-08 used a stricter visual threshold than 03-06."
+      },
+      "population_pass": {
+        "reviewer": "team1_holistic_population_review",
+        "bust_action": "scale_larger",
+        "cup_est": "34D",
+        "band_est": "34",
+        "frame_build": "curvy",
+        "hang_target": "natural_full_drop",
+        "rationale": "Jada reads as a curvy frame in student. Author bust class is small. Round 1 size read large (larger). Hourglass/curvy non-athletic frame can carry fuller natural volume than the author class; propose 34D.",
+        "c_pre": 0.67,
+        "confidence_band": "medium"
+      },
+      "cross_team": {
+        "family_match": false,
+        "mapping": "stay_og and smaller_controlled fold to slightly_smaller; holds_baseline maps to hold_adjust_shape; larger_louder maps to scale_larger"
+      },
+      "media": {
+        "author_first_plate_is_video": false,
+        "author_has_video_plate": false,
+        "author_plates_missing": false
+      },
+      "canon_overwrite": false,
+      "review_status": "unreviewed"
+    },
+    {
+      "slug": "jessi",
+      "age_years": 22,
+      "batch": "batch_04",
+      "still": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_04\\jessi_00001_.png",
+      "author_bust_size_class": "small",
+      "author_body": "hourglass",
+      "sister": "ashara",
+      "exhibition": 8,
+      "intensity": 22,
+      "dominance": 22,
+      "still_pass": {
+        "reviewer": "four_batch_subagent_pass",
+        "visual_hold": 3,
+        "visual_direction": "smaller_controlled",
+        "final_direction": "stay_og",
+        "shifted_after_metadata": true,
+        "calibration_note": "Batches 01-02 and 07-08 used a stricter visual threshold than 03-06."
+      },
+      "population_pass": {
+        "reviewer": "team1_holistic_population_review",
+        "bust_action": "slightly_smaller",
+        "cup_est": "30B",
+        "band_est": "30",
+        "frame_build": "petite",
+        "hang_target": "natural_soft",
+        "rationale": "Jessi reads as a petite frame in newly arrived, no steady job. Author bust class is small. Round 1 size read large (larger). A house-large baseline looks heavy on this frame; propose 30B with natural support.",
+        "c_pre": 0.82,
+        "confidence_band": "medium"
+      },
+      "cross_team": {
+        "family_match": true,
+        "mapping": "stay_og and smaller_controlled fold to slightly_smaller; holds_baseline maps to hold_adjust_shape; larger_louder maps to scale_larger"
+      },
+      "media": {
+        "author_first_plate_is_video": false,
+        "author_has_video_plate": false,
+        "author_plates_missing": false
+      },
+      "canon_overwrite": false,
+      "review_status": "unreviewed"
+    },
+    {
+      "slug": "kat",
+      "age_years": 21,
+      "batch": "batch_04",
+      "still": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_04\\kat_00001_.png",
+      "author_bust_size_class": "small",
+      "author_body": "hourglass",
+      "sister": "solenne",
+      "exhibition": 12,
+      "intensity": 36,
+      "dominance": 32,
+      "still_pass": {
+        "reviewer": "four_batch_subagent_pass",
+        "visual_hold": 4,
+        "visual_direction": "holds_baseline",
+        "final_direction": "stay_og",
+        "shifted_after_metadata": true,
+        "calibration_note": "Batches 01-02 and 07-08 used a stricter visual threshold than 03-06."
+      },
+      "population_pass": {
+        "reviewer": "team1_holistic_population_review",
+        "bust_action": "slightly_smaller",
+        "cup_est": "34C",
+        "band_est": "34",
+        "frame_build": "tall_athletic",
+        "hang_target": "athletic_supported_natural",
+        "rationale": "Kat reads as a tall_athletic frame in student and swim captain. Author bust class is small. Lifestyle includes regular athletic or dance training. Round 1 size read large (larger). A house-large baseline looks heavy on this frame; propose 34C with natural support.",
+        "c_pre": 0.82,
+        "confidence_band": "medium"
+      },
+      "cross_team": {
+        "family_match": true,
+        "mapping": "stay_og and smaller_controlled fold to slightly_smaller; holds_baseline maps to hold_adjust_shape; larger_louder maps to scale_larger"
+      },
+      "media": {
+        "author_first_plate_is_video": true,
+        "author_has_video_plate": true,
+        "author_plates_missing": false
+      },
+      "canon_overwrite": false,
+      "review_status": "unreviewed"
+    },
+    {
+      "slug": "kendall",
+      "age_years": 21,
+      "batch": "batch_04",
+      "still": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_04\\kendall_00001_.png",
+      "author_bust_size_class": "large",
+      "author_body": "hourglass",
+      "sister": "vael",
+      "exhibition": 40,
+      "intensity": 66,
+      "dominance": 52,
+      "still_pass": {
+        "reviewer": "four_batch_subagent_pass",
+        "visual_hold": 4,
+        "visual_direction": "holds_baseline",
+        "final_direction": "holds_baseline",
+        "shifted_after_metadata": false,
+        "calibration_note": "Batches 01-02 and 07-08 used a stricter visual threshold than 03-06."
+      },
+      "population_pass": {
+        "reviewer": "team1_holistic_population_review",
+        "bust_action": "slightly_smaller",
+        "cup_est": "34C",
+        "band_est": "34",
+        "frame_build": "tall_athletic",
+        "hang_target": "athletic_supported_natural",
+        "rationale": "Kendall reads as a tall_athletic frame in college student and beach volleyball player. Author bust class is large. Lifestyle includes regular athletic or dance training. Round 1 size read large (held). A house-large baseline looks heavy on this frame; propose 34C with natural support.",
+        "c_pre": 0.82,
+        "confidence_band": "medium"
+      },
+      "cross_team": {
+        "family_match": false,
+        "mapping": "stay_og and smaller_controlled fold to slightly_smaller; holds_baseline maps to hold_adjust_shape; larger_louder maps to scale_larger"
+      },
+      "media": {
+        "author_first_plate_is_video": false,
+        "author_has_video_plate": false,
+        "author_plates_missing": false
+      },
+      "canon_overwrite": false,
+      "review_status": "unreviewed"
+    },
+    {
+      "slug": "khaira",
+      "age_years": 23,
+      "batch": "batch_04",
+      "still": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_04\\khaira_00001_.png",
+      "author_bust_size_class": "medium",
+      "author_body": "hourglass",
+      "sister": "lyra",
+      "exhibition": 46,
+      "intensity": 40,
+      "dominance": 28,
+      "still_pass": {
+        "reviewer": "four_batch_subagent_pass",
+        "visual_hold": 4,
+        "visual_direction": "holds_baseline",
+        "final_direction": "holds_baseline",
+        "shifted_after_metadata": false,
+        "calibration_note": "Batches 01-02 and 07-08 used a stricter visual threshold than 03-06."
+      },
+      "population_pass": {
+        "reviewer": "team1_holistic_population_review",
+        "bust_action": "hold_adjust_shape",
+        "cup_est": "36D",
+        "band_est": "36",
+        "frame_build": "curvy",
+        "hang_target": "natural_soft",
+        "rationale": "Khaira reads as a curvy frame in model. Author bust class is medium. Round 1 size read large (larger). Size class is already close; keep 36D and spend the pass on hang, pole, and IMF.",
+        "c_pre": 0.85,
+        "confidence_band": "high"
+      },
+      "cross_team": {
+        "family_match": true,
+        "mapping": "stay_og and smaller_controlled fold to slightly_smaller; holds_baseline maps to hold_adjust_shape; larger_louder maps to scale_larger"
+      },
+      "media": {
+        "author_first_plate_is_video": false,
+        "author_has_video_plate": false,
+        "author_plates_missing": false
+      },
+      "canon_overwrite": false,
+      "review_status": "unreviewed"
+    },
+    {
+      "slug": "kiana",
+      "age_years": 21,
+      "batch": "batch_04",
+      "still": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_04\\kiana_00001_.png",
+      "author_bust_size_class": "large",
+      "author_body": "hourglass",
+      "sister": "mira",
+      "exhibition": 24,
+      "intensity": 42,
+      "dominance": 34,
+      "still_pass": {
+        "reviewer": "four_batch_subagent_pass",
+        "visual_hold": 4,
+        "visual_direction": "holds_baseline",
+        "final_direction": "holds_baseline",
+        "shifted_after_metadata": false,
+        "calibration_note": "Batches 01-02 and 07-08 used a stricter visual threshold than 03-06."
+      },
+      "population_pass": {
+        "reviewer": "team1_holistic_population_review",
+        "bust_action": "slightly_smaller",
+        "cup_est": "32C",
+        "band_est": "32",
+        "frame_build": "athletic",
+        "hang_target": "athletic_supported_natural",
+        "rationale": "Kiana reads as a athletic frame in college student. Author bust class is large. Lifestyle includes regular athletic or dance training. Round 1 size read large (held). A house-large baseline looks heavy on this frame; propose 32C with natural support.",
+        "c_pre": 0.95,
+        "confidence_band": "high"
+      },
+      "cross_team": {
+        "family_match": false,
+        "mapping": "stay_og and smaller_controlled fold to slightly_smaller; holds_baseline maps to hold_adjust_shape; larger_louder maps to scale_larger"
+      },
+      "media": {
+        "author_first_plate_is_video": false,
+        "author_has_video_plate": false,
+        "author_plates_missing": false
+      },
+      "canon_overwrite": false,
+      "review_status": "unreviewed"
+    },
+    {
+      "slug": "layla",
+      "age_years": 21,
+      "batch": "batch_04",
+      "still": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_04\\layla_00001_.png",
+      "author_bust_size_class": "large",
+      "author_body": "hourglass",
+      "sister": "nyth",
+      "exhibition": 26,
+      "intensity": 60,
+      "dominance": 58,
+      "still_pass": {
+        "reviewer": "four_batch_subagent_pass",
+        "visual_hold": 4,
+        "visual_direction": "holds_baseline",
+        "final_direction": "holds_baseline",
+        "shifted_after_metadata": false,
+        "calibration_note": "Batches 01-02 and 07-08 used a stricter visual threshold than 03-06."
+      },
+      "population_pass": {
+        "reviewer": "team1_holistic_population_review",
+        "bust_action": "hold_adjust_shape",
+        "cup_est": "34D",
+        "band_est": "34",
+        "frame_build": "curvy",
+        "hang_target": "relaxed_heavy_drop",
+        "rationale": "Layla reads as a curvy frame in NYPD officer. Author bust class is large. Round 1 size read large (held). Size class is already close; keep 34D and spend the pass on hang, pole, and IMF.",
+        "c_pre": 0.77,
+        "confidence_band": "medium"
+      },
+      "cross_team": {
+        "family_match": true,
+        "mapping": "stay_og and smaller_controlled fold to slightly_smaller; holds_baseline maps to hold_adjust_shape; larger_louder maps to scale_larger"
+      },
+      "media": {
+        "author_first_plate_is_video": true,
+        "author_has_video_plate": true,
+        "author_plates_missing": false
+      },
+      "canon_overwrite": false,
+      "review_status": "unreviewed"
+    },
+    {
+      "slug": "leona",
+      "age_years": 23,
+      "batch": "batch_05",
+      "still": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_05\\leona_00001_.png",
+      "author_bust_size_class": "medium",
+      "author_body": "hourglass",
+      "sister": "lyra",
+      "exhibition": 30,
+      "intensity": 40,
+      "dominance": 36,
+      "still_pass": {
+        "reviewer": "four_batch_subagent_pass",
+        "visual_hold": 4,
+        "visual_direction": "holds_baseline",
+        "final_direction": "holds_baseline",
+        "shifted_after_metadata": false,
+        "calibration_note": "Batches 01-02 and 07-08 used a stricter visual threshold than 03-06."
+      },
+      "population_pass": {
+        "reviewer": "team1_holistic_population_review",
+        "bust_action": "slightly_smaller",
+        "cup_est": "30B",
+        "band_est": "30",
+        "frame_build": "petite",
+        "hang_target": "natural_soft",
+        "rationale": "Leona reads as a petite frame in painter and side model. Author bust class is medium. Round 1 size read large (larger). A house-large baseline looks heavy on this frame; propose 30B with natural support.",
+        "c_pre": 1.0,
+        "confidence_band": "high"
+      },
+      "cross_team": {
+        "family_match": false,
+        "mapping": "stay_og and smaller_controlled fold to slightly_smaller; holds_baseline maps to hold_adjust_shape; larger_louder maps to scale_larger"
+      },
+      "media": {
+        "author_first_plate_is_video": false,
+        "author_has_video_plate": false,
+        "author_plates_missing": false
+      },
+      "canon_overwrite": false,
+      "review_status": "unreviewed"
+    },
+    {
+      "slug": "luna",
+      "age_years": 24,
+      "batch": "batch_05",
+      "still": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_05\\luna_00001_.png",
+      "author_bust_size_class": "medium",
+      "author_body": "hourglass",
+      "sister": "lyra",
+      "exhibition": 44,
+      "intensity": 46,
+      "dominance": 40,
+      "still_pass": {
+        "reviewer": "four_batch_subagent_pass",
+        "visual_hold": 4,
+        "visual_direction": "holds_baseline",
+        "final_direction": "holds_baseline",
+        "shifted_after_metadata": false,
+        "calibration_note": "Batches 01-02 and 07-08 used a stricter visual threshold than 03-06."
+      },
+      "population_pass": {
+        "reviewer": "team1_holistic_population_review",
+        "bust_action": "slightly_smaller",
+        "cup_est": "32C",
+        "band_est": "32",
+        "frame_build": "athletic",
+        "hang_target": "athletic_supported_natural",
+        "rationale": "Luna reads as a athletic frame in yacht stewardess. Author bust class is medium. Lifestyle includes regular athletic or dance training. Round 1 size read large (larger). A house-large baseline looks heavy on this frame; propose 32C with natural support.",
+        "c_pre": 0.9,
+        "confidence_band": "high"
+      },
+      "cross_team": {
+        "family_match": false,
+        "mapping": "stay_og and smaller_controlled fold to slightly_smaller; holds_baseline maps to hold_adjust_shape; larger_louder maps to scale_larger"
+      },
+      "media": {
+        "author_first_plate_is_video": true,
+        "author_has_video_plate": true,
+        "author_plates_missing": false
+      },
+      "canon_overwrite": false,
+      "review_status": "unreviewed"
+    },
+    {
+      "slug": "mabel",
+      "age_years": 24,
+      "batch": "batch_05",
+      "still": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_05\\mabel_00001_.png",
+      "author_bust_size_class": "small",
+      "author_body": "hourglass",
+      "sister": "mira",
+      "exhibition": 16,
+      "intensity": 32,
+      "dominance": 30,
+      "still_pass": {
+        "reviewer": "four_batch_subagent_pass",
+        "visual_hold": 3,
+        "visual_direction": "smaller_controlled",
+        "final_direction": "stay_og",
+        "shifted_after_metadata": true,
+        "calibration_note": "Batches 01-02 and 07-08 used a stricter visual threshold than 03-06."
+      },
+      "population_pass": {
+        "reviewer": "team1_holistic_population_review",
+        "bust_action": "slightly_smaller",
+        "cup_est": "30B",
+        "band_est": "30",
+        "frame_build": "petite",
+        "hang_target": "natural_soft",
+        "rationale": "Mabel reads as a petite frame in office coordinator. Author bust class is small. Round 1 size read large (larger). A house-large baseline looks heavy on this frame; propose 30B with natural support.",
+        "c_pre": 0.82,
+        "confidence_band": "medium"
+      },
+      "cross_team": {
+        "family_match": true,
+        "mapping": "stay_og and smaller_controlled fold to slightly_smaller; holds_baseline maps to hold_adjust_shape; larger_louder maps to scale_larger"
+      },
+      "media": {
+        "author_first_plate_is_video": true,
+        "author_has_video_plate": true,
+        "author_plates_missing": false
+      },
+      "canon_overwrite": false,
+      "review_status": "unreviewed"
+    },
+    {
+      "slug": "marin",
+      "age_years": 22,
+      "batch": "batch_05",
+      "still": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_05\\marin_00001_.png",
+      "author_bust_size_class": "small",
+      "author_body": "hourglass",
+      "sister": "solenne",
+      "exhibition": 14,
+      "intensity": 58,
+      "dominance": 44,
+      "still_pass": {
+        "reviewer": "four_batch_subagent_pass",
+        "visual_hold": 4,
+        "visual_direction": "holds_baseline",
+        "final_direction": "stay_og",
+        "shifted_after_metadata": true,
+        "calibration_note": "Batches 01-02 and 07-08 used a stricter visual threshold than 03-06."
+      },
+      "population_pass": {
+        "reviewer": "team1_holistic_population_review",
+        "bust_action": "scale_larger",
+        "cup_est": "34D",
+        "band_est": "34",
+        "frame_build": "curvy",
+        "hang_target": "natural_full_drop",
+        "rationale": "Marin reads as a curvy frame in student aiming at physical therapy. Author bust class is small. Round 1 size read large (larger). Hourglass/curvy non-athletic frame can carry fuller natural volume than the author class; propose 34D.",
+        "c_pre": 0.82,
+        "confidence_band": "medium"
+      },
+      "cross_team": {
+        "family_match": false,
+        "mapping": "stay_og and smaller_controlled fold to slightly_smaller; holds_baseline maps to hold_adjust_shape; larger_louder maps to scale_larger"
+      },
+      "media": {
+        "author_first_plate_is_video": true,
+        "author_has_video_plate": true,
+        "author_plates_missing": false
+      },
+      "canon_overwrite": false,
+      "review_status": "unreviewed"
+    },
+    {
+      "slug": "marisol",
+      "age_years": 25,
+      "batch": "batch_05",
+      "still": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_05\\marisol_00001_.png",
+      "author_bust_size_class": "small",
+      "author_body": "hourglass",
+      "sister": "lyra",
+      "exhibition": 80,
+      "intensity": 64,
+      "dominance": 60,
+      "still_pass": {
+        "reviewer": "four_batch_subagent_pass",
+        "visual_hold": 5,
+        "visual_direction": "larger_louder",
+        "final_direction": "larger_louder",
+        "shifted_after_metadata": false,
+        "calibration_note": "Batches 01-02 and 07-08 used a stricter visual threshold than 03-06."
+      },
+      "population_pass": {
+        "reviewer": "team1_holistic_population_review",
+        "bust_action": "scale_larger",
+        "cup_est": "36D",
+        "band_est": "36",
+        "frame_build": "curvy",
+        "hang_target": "natural_full_drop",
+        "rationale": "Marisol reads as a curvy frame in actress, musician, influencer. Author bust class is small. Round 1 size read large (larger). Hourglass/curvy non-athletic frame can carry fuller natural volume than the author class; propose 36D.",
+        "c_pre": 0.85,
+        "confidence_band": "high"
+      },
+      "cross_team": {
+        "family_match": true,
+        "mapping": "stay_og and smaller_controlled fold to slightly_smaller; holds_baseline maps to hold_adjust_shape; larger_louder maps to scale_larger"
+      },
+      "media": {
+        "author_first_plate_is_video": false,
+        "author_has_video_plate": false,
+        "author_plates_missing": false
+      },
+      "canon_overwrite": false,
+      "review_status": "unreviewed"
+    },
+    {
+      "slug": "marley",
+      "age_years": 23,
+      "batch": "batch_05",
+      "still": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_05\\marley_00001_.png",
+      "author_bust_size_class": "medium",
+      "author_body": "hourglass",
+      "sister": "ashara",
+      "exhibition": 28,
+      "intensity": 42,
+      "dominance": 34,
+      "still_pass": {
+        "reviewer": "four_batch_subagent_pass",
+        "visual_hold": 4,
+        "visual_direction": "holds_baseline",
+        "final_direction": "smaller_controlled",
+        "shifted_after_metadata": true,
+        "calibration_note": "Batches 01-02 and 07-08 used a stricter visual threshold than 03-06."
+      },
+      "population_pass": {
+        "reviewer": "team1_holistic_population_review",
+        "bust_action": "hold_adjust_shape",
+        "cup_est": "34D",
+        "band_est": "34",
+        "frame_build": "curvy",
+        "hang_target": "natural_soft",
+        "rationale": "Marley reads as a curvy frame in between jobs. Author bust class is medium. Round 1 size read large (larger). Size class is already close; keep 34D and spend the pass on hang, pole, and IMF.",
+        "c_pre": 0.82,
+        "confidence_band": "medium"
+      },
+      "cross_team": {
+        "family_match": false,
+        "mapping": "stay_og and smaller_controlled fold to slightly_smaller; holds_baseline maps to hold_adjust_shape; larger_louder maps to scale_larger"
+      },
+      "media": {
+        "author_first_plate_is_video": false,
+        "author_has_video_plate": false,
+        "author_plates_missing": false
+      },
+      "canon_overwrite": false,
+      "review_status": "unreviewed"
+    },
+    {
+      "slug": "melanie",
+      "age_years": 22,
+      "batch": "batch_05",
+      "still": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_05\\melanie_00001_.png",
+      "author_bust_size_class": "medium",
+      "author_body": "hourglass",
+      "sister": "witness",
+      "exhibition": 86,
+      "intensity": 58,
+      "dominance": 56,
+      "still_pass": {
+        "reviewer": "four_batch_subagent_pass",
+        "visual_hold": 4,
+        "visual_direction": "holds_baseline",
+        "final_direction": "larger_louder",
+        "shifted_after_metadata": true,
+        "calibration_note": "Batches 01-02 and 07-08 used a stricter visual threshold than 03-06."
+      },
+      "population_pass": {
+        "reviewer": "team1_holistic_population_review",
+        "bust_action": "hold_adjust_shape",
+        "cup_est": "34D",
+        "band_est": "34",
+        "frame_build": "curvy",
+        "hang_target": "natural_soft",
+        "rationale": "Melanie reads as a curvy frame in RSPCA canine rehab and influencer. Author bust class is medium. Round 1 size read large (larger). Size class is already close; keep 34D and spend the pass on hang, pole, and IMF.",
+        "c_pre": 0.72,
+        "confidence_band": "medium"
+      },
+      "cross_team": {
+        "family_match": false,
+        "mapping": "stay_og and smaller_controlled fold to slightly_smaller; holds_baseline maps to hold_adjust_shape; larger_louder maps to scale_larger"
+      },
+      "media": {
+        "author_first_plate_is_video": false,
+        "author_has_video_plate": true,
+        "author_plates_missing": false
+      },
+      "canon_overwrite": false,
+      "review_status": "unreviewed"
+    },
+    {
+      "slug": "nairne",
+      "age_years": 21,
+      "batch": "batch_05",
+      "still": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_05\\nairne_00001_.png",
+      "author_bust_size_class": "small",
+      "author_body": "hourglass",
+      "sister": "ashara",
+      "exhibition": 8,
+      "intensity": 24,
+      "dominance": 26,
+      "still_pass": {
+        "reviewer": "four_batch_subagent_pass",
+        "visual_hold": 3,
+        "visual_direction": "smaller_controlled",
+        "final_direction": "stay_og",
+        "shifted_after_metadata": true,
+        "calibration_note": "Batches 01-02 and 07-08 used a stricter visual threshold than 03-06."
+      },
+      "population_pass": {
+        "reviewer": "team1_holistic_population_review",
+        "bust_action": "scale_larger",
+        "cup_est": "34D",
+        "band_est": "34",
+        "frame_build": "curvy",
+        "hang_target": "natural_full_drop",
+        "rationale": "Nairne reads as a curvy frame in heiress; volunteers. Author bust class is small. Round 1 size read large (larger). Hourglass/curvy non-athletic frame can carry fuller natural volume than the author class; propose 34D.",
+        "c_pre": 1.0,
+        "confidence_band": "high"
+      },
+      "cross_team": {
+        "family_match": false,
+        "mapping": "stay_og and smaller_controlled fold to slightly_smaller; holds_baseline maps to hold_adjust_shape; larger_louder maps to scale_larger"
+      },
+      "media": {
+        "author_first_plate_is_video": false,
+        "author_has_video_plate": true,
+        "author_plates_missing": false
+      },
+      "canon_overwrite": false,
+      "review_status": "unreviewed"
+    },
+    {
+      "slug": "nell",
+      "age_years": 23,
+      "batch": "batch_05",
+      "still": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_05\\nell_00001_.png",
+      "author_bust_size_class": "small",
+      "author_body": "hourglass",
+      "sister": "solenne",
+      "exhibition": 10,
+      "intensity": 36,
+      "dominance": 30,
+      "still_pass": {
+        "reviewer": "four_batch_subagent_pass",
+        "visual_hold": 4,
+        "visual_direction": "holds_baseline",
+        "final_direction": "stay_og",
+        "shifted_after_metadata": true,
+        "calibration_note": "Batches 01-02 and 07-08 used a stricter visual threshold than 03-06."
+      },
+      "population_pass": {
+        "reviewer": "team1_holistic_population_review",
+        "bust_action": "slightly_smaller",
+        "cup_est": "32C",
+        "band_est": "32",
+        "frame_build": "athletic",
+        "hang_target": "athletic_supported_natural",
+        "rationale": "Nell reads as a athletic frame in professional ballerina. Author bust class is small. Lifestyle includes regular athletic or dance training. Round 1 size read large (larger). A house-large baseline looks heavy on this frame; propose 32C with natural support.",
+        "c_pre": 0.92,
+        "confidence_band": "high"
+      },
+      "cross_team": {
+        "family_match": true,
+        "mapping": "stay_og and smaller_controlled fold to slightly_smaller; holds_baseline maps to hold_adjust_shape; larger_louder maps to scale_larger"
+      },
+      "media": {
+        "author_first_plate_is_video": true,
+        "author_has_video_plate": true,
+        "author_plates_missing": false
+      },
+      "canon_overwrite": false,
+      "review_status": "unreviewed"
+    },
+    {
+      "slug": "nevaeh",
+      "age_years": 23,
+      "batch": "batch_05",
+      "still": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_05\\nevaeh_00001_.png",
+      "author_bust_size_class": "large",
+      "author_body": "hourglass",
+      "sister": "ashara",
+      "exhibition": 34,
+      "intensity": 52,
+      "dominance": 42,
+      "still_pass": {
+        "reviewer": "four_batch_subagent_pass",
+        "visual_hold": 4,
+        "visual_direction": "holds_baseline",
+        "final_direction": "holds_baseline",
+        "shifted_after_metadata": false,
+        "calibration_note": "Batches 01-02 and 07-08 used a stricter visual threshold than 03-06."
+      },
+      "population_pass": {
+        "reviewer": "team1_holistic_population_review",
+        "bust_action": "hold_adjust_shape",
+        "cup_est": "34D",
+        "band_est": "34",
+        "frame_build": "curvy",
+        "hang_target": "relaxed_heavy_drop",
+        "rationale": "Nevaeh reads as a curvy frame in finding work in 2026. Author bust class is large. Round 1 size read large (held). Size class is already close; keep 34D and spend the pass on hang, pole, and IMF.",
+        "c_pre": 0.77,
+        "confidence_band": "medium"
+      },
+      "cross_team": {
+        "family_match": true,
+        "mapping": "stay_og and smaller_controlled fold to slightly_smaller; holds_baseline maps to hold_adjust_shape; larger_louder maps to scale_larger"
+      },
+      "media": {
+        "author_first_plate_is_video": false,
+        "author_has_video_plate": false,
+        "author_plates_missing": false
+      },
+      "canon_overwrite": false,
+      "review_status": "unreviewed"
+    },
+    {
+      "slug": "noelle",
+      "age_years": 24,
+      "batch": "batch_06",
+      "still": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_06\\noelle_00001_.png",
+      "author_bust_size_class": "medium",
+      "author_body": "hourglass",
+      "sister": "vael",
+      "exhibition": 28,
+      "intensity": 58,
+      "dominance": 54,
+      "still_pass": {
+        "reviewer": "four_batch_subagent_pass",
+        "visual_hold": 4,
+        "visual_direction": "holds_baseline",
+        "final_direction": "holds_baseline",
+        "shifted_after_metadata": false,
+        "calibration_note": "Batches 01-02 and 07-08 used a stricter visual threshold than 03-06."
+      },
+      "population_pass": {
+        "reviewer": "team1_holistic_population_review",
+        "bust_action": "slightly_smaller",
+        "cup_est": "34C",
+        "band_est": "34",
+        "frame_build": "tall_athletic",
+        "hang_target": "athletic_supported_natural",
+        "rationale": "Noelle reads as a tall_athletic frame in bull rider and pageant alum. Author bust class is medium. Lifestyle includes regular athletic or dance training. Round 1 size read large (larger). A house-large baseline looks heavy on this frame; propose 34C with natural support.",
+        "c_pre": 0.77,
+        "confidence_band": "medium"
+      },
+      "cross_team": {
+        "family_match": false,
+        "mapping": "stay_og and smaller_controlled fold to slightly_smaller; holds_baseline maps to hold_adjust_shape; larger_louder maps to scale_larger"
+      },
+      "media": {
+        "author_first_plate_is_video": true,
+        "author_has_video_plate": true,
+        "author_plates_missing": false
+      },
+      "canon_overwrite": false,
+      "review_status": "unreviewed"
+    },
+    {
+      "slug": "paige",
+      "age_years": 22,
+      "batch": "batch_06",
+      "still": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_06\\paige_00001_.png",
+      "author_bust_size_class": "medium",
+      "author_body": "hourglass",
+      "sister": "mira",
+      "exhibition": 32,
+      "intensity": 46,
+      "dominance": 36,
+      "still_pass": {
+        "reviewer": "four_batch_subagent_pass",
+        "visual_hold": 4,
+        "visual_direction": "holds_baseline",
+        "final_direction": "holds_baseline",
+        "shifted_after_metadata": false,
+        "calibration_note": "Batches 01-02 and 07-08 used a stricter visual threshold than 03-06."
+      },
+      "population_pass": {
+        "reviewer": "team1_holistic_population_review",
+        "bust_action": "slightly_smaller",
+        "cup_est": "32C",
+        "band_est": "32",
+        "frame_build": "athletic",
+        "hang_target": "athletic_supported_natural",
+        "rationale": "Paige reads as a athletic frame in skater and surfer, odd jobs. Author bust class is medium. Lifestyle includes regular athletic or dance training. Round 1 size read large (larger). A house-large baseline looks heavy on this frame; propose 32C with natural support.",
+        "c_pre": 0.82,
+        "confidence_band": "medium"
+      },
+      "cross_team": {
+        "family_match": false,
+        "mapping": "stay_og and smaller_controlled fold to slightly_smaller; holds_baseline maps to hold_adjust_shape; larger_louder maps to scale_larger"
+      },
+      "media": {
+        "author_first_plate_is_video": false,
+        "author_has_video_plate": false,
+        "author_plates_missing": false
+      },
+      "canon_overwrite": false,
+      "review_status": "unreviewed"
+    },
+    {
+      "slug": "phoenix",
+      "age_years": 23,
+      "batch": "batch_06",
+      "still": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_06\\phoenix_00001_.png",
+      "author_bust_size_class": "large",
+      "author_body": "hourglass",
+      "sister": "shadow",
+      "exhibition": 12,
+      "intensity": 50,
+      "dominance": 48,
+      "still_pass": {
+        "reviewer": "four_batch_subagent_pass",
+        "visual_hold": 4,
+        "visual_direction": "holds_baseline",
+        "final_direction": "holds_baseline",
+        "shifted_after_metadata": false,
+        "calibration_note": "Batches 01-02 and 07-08 used a stricter visual threshold than 03-06."
+      },
+      "population_pass": {
+        "reviewer": "team1_holistic_population_review",
+        "bust_action": "hold_adjust_shape",
+        "cup_est": "36D",
+        "band_est": "36",
+        "frame_build": "curvy",
+        "hang_target": "relaxed_heavy_drop",
+        "rationale": "Phoenix reads as a curvy frame in model and animal-care worker. Author bust class is large. Round 1 size read large (held). Size class is already close; keep 36D and spend the pass on hang, pole, and IMF.",
+        "c_pre": 0.82,
+        "confidence_band": "medium"
+      },
+      "cross_team": {
+        "family_match": true,
+        "mapping": "stay_og and smaller_controlled fold to slightly_smaller; holds_baseline maps to hold_adjust_shape; larger_louder maps to scale_larger"
+      },
+      "media": {
+        "author_first_plate_is_video": false,
+        "author_has_video_plate": false,
+        "author_plates_missing": false
+      },
+      "canon_overwrite": false,
+      "review_status": "unreviewed"
+    },
+    {
+      "slug": "qingyi",
+      "age_years": 23,
+      "batch": "batch_06",
+      "still": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_06\\qingyi_00001_.png",
+      "author_bust_size_class": "small",
+      "author_body": "hourglass",
+      "sister": "shadow",
+      "exhibition": 54,
+      "intensity": 56,
+      "dominance": 46,
+      "still_pass": {
+        "reviewer": "four_batch_subagent_pass",
+        "visual_hold": 3,
+        "visual_direction": "smaller_controlled",
+        "final_direction": "stay_og",
+        "shifted_after_metadata": true,
+        "calibration_note": "Batches 01-02 and 07-08 used a stricter visual threshold than 03-06."
+      },
+      "population_pass": {
+        "reviewer": "team1_holistic_population_review",
+        "bust_action": "scale_larger",
+        "cup_est": "34D",
+        "band_est": "34",
+        "frame_build": "curvy",
+        "hang_target": "natural_full_drop",
+        "rationale": "Qingyi reads as a curvy frame in master's student and influencer. Author bust class is small. Round 1 size read large (larger). Hourglass/curvy non-athletic frame can carry fuller natural volume than the author class; propose 34D.",
+        "c_pre": 0.95,
+        "confidence_band": "high"
+      },
+      "cross_team": {
+        "family_match": false,
+        "mapping": "stay_og and smaller_controlled fold to slightly_smaller; holds_baseline maps to hold_adjust_shape; larger_louder maps to scale_larger"
+      },
+      "media": {
+        "author_first_plate_is_video": false,
+        "author_has_video_plate": false,
+        "author_plates_missing": false
+      },
+      "canon_overwrite": false,
+      "review_status": "unreviewed"
+    },
+    {
+      "slug": "raegan",
+      "age_years": 21,
+      "batch": "batch_06",
+      "still": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_06\\raegan_00001_.png",
+      "author_bust_size_class": null,
+      "author_body": null,
+      "sister": "lyra",
+      "exhibition": 48,
+      "intensity": 62,
+      "dominance": 50,
+      "still_pass": {
+        "reviewer": "four_batch_subagent_pass",
+        "visual_hold": 4,
+        "visual_direction": "holds_baseline",
+        "final_direction": "holds_baseline",
+        "shifted_after_metadata": false,
+        "calibration_note": "Batches 01-02 and 07-08 used a stricter visual threshold than 03-06."
+      },
+      "population_pass": {
+        "reviewer": "team1_holistic_population_review",
+        "bust_action": "hold_adjust_shape",
+        "cup_est": "32C",
+        "band_est": "32",
+        "frame_build": "average",
+        "hang_target": "natural_soft",
+        "rationale": "Raegan reads as a average frame in student and drummer. Author bust class is unrecorded. Round 1 size read large. Size class is already close; keep 32C and spend the pass on hang, pole, and IMF.",
+        "c_pre": 0.35,
+        "confidence_band": "below_floor"
+      },
+      "cross_team": {
+        "family_match": true,
+        "mapping": "stay_og and smaller_controlled fold to slightly_smaller; holds_baseline maps to hold_adjust_shape; larger_louder maps to scale_larger"
+      },
+      "media": {
+        "author_first_plate_is_video": false,
+        "author_has_video_plate": false,
+        "author_plates_missing": true
+      },
+      "canon_overwrite": false,
+      "review_status": "unreviewed"
+    },
+    {
+      "slug": "raquel",
+      "age_years": 24,
+      "batch": "batch_06",
+      "still": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_06\\raquel_00001_.png",
+      "author_bust_size_class": "medium",
+      "author_body": "hourglass",
+      "sister": "mira",
+      "exhibition": 20,
+      "intensity": 40,
+      "dominance": 34,
+      "still_pass": {
+        "reviewer": "four_batch_subagent_pass",
+        "visual_hold": 4,
+        "visual_direction": "holds_baseline",
+        "final_direction": "smaller_controlled",
+        "shifted_after_metadata": true,
+        "calibration_note": "Batches 01-02 and 07-08 used a stricter visual threshold than 03-06."
+      },
+      "population_pass": {
+        "reviewer": "team1_holistic_population_review",
+        "bust_action": "hold_adjust_shape",
+        "cup_est": "36D",
+        "band_est": "36",
+        "frame_build": "curvy",
+        "hang_target": "natural_soft",
+        "rationale": "Raquel reads as a curvy frame in international supermodel. Author bust class is medium. Round 1 size read large (larger). Size class is already close; keep 36D and spend the pass on hang, pole, and IMF.",
+        "c_pre": 0.95,
+        "confidence_band": "high"
+      },
+      "cross_team": {
+        "family_match": false,
+        "mapping": "stay_og and smaller_controlled fold to slightly_smaller; holds_baseline maps to hold_adjust_shape; larger_louder maps to scale_larger"
+      },
+      "media": {
+        "author_first_plate_is_video": true,
+        "author_has_video_plate": true,
+        "author_plates_missing": false
+      },
+      "canon_overwrite": false,
+      "review_status": "unreviewed"
+    },
+    {
+      "slug": "rayven",
+      "age_years": 23,
+      "batch": "batch_06",
+      "still": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_06\\rayven_00001_.png",
+      "author_bust_size_class": "small",
+      "author_body": "hourglass",
+      "sister": "vael",
+      "exhibition": 40,
+      "intensity": 64,
+      "dominance": 38,
+      "still_pass": {
+        "reviewer": "four_batch_subagent_pass",
+        "visual_hold": 4,
+        "visual_direction": "holds_baseline",
+        "final_direction": "holds_baseline",
+        "shifted_after_metadata": false,
+        "calibration_note": "Batches 01-02 and 07-08 used a stricter visual threshold than 03-06."
+      },
+      "population_pass": {
+        "reviewer": "team1_holistic_population_review",
+        "bust_action": "slightly_smaller",
+        "cup_est": "30B",
+        "band_est": "30",
+        "frame_build": "petite",
+        "hang_target": "natural_soft",
+        "rationale": "Rayven reads as a petite frame in between jobs. Author bust class is small. Round 1 size read large (larger). A house-large baseline looks heavy on this frame; propose 30B with natural support.",
+        "c_pre": 1.0,
+        "confidence_band": "high"
+      },
+      "cross_team": {
+        "family_match": false,
+        "mapping": "stay_og and smaller_controlled fold to slightly_smaller; holds_baseline maps to hold_adjust_shape; larger_louder maps to scale_larger"
+      },
+      "media": {
+        "author_first_plate_is_video": false,
+        "author_has_video_plate": false,
+        "author_plates_missing": false
+      },
+      "canon_overwrite": false,
+      "review_status": "unreviewed"
+    },
+    {
+      "slug": "rowan",
+      "age_years": 25,
+      "batch": "batch_06",
+      "still": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_06\\rowan_00001_.png",
+      "author_bust_size_class": "small",
+      "author_body": "hourglass",
+      "sister": "thessa",
+      "exhibition": 46,
+      "intensity": 68,
+      "dominance": 52,
+      "still_pass": {
+        "reviewer": "four_batch_subagent_pass",
+        "visual_hold": 4,
+        "visual_direction": "holds_baseline",
+        "final_direction": "holds_baseline",
+        "shifted_after_metadata": false,
+        "calibration_note": "Batches 01-02 and 07-08 used a stricter visual threshold than 03-06."
+      },
+      "population_pass": {
+        "reviewer": "team1_holistic_population_review",
+        "bust_action": "slightly_smaller",
+        "cup_est": "34C",
+        "band_est": "34",
+        "frame_build": "tall_athletic",
+        "hang_target": "athletic_supported_natural",
+        "rationale": "Rowan reads as a tall_athletic frame in ecotourism firm owner. Author bust class is small. Lifestyle includes regular athletic or dance training. Round 1 size read large (larger). A house-large baseline looks heavy on this frame; propose 34C with natural support.",
+        "c_pre": 0.92,
+        "confidence_band": "high"
+      },
+      "cross_team": {
+        "family_match": false,
+        "mapping": "stay_og and smaller_controlled fold to slightly_smaller; holds_baseline maps to hold_adjust_shape; larger_louder maps to scale_larger"
+      },
+      "media": {
+        "author_first_plate_is_video": false,
+        "author_has_video_plate": false,
+        "author_plates_missing": false
+      },
+      "canon_overwrite": false,
+      "review_status": "unreviewed"
+    },
+    {
+      "slug": "roxy",
+      "age_years": 24,
+      "batch": "batch_06",
+      "still": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_06\\roxy_00001_.png",
+      "author_bust_size_class": "medium",
+      "author_body": "hourglass",
+      "sister": "vael",
+      "exhibition": 80,
+      "intensity": 84,
+      "dominance": 78,
+      "still_pass": {
+        "reviewer": "four_batch_subagent_pass",
+        "visual_hold": 4,
+        "visual_direction": "holds_baseline",
+        "final_direction": "larger_louder",
+        "shifted_after_metadata": true,
+        "calibration_note": "Batches 01-02 and 07-08 used a stricter visual threshold than 03-06."
+      },
+      "population_pass": {
+        "reviewer": "team1_holistic_population_review",
+        "bust_action": "hold_adjust_shape",
+        "cup_est": "34D",
+        "band_est": "34",
+        "frame_build": "curvy",
+        "hang_target": "natural_soft",
+        "rationale": "Roxy reads as a curvy frame in creator. Author bust class is medium. Round 1 size read large (larger). Size class is already close; keep 34D and spend the pass on hang, pole, and IMF.",
+        "c_pre": 0.9,
+        "confidence_band": "high"
+      },
+      "cross_team": {
+        "family_match": false,
+        "mapping": "stay_og and smaller_controlled fold to slightly_smaller; holds_baseline maps to hold_adjust_shape; larger_louder maps to scale_larger"
+      },
+      "media": {
+        "author_first_plate_is_video": true,
+        "author_has_video_plate": true,
+        "author_plates_missing": false
+      },
+      "canon_overwrite": false,
+      "review_status": "unreviewed"
+    },
+    {
+      "slug": "sable",
+      "age_years": 22,
+      "batch": "batch_06",
+      "still": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_06\\sable_00001_.png",
+      "author_bust_size_class": "small",
+      "author_body": "hourglass",
+      "sister": "witness",
+      "exhibition": 82,
+      "intensity": 60,
+      "dominance": 44,
+      "still_pass": {
+        "reviewer": "four_batch_subagent_pass",
+        "visual_hold": 4,
+        "visual_direction": "holds_baseline",
+        "final_direction": "larger_louder",
+        "shifted_after_metadata": true,
+        "calibration_note": "Batches 01-02 and 07-08 used a stricter visual threshold than 03-06."
+      },
+      "population_pass": {
+        "reviewer": "team1_holistic_population_review",
+        "bust_action": "scale_larger",
+        "cup_est": "34D",
+        "band_est": "34",
+        "frame_build": "curvy",
+        "hang_target": "natural_full_drop",
+        "rationale": "Sable reads as a curvy frame in cosplayer and creator. Author bust class is small. Round 1 size read large (larger). Hourglass/curvy non-athletic frame can carry fuller natural volume than the author class; propose 34D.",
+        "c_pre": 0.67,
+        "confidence_band": "medium"
+      },
+      "cross_team": {
+        "family_match": true,
+        "mapping": "stay_og and smaller_controlled fold to slightly_smaller; holds_baseline maps to hold_adjust_shape; larger_louder maps to scale_larger"
+      },
+      "media": {
+        "author_first_plate_is_video": true,
+        "author_has_video_plate": true,
+        "author_plates_missing": false
+      },
+      "canon_overwrite": false,
+      "review_status": "unreviewed"
+    },
+    {
+      "slug": "sam",
+      "age_years": 22,
+      "batch": "batch_07",
+      "still": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_07\\sam_00001_.png",
+      "author_bust_size_class": "large",
+      "author_body": "hourglass",
+      "sister": "ashara",
+      "exhibition": 28,
+      "intensity": 40,
+      "dominance": 34,
+      "still_pass": {
+        "reviewer": "four_batch_subagent_pass",
+        "visual_hold": 3,
+        "visual_direction": "smaller_controlled",
+        "final_direction": "smaller_controlled",
+        "shifted_after_metadata": false,
+        "calibration_note": "Batches 01-02 and 07-08 used a stricter visual threshold than 03-06."
+      },
+      "population_pass": {
+        "reviewer": "team1_holistic_population_review",
+        "bust_action": "slightly_smaller",
+        "cup_est": "30B",
+        "band_est": "30",
+        "frame_build": "petite",
+        "hang_target": "natural_soft",
+        "rationale": "Sam reads as a petite frame in assistant stage director. Author bust class is large. Round 1 size read large (held). A house-large baseline looks heavy on this frame; propose 30B with natural support.",
+        "c_pre": 0.9,
+        "confidence_band": "high"
+      },
+      "cross_team": {
+        "family_match": true,
+        "mapping": "stay_og and smaller_controlled fold to slightly_smaller; holds_baseline maps to hold_adjust_shape; larger_louder maps to scale_larger"
+      },
+      "media": {
+        "author_first_plate_is_video": true,
+        "author_has_video_plate": true,
+        "author_plates_missing": false
+      },
+      "canon_overwrite": false,
+      "review_status": "unreviewed"
+    },
+    {
+      "slug": "shiloh",
+      "age_years": 22,
+      "batch": "batch_07",
+      "still": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_07\\shiloh_00001_.png",
+      "author_bust_size_class": "medium",
+      "author_body": "hourglass",
+      "sister": "solenne",
+      "exhibition": 14,
+      "intensity": 36,
+      "dominance": 32,
+      "still_pass": {
+        "reviewer": "four_batch_subagent_pass",
+        "visual_hold": 3,
+        "visual_direction": "smaller_controlled",
+        "final_direction": "smaller_controlled",
+        "shifted_after_metadata": false,
+        "calibration_note": "Batches 01-02 and 07-08 used a stricter visual threshold than 03-06."
+      },
+      "population_pass": {
+        "reviewer": "team1_holistic_population_review",
+        "bust_action": "slightly_smaller",
+        "cup_est": "34C",
+        "band_est": "34",
+        "frame_build": "tall_athletic",
+        "hang_target": "athletic_supported_natural",
+        "rationale": "Shiloh reads as a tall_athletic frame in student, server, athlete. Author bust class is medium. Lifestyle includes regular athletic or dance training. Round 1 size read large (larger). A house-large baseline looks heavy on this frame; propose 34C with natural support.",
+        "c_pre": 0.85,
+        "confidence_band": "high"
+      },
+      "cross_team": {
+        "family_match": true,
+        "mapping": "stay_og and smaller_controlled fold to slightly_smaller; holds_baseline maps to hold_adjust_shape; larger_louder maps to scale_larger"
+      },
+      "media": {
+        "author_first_plate_is_video": false,
+        "author_has_video_plate": false,
+        "author_plates_missing": false
+      },
+      "canon_overwrite": false,
+      "review_status": "unreviewed"
+    },
+    {
+      "slug": "sienna",
+      "age_years": 22,
+      "batch": "batch_07",
+      "still": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_07\\sienna_00001_.png",
+      "author_bust_size_class": "large",
+      "author_body": "hourglass",
+      "sister": "witness",
+      "exhibition": 34,
+      "intensity": 52,
+      "dominance": 40,
+      "still_pass": {
+        "reviewer": "four_batch_subagent_pass",
+        "visual_hold": 3,
+        "visual_direction": "smaller_controlled",
+        "final_direction": "smaller_controlled",
+        "shifted_after_metadata": false,
+        "calibration_note": "Batches 01-02 and 07-08 used a stricter visual threshold than 03-06."
+      },
+      "population_pass": {
+        "reviewer": "team1_holistic_population_review",
+        "bust_action": "slightly_smaller",
+        "cup_est": "32C",
+        "band_est": "32",
+        "frame_build": "athletic",
+        "hang_target": "athletic_supported_natural",
+        "rationale": "Sienna reads as a athletic frame in pro surfer and vet tech. Author bust class is large. Lifestyle includes regular athletic or dance training. Round 1 size read large (held). A house-large baseline looks heavy on this frame; propose 32C with natural support.",
+        "c_pre": 1.0,
+        "confidence_band": "high"
+      },
+      "cross_team": {
+        "family_match": true,
+        "mapping": "stay_og and smaller_controlled fold to slightly_smaller; holds_baseline maps to hold_adjust_shape; larger_louder maps to scale_larger"
+      },
+      "media": {
+        "author_first_plate_is_video": true,
+        "author_has_video_plate": true,
+        "author_plates_missing": false
+      },
+      "canon_overwrite": false,
+      "review_status": "unreviewed"
+    },
+    {
+      "slug": "skye",
+      "age_years": 23,
+      "batch": "batch_07",
+      "still": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_07\\skye_00001_.png",
+      "author_bust_size_class": "large",
+      "author_body": "hourglass",
+      "sister": "mira",
+      "exhibition": 70,
+      "intensity": 72,
+      "dominance": 48,
+      "still_pass": {
+        "reviewer": "four_batch_subagent_pass",
+        "visual_hold": 3,
+        "visual_direction": "smaller_controlled",
+        "final_direction": "smaller_controlled",
+        "shifted_after_metadata": false,
+        "calibration_note": "Batches 01-02 and 07-08 used a stricter visual threshold than 03-06."
+      },
+      "population_pass": {
+        "reviewer": "team1_holistic_population_review",
+        "bust_action": "hold_adjust_shape",
+        "cup_est": "34D",
+        "band_est": "34",
+        "frame_build": "curvy",
+        "hang_target": "relaxed_heavy_drop",
+        "rationale": "Skye reads as a curvy frame in newly free creator. Author bust class is large. Round 1 size read large (held). Size class is already close; keep 34D and spend the pass on hang, pole, and IMF.",
+        "c_pre": 1.0,
+        "confidence_band": "high"
+      },
+      "cross_team": {
+        "family_match": false,
+        "mapping": "stay_og and smaller_controlled fold to slightly_smaller; holds_baseline maps to hold_adjust_shape; larger_louder maps to scale_larger"
+      },
+      "media": {
+        "author_first_plate_is_video": false,
+        "author_has_video_plate": true,
+        "author_plates_missing": false
+      },
+      "canon_overwrite": false,
+      "review_status": "unreviewed"
+    },
+    {
+      "slug": "sloan",
+      "age_years": 23,
+      "batch": "batch_07",
+      "still": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_07\\sloan_00001_.png",
+      "author_bust_size_class": "large",
+      "author_body": "hourglass",
+      "sister": "witness",
+      "exhibition": 80,
+      "intensity": 70,
+      "dominance": 50,
+      "still_pass": {
+        "reviewer": "four_batch_subagent_pass",
+        "visual_hold": 3,
+        "visual_direction": "smaller_controlled",
+        "final_direction": "smaller_controlled",
+        "shifted_after_metadata": false,
+        "calibration_note": "Batches 01-02 and 07-08 used a stricter visual threshold than 03-06."
+      },
+      "population_pass": {
+        "reviewer": "team1_holistic_population_review",
+        "bust_action": "slightly_smaller",
+        "cup_est": "30B",
+        "band_est": "30",
+        "frame_build": "petite",
+        "hang_target": "natural_soft",
+        "rationale": "Sloan reads as a petite frame in nursing student and creator. Author bust class is large. Round 1 size read large (held). A house-large baseline looks heavy on this frame; propose 30B with natural support.",
+        "c_pre": 0.92,
+        "confidence_band": "high"
+      },
+      "cross_team": {
+        "family_match": true,
+        "mapping": "stay_og and smaller_controlled fold to slightly_smaller; holds_baseline maps to hold_adjust_shape; larger_louder maps to scale_larger"
+      },
+      "media": {
+        "author_first_plate_is_video": true,
+        "author_has_video_plate": true,
+        "author_plates_missing": false
+      },
+      "canon_overwrite": false,
+      "review_status": "unreviewed"
+    },
+    {
+      "slug": "solana",
+      "age_years": 22,
+      "batch": "batch_07",
+      "still": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_07\\solana_00001_.png",
+      "author_bust_size_class": "small",
+      "author_body": "hourglass",
+      "sister": "mira",
+      "exhibition": 32,
+      "intensity": 40,
+      "dominance": 30,
+      "still_pass": {
+        "reviewer": "four_batch_subagent_pass",
+        "visual_hold": 3,
+        "visual_direction": "smaller_controlled",
+        "final_direction": "stay_og",
+        "shifted_after_metadata": true,
+        "calibration_note": "Batches 01-02 and 07-08 used a stricter visual threshold than 03-06."
+      },
+      "population_pass": {
+        "reviewer": "team1_holistic_population_review",
+        "bust_action": "slightly_smaller",
+        "cup_est": "30B",
+        "band_est": "30",
+        "frame_build": "petite",
+        "hang_target": "natural_soft",
+        "rationale": "Solana reads as a petite frame in cat-cafe volunteer and odd jobs. Author bust class is small. Round 1 size read large (larger). A house-large baseline looks heavy on this frame; propose 30B with natural support.",
+        "c_pre": 0.9,
+        "confidence_band": "high"
+      },
+      "cross_team": {
+        "family_match": true,
+        "mapping": "stay_og and smaller_controlled fold to slightly_smaller; holds_baseline maps to hold_adjust_shape; larger_louder maps to scale_larger"
+      },
+      "media": {
+        "author_first_plate_is_video": false,
+        "author_has_video_plate": false,
+        "author_plates_missing": false
+      },
+      "canon_overwrite": false,
+      "review_status": "unreviewed"
+    },
+    {
+      "slug": "soleil",
+      "age_years": 24,
+      "batch": "batch_07",
+      "still": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_07\\soleil_00001_.png",
+      "author_bust_size_class": "large",
+      "author_body": "hourglass",
+      "sister": "nyth",
+      "exhibition": 48,
+      "intensity": 66,
+      "dominance": 64,
+      "still_pass": {
+        "reviewer": "four_batch_subagent_pass",
+        "visual_hold": 4,
+        "visual_direction": "holds_baseline",
+        "final_direction": "holds_baseline",
+        "shifted_after_metadata": false,
+        "calibration_note": "Batches 01-02 and 07-08 used a stricter visual threshold than 03-06."
+      },
+      "population_pass": {
+        "reviewer": "team1_holistic_population_review",
+        "bust_action": "hold_adjust_shape",
+        "cup_est": "36D",
+        "band_est": "36",
+        "frame_build": "curvy",
+        "hang_target": "relaxed_heavy_drop",
+        "rationale": "Soleil reads as a curvy frame in high-end clothing retail. Author bust class is large. Round 1 size read large (held). Size class is already close; keep 36D and spend the pass on hang, pole, and IMF.",
+        "c_pre": 0.82,
+        "confidence_band": "medium"
+      },
+      "cross_team": {
+        "family_match": true,
+        "mapping": "stay_og and smaller_controlled fold to slightly_smaller; holds_baseline maps to hold_adjust_shape; larger_louder maps to scale_larger"
+      },
+      "media": {
+        "author_first_plate_is_video": false,
+        "author_has_video_plate": false,
+        "author_plates_missing": false
+      },
+      "canon_overwrite": false,
+      "review_status": "unreviewed"
+    },
+    {
+      "slug": "starr",
+      "age_years": 27,
+      "batch": "batch_07",
+      "still": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_07\\starr_00001_.png",
+      "author_bust_size_class": "small",
+      "author_body": "hourglass",
+      "sister": "vael",
+      "exhibition": 40,
+      "intensity": 76,
+      "dominance": 80,
+      "still_pass": {
+        "reviewer": "four_batch_subagent_pass",
+        "visual_hold": 3,
+        "visual_direction": "smaller_controlled",
+        "final_direction": "stay_og",
+        "shifted_after_metadata": true,
+        "calibration_note": "Batches 01-02 and 07-08 used a stricter visual threshold than 03-06."
+      },
+      "population_pass": {
+        "reviewer": "team1_holistic_population_review",
+        "bust_action": "slightly_smaller",
+        "cup_est": "32C",
+        "band_est": "32",
+        "frame_build": "athletic",
+        "hang_target": "athletic_supported_natural",
+        "rationale": "Starr reads as a athletic frame in star chef. Author bust class is small. Lifestyle includes regular athletic or dance training. Round 1 size read large (larger). A house-large baseline looks heavy on this frame; propose 32C with natural support.",
+        "c_pre": 0.92,
+        "confidence_band": "high"
+      },
+      "cross_team": {
+        "family_match": true,
+        "mapping": "stay_og and smaller_controlled fold to slightly_smaller; holds_baseline maps to hold_adjust_shape; larger_louder maps to scale_larger"
+      },
+      "media": {
+        "author_first_plate_is_video": true,
+        "author_has_video_plate": true,
+        "author_plates_missing": false
+      },
+      "canon_overwrite": false,
+      "review_status": "unreviewed"
+    },
+    {
+      "slug": "steph",
+      "age_years": 24,
+      "batch": "batch_07",
+      "still": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_07\\steph_00001_.png",
+      "author_bust_size_class": null,
+      "author_body": null,
+      "sister": "thessa",
+      "exhibition": 30,
+      "intensity": 48,
+      "dominance": 36,
+      "still_pass": {
+        "reviewer": "four_batch_subagent_pass",
+        "visual_hold": 3,
+        "visual_direction": "smaller_controlled",
+        "final_direction": "smaller_controlled",
+        "shifted_after_metadata": false,
+        "calibration_note": "Batches 01-02 and 07-08 used a stricter visual threshold than 03-06."
+      },
+      "population_pass": {
+        "reviewer": "team1_holistic_population_review",
+        "bust_action": "hold_adjust_shape",
+        "cup_est": "32C",
+        "band_est": "32",
+        "frame_build": "average",
+        "hang_target": "natural_soft",
+        "rationale": "Steph reads as a average frame in administrative assistant. Author bust class is unrecorded. Round 1 size read large. Size class is already close; keep 32C and spend the pass on hang, pole, and IMF.",
+        "c_pre": 0.53,
+        "confidence_band": "low"
+      },
+      "cross_team": {
+        "family_match": false,
+        "mapping": "stay_og and smaller_controlled fold to slightly_smaller; holds_baseline maps to hold_adjust_shape; larger_louder maps to scale_larger"
+      },
+      "media": {
+        "author_first_plate_is_video": false,
+        "author_has_video_plate": false,
+        "author_plates_missing": true
+      },
+      "canon_overwrite": false,
+      "review_status": "unreviewed"
+    },
+    {
+      "slug": "tanya",
+      "age_years": 22,
+      "batch": "batch_07",
+      "still": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_07\\tanya_00001_.png",
+      "author_bust_size_class": "small",
+      "author_body": "hourglass",
+      "sister": "thessa",
+      "exhibition": 42,
+      "intensity": 62,
+      "dominance": 60,
+      "still_pass": {
+        "reviewer": "four_batch_subagent_pass",
+        "visual_hold": 3,
+        "visual_direction": "smaller_controlled",
+        "final_direction": "stay_og",
+        "shifted_after_metadata": true,
+        "calibration_note": "Batches 01-02 and 07-08 used a stricter visual threshold than 03-06."
+      },
+      "population_pass": {
+        "reviewer": "team1_holistic_population_review",
+        "bust_action": "slightly_smaller",
+        "cup_est": "32C",
+        "band_est": "32",
+        "frame_build": "athletic",
+        "hang_target": "athletic_supported_natural",
+        "rationale": "Tanya reads as a athletic frame in laid-off engineer and creator. Author bust class is small. Lifestyle includes regular athletic or dance training. Round 1 size read large (larger). A house-large baseline looks heavy on this frame; propose 32C with natural support.",
+        "c_pre": 0.9,
+        "confidence_band": "high"
+      },
+      "cross_team": {
+        "family_match": true,
+        "mapping": "stay_og and smaller_controlled fold to slightly_smaller; holds_baseline maps to hold_adjust_shape; larger_louder maps to scale_larger"
+      },
+      "media": {
+        "author_first_plate_is_video": false,
+        "author_has_video_plate": false,
+        "author_plates_missing": false
+      },
+      "canon_overwrite": false,
+      "review_status": "unreviewed"
+    },
+    {
+      "slug": "taryn",
+      "age_years": 23,
+      "batch": "batch_08",
+      "still": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_08\\taryn_00001_.png",
+      "author_bust_size_class": "small",
+      "author_body": "hourglass",
+      "sister": "shadow",
+      "exhibition": 36,
+      "intensity": 48,
+      "dominance": 40,
+      "still_pass": {
+        "reviewer": "four_batch_subagent_pass",
+        "visual_hold": 3,
+        "visual_direction": "smaller_controlled",
+        "final_direction": "stay_og",
+        "shifted_after_metadata": true,
+        "calibration_note": "Batches 01-02 and 07-08 used a stricter visual threshold than 03-06."
+      },
+      "population_pass": {
+        "reviewer": "team1_holistic_population_review",
+        "bust_action": "scale_larger",
+        "cup_est": "34D",
+        "band_est": "34",
+        "frame_build": "curvy",
+        "hang_target": "natural_full_drop",
+        "rationale": "Taryn reads as a curvy frame in creator. Author bust class is small. Round 1 size read large (larger). Hourglass/curvy non-athletic frame can carry fuller natural volume than the author class; propose 34D.",
+        "c_pre": 0.85,
+        "confidence_band": "high"
+      },
+      "cross_team": {
+        "family_match": false,
+        "mapping": "stay_og and smaller_controlled fold to slightly_smaller; holds_baseline maps to hold_adjust_shape; larger_louder maps to scale_larger"
+      },
+      "media": {
+        "author_first_plate_is_video": false,
+        "author_has_video_plate": false,
+        "author_plates_missing": false
+      },
+      "canon_overwrite": false,
+      "review_status": "unreviewed"
+    },
+    {
+      "slug": "tessa",
+      "age_years": 24,
+      "batch": "batch_08",
+      "still": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_08\\tessa_00001_.png",
+      "author_bust_size_class": "small",
+      "author_body": "hourglass",
+      "sister": "ashara",
+      "exhibition": 40,
+      "intensity": 60,
+      "dominance": 58,
+      "still_pass": {
+        "reviewer": "four_batch_subagent_pass",
+        "visual_hold": 3,
+        "visual_direction": "smaller_controlled",
+        "final_direction": "stay_og",
+        "shifted_after_metadata": true,
+        "calibration_note": "Batches 01-02 and 07-08 used a stricter visual threshold than 03-06."
+      },
+      "population_pass": {
+        "reviewer": "team1_holistic_population_review",
+        "bust_action": "slightly_smaller",
+        "cup_est": "30B",
+        "band_est": "30",
+        "frame_build": "petite",
+        "hang_target": "natural_soft",
+        "rationale": "Tessa reads as a petite frame in occult-shop clerk and creator. Author bust class is small. Round 1 size read large (larger). A house-large baseline looks heavy on this frame; propose 30B with natural support.",
+        "c_pre": 0.92,
+        "confidence_band": "high"
+      },
+      "cross_team": {
+        "family_match": true,
+        "mapping": "stay_og and smaller_controlled fold to slightly_smaller; holds_baseline maps to hold_adjust_shape; larger_louder maps to scale_larger"
+      },
+      "media": {
+        "author_first_plate_is_video": false,
+        "author_has_video_plate": true,
+        "author_plates_missing": false
+      },
+      "canon_overwrite": false,
+      "review_status": "unreviewed"
+    },
+    {
+      "slug": "trinity",
+      "age_years": 26,
+      "batch": "batch_08",
+      "still": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_08\\trinity_00001_.png",
+      "author_bust_size_class": "medium",
+      "author_body": "hourglass",
+      "sister": "nyth",
+      "exhibition": 22,
+      "intensity": 68,
+      "dominance": 70,
+      "still_pass": {
+        "reviewer": "four_batch_subagent_pass",
+        "visual_hold": 4,
+        "visual_direction": "holds_baseline",
+        "final_direction": "smaller_controlled",
+        "shifted_after_metadata": true,
+        "calibration_note": "Batches 01-02 and 07-08 used a stricter visual threshold than 03-06."
+      },
+      "population_pass": {
+        "reviewer": "team1_holistic_population_review",
+        "bust_action": "slightly_smaller",
+        "cup_est": "34C",
+        "band_est": "34",
+        "frame_build": "tall_athletic",
+        "hang_target": "athletic_supported_natural",
+        "rationale": "Trinity reads as a tall_athletic frame in Indigenous-rights lobbyist. Author bust class is medium. Lifestyle includes regular athletic or dance training. Round 1 size read large (larger). A house-large baseline looks heavy on this frame; propose 34C with natural support.",
+        "c_pre": 0.67,
+        "confidence_band": "medium"
+      },
+      "cross_team": {
+        "family_match": true,
+        "mapping": "stay_og and smaller_controlled fold to slightly_smaller; holds_baseline maps to hold_adjust_shape; larger_louder maps to scale_larger"
+      },
+      "media": {
+        "author_first_plate_is_video": false,
+        "author_has_video_plate": false,
+        "author_plates_missing": false
+      },
+      "canon_overwrite": false,
+      "review_status": "unreviewed"
+    },
+    {
+      "slug": "trish",
+      "age_years": 23,
+      "batch": "batch_08",
+      "still": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_08\\trish_00001_.png",
+      "author_bust_size_class": "small",
+      "author_body": "hourglass",
+      "sister": "thessa",
+      "exhibition": 50,
+      "intensity": 64,
+      "dominance": 46,
+      "still_pass": {
+        "reviewer": "four_batch_subagent_pass",
+        "visual_hold": 3,
+        "visual_direction": "smaller_controlled",
+        "final_direction": "stay_og",
+        "shifted_after_metadata": true,
+        "calibration_note": "Batches 01-02 and 07-08 used a stricter visual threshold than 03-06."
+      },
+      "population_pass": {
+        "reviewer": "team1_holistic_population_review",
+        "bust_action": "slightly_smaller",
+        "cup_est": "34C",
+        "band_est": "34",
+        "frame_build": "tall_athletic",
+        "hang_target": "athletic_supported_natural",
+        "rationale": "Trish reads as a tall_athletic frame in car mechanic. Author bust class is small. Lifestyle includes regular athletic or dance training. Round 1 size read large (larger). A house-large baseline looks heavy on this frame; propose 34C with natural support.",
+        "c_pre": 1.0,
+        "confidence_band": "high"
+      },
+      "cross_team": {
+        "family_match": true,
+        "mapping": "stay_og and smaller_controlled fold to slightly_smaller; holds_baseline maps to hold_adjust_shape; larger_louder maps to scale_larger"
+      },
+      "media": {
+        "author_first_plate_is_video": false,
+        "author_has_video_plate": true,
+        "author_plates_missing": false
+      },
+      "canon_overwrite": false,
+      "review_status": "unreviewed"
+    },
+    {
+      "slug": "valeria",
+      "age_years": 23,
+      "batch": "batch_08",
+      "still": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_08\\valeria_00001_.png",
+      "author_bust_size_class": "small",
+      "author_body": "slim",
+      "sister": "nyth",
+      "exhibition": 36,
+      "intensity": 60,
+      "dominance": 62,
+      "still_pass": {
+        "reviewer": "four_batch_subagent_pass",
+        "visual_hold": 4,
+        "visual_direction": "holds_baseline",
+        "final_direction": "stay_og",
+        "shifted_after_metadata": true,
+        "calibration_note": "Batches 01-02 and 07-08 used a stricter visual threshold than 03-06."
+      },
+      "population_pass": {
+        "reviewer": "team1_holistic_population_review",
+        "bust_action": "slightly_smaller",
+        "cup_est": "34C",
+        "band_est": "34",
+        "frame_build": "slim",
+        "hang_target": "natural_soft",
+        "rationale": "Valeria reads as a slim frame in corporate strategist. Author bust class is small. Round 1 size read large (larger). A house-large baseline looks heavy on this frame; propose 34C with natural support.",
+        "c_pre": 1.0,
+        "confidence_band": "high"
+      },
+      "cross_team": {
+        "family_match": true,
+        "mapping": "stay_og and smaller_controlled fold to slightly_smaller; holds_baseline maps to hold_adjust_shape; larger_louder maps to scale_larger"
+      },
+      "media": {
+        "author_first_plate_is_video": false,
+        "author_has_video_plate": false,
+        "author_plates_missing": false
+      },
+      "canon_overwrite": false,
+      "review_status": "unreviewed"
+    },
+    {
+      "slug": "xara",
+      "age_years": 22,
+      "batch": "batch_08",
+      "still": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_08\\xara_00001_.png",
+      "author_bust_size_class": "small",
+      "author_body": "hourglass",
+      "sister": "solenne",
+      "exhibition": 30,
+      "intensity": 42,
+      "dominance": 34,
+      "still_pass": {
+        "reviewer": "four_batch_subagent_pass",
+        "visual_hold": 3,
+        "visual_direction": "smaller_controlled",
+        "final_direction": "stay_og",
+        "shifted_after_metadata": true,
+        "calibration_note": "Batches 01-02 and 07-08 used a stricter visual threshold than 03-06."
+      },
+      "population_pass": {
+        "reviewer": "team1_holistic_population_review",
+        "bust_action": "slightly_smaller",
+        "cup_est": "30B",
+        "band_est": "30",
+        "frame_build": "petite",
+        "hang_target": "natural_soft",
+        "rationale": "Xara reads as a petite frame in student aiming at pharmacy. Author bust class is small. Round 1 size read large (larger). A house-large baseline looks heavy on this frame; propose 30B with natural support.",
+        "c_pre": 0.82,
+        "confidence_band": "medium"
+      },
+      "cross_team": {
+        "family_match": true,
+        "mapping": "stay_og and smaller_controlled fold to slightly_smaller; holds_baseline maps to hold_adjust_shape; larger_louder maps to scale_larger"
+      },
+      "media": {
+        "author_first_plate_is_video": true,
+        "author_has_video_plate": true,
+        "author_plates_missing": false
+      },
+      "canon_overwrite": false,
+      "review_status": "unreviewed"
+    },
+    {
+      "slug": "yelena",
+      "age_years": 23,
+      "batch": "batch_08",
+      "still": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_08\\yelena_00001_.png",
+      "author_bust_size_class": "small",
+      "author_body": "hourglass",
+      "sister": "nyth",
+      "exhibition": 24,
+      "intensity": 64,
+      "dominance": 56,
+      "still_pass": {
+        "reviewer": "four_batch_subagent_pass",
+        "visual_hold": 3,
+        "visual_direction": "smaller_controlled",
+        "final_direction": "stay_og",
+        "shifted_after_metadata": true,
+        "calibration_note": "Batches 01-02 and 07-08 used a stricter visual threshold than 03-06."
+      },
+      "population_pass": {
+        "reviewer": "team1_holistic_population_review",
+        "bust_action": "scale_larger",
+        "cup_est": "36D",
+        "band_est": "36",
+        "frame_build": "curvy",
+        "hang_target": "natural_full_drop",
+        "rationale": "Yelena reads as a curvy frame in math graduate student. Author bust class is small. Round 1 size read large (larger). Hourglass/curvy non-athletic frame can carry fuller natural volume than the author class; propose 36D.",
+        "c_pre": 1.0,
+        "confidence_band": "high"
+      },
+      "cross_team": {
+        "family_match": false,
+        "mapping": "stay_og and smaller_controlled fold to slightly_smaller; holds_baseline maps to hold_adjust_shape; larger_louder maps to scale_larger"
+      },
+      "media": {
+        "author_first_plate_is_video": false,
+        "author_has_video_plate": false,
+        "author_plates_missing": false
+      },
+      "canon_overwrite": false,
+      "review_status": "unreviewed"
+    },
+    {
+      "slug": "zoe",
+      "age_years": 24,
+      "batch": "batch_08",
+      "still": "D:\\.121_Studio_Media\\.01_StudioShoot\\rly_bust_baseline\\batch_08\\zoe_00001_.png",
+      "author_bust_size_class": "large",
+      "author_body": "hourglass",
+      "sister": "witness",
+      "exhibition": 54,
+      "intensity": 62,
+      "dominance": 50,
+      "still_pass": {
+        "reviewer": "four_batch_subagent_pass",
+        "visual_hold": 3,
+        "visual_direction": "smaller_controlled",
+        "final_direction": "smaller_controlled",
+        "shifted_after_metadata": false,
+        "calibration_note": "Batches 01-02 and 07-08 used a stricter visual threshold than 03-06."
+      },
+      "population_pass": {
+        "reviewer": "team1_holistic_population_review",
+        "bust_action": "hold_adjust_shape",
+        "cup_est": "34D",
+        "band_est": "34",
+        "frame_build": "curvy",
+        "hang_target": "relaxed_heavy_drop",
+        "rationale": "Zoe reads as a curvy frame in newly free creator. Author bust class is large. Round 1 size read large (held). Size class is already close; keep 34D and spend the pass on hang, pole, and IMF.",
+        "c_pre": 0.92,
+        "confidence_band": "high"
+      },
+      "cross_team": {
+        "family_match": false,
+        "mapping": "stay_og and smaller_controlled fold to slightly_smaller; holds_baseline maps to hold_adjust_shape; larger_louder maps to scale_larger"
+      },
+      "media": {
+        "author_first_plate_is_video": true,
+        "author_has_video_plate": true,
+        "author_plates_missing": false
+      },
+      "canon_overwrite": false,
+      "review_status": "unreviewed"
+    }
+  ]
+}

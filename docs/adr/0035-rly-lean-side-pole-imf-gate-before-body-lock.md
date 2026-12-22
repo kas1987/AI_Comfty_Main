@@ -1,7 +1,7 @@
 # ADR 0035: Lean-side pole and IMF gate before locking any RLY Veil body
 
 - **Status:** Proposed
-- **Implementation:** In progress (`scripts/rly_bust_round2.py` `side-pole-sweep`, `docs/rly/bust_shelf_lab.md`)
+- **Implementation:** Rendered 30/30 side-pole stills + 57/57 pure-side series, HITL dual-view lock open (`scripts/rly_bust_round2.py` `side-pole-sweep`, `scripts/rly_bust_side_series.py`, `docs/rly/bust_shelf_lab.md`)
 - **Verified by:** `python scripts/rly_bust_round2.py status`, `python scripts/rly_atlas_bust_refs.py validate`, `python scripts/audit_adrs.py --strict`
 - **Date:** 2026-12-21
 - **Decision owners:** Not recorded (proposed during overnight orchestration 2026-12-21/22)
@@ -46,3 +46,5 @@ and IMF.
 - `python scripts/rly_bust_round2.py status`
 - `python scripts/rly_atlas_bust_refs.py validate`
 - `python scripts/audit_adrs.py --strict`
+
+> **Evidence note (2026-12-22):** Round 2 `SIDE_ACTION` produced a backward-lean defect (flagged in Round 2 summary). The later 57/57 matched pure-side series (`docs/rly/bust_side_series/SUMMARY.md`) is now the cleaner evidence lane, still `review_status: unreviewed` pending human HITL lock.

@@ -1,10 +1,10 @@
 # ADR 0036: RLY holistic population review and pre-HITL confidence gating
 
-- **Status:** Proposed
-- **Implementation:** In progress (`scripts/rly_population_review.py`, `docs/rly/population_alignment.json`, `docs/rly/population_alignment.md`)
-- **Verified by:** `python scripts/audit_adrs.py --strict`
+- **Status:** Accepted
+- **Implementation:** Done (`scripts/rly_population_review.py`, `docs/rly/population_alignment.json`, `docs/rly/population_alignment.md`)
+- **Verified by:** `python scripts/rly_population_review.py validate`, `pytest scripts/hub_tests/test_rly_population_review.py`, `python scripts/audit_adrs.py --strict`
 - **Date:** 2026-12-21
-- **Decision owners:** Not recorded (proposed during overnight orchestration 2026-12-21/22)
+- **Decision owners:** User (auto-accept recommended) + Agent
 - **Supersedes:** None
 
 ## Context
@@ -53,9 +53,19 @@ Stage-1 measurements.
   Five, desire, Round 1 identity drift).
 - Prevents false confidence from schema-complete but template-filled cards.
 
+## Grilling Decisions (Auto-Accepted)
+
+- **Decision owners:** User (auto-accept recommended) + Agent
+- **Q1 — Accept landed report:** Accept. *Rationale:* `validate` and
+  pytest exist and `validate` returned OK on 2026-12-21. *Rejected:*
+  leave Proposed after the artifacts landed.
+- **Q2 — History ingest:** ADR 0040 stores a dated copy; this report
+  stays the producer. *Rationale:* keep one producer seam. *Rejected:*
+  make the viewer read the mutable report as history.
+
 ## Validation
 
+- `python scripts/rly_population_review.py validate`
+- `pytest scripts/hub_tests/test_rly_population_review.py`
 - `python scripts/audit_adrs.py --strict`
 - `python scripts/audit_rly_atlas.py --strict`
-- Planned gate once landed: `python scripts/rly_population_review.py validate`
-  and `pytest scripts/hub_tests/test_rly_population_review.py`.

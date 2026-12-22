@@ -29,6 +29,7 @@ SCRIPTS_DIR = Path(__file__).resolve().parent
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
+import rly_analysis_history  # noqa: E402
 from rly_active_roster import ACTIVE_COUNT, ARCHIVED_UNDER_21, is_archived_slug  # noqa: E402
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -1924,8 +1925,6 @@ def _refuse_frozen_write(path: Path) -> str | None:
         resolved.relative_to(analysis_root)
     except ValueError:
         return None
-    if resolved == PASS_V2_JSON.resolve():
-        return None
     return f"refusing to modify existing analysis path {path}"
 
 
@@ -1937,13 +1936,37 @@ def emit_pass_v2(
 ) -> tuple[dict[str, Any], Path, Path]:
     json_path = json_out or PASS_V2_JSON
     md_path = md_out or PASS_V2_MD
-    for target in (json_path, md_path):
+    resolved_json = json_path.resolve()
+    passes_dir = rly_analysis_history.passes_dir(rly_analysis_history.REPO_ROOT)
+    canonical_pass = (
+        resolved_json == PASS_V2_JSON.resolve() and resolved_json.parent == passes_dir.resolve()
+    )
+    if md_path.resolve() == resolved_json:
+        raise ValueError("pass JSON and Markdown outputs must be different paths")
+    if canonical_pass and json_path.exists():
+        raise ValueError(f"refusing to overwrite frozen snapshot {json_path}")
+    targets = (md_path,) if canonical_pass else (json_path, md_path)
+    for target in targets:
         reason = _refuse_frozen_write(target)
         if reason:
             raise ValueError(reason)
     payload = build_band_v2_pass(load_frozen_v1_report(v1_path) if v1_path else None)
-    write_json(json_path, payload)
+    if canonical_pass:
+        json_path.parent.mkdir(parents=True, exist_ok=True)
+        try:
+            with json_path.open("x", encoding="utf-8") as stream:
+                stream.write(json.dumps(payload, indent=2, ensure_ascii=False) + "\n")
+        except FileExistsError as exc:
+            raise ValueError(f"refusing to overwrite frozen snapshot {json_path}") from exc
+    else:
+        write_json(json_path, payload)
     write_text(md_path, render_band_v2_markdown(payload))
+    if canonical_pass:
+        errors = rly_analysis_history.rebuild()
+        if errors:
+            json_path.unlink(missing_ok=True)
+            md_path.unlink(missing_ok=True)
+            raise ValueError(f"analysis history rebuild failed: {'; '.join(errors)}")
     return payload, json_path, md_path
 
 
