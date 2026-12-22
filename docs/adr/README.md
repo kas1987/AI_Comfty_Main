@@ -48,6 +48,15 @@ Sibling homes that outrank this repo on their own subjects:
 | `docs/adr/0028-rly-hitl-lived-in-review.md` | RLY profile work includes a timestamped HITL lived-in review | Accepted 2026-12-21; User + Agent; first five-profile review recorded |
 | `docs/adr/0029-rly-hitl-profile-viewer.md` | RLY HITL review uses a local Vite and Rust profile viewer | Accepted 2026-12-21; User + Agent; viewer landed |
 | `docs/adr/0030-rly-prompt-alignments.md` | RLY first-run prompt alignments pin author-card identity clauses | Accepted 2026-12-21; User + Agent; 82-card roster landed |
+| `docs/adr/0031-rly-atlas-bust-reference-compare.md` | RLY bust alignment compares against Atlas band and cup references | Accepted 2026-12-22; User + Agent; catalog, census, and compare graph landed |
+| `docs/adr/0032-rly-bust-baseline-ledger.md` | Adult RLY bust baseline uses one shared prompt and a rebuildable ledger | Accepted 2026-12-21; User + Agent; recipe, ledger, and projection landed |
+| `docs/adr/0033-rly-under-21-cards-are-archived.md` | Under-21 RLY cards leave the active roster | Accepted 2026-12-22; User + Agent; four cards archived |
+| `docs/adr/0034-rly-bust-baseline-round2-identity-clause-pin.md` | Round 2 bust baseline restores sanitized author appearance clause | Proposed 2026-12-21; overnight runner staged |
+| `docs/adr/0035-rly-lean-side-pole-imf-gate-before-body-lock.md` | Lean-side pole and IMF gate before locking any RLY Veil body | Proposed 2026-12-21; 5-recipe anchor sweep staged |
+| `docs/adr/0036-rly-lived-in-de-templating-and-confidence-gate.md` | Holistic population review, template-seam tracking, and `C_pre` gating | Proposed 2026-12-21; analyzer in flight |
+| `docs/adr/0037-rly-hitl-viewer-contract-and-notes-boundary.md` | RLY HITL viewer stays read-only canon with sidecar notes | Proposed 2026-12-21; clarifies ADR 0029 |
+| `docs/adr/0038-weekly-hub-maintenance-read-only-audit-hooks.md` | Weekly hub maintenance adds read-only ADR, workflow, and allowlist audits | Proposed 2026-12-21; allowlist auditor in flight |
+| `docs/adr/0039-chromatic-router-venv-and-overnight-gpu-contract.md` | Canonical Chromatic Router venv and overnight GPU coexistence contract | Proposed 2026-12-21; router venv verified live |
 
 ## Template
 

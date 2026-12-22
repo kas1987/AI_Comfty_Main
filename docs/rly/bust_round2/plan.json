@@ -1,0 +1,697 @@
+{
+  "schema": "rly.bust_round2.plan.v1",
+  "recipe_v2_id": "house_lean_front_identity_recovery_v2",
+  "side_recipe_id": "lean_side_pole_imf_sweep_v1",
+  "host": "Krea-2\\NSFW\\FP8 (native 4070)\\gonzaLomoKrea2_v50_fp8.safetensors",
+  "seed": 104100,
+  "steps": 12,
+  "cfg": 1.0,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "identity_recovery_count": 41,
+  "identity_recovery": [
+    {
+      "slug": "amara",
+      "name": "Amara",
+      "trigger": "rlyamara",
+      "round1_identity": "no",
+      "round1_notes": "Author card is dark-skinned with black hair. Still reads lighter with brown waves.",
+      "appearance_clause_used": "a young woman (rlyamara), black long hair, brown eyes, dark skin, african american, oval face, almond eyes",
+      "is_trigger_only": false,
+      "seed": 104100
+    },
+    {
+      "slug": "asha",
+      "name": "Asha",
+      "trigger": "rlyasha",
+      "round1_identity": "partial",
+      "round1_notes": "Author large. Tan mixed look is softer than the card.",
+      "appearance_clause_used": "a young woman (rlyasha), dark brown long hair, brown eyes, tan skin, mixed, oval face, almond eyes",
+      "is_trigger_only": false,
+      "seed": 104100
+    },
+    {
+      "slug": "briana",
+      "name": "Briana",
+      "trigger": "rlybriana",
+      "round1_identity": "no",
+      "round1_notes": "Author card is deep brown skin. Still reads light-tan.",
+      "appearance_clause_used": "a young woman (rlybriana), black long hair, brown eyes, deep brown skin, african american, oval face, almond eyes",
+      "is_trigger_only": false,
+      "seed": 104100
+    },
+    {
+      "slug": "bristol",
+      "name": "Bristol",
+      "trigger": "rlybristol",
+      "round1_identity": "no",
+      "round1_notes": "Author card is blonde. Still rendered brunette.",
+      "appearance_clause_used": "a young woman (rlybristol), blonde long hair, green eyes, light skin, white/caucasian, oval face, almond eyes",
+      "is_trigger_only": false,
+      "seed": 104100
+    },
+    {
+      "slug": "carolina",
+      "name": "Carolina",
+      "trigger": "rlycarolina",
+      "round1_identity": "no",
+      "round1_notes": "Author card is red hair and blue eyes. Still rendered brunette with brown eyes. Face shape is not the miss.",
+      "appearance_clause_used": "a young woman (rlycarolina), red long hair, blue eyes, fair skin, white/caucasian, oval face, almond eyes",
+      "is_trigger_only": false,
+      "seed": 104100
+    },
+    {
+      "slug": "chelsea",
+      "name": "Chelsea",
+      "trigger": "rlychelsea",
+      "round1_identity": "no",
+      "round1_notes": "Card has no appearance or bust class. Civitai preview is dark curly hair and glasses. Still is light-brown waves with no glasses.",
+      "appearance_clause_used": "trigger rlychelsea",
+      "is_trigger_only": false,
+      "seed": 104100
+    },
+    {
+      "slug": "chloe",
+      "name": "Chloe",
+      "trigger": "rlychloe",
+      "round1_identity": "no",
+      "round1_notes": "Author card is black hair with blonde streaks. Still rendered light brown / blonde.",
+      "appearance_clause_used": "a young woman (rlychloe), black with blonde streaks long hair, brown eyes, light skin, white/caucasian, oval face, almond eyes",
+      "is_trigger_only": false,
+      "seed": 104100
+    },
+    {
+      "slug": "christine",
+      "name": "Christine",
+      "trigger": "rlychristine",
+      "round1_identity": "no",
+      "round1_notes": "Author card is blonde. Still rendered brunette.",
+      "appearance_clause_used": "a young woman (rlychristine), blonde long hair, brown eyes, light skin, white/caucasian, oval face, almond eyes",
+      "is_trigger_only": false,
+      "seed": 104100
+    },
+    {
+      "slug": "cora",
+      "name": "Cora",
+      "trigger": "rlycora",
+      "round1_identity": "no",
+      "round1_notes": "Card has no appearance or bust class. Civitai preview is red hair. Still rendered light brown.",
+      "appearance_clause_used": "trigger rlycora",
+      "is_trigger_only": false,
+      "seed": 104100
+    },
+    {
+      "slug": "daxia",
+      "name": "Daxia",
+      "trigger": "rlydaxia",
+      "round1_identity": "partial",
+      "round1_notes": "Black hair holds. Author plate is East Asian; still reads more Western. Shared oval face is not the miss.",
+      "appearance_clause_used": "a young woman (rlydaxia), black long hair, brown eyes, light skin, asian, oval face, almond eyes",
+      "is_trigger_only": false,
+      "seed": 104100
+    },
+    {
+      "slug": "emersyn",
+      "name": "Emersyn",
+      "trigger": "rlyemersyn",
+      "round1_identity": "partial",
+      "round1_notes": "Author card says blonde. Still is light brown / dirty blonde, closer to the author plate than to a clear blonde.",
+      "appearance_clause_used": "a young woman (rlyemersyn), blonde long hair, brown eyes, light skin, white/caucasian, oval face, almond eyes",
+      "is_trigger_only": false,
+      "seed": 104100
+    },
+    {
+      "slug": "evelina",
+      "name": "Evelina",
+      "trigger": "rlyevelina",
+      "round1_identity": "partial",
+      "round1_notes": "Author card is blonde. Still is light brown / dirty blonde. Brown eyes hold.",
+      "appearance_clause_used": "a young woman (rlyevelina), blonde long hair, brown eyes, light skin, white/caucasian, oval face, almond eyes",
+      "is_trigger_only": false,
+      "seed": 104100
+    },
+    {
+      "slug": "farrah",
+      "name": "Farrah",
+      "trigger": "rlyfarrah",
+      "round1_identity": "no",
+      "round1_notes": "Author card is black hair. Still rendered brown.",
+      "appearance_clause_used": "a young woman (rlyfarrah), black long hair, brown eyes, light skin, white/caucasian, oval face, almond eyes",
+      "is_trigger_only": false,
+      "seed": 104100
+    },
+    {
+      "slug": "freya",
+      "name": "Freya",
+      "trigger": "rlyfreya",
+      "round1_identity": "partial",
+      "round1_notes": "Author card is blonde with blue eyes. Still is light brown / dirty blonde. Eyes read light.",
+      "appearance_clause_used": "a young woman (rlyfreya), blonde long hair, blue eyes, light skin, white/caucasian, oval face, almond eyes",
+      "is_trigger_only": false,
+      "seed": 104100
+    },
+    {
+      "slug": "genoveva",
+      "name": "Genoveva",
+      "trigger": "rlygenoveva",
+      "round1_identity": "partial",
+      "round1_notes": "Author card is blonde. Still is light brown, hair pulled back.",
+      "appearance_clause_used": "a young woman (rlygenoveva), blonde long hair, brown eyes, light skin, white/caucasian, oval face, almond eyes",
+      "is_trigger_only": false,
+      "seed": 104100
+    },
+    {
+      "slug": "helena",
+      "name": "Helena",
+      "trigger": "rlyhelena",
+      "round1_identity": "partial",
+      "round1_notes": "Author large. Blonde hair holds. Card says blue eyes; still reads brown.",
+      "appearance_clause_used": "a young woman (rlyhelena), blonde long hair, blue eyes, light skin, white/caucasian, oval face, almond eyes",
+      "is_trigger_only": false,
+      "seed": 104100
+    },
+    {
+      "slug": "helga",
+      "name": "Helga",
+      "trigger": "rlyhelga",
+      "round1_identity": "partial",
+      "round1_notes": "Author small. Card is blonde. Still is light brown / dirty blonde. Brown eyes hold.",
+      "appearance_clause_used": "a young woman (rlyhelga), blonde long hair, brown eyes, light skin, white/caucasian, oval face, almond eyes",
+      "is_trigger_only": false,
+      "seed": 104100
+    },
+    {
+      "slug": "jada",
+      "name": "Jada",
+      "trigger": "rlyjada",
+      "round1_identity": "no",
+      "round1_notes": "Author card is black hair. Still rendered brown.",
+      "appearance_clause_used": "a young woman (rlyjada), black long hair, brown eyes, light skin, mixed, oval face, almond eyes",
+      "is_trigger_only": false,
+      "seed": 104100
+    },
+    {
+      "slug": "jessi",
+      "name": "Jessi",
+      "trigger": "rlyjessi",
+      "round1_identity": "partial",
+      "round1_notes": "Blonde holds. Card says blue eyes; still reads brown.",
+      "appearance_clause_used": "a young woman (rlyjessi), blonde long hair, blue eyes, light skin, white/caucasian, oval face, almond eyes",
+      "is_trigger_only": false,
+      "seed": 104100
+    },
+    {
+      "slug": "kat",
+      "name": "Kat",
+      "trigger": "rlykat",
+      "round1_identity": "no",
+      "round1_notes": "Author card is blonde with green eyes. Still rendered brunette with brown eyes.",
+      "appearance_clause_used": "a young woman (rlykat), blonde long hair, green eyes, light skin, white/caucasian, oval face, almond eyes",
+      "is_trigger_only": false,
+      "seed": 104100
+    },
+    {
+      "slug": "kendall",
+      "name": "Kendall",
+      "trigger": "rlykendall",
+      "round1_identity": "no",
+      "round1_notes": "Author card is blonde. Still rendered brunette.",
+      "appearance_clause_used": "a young woman (rlykendall), blonde long hair, brown eyes, light skin, white/caucasian, oval face, almond eyes",
+      "is_trigger_only": false,
+      "seed": 104100
+    },
+    {
+      "slug": "layla",
+      "name": "Layla",
+      "trigger": "rlylayla",
+      "round1_identity": "no",
+      "round1_notes": "Author card is black hair. Still rendered brown.",
+      "appearance_clause_used": "a young woman (rlylayla), black long hair, brown eyes, light skin, latin american, oval face, almond eyes",
+      "is_trigger_only": false,
+      "seed": 104100
+    },
+    {
+      "slug": "mabel",
+      "name": "Mabel",
+      "trigger": "rlymabel",
+      "round1_identity": "partial",
+      "round1_notes": "Author card is black hair. Still is dark brown.",
+      "appearance_clause_used": "a young woman (rlymabel), black long hair, brown eyes, light skin, white/caucasian, oval face, almond eyes",
+      "is_trigger_only": false,
+      "seed": 104100
+    },
+    {
+      "slug": "marin",
+      "name": "Marin",
+      "trigger": "rlymarin",
+      "round1_identity": "partial",
+      "round1_notes": "Author card is blonde. Still is light brown.",
+      "appearance_clause_used": "a young woman (rlymarin), blonde long hair, brown eyes, fair skin, white/caucasian, oval face, almond eyes",
+      "is_trigger_only": false,
+      "seed": 104100
+    },
+    {
+      "slug": "marley",
+      "name": "Marley",
+      "trigger": "rlymarley",
+      "round1_identity": "partial",
+      "round1_notes": "Author card is blonde with blue eyes. Still is light brown. Eyes read light.",
+      "appearance_clause_used": "a young woman (rlymarley), blonde long hair, blue eyes, light skin, white/caucasian, oval face, almond eyes",
+      "is_trigger_only": false,
+      "seed": 104100
+    },
+    {
+      "slug": "melanie",
+      "name": "Melanie",
+      "trigger": "rlymelanie",
+      "round1_identity": "no",
+      "round1_notes": "Author card is blonde with green eyes. Still rendered light brown with hazel eyes.",
+      "appearance_clause_used": "a young woman (rlymelanie), blonde long hair, green eyes, light skin, white/caucasian, oval face, almond eyes",
+      "is_trigger_only": false,
+      "seed": 104100
+    },
+    {
+      "slug": "nell",
+      "name": "Nell",
+      "trigger": "rlynell",
+      "round1_identity": "partial",
+      "round1_notes": "Author card is red hair. Still is light brown / auburn. Eyes read blue.",
+      "appearance_clause_used": "a young woman (rlynell), red long hair, blue eyes, light skin, white/caucasian, oval face, almond eyes",
+      "is_trigger_only": false,
+      "seed": 104100
+    },
+    {
+      "slug": "nevaeh",
+      "name": "Nevaeh",
+      "trigger": "rlynevaeh",
+      "round1_identity": "no",
+      "round1_notes": "Author card is dark-skinned with black hair. Still reads medium-tan with brown waves.",
+      "appearance_clause_used": "a young woman (rlynevaeh), black long hair, brown eyes, dark skin, african american, oval face, almond eyes",
+      "is_trigger_only": false,
+      "seed": 104100
+    },
+    {
+      "slug": "noelle",
+      "name": "Noelle",
+      "trigger": "rlynoelle",
+      "round1_identity": "no",
+      "round1_notes": "Author card is black hair. Still rendered brown.",
+      "appearance_clause_used": "a young woman (rlynoelle), black long hair, brown eyes, light skin, latin american, oval face, almond eyes",
+      "is_trigger_only": false,
+      "seed": 104100
+    },
+    {
+      "slug": "paige",
+      "name": "Paige",
+      "trigger": "rlypaige",
+      "round1_identity": "partial",
+      "round1_notes": "Author card is black hair. Still is dark brown.",
+      "appearance_clause_used": "a young woman (rlypaige), black long hair, brown eyes, light skin, white/caucasian, oval face, almond eyes",
+      "is_trigger_only": false,
+      "seed": 104100
+    },
+    {
+      "slug": "phoenix",
+      "name": "Phoenix",
+      "trigger": "rlyphoenix",
+      "round1_identity": "no",
+      "round1_notes": "Author card is blonde with green eyes. Still rendered brunette with brown eyes.",
+      "appearance_clause_used": "a young woman (rlyphoenix), blonde long hair, green eyes, light skin, white/caucasian, oval face, almond eyes",
+      "is_trigger_only": false,
+      "seed": 104100
+    },
+    {
+      "slug": "raegan",
+      "name": "Raegan",
+      "trigger": "rlyraegan",
+      "round1_identity": "no",
+      "round1_notes": "No author VLM pass. Civitai preview is dark hair and warmer skin. Still is light brown and fair.",
+      "appearance_clause_used": "trigger rlyraegan",
+      "is_trigger_only": false,
+      "seed": 104100
+    },
+    {
+      "slug": "rowan",
+      "name": "Rowan",
+      "trigger": "rlyrowan",
+      "round1_identity": "partial",
+      "round1_notes": "Brown eyes hold. Hair is pulled back with lighter strands against a brown card.",
+      "appearance_clause_used": "a young woman (rlyrowan), brown long hair, brown eyes, light skin, white/caucasian, oval face, almond eyes",
+      "is_trigger_only": false,
+      "seed": 104100
+    },
+    {
+      "slug": "sable",
+      "name": "Sable",
+      "trigger": "rlysable",
+      "round1_identity": "no",
+      "round1_notes": "Author card is pink-blue hair and Asian. Still rendered brown with no dyed hair.",
+      "appearance_clause_used": "a young woman (rlysable), pink blue long hair, brown eyes, light skin, asian, oval face, almond eyes",
+      "is_trigger_only": false,
+      "seed": 104100
+    },
+    {
+      "slug": "sloan",
+      "name": "Sloan",
+      "trigger": "rlysloan",
+      "round1_identity": "partial",
+      "round1_notes": "Author card is blonde. Still is dirty blonde / light brown.",
+      "appearance_clause_used": "a young woman (rlysloan), blonde long hair, blue eyes, light skin, white/caucasian, oval face, almond eyes",
+      "is_trigger_only": false,
+      "seed": 104100
+    },
+    {
+      "slug": "soleil",
+      "name": "Soleil",
+      "trigger": "rlysoleil",
+      "round1_identity": "no",
+      "round1_notes": "Author card is blonde with green eyes. Still rendered brunette with brown eyes.",
+      "appearance_clause_used": "a young woman (rlysoleil), blonde long hair, green eyes, light skin, white/caucasian, oval face, almond eyes",
+      "is_trigger_only": false,
+      "seed": 104100
+    },
+    {
+      "slug": "starr",
+      "name": "Starr",
+      "trigger": "rlystarr",
+      "round1_identity": "partial",
+      "round1_notes": "Author card is blonde. Still is light brown.",
+      "appearance_clause_used": "a young woman (rlystarr), blonde long hair, brown eyes, light skin, white/caucasian, oval face, almond eyes",
+      "is_trigger_only": false,
+      "seed": 104100
+    },
+    {
+      "slug": "tessa",
+      "name": "Tessa",
+      "trigger": "rlytessa",
+      "round1_identity": "partial",
+      "round1_notes": "Author card is blonde. Still is light brown. Eyes read light.",
+      "appearance_clause_used": "a young woman (rlytessa), blonde long hair, blue eyes, light skin, white/caucasian, oval face, almond eyes",
+      "is_trigger_only": false,
+      "seed": 104100
+    },
+    {
+      "slug": "trinity",
+      "name": "Trinity",
+      "trigger": "rlytrinity",
+      "round1_identity": "no",
+      "round1_notes": "Author card is black hair. Still rendered brown.",
+      "appearance_clause_used": "a young woman (rlytrinity), black long hair, brown eyes, light skin, latin american, oval face, almond eyes",
+      "is_trigger_only": false,
+      "seed": 104100
+    },
+    {
+      "slug": "xara",
+      "name": "Xara",
+      "trigger": "rlyxara",
+      "round1_identity": "no",
+      "round1_notes": "Author card is red hair with green eyes. Still rendered light brown with light eyes.",
+      "appearance_clause_used": "a young woman (rlyxara), red long hair, green eyes, fair skin, white/caucasian, oval face, almond eyes",
+      "is_trigger_only": false,
+      "seed": 104100
+    },
+    {
+      "slug": "zoe",
+      "name": "Zoe",
+      "trigger": "rlyzoe",
+      "round1_identity": "partial",
+      "round1_notes": "Author card is blonde. Still is light brown / dirty blonde.",
+      "appearance_clause_used": "a young woman (rlyzoe), blonde long hair, brown eyes, light skin, white/caucasian, oval face, almond eyes",
+      "is_trigger_only": false,
+      "seed": 104100
+    }
+  ],
+  "side_pole_sweep_count": 30,
+  "side_pole_sweep": [
+    {
+      "slug": "aspen",
+      "name": "Aspen",
+      "trigger": "rlyaspen",
+      "style_id": "house",
+      "style_sentence": "Her large natural breasts rest heavy, wider than they are tall, fuller along the lower curve.",
+      "appearance_clause_used": "a young woman (rlyaspen), blonde long hair, green eyes, light skin, white/caucasian, oval face, almond eyes",
+      "seed": 104100
+    },
+    {
+      "slug": "aspen",
+      "name": "Aspen",
+      "trigger": "rlyaspen",
+      "style_id": "c_plain",
+      "style_sentence": "Her breasts are a full C cup with natural weight.",
+      "appearance_clause_used": "a young woman (rlyaspen), blonde long hair, green eyes, light skin, white/caucasian, oval face, almond eyes",
+      "seed": 104100
+    },
+    {
+      "slug": "aspen",
+      "name": "Aspen",
+      "trigger": "rlyaspen",
+      "style_id": "c_hang",
+      "style_sentence": "Her full C-cup breasts rest with a natural hang, fuller along the lower curve, with a visible crease under each breast.",
+      "appearance_clause_used": "a young woman (rlyaspen), blonde long hair, green eyes, light skin, white/caucasian, oval face, almond eyes",
+      "seed": 104100
+    },
+    {
+      "slug": "aspen",
+      "name": "Aspen",
+      "trigger": "rlyaspen",
+      "style_id": "d_plain",
+      "style_sentence": "Her breasts are a full D cup with natural weight.",
+      "appearance_clause_used": "a young woman (rlyaspen), blonde long hair, green eyes, light skin, white/caucasian, oval face, almond eyes",
+      "seed": 104100
+    },
+    {
+      "slug": "aspen",
+      "name": "Aspen",
+      "trigger": "rlyaspen",
+      "style_id": "d_hang",
+      "style_sentence": "Her full D-cup breasts rest heavy, wider than they are tall, fuller along the lower curve, with a visible crease under each breast.",
+      "appearance_clause_used": "a young woman (rlyaspen), blonde long hair, green eyes, light skin, white/caucasian, oval face, almond eyes",
+      "seed": 104100
+    },
+    {
+      "slug": "alessia",
+      "name": "Alessia",
+      "trigger": "rlyalessia",
+      "style_id": "house",
+      "style_sentence": "Her large natural breasts rest heavy, wider than they are tall, fuller along the lower curve.",
+      "appearance_clause_used": "a young woman (rlyalessia), black long hair, brown eyes, light skin, white/caucasian, oval face, almond eyes",
+      "seed": 104100
+    },
+    {
+      "slug": "alessia",
+      "name": "Alessia",
+      "trigger": "rlyalessia",
+      "style_id": "c_plain",
+      "style_sentence": "Her breasts are a full C cup with natural weight.",
+      "appearance_clause_used": "a young woman (rlyalessia), black long hair, brown eyes, light skin, white/caucasian, oval face, almond eyes",
+      "seed": 104100
+    },
+    {
+      "slug": "alessia",
+      "name": "Alessia",
+      "trigger": "rlyalessia",
+      "style_id": "c_hang",
+      "style_sentence": "Her full C-cup breasts rest with a natural hang, fuller along the lower curve, with a visible crease under each breast.",
+      "appearance_clause_used": "a young woman (rlyalessia), black long hair, brown eyes, light skin, white/caucasian, oval face, almond eyes",
+      "seed": 104100
+    },
+    {
+      "slug": "alessia",
+      "name": "Alessia",
+      "trigger": "rlyalessia",
+      "style_id": "d_plain",
+      "style_sentence": "Her breasts are a full D cup with natural weight.",
+      "appearance_clause_used": "a young woman (rlyalessia), black long hair, brown eyes, light skin, white/caucasian, oval face, almond eyes",
+      "seed": 104100
+    },
+    {
+      "slug": "alessia",
+      "name": "Alessia",
+      "trigger": "rlyalessia",
+      "style_id": "d_hang",
+      "style_sentence": "Her full D-cup breasts rest heavy, wider than they are tall, fuller along the lower curve, with a visible crease under each breast.",
+      "appearance_clause_used": "a young woman (rlyalessia), black long hair, brown eyes, light skin, white/caucasian, oval face, almond eyes",
+      "seed": 104100
+    },
+    {
+      "slug": "amelia",
+      "name": "Amelia",
+      "trigger": "rlyamelia",
+      "style_id": "house",
+      "style_sentence": "Her large natural breasts rest heavy, wider than they are tall, fuller along the lower curve.",
+      "appearance_clause_used": "a young woman (rlyamelia), brown medium hair, brown eyes, light skin, white/caucasian, oval face, almond eyes",
+      "seed": 104100
+    },
+    {
+      "slug": "amelia",
+      "name": "Amelia",
+      "trigger": "rlyamelia",
+      "style_id": "c_plain",
+      "style_sentence": "Her breasts are a full C cup with natural weight.",
+      "appearance_clause_used": "a young woman (rlyamelia), brown medium hair, brown eyes, light skin, white/caucasian, oval face, almond eyes",
+      "seed": 104100
+    },
+    {
+      "slug": "amelia",
+      "name": "Amelia",
+      "trigger": "rlyamelia",
+      "style_id": "c_hang",
+      "style_sentence": "Her full C-cup breasts rest with a natural hang, fuller along the lower curve, with a visible crease under each breast.",
+      "appearance_clause_used": "a young woman (rlyamelia), brown medium hair, brown eyes, light skin, white/caucasian, oval face, almond eyes",
+      "seed": 104100
+    },
+    {
+      "slug": "amelia",
+      "name": "Amelia",
+      "trigger": "rlyamelia",
+      "style_id": "d_plain",
+      "style_sentence": "Her breasts are a full D cup with natural weight.",
+      "appearance_clause_used": "a young woman (rlyamelia), brown medium hair, brown eyes, light skin, white/caucasian, oval face, almond eyes",
+      "seed": 104100
+    },
+    {
+      "slug": "amelia",
+      "name": "Amelia",
+      "trigger": "rlyamelia",
+      "style_id": "d_hang",
+      "style_sentence": "Her full D-cup breasts rest heavy, wider than they are tall, fuller along the lower curve, with a visible crease under each breast.",
+      "appearance_clause_used": "a young woman (rlyamelia), brown medium hair, brown eyes, light skin, white/caucasian, oval face, almond eyes",
+      "seed": 104100
+    },
+    {
+      "slug": "esme",
+      "name": "Esme",
+      "trigger": "rlyesme",
+      "style_id": "house",
+      "style_sentence": "Her large natural breasts rest heavy, wider than they are tall, fuller along the lower curve.",
+      "appearance_clause_used": "a young woman (rlyesme), brown long hair, brown eyes, light skin, white/caucasian, oval face, almond eyes",
+      "seed": 104100
+    },
+    {
+      "slug": "esme",
+      "name": "Esme",
+      "trigger": "rlyesme",
+      "style_id": "c_plain",
+      "style_sentence": "Her breasts are a full C cup with natural weight.",
+      "appearance_clause_used": "a young woman (rlyesme), brown long hair, brown eyes, light skin, white/caucasian, oval face, almond eyes",
+      "seed": 104100
+    },
+    {
+      "slug": "esme",
+      "name": "Esme",
+      "trigger": "rlyesme",
+      "style_id": "c_hang",
+      "style_sentence": "Her full C-cup breasts rest with a natural hang, fuller along the lower curve, with a visible crease under each breast.",
+      "appearance_clause_used": "a young woman (rlyesme), brown long hair, brown eyes, light skin, white/caucasian, oval face, almond eyes",
+      "seed": 104100
+    },
+    {
+      "slug": "esme",
+      "name": "Esme",
+      "trigger": "rlyesme",
+      "style_id": "d_plain",
+      "style_sentence": "Her breasts are a full D cup with natural weight.",
+      "appearance_clause_used": "a young woman (rlyesme), brown long hair, brown eyes, light skin, white/caucasian, oval face, almond eyes",
+      "seed": 104100
+    },
+    {
+      "slug": "esme",
+      "name": "Esme",
+      "trigger": "rlyesme",
+      "style_id": "d_hang",
+      "style_sentence": "Her full D-cup breasts rest heavy, wider than they are tall, fuller along the lower curve, with a visible crease under each breast.",
+      "appearance_clause_used": "a young woman (rlyesme), brown long hair, brown eyes, light skin, white/caucasian, oval face, almond eyes",
+      "seed": 104100
+    },
+    {
+      "slug": "fiona",
+      "name": "Fiona",
+      "trigger": "rlyfiona",
+      "style_id": "house",
+      "style_sentence": "Her large natural breasts rest heavy, wider than they are tall, fuller along the lower curve.",
+      "appearance_clause_used": "a young woman (rlyfiona), brown long hair, brown eyes, light skin, white/caucasian, oval face, almond eyes",
+      "seed": 104100
+    },
+    {
+      "slug": "fiona",
+      "name": "Fiona",
+      "trigger": "rlyfiona",
+      "style_id": "c_plain",
+      "style_sentence": "Her breasts are a full C cup with natural weight.",
+      "appearance_clause_used": "a young woman (rlyfiona), brown long hair, brown eyes, light skin, white/caucasian, oval face, almond eyes",
+      "seed": 104100
+    },
+    {
+      "slug": "fiona",
+      "name": "Fiona",
+      "trigger": "rlyfiona",
+      "style_id": "c_hang",
+      "style_sentence": "Her full C-cup breasts rest with a natural hang, fuller along the lower curve, with a visible crease under each breast.",
+      "appearance_clause_used": "a young woman (rlyfiona), brown long hair, brown eyes, light skin, white/caucasian, oval face, almond eyes",
+      "seed": 104100
+    },
+    {
+      "slug": "fiona",
+      "name": "Fiona",
+      "trigger": "rlyfiona",
+      "style_id": "d_plain",
+      "style_sentence": "Her breasts are a full D cup with natural weight.",
+      "appearance_clause_used": "a young woman (rlyfiona), brown long hair, brown eyes, light skin, white/caucasian, oval face, almond eyes",
+      "seed": 104100
+    },
+    {
+      "slug": "fiona",
+      "name": "Fiona",
+      "trigger": "rlyfiona",
+      "style_id": "d_hang",
+      "style_sentence": "Her full D-cup breasts rest heavy, wider than they are tall, fuller along the lower curve, with a visible crease under each breast.",
+      "appearance_clause_used": "a young woman (rlyfiona), brown long hair, brown eyes, light skin, white/caucasian, oval face, almond eyes",
+      "seed": 104100
+    },
+    {
+      "slug": "sienna",
+      "name": "Sienna",
+      "trigger": "rlysienna",
+      "style_id": "house",
+      "style_sentence": "Her large natural breasts rest heavy, wider than they are tall, fuller along the lower curve.",
+      "appearance_clause_used": "a young woman (rlysienna), brown long hair, brown eyes, light skin, white/caucasian, oval face, almond eyes",
+      "seed": 104100
+    },
+    {
+      "slug": "sienna",
+      "name": "Sienna",
+      "trigger": "rlysienna",
+      "style_id": "c_plain",
+      "style_sentence": "Her breasts are a full C cup with natural weight.",
+      "appearance_clause_used": "a young woman (rlysienna), brown long hair, brown eyes, light skin, white/caucasian, oval face, almond eyes",
+      "seed": 104100
+    },
+    {
+      "slug": "sienna",
+      "name": "Sienna",
+      "trigger": "rlysienna",
+      "style_id": "c_hang",
+      "style_sentence": "Her full C-cup breasts rest with a natural hang, fuller along the lower curve, with a visible crease under each breast.",
+      "appearance_clause_used": "a young woman (rlysienna), brown long hair, brown eyes, light skin, white/caucasian, oval face, almond eyes",
+      "seed": 104100
+    },
+    {
+      "slug": "sienna",
+      "name": "Sienna",
+      "trigger": "rlysienna",
+      "style_id": "d_plain",
+      "style_sentence": "Her breasts are a full D cup with natural weight.",
+      "appearance_clause_used": "a young woman (rlysienna), brown long hair, brown eyes, light skin, white/caucasian, oval face, almond eyes",
+      "seed": 104100
+    },
+    {
+      "slug": "sienna",
+      "name": "Sienna",
+      "trigger": "rlysienna",
+      "style_id": "d_hang",
+      "style_sentence": "Her full D-cup breasts rest heavy, wider than they are tall, fuller along the lower curve, with a visible crease under each breast.",
+      "appearance_clause_used": "a young woman (rlysienna), brown long hair, brown eyes, light skin, white/caucasian, oval face, almond eyes",
+      "seed": 104100
+    }
+  ]
+}
