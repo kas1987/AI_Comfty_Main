@@ -1,0 +1,354 @@
+/*
+ * Workbench tokens for the RLY HITL viewer.
+ * Layout metrics from VS Code 1.151.0 workbench.desktop.main.css.
+ * Default chrome is Tomorrow Night Blue. Purple and Dark Modern cycle
+ * via the title-bar palette button.
+ */
+
+:root,
+.monaco-workbench[data-theme="blue"] {
+  color-scheme: dark;
+
+  /* Typography */
+  --vscode-font-family: "Segoe WPC", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --monaco-monospace-font: Consolas, "Cascadia Code", "SF Mono", "Courier New", monospace;
+  --hitl-font-xs: 11px;
+  --hitl-font-sm: 12px;
+  --hitl-font-md: 13px;
+
+  /* Layout metrics & shared scale */
+  --vscode-titlebar-height: 35px;
+  --editor-group-tab-height: 35px;
+  --vscode-statusbar-height: 22px;
+  --vscode-sash-size: 4px;
+  --vscode-sash-hover-size: 4px;
+  --vscode-scrollbar-size: 10px;
+  --vscode-panel-height: 270px;
+  --hitl-control-h: 24px;
+  --hitl-icon-btn: 24px;
+  --hitl-space-1: 4px;
+  --hitl-space-2: 8px;
+  --hitl-space-3: 12px;
+  --hitl-space-4: 16px;
+  --hitl-radius: 8px;
+  --hitl-radius-sm: 5px;
+  --hitl-radius-pill: 999px;
+
+  /* Motion */
+  --hitl-ease: cubic-bezier(0.2, 0, 0, 1);
+  --hitl-dur: 140ms;
+
+  /* Foreground & accents */
+  --vscode-foreground: #d6e4f5;
+  --vscode-descriptionForeground: #99b3d6;
+  --vscode-errorForeground: #ff9da4;
+  --vscode-focusBorder: #bbdaff;
+  --vscode-icon-foreground: #c5d4ea;
+  --vscode-sash-hoverBorder: #bbdaff;
+
+  /* Editor & widgets */
+  --vscode-editor-background: #002451;
+  --vscode-editor-foreground: #f4f8ff;
+  --vscode-editorWidget-background: #001c40;
+  --vscode-widget-border: #404f7d;
+  --vscode-editorGroupHeader-tabsBackground: #001733;
+  --vscode-editorGroupHeader-tabsBorder: #404f7d55;
+
+  /* Title bar */
+  --vscode-titleBar-activeBackground: #001126;
+  --vscode-titleBar-activeForeground: #d6e4f5;
+  --vscode-titleBar-border: #001733;
+
+  /* Sidebars */
+  --vscode-sideBar-background: #001c40;
+  --vscode-sideBar-border: #404f7d55;
+  --vscode-sideBar-foreground: #d6e4f5;
+  --vscode-sideBarTitle-foreground: #b8cae2;
+
+  /* Panel */
+  --vscode-panel-background: #002451;
+  --vscode-panel-border: #404f7d88;
+  --vscode-panelTitle-activeBorder: #bbdaff;
+  --vscode-panelTitle-activeForeground: #ffffff;
+  --vscode-panelTitle-inactiveForeground: #a6b8d4;
+
+  /* Tabs */
+  --vscode-tab-activeBackground: #002451;
+  --vscode-tab-activeBorderTop: #bbdaff;
+  --vscode-tab-activeForeground: #ffffff;
+  --vscode-tab-border: #001733;
+  --vscode-tab-inactiveBackground: #001c40;
+  --vscode-tab-inactiveForeground: #d6e4f58f;
+
+  /* Status bar */
+  --vscode-statusBar-background: #001126;
+  --vscode-statusBar-border: #404f7d66;
+  --vscode-statusBar-foreground: #e5effc;
+  --vscode-statusBarItem-hoverBackground: #ffffff1f;
+  --vscode-statusBarItem-remoteBackground: #0e639c;
+  --vscode-statusBarItem-remoteForeground: #ffffff;
+
+  /* Controls */
+  --vscode-button-background: #0e639c;
+  --vscode-button-foreground: #ffffff;
+  --vscode-button-hoverBackground: #1177bb;
+  --vscode-toolbar-hoverBackground: #ffffff1f;
+  --hitl-control-active-bg: #ffffff1a;
+
+  --vscode-input-background: #001733;
+  --vscode-input-border: #404f7d;
+  --vscode-input-foreground: #ffffff;
+  --vscode-input-placeholderForeground: #7285b7;
+  --vscode-dropdown-background: #001733;
+  --vscode-dropdown-border: #404f7d;
+  --vscode-dropdown-foreground: #ffffff;
+
+  /* Lists & badges */
+  --vscode-list-hoverBackground: #ffffff24;
+  --vscode-list-activeSelectionBackground: #003f8e;
+  --vscode-list-activeSelectionForeground: #ffffff;
+  --vscode-badge-background: #bbdaffcc;
+  --vscode-badge-foreground: #001733;
+
+  --vscode-textLink-foreground: #bbdaff;
+  --vscode-terminal-foreground: #f4f8ff;
+
+  /* Severity & HITL surfaces */
+  --hitl-p0: #ff9da4;
+  --hitl-p0-bg: #5a2430;
+  --hitl-p1: #ffe580;
+  --hitl-p1-bg: #4a3d12;
+  --hitl-p2: #ebbbff;
+  --hitl-p2-bg: #3a2a4a;
+  --hitl-p3: #99ffff;
+  --hitl-p3-bg: #163844;
+  --hitl-ok: #d1f1a9;
+  --hitl-ok-bg: #1e3a24;
+
+  --hitl-card: #001c40;
+  --hitl-card-header-bg: #001733a8;
+  --hitl-card-border: #404f7d88;
+  --hitl-drawer-bg:
+    radial-gradient(ellipse at top left, rgba(120, 175, 255, 0.14), transparent 58%),
+    linear-gradient(180deg, rgba(10, 38, 78, 0.86) 0%, rgba(2, 20, 48, 0.92) 55%, rgba(0, 14, 34, 0.96) 100%);
+  --hitl-drawer-bg-right:
+    radial-gradient(ellipse at top right, rgba(120, 175, 255, 0.14), transparent 58%),
+    linear-gradient(180deg, rgba(10, 38, 78, 0.86) 0%, rgba(2, 20, 48, 0.92) 55%, rgba(0, 14, 34, 0.96) 100%);
+  --hitl-drawer-highlight: rgba(187, 218, 255, 0.14);
+  --hitl-drawer-shadow-l: 6px 0 22px rgba(0, 5, 18, 0.42);
+  --hitl-drawer-shadow-r: -6px 0 22px rgba(0, 5, 18, 0.42);
+  --hitl-sash-grip: rgba(187, 218, 255, 0.3);
+  --hitl-sash-grip-hover: #bbdaff;
+  --hitl-media-bg: #001126;
+  --hitl-profile-tab-bg: #00193a;
+  --hitl-scrim-strong: rgba(0, 8, 22, 0.62);
+  --hitl-scrim-soft: rgba(0, 8, 22, 0.16);
+  --hitl-shadow-card: 0 2px 10px rgba(0, 6, 18, 0.28);
+  --hitl-shadow-media: 0 6px 20px rgba(0, 6, 18, 0.34);
+  --hitl-blur-bg: rgba(255, 157, 164, 0.18);
+  --hitl-blur-fg: #ffd5d8;
+}
+
+.monaco-workbench[data-theme="purple"] {
+  --vscode-foreground: #efe6ff;
+  --vscode-descriptionForeground: #c3b0e0;
+  --vscode-errorForeground: #ff9ec8;
+  --vscode-focusBorder: #d2b4ff;
+  --vscode-icon-foreground: #e4d4ff;
+  --vscode-sash-hoverBorder: #d2b4ff;
+
+  --vscode-editor-background: #1a1230;
+  --vscode-editor-foreground: #f6f0ff;
+  --vscode-editorWidget-background: #22183c;
+  --vscode-widget-border: #5a4578;
+  --vscode-editorGroupHeader-tabsBackground: #140e24;
+  --vscode-editorGroupHeader-tabsBorder: #5a457855;
+
+  --vscode-titleBar-activeBackground: #100a1c;
+  --vscode-titleBar-activeForeground: #efe6ff;
+  --vscode-titleBar-border: #2a1d42;
+
+  --vscode-sideBar-background: #161028;
+  --vscode-sideBar-border: #5a457855;
+  --vscode-sideBar-foreground: #efe6ff;
+  --vscode-sideBarTitle-foreground: #d2c4ea;
+
+  --vscode-panel-background: #1a1230;
+  --vscode-panel-border: #5a457888;
+  --vscode-panelTitle-activeBorder: #d2b4ff;
+  --vscode-panelTitle-activeForeground: #ffffff;
+  --vscode-panelTitle-inactiveForeground: #c3b0e0;
+
+  --vscode-tab-activeBackground: #1a1230;
+  --vscode-tab-activeBorderTop: #d2b4ff;
+  --vscode-tab-activeForeground: #ffffff;
+  --vscode-tab-border: #140e24;
+  --vscode-tab-inactiveBackground: #161028;
+  --vscode-tab-inactiveForeground: #efe6ff8f;
+
+  --vscode-statusBar-background: #100a1c;
+  --vscode-statusBar-border: #5a457866;
+  --vscode-statusBar-foreground: #efe6ff;
+  --vscode-statusBarItem-hoverBackground: #ffffff1f;
+  --vscode-statusBarItem-remoteBackground: #7a4dcc;
+  --vscode-statusBarItem-remoteForeground: #ffffff;
+
+  --vscode-button-background: #7a4dcc;
+  --vscode-button-foreground: #ffffff;
+  --vscode-button-hoverBackground: #8d63db;
+  --vscode-toolbar-hoverBackground: #ffffff1f;
+  --hitl-control-active-bg: #d2b4ff24;
+
+  --vscode-input-background: #140e24;
+  --vscode-input-border: #5a4578;
+  --vscode-input-foreground: #f6f0ff;
+  --vscode-input-placeholderForeground: #9b86bd;
+  --vscode-dropdown-background: #140e24;
+  --vscode-dropdown-border: #5a4578;
+  --vscode-dropdown-foreground: #f6f0ff;
+
+  --vscode-list-hoverBackground: #ffffff1e;
+  --vscode-list-activeSelectionBackground: #4a2d7a;
+  --vscode-list-activeSelectionForeground: #ffffff;
+  --vscode-badge-background: #d2b4ffcc;
+  --vscode-badge-foreground: #1a1230;
+
+  --vscode-textLink-foreground: #d2b4ff;
+  --vscode-terminal-foreground: #f6f0ff;
+
+  --hitl-p0: #ff9ec8;
+  --hitl-p0-bg: #5a2440;
+  --hitl-p1: #ffe580;
+  --hitl-p1-bg: #4a3d12;
+  --hitl-p2: #d2b4ff;
+  --hitl-p2-bg: #3a2a4a;
+  --hitl-p3: #9ee7ff;
+  --hitl-p3-bg: #163844;
+  --hitl-ok: #d1f1a9;
+  --hitl-ok-bg: #1e3a24;
+
+  --hitl-card: #22183c;
+  --hitl-card-header-bg: #191130b8;
+  --hitl-card-border: #5a457888;
+  --hitl-drawer-bg:
+    radial-gradient(ellipse at top left, rgba(210, 180, 255, 0.16), transparent 58%),
+    linear-gradient(180deg, rgba(40, 26, 68, 0.88) 0%, rgba(22, 14, 42, 0.92) 55%, rgba(14, 9, 28, 0.96) 100%);
+  --hitl-drawer-bg-right:
+    radial-gradient(ellipse at top right, rgba(210, 180, 255, 0.16), transparent 58%),
+    linear-gradient(180deg, rgba(40, 26, 68, 0.88) 0%, rgba(22, 14, 42, 0.92) 55%, rgba(14, 9, 28, 0.96) 100%);
+  --hitl-drawer-highlight: rgba(210, 180, 255, 0.16);
+  --hitl-drawer-shadow-l: 6px 0 22px rgba(8, 3, 20, 0.48);
+  --hitl-drawer-shadow-r: -6px 0 22px rgba(8, 3, 20, 0.48);
+  --hitl-sash-grip: rgba(210, 180, 255, 0.34);
+  --hitl-sash-grip-hover: #d2b4ff;
+  --hitl-media-bg: #110b20;
+  --hitl-profile-tab-bg: #1c1333;
+  --hitl-scrim-strong: rgba(12, 6, 24, 0.64);
+  --hitl-scrim-soft: rgba(12, 6, 24, 0.16);
+  --hitl-shadow-card: 0 2px 10px rgba(8, 3, 18, 0.34);
+  --hitl-shadow-media: 0 6px 22px rgba(8, 3, 18, 0.4);
+  --hitl-blur-bg: rgba(255, 158, 200, 0.18);
+  --hitl-blur-fg: #ffd6e8;
+}
+
+.monaco-workbench[data-theme="dark"] {
+  --vscode-foreground: #cccccc;
+  --vscode-descriptionForeground: #9d9d9d;
+  --vscode-errorForeground: #f85149;
+  --vscode-focusBorder: #0078d4;
+  --vscode-icon-foreground: #cccccc;
+  --vscode-sash-hoverBorder: #0078d4;
+
+  --vscode-editor-background: #1f1f1f;
+  --vscode-editor-foreground: #e5e5e5;
+  --vscode-editorWidget-background: #202020;
+  --vscode-widget-border: #363636;
+  --vscode-editorGroupHeader-tabsBackground: #181818;
+  --vscode-editorGroupHeader-tabsBorder: #2b2b2b;
+
+  --vscode-titleBar-activeBackground: #181818;
+  --vscode-titleBar-activeForeground: #cccccc;
+  --vscode-titleBar-border: #2b2b2b;
+
+  --vscode-sideBar-background: #181818;
+  --vscode-sideBar-border: #2b2b2b;
+  --vscode-sideBar-foreground: #cccccc;
+  --vscode-sideBarTitle-foreground: #c4c4c4;
+
+  --vscode-panel-background: #181818;
+  --vscode-panel-border: #2b2b2b;
+  --vscode-panelTitle-activeBorder: #0078d4;
+  --vscode-panelTitle-activeForeground: #e5e5e5;
+  --vscode-panelTitle-inactiveForeground: #9d9d9d;
+
+  --vscode-tab-activeBackground: #1f1f1f;
+  --vscode-tab-activeBorderTop: #0078d4;
+  --vscode-tab-activeForeground: #ffffff;
+  --vscode-tab-border: #2b2b2b;
+  --vscode-tab-inactiveBackground: #181818;
+  --vscode-tab-inactiveForeground: #9d9d9d;
+
+  --vscode-statusBar-background: #181818;
+  --vscode-statusBar-border: #2b2b2b;
+  --vscode-statusBar-foreground: #cccccc;
+  --vscode-statusBarItem-hoverBackground: #f1f1f126;
+  --vscode-statusBarItem-remoteBackground: #0078d4;
+  --vscode-statusBarItem-remoteForeground: #ffffff;
+
+  --vscode-button-background: #0078d4;
+  --vscode-button-foreground: #ffffff;
+  --vscode-button-hoverBackground: #026ec1;
+  --vscode-toolbar-hoverBackground: #5a5d5e50;
+  --hitl-control-active-bg: #ffffff14;
+
+  --vscode-input-background: #2b2b2b;
+  --vscode-input-border: #3c3c3c;
+  --vscode-input-foreground: #e5e5e5;
+  --vscode-input-placeholderForeground: #8f8f8f;
+  --vscode-dropdown-background: #2b2b2b;
+  --vscode-dropdown-border: #3c3c3c;
+  --vscode-dropdown-foreground: #e5e5e5;
+
+  --vscode-list-hoverBackground: #2a2d2e;
+  --vscode-list-activeSelectionBackground: #04395e;
+  --vscode-list-activeSelectionForeground: #ffffff;
+  --vscode-badge-background: #616161;
+  --vscode-badge-foreground: #f8f8f8;
+
+  --vscode-textLink-foreground: #4daafc;
+  --vscode-terminal-foreground: #d8d8d8;
+
+  --hitl-p0: #f85149;
+  --hitl-p0-bg: #5a1d1d;
+  --hitl-p1: #cca700;
+  --hitl-p1-bg: #4d3d00;
+  --hitl-p2: #d7ba7d;
+  --hitl-p2-bg: #3d3424;
+  --hitl-p3: #4ec9b0;
+  --hitl-p3-bg: #1d3a34;
+  --hitl-ok: #89d185;
+  --hitl-ok-bg: #1e3a24;
+
+  --hitl-card: #252526;
+  --hitl-card-header-bg: #1e1e1fcc;
+  --hitl-card-border: #3c3c3c;
+  --hitl-drawer-bg:
+    radial-gradient(ellipse at top left, rgba(255, 255, 255, 0.06), transparent 56%),
+    linear-gradient(180deg, rgba(38, 38, 42, 0.9) 0%, rgba(24, 24, 26, 0.94) 55%, rgba(18, 18, 20, 0.97) 100%);
+  --hitl-drawer-bg-right:
+    radial-gradient(ellipse at top right, rgba(255, 255, 255, 0.06), transparent 56%),
+    linear-gradient(180deg, rgba(38, 38, 42, 0.9) 0%, rgba(24, 24, 26, 0.94) 55%, rgba(18, 18, 20, 0.97) 100%);
+  --hitl-drawer-highlight: rgba(255, 255, 255, 0.09);
+  --hitl-drawer-shadow-l: 6px 0 20px rgba(0, 0, 0, 0.44);
+  --hitl-drawer-shadow-r: -6px 0 20px rgba(0, 0, 0, 0.44);
+  --hitl-sash-grip: rgba(255, 255, 255, 0.24);
+  --hitl-sash-grip-hover: #0078d4;
+  --hitl-media-bg: #141414;
+  --hitl-profile-tab-bg: #232323;
+  --hitl-scrim-strong: rgba(0, 0, 0, 0.62);
+  --hitl-scrim-soft: rgba(0, 0, 0, 0.14);
+  --hitl-shadow-card: 0 2px 10px rgba(0, 0, 0, 0.32);
+  --hitl-shadow-media: 0 6px 20px rgba(0, 0, 0, 0.36);
+  --hitl-blur-bg: rgba(248, 81, 73, 0.18);
+  --hitl-blur-fg: #ffaba6;
+}
