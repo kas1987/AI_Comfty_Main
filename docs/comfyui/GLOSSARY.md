@@ -37,3 +37,36 @@ ComfyUI on this hub: one checkout, multiple **runtime profiles**, saved graphs o
 - **Calibration run spec**: the versioned render recipe for one cohort cell—cell key, framing, pitch, seeds, checkpoint name and SHA-256, sampler pins, workflow hash, and sibling contract versions. A spec missing a pin is a render log, not a calibration cohort.
 - **Renderer pin**: the checkpoint file name and SHA-256, plus the rest of the run-spec recipe, that ties a still to the host that made it. A retarget or precision swap is a new run row.
 - **Replay receipt**: the still file SHA-256 stored as `still_id`. A later hash mismatch is a named finding that the renderer changed.
+
+## Character identity
+
+- **RLY character**: a generated identity from the RLY Thot series, keyed by slug and trigger. It is not a Persona Metadata Atlas performer.
+- **Author plate**: a still in a character's `author/` folder. Face and body ground truth is read from these plates.
+- **Trusted face frame**: an author plate that passed the frontal gate (palpebral fissure symmetry and yaw). Only trusted frames enter the face lock.
+- **Identity lock**: the tracked recipe that pins one RLY character's trigger, LoRA hash, trusted frames, appearance clauses, and body clauses. Host and strength stay unlocked until a graded sweep writes them.
+- **Identity conflict**: a competing source that disagrees with the lock on hair, eyes, bust, or strength. The conflict stays listed until a human revises the lock.
+- **Author card**: the live `character.json` on the LoRA shelf. It stays a runtime sidecar and is not the Veil working profile.
+- **Character profile**: the tracked hub record for one RLY character. Extracted profiles copy the author card. Authored profiles are Veil canon.
+- **Veil canon**: authored character facts on a hub profile, including birthday, sign, family, sexuality, and prompt measurement ranges. It does not rewrite the author card.
+- **Profile vitals**: age, birthday, sign, birthplace, residence, family, and sexuality for one RLY character. A sign must match the birthday.
+- **Measurement range**: the body-class or numeric span a character prompt is trying to hold. Authored inch ranges are Veil prompt filler, not Atlas tapes.
+- **Prompt body**: the body classes a character prompt is trying to hold. Author-card classes and generated-still counts are evidence. The repeatable pin stays unlocked until a controlled repeat prompt pass writes it.
+- **Veil body target**: the intended Veil look for a character prompt. The current intended target is natural, large, and heavy teardrop. It stays intended until prompt consistency is proven.
+- **Prompt alignment**: the tracked first-run recipe for one RLY LoRA. It pins the card trigger, appearance clause, and author-card body clause. The Veil body stays a separate intended prompt.
+- **Veil sister bond**: the tie from one RLY character to one of the Nine Sisters. The bond supplies alignment, traits, and creative direction. It does not rewrite the author card.
+- **Personality coin**: the two depths of one Sister. Primary is the dominant side. Tertiary is the other side of that coin, not an opposite. An RLY character's personality layers follow the coin of the Sister they are tied to.
+- **Social circle**: the friends and acquaintances one RLY character shares with the rest of the roster. Circle size follows extraversion. Edges are mutual.
+- **Ex**: a former partner of an RLY character. Ex ties are mutual. A listed ex is not a current friend.
+- **Desire profile**: authored attraction, turn-ons, turn-offs, kinks, and 0-100 measures for an RLY character aged 21 or older. Under-21 profiles keep desire withheld.
+- **Lifestyle**: class, upbringing, education, profession, past jobs, clothes, car, and daily life for one RLY character. A few characters also carry a religious upbringing.
+- **Lived texture**: home, money, weekly rhythm, relationship, voice, habits, food, media, pets, want and problem, family texture, places, weekday presence, and phone privacy for one RLY character.
+- **MBTI inspiration**: a studio personality type plus a famous-person flavor for one RLY character. It is shorthand, not a claim about the real person.
+- **Voice roster**: the RLY accent, language, XTTS code, and sample-line map used for TTS exploration. Accent still comes from the speaker reference clip.
+- **Visual accent alignment**: whether an RLY look and accent agree, follow a lived move, or differ on purpose.
+- **RLY playbook**: [`docs/rly/PLAYBOOK.md`](../rly/PLAYBOOK.md), the cookbook for rebuilding or extending the Veil roster.
+- **Host bust prompting**: [`docs/rly/host_bust_prompting.md`](../rly/host_bust_prompting.md), the working Krea 2 and MOSS hang wording. A loaded shape LoRA or size slider carries the look. Loud size words stay off.
+- **RLY psychometrics**: deterministic studio scores derived from authored hub profiles. Micro is one character. Macro is the roster, a sister, a social style, or an age band.
+- **RLY health layer**: a sparse Veil canon block for mental illness, medical illness, or unevaluated funk. Most profiles stay `none`.
+- **RLY service layer**: a sparse Veil canon block for ordinary national or voluntary military service. Most profiles stay `none`.
+- **HITL lived-in review**: a timestamped five-profile pass that scores completeness, creativity, realism, and agentic versus human perception, then queues lived-in adjustments.
+- **Lock-ready card**: a live RLY card with author plates, at least one trusted face frame, appearance, face shape, body classes, series, SHA-256, and a LoRA file. A card missing any of those stays off the identity-lock roster.

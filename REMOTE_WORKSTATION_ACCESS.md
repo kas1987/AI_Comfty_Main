@@ -4,11 +4,13 @@ This desktop is the private workstation host. Keep remote access on the Tailscal
 
 ## Current host configuration
 
-Configuration recorded 2026-10-29; host-side recheck 2026-11-29:
+Configuration recorded 2026-10-29; host-side recheck **2026-12-21**:
 
-- KSPC is online at `100.127.67.65`; `sshd` is listening on that address at port 22.
-- Tailscale Serve still maps the HTTPS root to `127.0.0.1:8188` (ComfyUI). Serve may also report TCP listeners on 8000 (Atlas); Matrix Hub `:8791` was retired 2026-11-30 — remove stale `tailscale serve` routes if still published.
-- `KS-Lap` appeared online in desktop status, but `tailscale ping KS-Lap` timed out. The laptop's direct path and end-to-end SSH/ComfyUI access are therefore not currently verified.
+- **KSPC** (desktop) is online at `100.127.67.65`; `sshd` listens on that Tailscale address at port 22.
+- Tailscale Serve maps **`https://kspc.tail88a74b.ts.net/`** → `http://127.0.0.1:8188` (ComfyUI). Atlas Viewer may also be published on **TCP 8000** (`http://kspc.tail88a74b.ts.net:8000/`). Matrix Hub `:8791` was retired 2026-11-30 — remove stale `tailscale serve` routes if still published.
+- **KS-Lap** reaches the desktop over Tailscale (`tailscale ping` ~13 ms direct LAN as of 2026-12-21). SSH is **laptop → desktop only** (public key on KSPC).
+- **Do not** open ComfyUI on `http://100.127.67.65:8188` from the laptop. Art binds to **loopback only**; the remote path is **HTTPS Serve**, not raw port 8188 on the tailnet IP.
+- **Splash hang fix (2026-12-21):** Tailscale Serve sometimes forwards `Host: 127.0.0.1` while the browser sends `Origin: https://kspc….ts.net`. ComfyUI’s loopback CSRF middleware used to return **403** on API calls, leaving the UI on the Comfy splash screen. Launches via `scripts/comfyui/profiles.py` (and the User env var) set `COMFYUI_TRUST_TAILNET_SUFFIX=.tail88a74b.ts.net` so this tailnet's origins are allowed when the upstream Host is loopback. **Restart ComfyUI-Art** after pulling this change.
 
 ## Last end-to-end verification — 2026-10-29
 
@@ -39,10 +41,17 @@ Do not copy the private key to the desktop. Only its public key belongs in the d
 
 ## Connect ComfyUI from the laptop
 
-- Start ComfyUI on the desktop with `D:\.000_CUI\.00_Starter_BATs\Start_ComfyUI_Art.bat`.
-- Open `https://kspc.tail88a74b.ts.net` from the laptop while Tailscale is connected.
-- The desktop's `ComfyUI` shortcut points to this maintained launcher.
-- ComfyUI is available remotely only while its local process is running. Its output and model paths remain on the desktop.
+1. On the **desktop**: ComfyUI-Art must be listening on `127.0.0.1:8188` (`Start_ComfyUI_Art.bat` or the `000_CUI_ArtHeadlessDaemon` logon task). Tailscale Serve must point at that port (`Start_ComfyUI_Tailscale.ps1`, `Start_Remote_Review_Stack.ps1`, or the optional `Install_ComfyUI_Tailscale_OnLogon.ps1` scheduled task).
+2. On the **laptop**: Tailscale logged into the **same account**, then open **`https://kspc.tail88a74b.ts.net/`** (note **https**, no `:8188`).
+3. Quick verification on the laptop:
+
+   ```powershell
+   pwsh -File D:\.000_CUI\.00_Starter_BATs\Check_Remote_Comfy_Access.ps1
+   ```
+
+   Or: `python scripts/comfyui/remote.py --resolve-peer kspc` then `python scripts/comfyui/remote.py --check-url <that-url>`. (Add `--check-loopback-csrf` only when running on the desktop host itself.)
+
+- ComfyUI is available remotely only while its local process is running on the desktop. Output and model paths stay on the desktop.
 
 ## Health checks
 
