@@ -238,9 +238,9 @@ Measured 2026-12-21 after ADR 0022.
 | Religious upbringing | 12 characters, a minority on purpose |
 | Education | 20 completed, 15 current, 22 some, 20 none, 5 dropout |
 | MBTI | all 16 types present |
-| Accents | 69 distinct; none say `local` |
-| XTTS languages | en 65, es 3, de 2, fr 2, zh-cn 2, ar 2, it 2, hi 1, cs 1, pt 1, ru 1 |
-| Visual alignment | 62 aligned, 15 lived elsewhere, 5 look differs |
+| Accents | 66 distinct; none say `local` |
+| XTTS languages | en 62, es 3, de 2, fr 2, zh-cn 2, ar 2, hi 1, cs 1, pt 1, it 1, ru 1 |
+| Visual alignment | 59 aligned, 15 lived elsewhere, 4 look differs |
 | Review | 78 active still `unreviewed` |
 | Identity locks | 47 ready, 31 blocked (4 under-21 archived) |
 | Bust baseline (Round 1) | 78/78 rendered & eye-read: 78 large (56 larger, 18 held, 4 null); identity 37 yes / 19 partial / 22 no |
