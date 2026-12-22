@@ -47,7 +47,9 @@ desire, lifestyle, lived, and MBTI.
 | `docs/rly/social_graph.json` | Mutual friends, acquaintances, exes. |
 | `docs/rly/voice_roster.json` | Accent, XTTS language, sample line, visual alignment. |
 | `docs/rly/psychometrics.json` | Derived micro and macro psychometric scores. |
-| `docs/rly/reviews/` | Timestamped five-profile HITL lived-in reviews. |
+| `docs/rly/reviews/` | Dated HITL snapshots: five-profile lived-in reviews and bust-eval tables. |
+| `docs/rly/analysis/` | Append-only analysis passes and per-character history sidecars. ADR 0040. |
+| `scripts/rly_analysis_history.py` | Rebuild, validate, and show analysis history. |
 | `apps/rly-hitl/` | Vite + Rust HITL profile viewer. |
 | `docs/rly/roster_index.json` | Lock-ready vs blocked cards. |
 | `docs/rly/prompt_alignments.json` | First-run identity prompts for all 78 active adult LoRAs. |
@@ -174,6 +176,8 @@ adjustment queue names the next lived-in fixes.
 
 First baseline: [`reviews/2026-12-21T1226-five-profile-hitl-review.md`](reviews/2026-12-21T1226-five-profile-hitl-review.md).
 Roster consolidation: [`reviews/2026-12-21T1230-roster-hitl-consolidated.md`](reviews/2026-12-21T1230-roster-hitl-consolidated.md).
+Bust-baseline still pass: [`reviews/2026-12-21T2311-rly-bust-baseline-hitl-analysis.md`](reviews/2026-12-21T2311-rly-bust-baseline-hitl-analysis.md).
+Per-character history: [`analysis/`](analysis/README.md).
 
 ### 7. Gate the change
 
@@ -363,4 +367,5 @@ python scripts/audit_adrs.py --strict
 python scripts/check_knowledge.py
 ```
 
-HITL review files live in [`reviews/`](reviews/2026-12-21T1230-roster-hitl-consolidated.md).
+HITL review files live in [`reviews/`](reviews/2026-12-21T2311-rly-bust-baseline-hitl-analysis.md).
+Analysis history lives in [`analysis/`](analysis/README.md).

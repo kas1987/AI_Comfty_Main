@@ -67,7 +67,7 @@
       "round1_identity": "no",
       "round1_notes": "Card has no appearance or bust class. Civitai preview is dark curly hair and glasses. Still is light-brown waves with no glasses.",
       "appearance_clause_used": "trigger rlychelsea",
-      "is_trigger_only": false,
+      "is_trigger_only": true,
       "seed": 104100
     },
     {
@@ -97,7 +97,7 @@
       "round1_identity": "no",
       "round1_notes": "Card has no appearance or bust class. Civitai preview is red hair. Still rendered light brown.",
       "appearance_clause_used": "trigger rlycora",
-      "is_trigger_only": false,
+      "is_trigger_only": true,
       "seed": 104100
     },
     {
@@ -327,7 +327,7 @@
       "round1_identity": "no",
       "round1_notes": "No author VLM pass. Civitai preview is dark hair and warmer skin. Still is light brown and fair.",
       "appearance_clause_used": "trigger rlyraegan",
-      "is_trigger_only": false,
+      "is_trigger_only": true,
       "seed": 104100
     },
     {
