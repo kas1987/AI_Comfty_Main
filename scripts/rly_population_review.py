@@ -11,6 +11,7 @@ Usage:
     python scripts/rly_population_review.py build
     python scripts/rly_population_review.py validate
     python scripts/rly_population_review.py summary
+    python scripts/rly_population_review.py emit-pass-v2
 """
 
 from __future__ import annotations
@@ -40,10 +41,33 @@ VOICE_PATH = RLY_DIR / "voice_roster.json"
 BASELINE_DIR = RLY_DIR / "bust_baseline" / "batches"
 JSON_PATH = RLY_DIR / "population_alignment.json"
 MD_PATH = RLY_DIR / "population_alignment.md"
+PASS_V2_ID = "2026-12-22T0045-band-skeleton-v2"
+PASS_V2_JSON = RLY_DIR / "analysis" / "passes" / f"{PASS_V2_ID}.json"
+PASS_V2_MD = RLY_DIR / "reviews" / f"{PASS_V2_ID}-report.md"
+PASS_V2_MEASURED_AT = "2026-12-22T00:45:00-05:00"
+PASS_V2_KIND = "band_skeleton_v2"
+PASS_V2_SCHEMA = "rly.analysis_pass.v1"
 
 SCHEMA_CONST = "rly.population_alignment.v1"
 EVIDENCE_SOURCE = "holistic_agent_review"
+EVIDENCE_SOURCE_V2 = "skeleton_band_v2_review"
 HYPOTHESIS_STATUS = "estimated_hypothesis"
+V2_DISCLAIMER = (
+    "Skeleton-anchored band/cup estimates in this pass are pre-HITL agent "
+    "hypotheses to assist human review. Band stays locked to waist, ribcage, "
+    "and frame. Cup volume does not grow the skeleton. They are NOT canon "
+    "overwrites, NOT author card edits, and NOT Atlas Stage-1 mathematical "
+    "measurements. The frozen v1 snapshot in docs/rly/population_alignment.json "
+    "is unchanged."
+)
+FROZEN_V1_PATHS = frozenset(
+    {
+        JSON_PATH.resolve(),
+        MD_PATH.resolve(),
+        (RLY_DIR / "analysis" / "passes" / "2026-12-21T2311-bust-eval.json").resolve(),
+        (RLY_DIR / "analysis" / "index.json").resolve(),
+    }
+)
 DISCLAIMER = (
     "Estimated/proposed body measurements in this report are pre-HITL agent "
     "hypotheses to assist human review. They are NOT canon overwrites, NOT "
@@ -502,6 +526,7 @@ def propose_waist_hips(height_in: int, frame_build: str, whr_mid: float) -> tupl
 
 
 def propose_band(height_in: int, frame_build: str) -> str:
+    """v1 band heuristic. Kept so the frozen population_alignment snapshot rebuilds."""
     if frame_build == "petite" or height_in <= 63:
         return "30"
     if frame_build in {"slim", "athletic"} and height_in <= 67:
@@ -515,6 +540,41 @@ def propose_band(height_in: int, frame_build: str) -> str:
     if height_in >= 68:
         return "34"
     return "32"
+
+
+def estimate_band_from_skeleton(waist_in: int, height_in: int, frame_build: str) -> str:
+    """Anchor band to waist/ribcage. Cup volume and bust_action do not change band.
+
+    A 25-inch waist pairs with a 30/32 band, never 36. Petite or short frames
+    take the smaller of that pair. Height may nudge a 24-25 inch waist from 30
+    to 32; it does not skip two band sizes.
+    """
+    waist = int(waist_in)
+    height = int(height_in)
+    frame = _lower(frame_build)
+    compact = frame in {"petite", "slim"} or height <= 64
+
+    if waist <= 23:
+        band = 30
+    elif waist <= 25:
+        band = 30 if compact else 32
+    elif waist <= 27:
+        band = 32
+    elif waist <= 29:
+        band = 34
+    elif waist <= 32:
+        band = 36
+    else:
+        band = 38
+
+    # Hard skeleton caps. Cup volume never lifts these.
+    if waist <= 25:
+        band = min(band, 32)
+    elif waist <= 27:
+        band = min(band, 34)
+    if band % 2:
+        band += 1
+    return str(max(30, min(38, band)))
 
 
 def recommend_bust_action(
@@ -1585,12 +1645,330 @@ def summary_text(report: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
+def load_frozen_v1_report(path: Path | None = None) -> dict[str, Any]:
+    target = path or JSON_PATH
+    if target.is_file():
+        payload = load_json(target)
+        if isinstance(payload, dict):
+            return payload
+    return build_report()
+
+
+def _band_cup_counts(values: list[str]) -> dict[str, int]:
+    return _counts(values)
+
+
+def build_band_v2_pass(v1_report: dict[str, Any] | None = None) -> dict[str, Any]:
+    source = v1_report if v1_report is not None else load_frozen_v1_report()
+    characters_in = source.get("characters") if isinstance(source.get("characters"), list) else []
+    rows: list[dict[str, Any]] = []
+    v1_bands: list[str] = []
+    v2_bands: list[str] = []
+    v1_cups: list[str] = []
+    v2_cups: list[str] = []
+    shifted = 0
+    petite_slim_rows: list[dict[str, Any]] = []
+    aspen_row: dict[str, Any] | None = None
+    incoherent_v1 = 0
+    coherent_v2 = 0
+
+    for card in characters_in:
+        row = _as_dict(card)
+        slug = _lower(row.get("slug"))
+        if not slug or is_archived_slug(slug):
+            continue
+        proposed = _as_dict(row.get("proposed_body"))
+        look = _as_dict(row.get("look"))
+        age = _as_dict(row.get("demographics")).get("age_years")
+        waist = int(proposed.get("waist_in_est") or 0)
+        height = int(proposed.get("height_in_est") or 0)
+        frame = _text(proposed.get("frame_build"))
+        action = _text(proposed.get("bust_action"))
+        author_size = _text(look.get("author_bust_size_class"))
+        v1_band = _text(proposed.get("band_est"))
+        v1_cup = _text(proposed.get("cup_est"))
+        v2_band = estimate_band_from_skeleton(waist, height, frame)
+        v2_cup = recommend_cup(v2_band, action, author_size, frame)
+        band_shifted = v1_band != v2_band
+        if band_shifted:
+            shifted += 1
+        if waist <= 25 and v1_band == "36":
+            incoherent_v1 += 1
+        if waist <= 25 and v2_band in {"30", "32"}:
+            coherent_v2 += 1
+        finding = {
+            "status": HYPOTHESIS_STATUS,
+            "evidence_source": EVIDENCE_SOURCE_V2,
+            "atlas_stage1": False,
+            "canon_overwrite": False,
+            "height_in_est": height,
+            "waist_in_est": waist,
+            "frame_build": frame,
+            "bust_action": action,
+            "author_bust_size_class": author_size or None,
+            "v1_band_est": v1_band,
+            "v1_cup_est": v1_cup,
+            "v2_band_est": v2_band,
+            "v2_cup_est": v2_cup,
+            "band_est": v2_band,
+            "cup_est": v2_cup,
+            "band_shifted": band_shifted,
+            "band_delta": int(v2_band) - int(v1_band) if v1_band.isdigit() and v2_band.isdigit() else None,
+            "waist_band_coherent": waist > 25 or v2_band in {"30", "32"},
+            "rationale": (
+                f"{_text(row.get('name')) or slug} keeps a {frame} skeleton at "
+                f"{height}in / {waist}in waist. v1 read {v1_cup}; skeleton-anchored "
+                f"v2 reads {v2_cup}. Cup volume does not change the band."
+            ),
+        }
+        item = {
+            "slug": slug,
+            "name": row.get("name"),
+            "age_years": age,
+            "status": HYPOTHESIS_STATUS,
+            "evidence_source": EVIDENCE_SOURCE_V2,
+            "atlas_stage1": False,
+            "canon_overwrite": False,
+            "finding": finding,
+        }
+        rows.append(item)
+        v1_bands.append(v1_band)
+        v2_bands.append(v2_band)
+        v1_cups.append(v1_cup)
+        v2_cups.append(v2_cup)
+        if frame in {"petite", "slim"}:
+            petite_slim_rows.append(
+                {
+                    "slug": slug,
+                    "frame_build": frame,
+                    "waist_in_est": waist,
+                    "v1_cup_est": v1_cup,
+                    "v2_cup_est": v2_cup,
+                    "band_shifted": band_shifted,
+                }
+            )
+        if slug == "aspen":
+            aspen_row = {
+                "slug": "aspen",
+                "height_in_est": height,
+                "waist_in_est": waist,
+                "frame_build": frame,
+                "bust_action": action,
+                "v1_band_est": v1_band,
+                "v1_cup_est": v1_cup,
+                "v2_band_est": v2_band,
+                "v2_cup_est": v2_cup,
+            }
+
+    rows.sort(key=lambda item: item["slug"])
+    petite_slim_rows.sort(key=lambda item: item["slug"])
+    waist_le_25 = sum(1 for item in rows if int(_as_dict(item.get("finding")).get("waist_in_est") or 0) <= 25)
+    return {
+        "schema": PASS_V2_SCHEMA,
+        "pass_id": PASS_V2_ID,
+        "measured_at": PASS_V2_MEASURED_AT,
+        "kind": PASS_V2_KIND,
+        "status": HYPOTHESIS_STATUS,
+        "canon_overwrite": False,
+        "author_card_edits": False,
+        "review_status_unchanged": True,
+        "adult_only": True,
+        "active_count": len(rows),
+        "disclaimer": V2_DISCLAIMER,
+        "reviewer": EVIDENCE_SOURCE_V2,
+        "evidence_source": EVIDENCE_SOURCE_V2,
+        "atlas_stage1": False,
+        "sources": {
+            "population_alignment_v1": "docs/rly/population_alignment.json",
+            "rule": (
+                "Band stays locked to waist, ribcage, height, and frame. "
+                "A fuller cup does not grow the skeleton."
+            ),
+        },
+        "roster_summary": {
+            "active_count": len(rows),
+            "expected_active_count": ACTIVE_COUNT,
+            "band_shifted": shifted,
+            "band_unchanged": len(rows) - shifted,
+            "v1_band_est": _band_cup_counts(v1_bands),
+            "v2_band_est": _band_cup_counts(v2_bands),
+            "v1_cup_est": _band_cup_counts(v1_cups),
+            "v2_cup_est": _band_cup_counts(v2_cups),
+            "v1_waist_le_25_on_36_band": incoherent_v1,
+            "v2_waist_le_25_on_30_or_32": coherent_v2,
+            "waist_le_25_count": waist_le_25,
+            "aspen": aspen_row,
+            "petite_slim": petite_slim_rows,
+        },
+        "characters": rows,
+    }
+
+
+def render_band_v2_markdown(payload: dict[str, Any]) -> str:
+    summary = _as_dict(payload.get("roster_summary"))
+    aspen = _as_dict(summary.get("aspen"))
+    v1_bands = _as_dict(summary.get("v1_band_est"))
+    v2_bands = _as_dict(summary.get("v2_band_est"))
+    band_keys = sorted(set(v1_bands) | set(v2_bands), key=lambda item: int(item) if str(item).isdigit() else 99)
+    dist_rows = [
+        [band, v1_bands.get(band, 0), v2_bands.get(band, 0), int(v2_bands.get(band, 0)) - int(v1_bands.get(band, 0))]
+        for band in band_keys
+    ]
+    shifted_rows = []
+    petite_rows = []
+    all_rows = []
+    for card in _as_list(payload.get("characters")):
+        row = _as_dict(card)
+        finding = _as_dict(row.get("finding"))
+        table_row = [
+            row.get("slug"),
+            finding.get("frame_build"),
+            finding.get("height_in_est"),
+            finding.get("waist_in_est"),
+            finding.get("bust_action"),
+            finding.get("v1_cup_est"),
+            finding.get("v2_cup_est"),
+            "yes" if finding.get("band_shifted") else "no",
+        ]
+        all_rows.append(table_row)
+        if finding.get("band_shifted"):
+            shifted_rows.append(table_row)
+        if finding.get("frame_build") in {"petite", "slim"}:
+            petite_rows.append(table_row)
+
+    lines = [
+        "# RLY skeleton-anchored band calibration v2",
+        "",
+        f"**Disclaimer:** {V2_DISCLAIMER}",
+        "",
+        f"- Schema: `{payload.get('schema')}`",
+        f"- Pass: `{payload.get('pass_id')}`",
+        f"- Status: `{payload.get('status')}`",
+        f"- Evidence source: `{payload.get('evidence_source')}`",
+        f"- Atlas Stage-1: `{payload.get('atlas_stage1')}`",
+        f"- Canon overwrite: `{payload.get('canon_overwrite')}`",
+        f"- Author card edits: `{payload.get('author_card_edits')}`",
+        f"- Review status unchanged: `{payload.get('review_status_unchanged')}`",
+        f"- Active adult cards: `{payload.get('active_count')}`",
+        f"- Frozen v1 snapshot: `docs/rly/population_alignment.json`",
+        "",
+        "## Anatomical rule",
+        "",
+        "Band stays locked to waist, ribcage, height, and frame. A fuller cup does",
+        "not grow the skeleton. A 25-inch waist pairs with a 30/32 band, not 36.",
+        "",
+        "## Summary",
+        "",
+        f"- Cards whose band moved: **{summary.get('band_shifted')}** / {summary.get('active_count')}",
+        f"- Cards whose band held: **{summary.get('band_unchanged')}**",
+        (
+            f"- v1 cards with waist ≤ 25 in on a 36 band: "
+            f"**{summary.get('v1_waist_le_25_on_36_band')}**"
+        ),
+        (
+            f"- v2 cards with waist ≤ 25 in on a 30/32 band: "
+            f"**{summary.get('v2_waist_le_25_on_30_or_32')}** / {summary.get('waist_le_25_count')}"
+        ),
+        "",
+        "### Aspen",
+        "",
+        (
+            f"Aspen is {aspen.get('height_in_est')} in with a {aspen.get('waist_in_est')} in waist "
+            f"and a {aspen.get('frame_build')} frame. Action stays `{aspen.get('bust_action')}`. "
+            f"v1 read **{aspen.get('v1_cup_est')}**; v2 reads **{aspen.get('v2_cup_est')}**."
+        ),
+        "",
+        "### Band distribution v1 → v2",
+        "",
+        _md_table(["Band", "v1 count", "v2 count", "Delta"], dist_rows),
+        "",
+        _md_counts("v1 estimated cup cell", _as_dict(summary.get("v1_cup_est"))),
+        _md_counts("v2 estimated cup cell", _as_dict(summary.get("v2_cup_est"))),
+        "## Petite and slim frames",
+        "",
+        "These cards keep the smaller skeleton. Band follows waist, not cup volume.",
+        "",
+        _md_table(
+            ["Slug", "Frame", "Ht", "Waist", "Action", "v1", "v2", "Shifted"],
+            petite_rows,
+        )
+        if petite_rows
+        else "_No petite or slim frames._",
+        "",
+        "## Cards whose band moved",
+        "",
+        _md_table(
+            ["Slug", "Frame", "Ht", "Waist", "Action", "v1", "v2", "Shifted"],
+            shifted_rows,
+        )
+        if shifted_rows
+        else "_No band shifts._",
+        "",
+        "## All 78 active adult cards",
+        "",
+        _md_table(
+            ["Slug", "Frame", "Ht", "Waist", "Action", "v1", "v2", "Shifted"],
+            all_rows,
+        ),
+        "",
+    ]
+    return "\n".join(lines)
+
+
+def _refuse_frozen_write(path: Path) -> str | None:
+    resolved = path.resolve()
+    if resolved in FROZEN_V1_PATHS:
+        return f"refusing to overwrite frozen snapshot {path}"
+    analysis_root = (RLY_DIR / "analysis").resolve()
+    try:
+        resolved.relative_to(analysis_root)
+    except ValueError:
+        return None
+    if resolved == PASS_V2_JSON.resolve():
+        return None
+    return f"refusing to modify existing analysis path {path}"
+
+
+def emit_pass_v2(
+    *,
+    json_out: Path | None = None,
+    md_out: Path | None = None,
+    v1_path: Path | None = None,
+) -> tuple[dict[str, Any], Path, Path]:
+    json_path = json_out or PASS_V2_JSON
+    md_path = md_out or PASS_V2_MD
+    for target in (json_path, md_path):
+        reason = _refuse_frozen_write(target)
+        if reason:
+            raise ValueError(reason)
+    payload = build_band_v2_pass(load_frozen_v1_report(v1_path) if v1_path else None)
+    write_json(json_path, payload)
+    write_text(md_path, render_band_v2_markdown(payload))
+    return payload, json_path, md_path
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("command", choices=("build", "validate", "summary"))
+    parser.add_argument("command", choices=("build", "validate", "summary", "emit-pass-v2"))
     parser.add_argument("--json-out", type=Path, default=None)
     parser.add_argument("--md-out", type=Path, default=None)
     args = parser.parse_args(argv)
+    if args.command == "emit-pass-v2":
+        try:
+            payload, json_path, md_path = emit_pass_v2(json_out=args.json_out, md_out=args.md_out)
+        except ValueError as exc:
+            print(f"REJECT: {exc}")
+            return 1
+        summary = _as_dict(payload.get("roster_summary"))
+        aspen = _as_dict(summary.get("aspen"))
+        print(f"wrote {json_path} ({payload.get('active_count')} cards)")
+        print(f"wrote {md_path}")
+        print(f"band_shifted={summary.get('band_shifted')}")
+        print(
+            "aspen="
+            f"{aspen.get('v1_cup_est')}->{aspen.get('v2_cup_est')}"
+        )
+        return 0
     json_out = args.json_out or JSON_PATH
     md_out = args.md_out or MD_PATH
     report = build_report()
