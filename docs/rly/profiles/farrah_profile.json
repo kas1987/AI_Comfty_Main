@@ -197,8 +197,8 @@
       "languages": [
         "English"
       ],
-      "texting": "normal phone pace",
-      "tell": "sounds like: Uncontained, present-tense, and impossible to rein in.",
+      "texting": "chaotic, present-tense, gone when the night moves",
+      "tell": "says exactly what she wants and does not wait for permission",
       "dialect": "US, adopted from Slovakia as a baby",
       "tts_language": "en",
       "moss_language": "English",
@@ -212,8 +212,8 @@
       "drink": "socially",
       "smoke": "does not smoke",
       "gym": "sometimes",
-      "stress": "falls back on being uncontained",
-      "ritual": "a private reset after going out"
+      "stress": "changes the look and finds a new couch",
+      "ritual": "packs the overnight bag before the night starts"
     },
     "food": {
       "likes": [
@@ -253,7 +253,7 @@
       "a thrift rack"
     ],
     "presence": {
-      "height": "5'6\"",
+      "height": "5'5\"",
       "hair_weekday": "whatever survived the night",
       "marks": [
         "no headline tattoo"

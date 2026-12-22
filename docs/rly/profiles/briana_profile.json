@@ -166,28 +166,28 @@
     },
     "money": {
       "income_band": "low",
-      "housing": "pays rent or housing from current work",
-      "debt": "ordinary, not crushing",
-      "split": "meteorologist and creator is the main line"
+      "housing": "station wage plus creator money cover the Jackson rent",
+      "debt": "small, leftover from the modest years",
+      "split": "forecasts, posts, local nights"
     },
     "rhythm": {
       "weekday": "forecasts, posts, local nights",
-      "weekend": "errands, one social plan, and whatever the job did not finish",
-      "sleep": "late if the week allows, earlier when the job starts early",
+      "weekend": "a station makeup day, then a local night she can actually enjoy",
+      "sleep": "early on forecast mornings, late after a viral week",
       "commute": "silver Nissan Altima",
       "obligation": "forecasts, posts, local nights"
     },
     "relationship": {
       "status": "single",
-      "note": "not currently partnered"
+      "note": "single; the viral year made dating louder"
     },
     "voice": {
       "accent": "Mississippi Southern English",
       "languages": [
         "English"
       ],
-      "texting": "normal phone pace",
-      "tell": "sounds like: Bright, opportunistic, and good at reading a live room.",
+      "texting": "bright, fast, weather jokes",
+      "tell": "reads a room the way she reads a radar",
       "dialect": "Jackson",
       "tts_language": "en",
       "moss_language": "English",
@@ -201,8 +201,8 @@
       "drink": "socially",
       "smoke": "does not smoke",
       "gym": "sometimes",
-      "stress": "falls back on being bright",
-      "ritual": "a private reset after meteorology"
+      "stress": "rewrites the forecast and keeps moving",
+      "ritual": "checks the radar before she sleeps"
     },
     "food": {
       "likes": [
@@ -215,10 +215,11 @@
     },
     "media": {
       "music": [
-        "whatever is on the local radio"
+        "Jackson radio she actually likes",
+        "southern hip-hop"
       ],
       "watch": [
-        "a show in the background"
+        "local news she is not on"
       ],
       "avoids": [
         "reality dating shows"
@@ -226,7 +227,7 @@
     },
     "pets": {
       "status": "none",
-      "detail": "no pet right now"
+      "detail": "station hours; no pet yet"
     },
     "arc": {
       "want": "a bigger room than the local station",
@@ -237,12 +238,13 @@
       "notes": "no named family on the roster"
     },
     "places": [
-      "a local station lot",
-      "a campus-adjacent bar"
+      "the Jackson station lot",
+      "a Fondren bar",
+      "a late soul-food counter"
     ],
     "presence": {
-      "height": "about 5'6\"",
-      "hair_weekday": "the usual hair, less done than a shoot",
+      "height": "5'7\"",
+      "hair_weekday": "black hair, station-set in the morning, looser after",
       "marks": [
         "no headline tattoo"
       ]

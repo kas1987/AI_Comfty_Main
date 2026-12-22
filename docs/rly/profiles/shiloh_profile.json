@@ -116,9 +116,9 @@
       "aspen"
     ],
     "acquaintances": [
-      "georgia",
       "bristol",
-      "asha"
+      "asha",
+      "nell"
     ],
     "exes": []
   },
@@ -168,26 +168,26 @@
   },
   "lived": {
     "home": {
-      "neighborhood": "Miami",
+      "neighborhood": "near FIU, Miami",
       "dwelling": "student apartment",
       "lives_with": "roommates"
     },
     "money": {
       "income_band": "middle",
-      "housing": "pays rent or housing from current work",
-      "debt": "ordinary, not crushing",
-      "split": "student, server, athlete is the main line"
+      "housing": "serving wages plus family help cover the student rent",
+      "debt": "pre-med loans she tracks to the dollar",
+      "split": "tuition pressure, shifts, training"
     },
     "rhythm": {
       "weekday": "class, a serving shift, training",
       "weekend": "recovery or a beach hour",
       "sleep": "short",
-      "commute": "rides or transit",
+      "commute": "drives the silver Honda Civic between FIU, the restaurant, and practice",
       "obligation": "the three jobs of the week"
     },
     "relationship": {
       "status": "single",
-      "note": "not currently partnered"
+      "note": "single; the week does not leave room"
     },
     "voice": {
       "accent": "Lebanese-American English",
@@ -195,8 +195,8 @@
         "Arabic",
         "English"
       ],
-      "texting": "normal phone pace",
-      "tell": "sounds like: Studious, sporty, and already practicing the care she will give.",
+      "texting": "efficient, between shifts, voice-to-text from the car",
+      "tell": "corrects a fact before she laughs",
       "dialect": "Lebanese family, living in Miami",
       "tts_language": "ar",
       "moss_language": "Arabic",
@@ -209,9 +209,9 @@
     "habits": {
       "drink": "socially",
       "smoke": "does not smoke",
-      "gym": "sometimes",
-      "stress": "falls back on being studious",
-      "ritual": "a private reset after pre-med"
+      "gym": "volleyball and rowing",
+      "stress": "adds a shelter shift and keeps moving",
+      "ritual": "checks the next day's lab list before bed"
     },
     "food": {
       "likes": [
@@ -224,10 +224,11 @@
     },
     "media": {
       "music": [
-        "whatever is on the local radio"
+        "Lebanese pop from home",
+        "study playlists"
       ],
       "watch": [
-        "a show in the background"
+        "lecture recordings"
       ],
       "avoids": [
         "reality dating shows"
@@ -235,7 +236,7 @@
     },
     "pets": {
       "status": "none",
-      "detail": "no pet right now"
+      "detail": "no time for a pet between the three jobs"
     },
     "arc": {
       "want": "the care work she is practicing",
@@ -251,8 +252,8 @@
       "the beach at dusk"
     ],
     "presence": {
-      "height": "about 5'6\"",
-      "hair_weekday": "the usual hair, less done than a shoot",
+      "height": "5'8\"",
+      "hair_weekday": "brown, pulled back, eyebrows untrimmed",
       "marks": [
         "no headline tattoo"
       ]

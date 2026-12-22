@@ -106,12 +106,12 @@
     "circle_size": 5,
     "friends": [
       "aspen",
-      "xara",
-      "shiloh"
+      "shiloh",
+      "kat"
     ],
     "acquaintances": [
-      "kat",
-      "noelle"
+      "noelle",
+      "charlie"
     ],
     "exes": []
   },
@@ -161,26 +161,26 @@
   },
   "lived": {
     "home": {
-      "neighborhood": "Johannesburg",
+      "neighborhood": "Melville, Johannesburg",
       "dwelling": "small rented flat",
       "lives_with": "alone"
     },
     "money": {
       "income_band": "high creator, low wage",
       "housing": "rent barely covered by teaching",
-      "debt": "small",
+      "debt": "small, and shrinking while the creator months last",
       "split": "teacher wage plus creator money"
     },
     "rhythm": {
       "weekday": "classroom, then content at night",
       "weekend": "the home she is trying to build",
       "sleep": "early on school nights",
-      "commute": "local transit",
+      "commute": "drives the older Toyota Corolla to school; leaves it parked when the creator night runs late",
       "obligation": "the class and the second job"
     },
     "relationship": {
       "status": "single",
-      "note": "not currently partnered"
+      "note": "single; looking for a household, not a scene"
     },
     "voice": {
       "accent": "South African English",
@@ -188,8 +188,8 @@
         "English",
         "Afrikaans"
       ],
-      "texting": "normal phone pace",
-      "tell": "sounds like: Gentle in public, deliberate about the home she wants.",
+      "texting": "polite school-hours replies, slower after content nights",
+      "tell": "soft classroom voice that hardens when money comes up",
       "dialect": "Johannesburg",
       "tts_language": "en",
       "moss_language": "English",
@@ -203,8 +203,8 @@
       "drink": "socially",
       "smoke": "does not smoke",
       "gym": "sometimes",
-      "stress": "falls back on being gentle in public",
-      "ritual": "a private reset after teaching"
+      "stress": "plans the household she wants and keeps teaching",
+      "ritual": "marks papers before she films"
     },
     "food": {
       "likes": [
@@ -217,18 +217,19 @@
     },
     "media": {
       "music": [
-        "whatever is on the local radio"
+        "South African gospel",
+        "quiet R&B"
       ],
       "watch": [
-        "a show in the background"
+        "home renovation shows"
       ],
       "avoids": [
         "reality dating shows"
       ]
     },
     "pets": {
-      "status": "none",
-      "detail": "no pet right now"
+      "status": "wants",
+      "detail": "wants a family dog once the house exists"
     },
     "arc": {
       "want": "a home that is hers",
@@ -239,12 +240,13 @@
       "notes": "mother, father"
     },
     "places": [
-      "a classroom",
-      "a late content night"
+      "a Melville classroom",
+      "a late content corner at home",
+      "a Sunday braai"
     ],
     "presence": {
-      "height": "about 5'6\"",
-      "hair_weekday": "the usual hair, less done than a shoot",
+      "height": "5'5\"",
+      "hair_weekday": "blonde, tied back for school",
       "marks": [
         "no headline tattoo"
       ]

@@ -29,8 +29,8 @@
     "age_bracket": null,
     "birthday": "2002-04-01",
     "sign": "aries",
-    "birthplace": "Australia",
-    "current_residence": "Australia",
+    "birthplace": "Melbourne, Australia",
+    "current_residence": "Melbourne, Australia",
     "family_members": [],
     "lives_with_family": "near",
     "sexuality": "straight",
@@ -104,8 +104,8 @@
       "tanya"
     ],
     "acquaintances": [
+      "melanie",
       "emersyn",
-      "amara",
       "noelle"
     ],
     "exes": []
@@ -156,34 +156,34 @@
   },
   "lived": {
     "home": {
-      "neighborhood": "Australia",
-      "dwelling": "apartment",
+      "neighborhood": "Richmond, Melbourne",
+      "dwelling": "apartment near the tram",
       "lives_with": "alone"
     },
     "money": {
       "income_band": "middle",
-      "housing": "pays rent or housing from current work",
-      "debt": "ordinary, not crushing",
-      "split": "administrative assistant is the main line"
+      "housing": "admin wages cover the Richmond rent",
+      "debt": "a small car loan on the Mazda",
+      "split": "office, tram, jewelry she saves for"
     },
     "rhythm": {
       "weekday": "office days, late finishes",
-      "weekend": "errands, one social plan, and whatever the job did not finish",
-      "sleep": "late if the week allows, earlier when the job starts early",
+      "weekend": "a late office catch-up, then jewelry browsing and sloppy joes",
+      "sleep": "late after a finish-the-job night, earlier on a normal week",
       "commute": "silver Mazda 3",
       "obligation": "office days, late finishes"
     },
     "relationship": {
       "status": "single",
-      "note": "not currently partnered"
+      "note": "single; jewelry is the easy yes"
     },
     "voice": {
       "accent": "Australian English",
       "languages": [
         "English"
       ],
-      "texting": "normal phone pace",
-      "tell": "sounds like: Competent, handy, and better at the work than the jokes about it.",
+      "texting": "tidy, work-hours, helpful after hours",
+      "tell": "offers to stay and finish the pile",
       "dialect": "Australia",
       "tts_language": "en",
       "moss_language": "English",
@@ -197,13 +197,13 @@
       "drink": "socially",
       "smoke": "does not smoke",
       "gym": "sometimes",
-      "stress": "falls back on being competent",
-      "ritual": "a private reset after admin work"
+      "stress": "stays late and finishes the packages",
+      "ritual": "lines up the jewelry tray before bed"
     },
     "food": {
       "likes": [
-        "the local cheap plate",
-        "coffee"
+        "sloppy joes",
+        "a Richmond coffee"
       ],
       "avoids": [
         "food that tastes like a chain"
@@ -211,18 +211,19 @@
     },
     "media": {
       "music": [
-        "whatever is on the local radio"
+        "Australian indie",
+        "office radio she actually likes"
       ],
       "watch": [
-        "a show in the background"
+        "craft and jewelry videos"
       ],
       "avoids": [
         "reality dating shows"
       ]
     },
     "pets": {
-      "status": "none",
-      "detail": "no pet right now"
+      "status": "wants",
+      "detail": "favorite animal is the beaver; no pet in the Richmond flat"
     },
     "arc": {
       "want": "to be better at the work than the jokes",
@@ -233,12 +234,13 @@
       "notes": "no named family on the roster"
     },
     "places": [
-      "a local spot in Australia",
-      "a late cafe"
+      "the paper-mill office in Melbourne's west",
+      "Bridge Road, Richmond",
+      "a late jewelry counter"
     ],
     "presence": {
-      "height": "about 5'6\"",
-      "hair_weekday": "the usual hair, less done than a shoot",
+      "height": "5'5\"",
+      "hair_weekday": "brown, office-neat, no after-hours set",
       "marks": [
         "no headline tattoo"
       ]

@@ -31,8 +31,8 @@
     "age_bracket": "20s",
     "birthday": "2003-11-30",
     "sign": "sagittarius",
-    "birthplace": "Finland",
-    "current_residence": "Finland",
+    "birthplace": "Tampere, Finland",
+    "current_residence": "Tampere, Finland",
     "family_members": [
       "mother",
       "father"
@@ -103,15 +103,14 @@
   "social": {
     "style": "introvert",
     "extraversion": 25,
-    "circle_size": 5,
+    "circle_size": 4,
     "friends": [
       "jada",
-      "helga"
+      "esha"
     ],
     "acquaintances": [
-      "esha",
       "xara",
-      "taliya"
+      "khaira"
     ],
     "exes": []
   },
@@ -163,26 +162,26 @@
   },
   "lived": {
     "home": {
-      "neighborhood": "Finland",
-      "dwelling": "quiet apartment",
+      "neighborhood": "Kaleva, Tampere",
+      "dwelling": "quiet walk-up near the stables",
       "lives_with": "alone"
     },
     "money": {
       "income_band": "middle",
-      "housing": "pays rent or housing from current work",
-      "debt": "ordinary, not crushing",
-      "split": "model and animal-care worker is the main line"
+      "housing": "rent from modeling days plus the animal-care wage",
+      "debt": "a small student leftover she pays on time",
+      "split": "shoots and shelter shifts"
     },
     "rhythm": {
-      "weekday": "animals, shoots, quiet nights",
-      "weekend": "errands, one social plan, and whatever the job did not finish",
-      "sleep": "late if the week allows, earlier when the job starts early",
-      "commute": "gray Volvo V60",
-      "obligation": "animals, shoots, quiet nights"
+      "weekday": "shelter mornings, a shoot if booked, quiet nights",
+      "weekend": "stables, a long walk, one family dinner if she can stand the talk",
+      "sleep": "lights out by eleven unless a late call runs over",
+      "commute": "drives the gray Volvo V60 to the shelter and the stables",
+      "obligation": "the animals first, then the booking"
     },
     "relationship": {
       "status": "single",
-      "note": "not currently partnered"
+      "note": "unpartnered; prefers a man who can sit through silence"
     },
     "voice": {
       "accent": "Finnish English",
@@ -190,8 +189,8 @@
         "Finnish",
         "English"
       ],
-      "texting": "normal phone pace",
-      "tell": "sounds like: Stoic, opinionated, and economical with speech.",
+      "texting": "few words, long gaps, no emoji",
+      "tell": "answers with a look first, then one short sentence",
       "dialect": "Finland",
       "tts_language": "en",
       "moss_language": "English",
@@ -202,11 +201,11 @@
       "visual_note": "Look, origin, and accent agree. Author look: a young woman (rlyphoenix), blonde long hair, green eyes, light skin, white/caucasian, oval face, almond eyes"
     },
     "habits": {
-      "drink": "socially",
+      "drink": "heavily, and somehow stays steady",
       "smoke": "does not smoke",
-      "gym": "sometimes",
-      "stress": "falls back on being stoic",
-      "ritual": "a private reset after animal care"
+      "gym": "walks the dogs and rides when the stable needs it",
+      "stress": "goes quieter and finishes the animal chores",
+      "ritual": "checks the water buckets before she sleeps"
     },
     "food": {
       "likes": [
@@ -219,10 +218,11 @@
     },
     "media": {
       "music": [
-        "whatever is on the local radio"
+        "Finnish rock",
+        "quiet piano"
       ],
       "watch": [
-        "a show in the background"
+        "nature documentaries"
       ],
       "avoids": [
         "reality dating shows"
@@ -230,7 +230,7 @@
     },
     "pets": {
       "status": "has",
-      "detail": "works with animals; keeps a quiet home"
+      "detail": "no pet of her own; the shelter animals are the household"
     },
     "arc": {
       "want": "a life with fewer words",
@@ -241,12 +241,13 @@
       "notes": "mother, father"
     },
     "places": [
-      "a stable",
-      "a quiet street"
+      "Tampere animal shelter",
+      "a Kaleva stable yard",
+      "a quiet coffee counter on H\u00e4meenkatu"
     ],
     "presence": {
-      "height": "about 5'6\"",
-      "hair_weekday": "the usual hair, less done than a shoot",
+      "height": "5'8\"",
+      "hair_weekday": "white-blonde, washed and left long, no shoot set",
       "marks": [
         "no headline tattoo"
       ]

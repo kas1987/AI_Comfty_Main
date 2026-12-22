@@ -155,34 +155,34 @@
   },
   "lived": {
     "home": {
-      "neighborhood": "Salt Lake City",
+      "neighborhood": "Sugar House, Salt Lake City",
       "dwelling": "apartment near the shop",
       "lives_with": "alone"
     },
     "money": {
       "income_band": "middle",
-      "housing": "pays rent or housing from current work",
-      "debt": "ordinary, not crushing",
-      "split": "car mechanic is the main line"
+      "housing": "shop wages cover Sugar House rent",
+      "debt": "the lifted Jeep note",
+      "split": "mechanic pay; nights out spend the rest"
     },
     "rhythm": {
       "weekday": "shop days, nights out",
-      "weekend": "errands, one social plan, and whatever the job did not finish",
-      "sleep": "late if the week allows, earlier when the job starts early",
-      "commute": "lifted Jeep Wrangler",
-      "obligation": "shop days, nights out"
+      "weekend": "a canyon drive, then whoever is making up for lost time with her",
+      "sleep": "early on shop mornings, later after a night out",
+      "commute": "drives the lifted Jeep Wrangler",
+      "obligation": "the bay, then the years she is catching up"
     },
     "relationship": {
       "status": "single",
-      "note": "making up for the mission years"
+      "note": "unpartnered; making up for the mission years"
     },
     "voice": {
       "accent": "Utah English",
       "languages": [
         "English"
       ],
-      "texting": "normal phone pace",
-      "tell": "sounds like: Hands-on, newly unruled, and mapping a life after the mission.",
+      "texting": "plain, shop-honest, no church language",
+      "tell": "talks like a mechanic and does not apologize for leaving",
       "dialect": "Salt Lake City",
       "tts_language": "en",
       "moss_language": "English",
@@ -210,10 +210,12 @@
     },
     "media": {
       "music": [
-        "whatever is on the local radio"
+        "shop rock",
+        "Salt Lake college radio she actually likes"
       ],
       "watch": [
-        "a show in the background"
+        "car builds",
+        "shows the mission years skipped"
       ],
       "avoids": [
         "reality dating shows"
@@ -221,7 +223,7 @@
     },
     "pets": {
       "status": "none",
-      "detail": "no pet right now"
+      "detail": "shop hours and a new apartment; no pet yet"
     },
     "arc": {
       "want": "a life after the mission",
@@ -232,12 +234,13 @@
       "notes": "no named family on the roster"
     },
     "places": [
-      "a mechanic bay",
-      "a late diner"
+      "the Sugar House bay",
+      "a late diner off State",
+      "a canyon pullout"
     ],
     "presence": {
-      "height": "about 5'6\"",
-      "hair_weekday": "the usual hair, less done than a shoot",
+      "height": "5'8\"",
+      "hair_weekday": "brown, shop-tied, grease sometimes",
       "marks": [
         "no headline tattoo"
       ]

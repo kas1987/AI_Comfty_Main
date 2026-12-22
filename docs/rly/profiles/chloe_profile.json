@@ -104,7 +104,7 @@
       "qingyi"
     ],
     "acquaintances": [
-      "taliya"
+      "carla"
     ],
     "exes": []
   },
@@ -135,7 +135,7 @@
     }
   },
   "lifestyle": {
-    "class": "middle",
+    "class": "working",
     "upbringing": "Montreal French-Canadian home; drama encouraged",
     "religion_upbringing": null,
     "education_status": "some",
@@ -156,22 +156,22 @@
   },
   "lived": {
     "home": {
-      "neighborhood": "Montreal",
-      "dwelling": "apartment she may leave",
-      "lives_with": "alone"
+      "neighborhood": "Plateau-Mont-Royal, Montreal",
+      "dwelling": "shared apartment she is trying not to lose",
+      "lives_with": "a roommate from before rehab"
     },
     "money": {
-      "income_band": "middle",
-      "housing": "pays rent or housing from current work",
-      "debt": "ordinary, not crushing",
-      "split": "between jobs, nights out is the main line"
+      "income_band": "low",
+      "housing": "roommate split plus leftover savings; temp gigs when she can keep them",
+      "debt": "rehab leftover and a card she is paying down",
+      "split": "rent first, then food, then whatever the night asks"
     },
     "rhythm": {
-      "weekday": "nights out, disappearances, recovery",
-      "weekend": "errands, one social plan, and whatever the job did not finish",
-      "sleep": "late if the week allows, earlier when the job starts early",
+      "weekday": "recovery meetings, temp shifts, nights that still pull",
+      "weekend": "a meeting, a walk, one plan she might cancel",
+      "sleep": "uneven; earlier on a good week",
       "commute": "borrowed cars and rideshare",
-      "obligation": "nights out, disappearances, recovery"
+      "obligation": "staying in one place"
     },
     "relationship": {
       "status": "complicated",
@@ -183,8 +183,8 @@
         "French",
         "English"
       ],
-      "texting": "normal phone pace",
-      "tell": "sounds like: Dramatic, vanishing, and hard to keep in one place.",
+      "texting": "dramatic bursts, then days of nothing",
+      "tell": "makes the night sound funnier than it was",
       "dialect": "Montreal",
       "tts_language": "fr",
       "moss_language": "French",
@@ -198,8 +198,8 @@
       "drink": "in recovery, does not drink",
       "smoke": "does not smoke",
       "gym": "sometimes",
-      "stress": "falls back on being dramatic",
-      "ritual": "a private reset after nights out"
+      "stress": "disappears for a short streak, then pretends it never happened",
+      "ritual": "a meeting chip in the coat pocket"
     },
     "food": {
       "likes": [
@@ -212,18 +212,19 @@
     },
     "media": {
       "music": [
-        "whatever is on the local radio"
+        "Quebec pop",
+        "late French radio"
       ],
       "watch": [
-        "a show in the background"
+        "comfort reruns"
       ],
       "avoids": [
-        "reality dating shows"
+        "party recaps"
       ]
     },
     "pets": {
       "status": "none",
-      "detail": "no pet right now"
+      "detail": "the roommate has a cat; Chloe is not steady enough for her own"
     },
     "arc": {
       "want": "a night that does not vanish",
@@ -239,8 +240,8 @@
       "a late diner"
     ],
     "presence": {
-      "height": "about 5'6\"",
-      "hair_weekday": "the usual hair, less done than a shoot",
+      "height": "5'7\"",
+      "hair_weekday": "dark hair with leftover dye, unstyled",
       "marks": [
         "no headline tattoo"
       ]

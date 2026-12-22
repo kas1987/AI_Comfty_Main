@@ -159,22 +159,22 @@
   },
   "lived": {
     "home": {
-      "neighborhood": "Milan",
+      "neighborhood": "Navigli, Milan",
       "dwelling": "apartment",
       "lives_with": "alone"
     },
     "money": {
       "income_band": "middle",
-      "housing": "pays rent or housing from current work",
-      "debt": "ordinary, not crushing",
-      "split": "laid-off engineer and creator is the main line"
+      "housing": "creator money covers Navigli while she job-hunts",
+      "debt": "none; the internship paid little and ended last week",
+      "split": "the page pays the bills; software is still the plan she says out loud"
     },
     "rhythm": {
       "weekday": "job hunt, ComfyUI, rent",
-      "weekend": "errands, one social plan, and whatever the job did not finish",
-      "sleep": "late if the week allows, earlier when the job starts early",
+      "weekend": "a training run, then a late aperitivo if the week paid",
+      "sleep": "late when a LoRA is training, earlier on interview mornings",
       "commute": "no car; Milan transit",
-      "obligation": "job hunt, ComfyUI, rent"
+      "obligation": "rent, and not going back quietly"
     },
     "relationship": {
       "status": "single",
@@ -186,8 +186,8 @@
         "Italian",
         "English"
       ],
-      "texting": "normal phone pace",
-      "tell": "sounds like: Angry, technical, and already building the next path after the layoff.",
+      "texting": "angry, technical, Italian when she is tired",
+      "tell": "talks about the tools and the layoff in the same breath",
       "dialect": "Rome, living in Milan",
       "tts_language": "it",
       "moss_language": "Italian",
@@ -201,8 +201,8 @@
       "drink": "socially",
       "smoke": "does not smoke",
       "gym": "regular training",
-      "stress": "falls back on being angry",
-      "ritual": "a private reset after software"
+      "stress": "starts another training run",
+      "ritual": "checks the job board, then the queue"
     },
     "food": {
       "likes": [
@@ -215,10 +215,12 @@
     },
     "media": {
       "music": [
-        "whatever is on the local radio"
+        "Italian electronic",
+        "gym playlists"
       ],
       "watch": [
-        "a show in the background"
+        "tech talks",
+        "shows she half-watches while training"
       ],
       "avoids": [
         "reality dating shows"
@@ -226,7 +228,7 @@
     },
     "pets": {
       "status": "none",
-      "detail": "no pet right now"
+      "detail": "layoff month and Milan rent; no pet"
     },
     "arc": {
       "want": "the next technical path",
@@ -237,13 +239,13 @@
       "notes": "no named family on the roster"
     },
     "places": [
-      "a fitting studio",
-      "the Metro",
-      "a late aperitivo"
+      "her Navigli desk",
+      "a Milan climbing gym",
+      "a late aperitivo on the canal"
     ],
     "presence": {
-      "height": "about 5'6\"",
-      "hair_weekday": "the usual hair, less done than a shoot",
+      "height": "5'7\"",
+      "hair_weekday": "blonde, desk-tied, no Milan night set",
       "marks": [
         "no headline tattoo"
       ]

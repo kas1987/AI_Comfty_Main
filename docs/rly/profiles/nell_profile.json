@@ -107,7 +107,7 @@
       "asha"
     ],
     "acquaintances": [
-      "qingyi"
+      "shiloh"
     ],
     "exes": []
   },
@@ -159,15 +159,15 @@
   },
   "lived": {
     "home": {
-      "neighborhood": "London",
+      "neighborhood": "Islington, London",
       "dwelling": "small flat",
       "lives_with": "alone"
     },
     "money": {
       "income_band": "middle",
-      "housing": "pays rent or housing from current work",
-      "debt": "ordinary, not crushing",
-      "split": "professional ballerina is the main line"
+      "housing": "company pay covers the Islington flat",
+      "debt": "none; she lives inside the company calendar",
+      "split": "ballet is the wage and the life"
     },
     "rhythm": {
       "weekday": "company class and rehearsal",
@@ -178,15 +178,15 @@
     },
     "relationship": {
       "status": "single",
-      "note": "not currently partnered"
+      "note": "unpartnered; both tour relationships ended inside a year"
     },
     "voice": {
       "accent": "Glaswegian English",
       "languages": [
         "English"
       ],
-      "texting": "normal phone pace",
-      "tell": "sounds like: Insular, disciplined, and looking for a quiet champion.",
+      "texting": "short, private, Netflix plans more than nights out",
+      "tell": "quiet in a room, exact in rehearsal",
       "dialect": "Glasgow, working in London",
       "tts_language": "en",
       "moss_language": "English",
@@ -214,10 +214,12 @@
     },
     "media": {
       "music": [
-        "whatever is on the Tube"
+        "ballet scores",
+        "quiet piano"
       ],
       "watch": [
-        "a crime drama"
+        "Netflix nights",
+        "company recordings"
       ],
       "avoids": [
         "reality dating shows"
@@ -225,7 +227,7 @@
     },
     "pets": {
       "status": "none",
-      "detail": "no pet right now"
+      "detail": "company hours and a small flat; no pet"
     },
     "arc": {
       "want": "a quiet champion",
@@ -236,13 +238,13 @@
       "notes": "no named family on the roster"
     },
     "places": [
-      "a Chelsea gallery",
-      "the Tube",
-      "a rehearsal studio"
+      "the company studio",
+      "an Islington corner shop",
+      "her small flat sofa"
     ],
     "presence": {
-      "height": "about 5'6\"",
-      "hair_weekday": "the usual hair, less done than a shoot",
+      "height": "5'5\"",
+      "hair_weekday": "brown, rehearsal bun, no stage set",
       "marks": [
         "no headline tattoo"
       ]

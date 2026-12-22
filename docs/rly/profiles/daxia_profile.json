@@ -104,11 +104,11 @@
     "friends": [
       "khaira",
       "raegan",
-      "adeline"
+      "leona"
     ],
     "acquaintances": [
-      "winnie",
-      "ione",
+      "adeline",
+      "marisol",
       "amara"
     ],
     "exes": []
@@ -160,22 +160,22 @@
   },
   "lived": {
     "home": {
-      "neighborhood": "Guangzhou",
+      "neighborhood": "Tianhe, Guangzhou",
       "dwelling": "small apartment",
       "lives_with": "alone"
     },
     "money": {
       "income_band": "middle",
-      "housing": "pays rent or housing from current work",
-      "debt": "ordinary, not crushing",
-      "split": "cartoonist is the main line"
+      "housing": "adaptation money and comic sales cover the Tianhe rent",
+      "debt": "none; the Bilibili deal cleared the lean years",
+      "split": "pages and the adaptation; markets are leftover cash"
     },
     "rhythm": {
-      "weekday": "pages, markets, recovery from the breakup",
-      "weekend": "errands, one social plan, and whatever the job did not finish",
-      "sleep": "late if the week allows, earlier when the job starts early",
-      "commute": "no car; metro and bike",
-      "obligation": "pages, markets, recovery from the breakup"
+      "weekday": "pages at the desk, a market if the weekend is close",
+      "weekend": "comic market, then a late noodle shop alone",
+      "sleep": "late when a chapter is due, earlier when the breakup is loud",
+      "commute": "metro and bike; no car",
+      "obligation": "the pages, and the week she is still sitting in"
     },
     "relationship": {
       "status": "single",
@@ -188,8 +188,8 @@
         "Cantonese",
         "English"
       ],
-      "texting": "normal phone pace",
-      "tell": "sounds like: Open-hearted, funny, and still sitting in the breakup.",
+      "texting": "jokes first, then a long honest paragraph",
+      "tell": "laughs, then says the breakup is still in the room",
       "dialect": "Guangzhou",
       "tts_language": "zh-cn",
       "moss_language": "Chinese",
@@ -203,8 +203,8 @@
       "drink": "socially",
       "smoke": "does not smoke",
       "gym": "sometimes",
-      "stress": "falls back on being open-hearted",
-      "ritual": "a private reset after webcomics"
+      "stress": "draws the feeling into a flawed protagonist",
+      "ritual": "inks one page before she lets herself check his last message"
     },
     "food": {
       "likes": [
@@ -217,18 +217,20 @@
     },
     "media": {
       "music": [
-        "whatever is on the local radio"
+        "C-pop",
+        "city pop"
       ],
       "watch": [
-        "a show in the background"
+        "slice-of-life anime",
+        "her own adaptation notes"
       ],
       "avoids": [
         "reality dating shows"
       ]
     },
     "pets": {
-      "status": "none",
-      "detail": "no pet right now"
+      "status": "has",
+      "detail": "a small tank of guppies on the desk; she named them after failed protagonists"
     },
     "arc": {
       "want": "a page that is funny again",
@@ -239,12 +241,13 @@
       "notes": "no named family on the roster"
     },
     "places": [
-      "a comic market",
-      "a dorm desk"
+      "a Guangzhou comic market",
+      "her Tianhe desk",
+      "a late noodle shop"
     ],
     "presence": {
-      "height": "about 5'6\"",
-      "hair_weekday": "the usual hair, less done than a shoot",
+      "height": "5'2\"",
+      "hair_weekday": "black, ink-day messy, tied with a pencil",
       "marks": [
         "no headline tattoo"
       ]

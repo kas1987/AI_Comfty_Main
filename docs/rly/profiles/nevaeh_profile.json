@@ -30,7 +30,7 @@
     "birthday": "1968-08-12",
     "sign": "leo",
     "birthplace": "the United States, 1991 life",
-    "current_residence": "a city she is still learning in 2026",
+    "current_residence": "Baltimore, Maryland",
     "family_members": [],
     "lives_with_family": "away",
     "sexuality": "straight",
@@ -153,26 +153,26 @@
   },
   "lived": {
     "home": {
-      "neighborhood": "a 2026 city she is still learning",
-      "dwelling": "temporary room",
+      "neighborhood": "Fells Point, Baltimore",
+      "dwelling": "temporary room near the docks",
       "lives_with": "alone"
     },
     "money": {
       "income_band": "low",
-      "housing": "pays rent or housing from current work",
-      "debt": "ordinary, not crushing",
-      "split": "finding work in 2026 is the main line"
+      "housing": "temp dock and cash jobs cover the Fells Point room",
+      "debt": "none she understands in 2026 credit",
+      "split": "rent, food, a cheap tape if she can find one"
     },
     "rhythm": {
       "weekday": "docks, music, learning the new year",
-      "weekend": "errands, one social plan, and whatever the job did not finish",
-      "sleep": "late if the week allows, earlier when the job starts early",
+      "weekend": "the docks, a record shop, learning which songs still exist",
+      "sleep": "late; the new year still feels like jet lag",
       "commute": "no current car",
       "obligation": "docks, music, learning the new year"
     },
     "relationship": {
       "status": "single",
-      "note": "not currently partnered"
+      "note": "single; people treat the 1990s like a costume"
     },
     "voice": {
       "accent": "1990s American English",
@@ -194,8 +194,8 @@
       "drink": "socially",
       "smoke": "does not smoke",
       "gym": "sometimes",
-      "stress": "falls back on being a 1990s pulse dropped into now",
-      "ritual": "a private reset after hip-hop"
+      "stress": "puts on a 1990s tape and walks the docks",
+      "ritual": "checks the year on a newspaper"
     },
     "food": {
       "likes": [
@@ -219,7 +219,7 @@
     },
     "pets": {
       "status": "none",
-      "detail": "no pet right now"
+      "detail": "temporary room; no pet"
     },
     "arc": {
       "want": "a 2026 job that makes sense",
@@ -230,12 +230,13 @@
       "notes": "no named family on the roster"
     },
     "places": [
-      "a local spot in a city she is still learning in 2026",
-      "a late cafe"
+      "Fells Point docks",
+      "a Baltimore record shop",
+      "a 1990s-feeling diner"
     ],
     "presence": {
-      "height": "about 5'6\"",
-      "hair_weekday": "the usual hair, less done than a shoot",
+      "height": "5'5\"",
+      "hair_weekday": "braids, ordinary, no 2026 set",
       "marks": [
         "no headline tattoo"
       ]

@@ -148,22 +148,22 @@
   },
   "lived": {
     "home": {
-      "neighborhood": "Chapel Hill",
+      "neighborhood": "near Franklin Street, Chapel Hill",
       "dwelling": "campus-adjacent apartment",
-      "lives_with": "roommates"
+      "lives_with": "two roommates"
     },
     "money": {
       "income_band": "middle",
-      "housing": "pays rent or housing from current work",
-      "debt": "ordinary, not crushing",
-      "split": "college student is the main line"
+      "housing": "family help plus a campus job cover her share of the Chapel Hill rent",
+      "debt": "student loans she has not started paying",
+      "split": "school first; the campus job is pocket money"
     },
     "rhythm": {
-      "weekday": "classes, quiet nights, a few campus parties",
-      "weekend": "errands, one social plan, and whatever the job did not finish",
-      "sleep": "late if the week allows, earlier when the job starts early",
+      "weekday": "UNC classes, quiet nights, a campus party if a roommate drags her",
+      "weekend": "library, a Franklin Street walk, one plan she can leave early",
+      "sleep": "late on paper weeks, earlier when lab starts at eight",
       "commute": "no car; campus bus",
-      "obligation": "classes, quiet nights, a few campus parties"
+      "obligation": "classes, and not being reduced to a look"
     },
     "relationship": {
       "status": "single",
@@ -175,8 +175,8 @@
         "Hindi",
         "English"
       ],
-      "texting": "normal phone pace",
-      "tell": "sounds like: Quiet on the page, present in the room, hard to pin.",
+      "texting": "careful, delayed, warmer in person",
+      "tell": "says little until the talk is real, then stays",
       "dialect": "India, living in Chapel Hill",
       "tts_language": "hi",
       "moss_language": "Hindi",
@@ -190,8 +190,8 @@
       "drink": "socially",
       "smoke": "does not smoke",
       "gym": "sometimes",
-      "stress": "falls back on being quiet on the page",
-      "ritual": "a private reset after UNC classes"
+      "stress": "goes quiet and walks Franklin Street after dark",
+      "ritual": "tea and one chapter before she lets the group chat in"
     },
     "food": {
       "likes": [
@@ -204,10 +204,12 @@
     },
     "media": {
       "music": [
-        "whatever is on the local radio"
+        "Bollywood she plays quietly",
+        "indie she found at UNC"
       ],
       "watch": [
-        "a show in the background"
+        "campus films",
+        "comfort dramas"
       ],
       "avoids": [
         "reality dating shows"
@@ -215,7 +217,7 @@
     },
     "pets": {
       "status": "none",
-      "detail": "no pet right now"
+      "detail": "the campus lease bans pets"
     },
     "arc": {
       "want": "to be present without being pinned",
@@ -231,8 +233,8 @@
       "a campus library"
     ],
     "presence": {
-      "height": "about 5'6\"",
-      "hair_weekday": "the usual hair, less done than a shoot",
+      "height": "5'3\"",
+      "hair_weekday": "black hair, campus-plain, gold studs only",
       "marks": [
         "no headline tattoo"
       ]

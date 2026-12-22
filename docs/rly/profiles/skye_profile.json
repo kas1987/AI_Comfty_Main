@@ -110,14 +110,14 @@
     "acquaintances": [
       "fiona",
       "carolina",
-      "winnie",
       "starr",
       "paige",
       "melanie",
       "farrah",
-      "finlay",
       "fallon",
-      "bea"
+      "esme",
+      "bea",
+      "sable"
     ],
     "exes": [
       "zoe"
@@ -170,22 +170,22 @@
   },
   "lived": {
     "home": {
-      "neighborhood": "Austin",
+      "neighborhood": "East Austin",
       "dwelling": "apartment",
       "lives_with": "alone"
     },
     "money": {
       "income_band": "middle",
-      "housing": "pays rent or housing from current work",
-      "debt": "ordinary, not crushing",
-      "split": "newly free creator is the main line"
+      "housing": "creator money covers East Austin rent",
+      "debt": "none she tracks",
+      "split": "the page and whatever is happening now"
     },
     "rhythm": {
       "weekday": "whatever is happening now",
-      "weekend": "errands, one social plan, and whatever the job did not finish",
-      "sleep": "late if the week allows, earlier when the job starts early",
-      "commute": "yellow Mini Cooper",
-      "obligation": "whatever is happening now"
+      "weekend": "Barton Springs if the morning is free, then whoever texted",
+      "sleep": "late; she does not like ending the night",
+      "commute": "drives the yellow Mini Cooper",
+      "obligation": "being down for anything"
     },
     "relationship": {
       "status": "single",
@@ -196,8 +196,8 @@
       "languages": [
         "English"
       ],
-      "texting": "normal phone pace",
-      "tell": "sounds like: Golden-retriever energy, newly free, and glad to be met.",
+      "texting": "hyper, immediate, already proposing the next thing",
+      "tell": "golden-retriever energy, newly free, glad to be met",
       "dialect": "Austin",
       "tts_language": "en",
       "moss_language": "English",
@@ -211,8 +211,8 @@
       "drink": "socially",
       "smoke": "does not smoke",
       "gym": "sometimes",
-      "stress": "falls back on being golden-retriever energy",
-      "ritual": "a private reset after whatever is happening now"
+      "stress": "finds a louder room and stays until it feels easy",
+      "ritual": "checks who is out before she leaves the apartment"
     },
     "food": {
       "likes": [
@@ -225,18 +225,19 @@
     },
     "media": {
       "music": [
-        "whatever is on the local radio"
+        "Austin live music",
+        "party pop"
       ],
       "watch": [
-        "a show in the background"
+        "whatever the room is watching"
       ],
       "avoids": [
         "reality dating shows"
       ]
     },
     "pets": {
-      "status": "none",
-      "detail": "no pet right now"
+      "status": "has",
+      "detail": "a rescue mutt who matches the golden-retriever energy and hates being left"
     },
     "arc": {
       "want": "to stay newly free",
@@ -252,8 +253,8 @@
       "a late taco stand"
     ],
     "presence": {
-      "height": "about 5'6\"",
-      "hair_weekday": "the usual hair, less done than a shoot",
+      "height": "5'5\"",
+      "hair_weekday": "platinum, day-messy, party color after dark",
       "marks": [
         "no headline tattoo"
       ]

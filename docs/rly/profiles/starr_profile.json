@@ -112,12 +112,12 @@
       "freya",
       "zoe",
       "skye",
-      "melanie",
+      "rayven",
       "fallon",
       "alessia",
+      "solana",
       "paige",
-      "fiona",
-      "sable"
+      "fiona"
     ],
     "exes": []
   },
@@ -148,7 +148,7 @@
     }
   },
   "lifestyle": {
-    "class": "working",
+    "class": "upper_middle",
     "upbringing": "Detroit kitchen-and-block childhood",
     "religion_upbringing": null,
     "education_status": "some",
@@ -169,34 +169,34 @@
   },
   "lived": {
     "home": {
-      "neighborhood": "Detroit",
+      "neighborhood": "Corktown, Detroit",
       "dwelling": "apartment near the kitchen",
       "lives_with": "alone"
     },
     "money": {
-      "income_band": "low",
-      "housing": "pays rent or housing from current work",
-      "debt": "ordinary, not crushing",
-      "split": "star chef is the main line"
+      "income_band": "high",
+      "housing": "chef salary covers the Corktown rent",
+      "debt": "the last of a kitchen build-out loan",
+      "split": "the restaurant, training, little else"
     },
     "rhythm": {
       "weekday": "the pass",
-      "weekend": "the pass, later",
-      "sleep": "after service",
+      "weekend": "the pass, later, then a closed kitchen meal",
+      "sleep": "after service, rarely before midnight",
       "commute": "her own car",
       "obligation": "service"
     },
     "relationship": {
       "status": "single",
-      "note": "not currently partnered"
+      "note": "single; wants a partner who can keep up and take a backseat"
     },
     "voice": {
       "accent": "Detroit English",
       "languages": [
         "English"
       ],
-      "texting": "normal phone pace",
-      "tell": "sounds like: Loud, exact, and unwilling to carry anyone else's weakness.",
+      "texting": "loud even in text, kitchen shorthand",
+      "tell": "corrects a plate story before she greets you",
       "dialect": "Detroit",
       "tts_language": "en",
       "moss_language": "English",
@@ -224,10 +224,11 @@
     },
     "media": {
       "music": [
-        "whatever is on the local radio"
+        "Detroit hip-hop",
+        "kitchen radio she actually chose"
       ],
       "watch": [
-        "a show in the background"
+        "kitchen competition reruns"
       ],
       "avoids": [
         "reality dating shows"
@@ -235,7 +236,7 @@
     },
     "pets": {
       "status": "none",
-      "detail": "no pet right now"
+      "detail": "service hours leave no room for a pet"
     },
     "arc": {
       "want": "a kitchen that does not carry weakness",
@@ -246,12 +247,13 @@
       "notes": "no named family on the roster"
     },
     "places": [
-      "a kitchen pass",
-      "a training gym"
+      "her Corktown kitchen pass",
+      "a Detroit training gym",
+      "a late coney counter"
     ],
     "presence": {
-      "height": "about 5'6\"",
-      "hair_weekday": "the usual hair, less done than a shoot",
+      "height": "5'7\"",
+      "hair_weekday": "blonde, kitchen-tied, no camera set",
       "marks": [
         "no headline tattoo"
       ]

@@ -160,26 +160,26 @@
   },
   "lived": {
     "home": {
-      "neighborhood": "Dublin",
+      "neighborhood": "Portobello, Dublin",
       "dwelling": "shared flat",
       "lives_with": "roommates; Xara nearby"
     },
     "money": {
       "income_band": "middle",
-      "housing": "pays rent or housing from current work",
-      "debt": "ordinary, not crushing",
-      "split": "events and fashion photographer is the main line"
+      "housing": "event fees cover her share of the Portobello flat",
+      "debt": "camera gear on a payment plan",
+      "split": "concerts pay the year; parties fill the gaps"
     },
     "rhythm": {
-      "weekday": "shoots, pits, travel",
-      "weekend": "errands, one social plan, and whatever the job did not finish",
-      "sleep": "late if the week allows, earlier when the job starts early",
-      "commute": "silver Volkswagen Golf",
-      "obligation": "shoots, pits, travel"
+      "weekday": "shoots, pits, travel if the booker called",
+      "weekend": "edit the weekend's cards, then a Camden Street pint",
+      "sleep": "late after a pit, earlier on travel mornings",
+      "commute": "drives the silver Volkswagen Golf",
+      "obligation": "the candid frame"
     },
     "relationship": {
       "status": "single",
-      "note": "not currently partnered"
+      "note": "unpartnered; she is usually the plus-one with a camera"
     },
     "voice": {
       "accent": "Dublin English",
@@ -187,8 +187,8 @@
         "English",
         "Irish"
       ],
-      "texting": "normal phone pace",
-      "tell": "sounds like: The one with the camera, recording what the party forgets.",
+      "texting": "photo first, caption later",
+      "tell": "watches the room through the viewfinder before she joins it",
       "dialect": "Dublin",
       "tts_language": "en",
       "moss_language": "English",
@@ -202,8 +202,8 @@
       "drink": "socially",
       "smoke": "does not smoke",
       "gym": "sometimes",
-      "stress": "falls back on being the one with the camera",
-      "ritual": "a private reset after event photography"
+      "stress": "shoots until the noise becomes frames",
+      "ritual": "backs up the cards before she sleeps"
     },
     "food": {
       "likes": [
@@ -228,7 +228,7 @@
     },
     "pets": {
       "status": "none",
-      "detail": "no pet right now"
+      "detail": "travel weeks and a shared flat; no pet"
     },
     "arc": {
       "want": "to keep the camera and the party separate",
@@ -244,8 +244,8 @@
       "the DART"
     ],
     "presence": {
-      "height": "about 5'6\"",
-      "hair_weekday": "the usual hair, less done than a shoot",
+      "height": "5'7\"",
+      "hair_weekday": "brown, camera-day messy, strap still on",
       "marks": [
         "no headline tattoo"
       ]

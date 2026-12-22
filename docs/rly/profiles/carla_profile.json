@@ -108,8 +108,8 @@
       "annika"
     ],
     "acquaintances": [
-      "esme",
-      "charlie"
+      "layla",
+      "chloe"
     ],
     "exes": []
   },
@@ -161,22 +161,22 @@
   },
   "lived": {
     "home": {
-      "neighborhood": "Washington, D.C.",
+      "neighborhood": "Navy Yard, Washington, D.C.",
       "dwelling": "shared apartment",
-      "lives_with": "roommates"
+      "lives_with": "two roommates"
     },
     "money": {
       "income_band": "middle",
-      "housing": "pays rent or housing from current work",
-      "debt": "ordinary, not crushing",
-      "split": "EPA field chemist is the main line"
+      "housing": "EPA field pay covers her share of the Navy Yard rent",
+      "debt": "a Bronco note and a small student leftover",
+      "split": "field weeks pay the month; the week off spends it"
     },
     "rhythm": {
-      "weekday": "field sites and lab notes",
-      "weekend": "offline if the week was wet",
-      "sleep": "early after a field day",
-      "commute": "Metro or a field truck",
-      "obligation": "the samples"
+      "weekday": "field sites and lab notes, three weeks on",
+      "weekend": "offline if the week was wet; packed if it is the week off",
+      "sleep": "early after a field day, late on the week off",
+      "commute": "the white Ford Bronco Sport to field sites; Metro on D.C. lab days",
+      "obligation": "the samples, then whoever is waiting in town"
     },
     "relationship": {
       "status": "dating",
@@ -187,8 +187,8 @@
       "languages": [
         "English"
       ],
-      "texting": "normal phone pace",
-      "tell": "sounds like: Field-honest, restless, and already in love before the week off ends.",
+      "texting": "voice memos from the field, then a flood on the week off",
+      "tell": "says the honest thing, then changes the subject to the animals",
       "dialect": "rural Idaho",
       "tts_language": "en",
       "moss_language": "English",
@@ -202,8 +202,8 @@
       "drink": "socially",
       "smoke": "does not smoke",
       "gym": "sometimes",
-      "stress": "falls back on being field-honest",
-      "ritual": "a private reset after wildlife sampling"
+      "stress": "labels samples until the feeling passes",
+      "ritual": "washes the field boots before she lets herself go out"
     },
     "food": {
       "likes": [
@@ -216,10 +216,12 @@
     },
     "media": {
       "music": [
-        "whatever is on the local radio"
+        "Idaho country",
+        "D.C. go-go on the week off"
       ],
       "watch": [
-        "a show in the background"
+        "wildlife docs",
+        "trash TV on the week off"
       ],
       "avoids": [
         "reality dating shows"
@@ -227,7 +229,7 @@
     },
     "pets": {
       "status": "none",
-      "detail": "no pet right now"
+      "detail": "three weeks on the road; a pet would be unfair"
     },
     "arc": {
       "want": "work that stays in the field",
@@ -238,13 +240,13 @@
       "notes": "no named family on the roster"
     },
     "places": [
-      "a Hill hallway",
-      "a field site",
-      "an offline weekend"
+      "a Navy Yard lab bench",
+      "a wet field site",
+      "a week-off bar she will not name at work"
     ],
     "presence": {
-      "height": "about 5'6\"",
-      "hair_weekday": "the usual hair, less done than a shoot",
+      "height": "5'7\"",
+      "hair_weekday": "brown, field-tied, washed only on lab days",
       "marks": [
         "no headline tattoo"
       ]

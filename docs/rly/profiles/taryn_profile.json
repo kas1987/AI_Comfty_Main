@@ -155,34 +155,34 @@
   },
   "lived": {
     "home": {
-      "neighborhood": "St. Louis",
+      "neighborhood": "Soulard, St. Louis",
       "dwelling": "apartment",
       "lives_with": "alone"
     },
     "money": {
       "income_band": "low",
-      "housing": "pays rent or housing from current work",
-      "debt": "ordinary, not crushing",
-      "split": "creator is the main line"
+      "housing": "creator money covers Soulard rent",
+      "debt": "none she tracks",
+      "split": "the page; shoots when they come"
     },
     "rhythm": {
       "weekday": "shoots, nights, quiet days",
-      "weekend": "errands, one social plan, and whatever the job did not finish",
-      "sleep": "late if the week allows, earlier when the job starts early",
+      "weekend": "an alt shop, a night shoot if booked, then a quiet day",
+      "sleep": "late after a shoot, earlier on quiet days",
       "commute": "black Honda Civic",
       "obligation": "shoots, nights, quiet days"
     },
     "relationship": {
       "status": "single",
-      "note": "not currently partnered"
+      "note": "unpartnered; she wants to be valued for the unique face"
     },
     "voice": {
       "accent": "St. Louis English",
       "languages": [
         "English"
       ],
-      "texting": "normal phone pace",
-      "tell": "sounds like: Goth, elf-eared, and more interesting than the fashion-model measure.",
+      "texting": "slow, witchy, photos more than plans",
+      "tell": "knows she is not the catalog measure and does not chase it",
       "dialect": "St. Louis",
       "tts_language": "en",
       "moss_language": "English",
@@ -196,8 +196,8 @@
       "drink": "socially",
       "smoke": "does not smoke",
       "gym": "sometimes",
-      "stress": "falls back on being goth",
-      "ritual": "a private reset after the witch-goth look"
+      "stress": "puts the elf-ear jewelry on and stays in",
+      "ritual": "takes the jewelry off for errands"
     },
     "food": {
       "likes": [
@@ -210,18 +210,20 @@
     },
     "media": {
       "music": [
-        "whatever is on the local radio"
+        "darkwave",
+        "St. Louis indie"
       ],
       "watch": [
-        "a show in the background"
+        "witch films",
+        "Euphoria-adjacent shows"
       ],
       "avoids": [
         "reality dating shows"
       ]
     },
     "pets": {
-      "status": "none",
-      "detail": "no pet right now"
+      "status": "has",
+      "detail": "a black cat who matches the witch-goth rooms"
     },
     "arc": {
       "want": "to stay more interesting than the fashion-model read",

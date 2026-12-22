@@ -155,26 +155,26 @@
   },
   "lived": {
     "home": {
-      "neighborhood": "Cambridge",
+      "neighborhood": "Central Square, Cambridge",
       "dwelling": "graduate apartment",
       "lives_with": "alone"
     },
     "money": {
       "income_band": "middle",
-      "housing": "pays rent or housing from current work",
-      "debt": "ordinary, not crushing",
-      "split": "math graduate student is the main line"
+      "housing": "stipend plus leftover modeling savings cover Central Square rent",
+      "debt": "none; she left modeling with savings",
+      "split": "the stipend; modeling is closed"
     },
     "rhythm": {
       "weekday": "problem sets, little social life",
-      "weekend": "errands, one social plan, and whatever the job did not finish",
-      "sleep": "late if the week allows, earlier when the job starts early",
+      "weekend": "a proof, a grocery run, one cafe if the English feels easier",
+      "sleep": "late; one proof before bed",
       "commute": "no car; Boston transit",
-      "obligation": "problem sets, little social life"
+      "obligation": "the math, and staying when things get hard"
     },
     "relationship": {
       "status": "single",
-      "note": "not currently partnered"
+      "note": "unpartnered; intense eye contact still scares people off"
     },
     "voice": {
       "accent": "Russian",
@@ -182,8 +182,8 @@
         "Russian",
         "improving English"
       ],
-      "texting": "formal, careful English",
-      "tell": "holds eye contact too long",
+      "texting": "careful English, longer in Russian",
+      "tell": "holds eye contact and does not soften the sentence",
       "dialect": "Russia, studying in Cambridge",
       "tts_language": "ru",
       "moss_language": "Russian",
@@ -211,10 +211,12 @@
     },
     "media": {
       "music": [
-        "whatever is on the local radio"
+        "Russian rock",
+        "quiet piano"
       ],
       "watch": [
-        "a show in the background"
+        "math lectures",
+        "old films"
       ],
       "avoids": [
         "reality dating shows"
@@ -222,7 +224,7 @@
     },
     "pets": {
       "status": "none",
-      "detail": "no pet right now"
+      "detail": "graduate lease and a new country; no pet yet"
     },
     "arc": {
       "want": "the math",
@@ -238,8 +240,8 @@
       "a quiet cafe"
     ],
     "presence": {
-      "height": "about 5'6\"",
-      "hair_weekday": "the usual hair, less done than a shoot",
+      "height": "5'9\"",
+      "hair_weekday": "platinum, Cambridge-plain, no campaign set",
       "marks": [
         "no headline tattoo"
       ]

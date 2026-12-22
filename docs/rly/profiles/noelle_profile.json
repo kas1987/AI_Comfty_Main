@@ -162,34 +162,34 @@
   },
   "lived": {
     "home": {
-      "neighborhood": "Dallas-Fort Worth",
+      "neighborhood": "near the Fort Worth stockyards",
       "dwelling": "family-adjacent place",
       "lives_with": "alone, family nearby"
     },
     "money": {
       "income_band": "middle",
-      "housing": "pays rent or housing from current work",
-      "debt": "ordinary, not crushing",
-      "split": "bull rider and pageant alum is the main line"
+      "housing": "riding purses and family help cover the Fort Worth place",
+      "debt": "a Silverado note she pays from championship money",
+      "split": "riding and range days; pageant money is leftover"
     },
     "rhythm": {
-      "weekday": "training, church, range days",
-      "weekend": "errands, one social plan, and whatever the job did not finish",
-      "sleep": "late if the week allows, earlier when the job starts early",
-      "commute": "white Chevy Silverado",
-      "obligation": "training, church, range days"
+      "weekday": "training, church if the week allows, range days",
+      "weekend": "a ride, Sunday service, family supper",
+      "sleep": "early before a ride, later after a win",
+      "commute": "drives the white Chevy Silverado",
+      "obligation": "the ride, then church"
     },
     "relationship": {
       "status": "single",
-      "note": "not currently partnered"
+      "note": "unpartnered; she wants someone who can keep up on a horse"
     },
     "voice": {
       "accent": "Texas English",
       "languages": [
         "English"
       ],
-      "texting": "normal phone pace",
-      "tell": "sounds like: Faith, guns, and a championship that does not ask permission.",
+      "texting": "plain Texas, church on Sunday, no novelty talk",
+      "tell": "says the championship like a fact and waits to see if you flinch",
       "dialect": "Dallas-Fort Worth",
       "tts_language": "en",
       "moss_language": "English",
@@ -217,18 +217,20 @@
     },
     "media": {
       "music": [
-        "whatever is on the local radio"
+        "Texas country",
+        "gospel on Sunday"
       ],
       "watch": [
-        "a show in the background"
+        "rodeo tape",
+        "old westerns"
       ],
       "avoids": [
         "reality dating shows"
       ]
     },
     "pets": {
-      "status": "none",
-      "detail": "no pet right now"
+      "status": "has",
+      "detail": "family horses and a yard dog at her parents' place; she rides most days"
     },
     "arc": {
       "want": "the championship on her terms",
@@ -239,12 +241,13 @@
       "notes": "no named family on the roster"
     },
     "places": [
-      "a ranch road",
-      "a church lot"
+      "a Fort Worth practice pen",
+      "the church lot",
+      "a range road outside town"
     ],
     "presence": {
-      "height": "about 5'6\"",
-      "hair_weekday": "the usual hair, less done than a shoot",
+      "height": "5'8\"",
+      "hair_weekday": "black hair, barn-tied, church-neat on Sunday",
       "marks": [
         "no headline tattoo"
       ]

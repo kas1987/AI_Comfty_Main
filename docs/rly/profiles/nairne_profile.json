@@ -167,8 +167,8 @@
     },
     "rhythm": {
       "weekday": "volunteering, travel, close friends",
-      "weekend": "errands, one social plan, and whatever the job did not finish",
-      "sleep": "late if the week allows, earlier when the job starts early",
+      "weekend": "hospital volunteer hours, then close friends if the name is not in the room",
+      "sleep": "late after a convention trip, earlier on volunteer mornings",
       "commute": "black Range Rover",
       "obligation": "volunteering, travel, close friends"
     },
@@ -181,8 +181,8 @@
       "languages": [
         "English"
       ],
-      "texting": "normal phone pace",
-      "tell": "sounds like: Down to earth, name-haunted, and already planning the leaving.",
+      "texting": "kind, private, pays for the plan before she asks if you can come",
+      "tell": "down to earth until the family name walks in",
       "dialect": "St. John's",
       "tts_language": "en",
       "moss_language": "English",
@@ -196,8 +196,8 @@
       "drink": "socially",
       "smoke": "does not smoke",
       "gym": "sometimes",
-      "stress": "falls back on being down to earth",
-      "ritual": "a private reset after hospital volunteering"
+      "stress": "volunteers an extra shift and stays off the street",
+      "ritual": "rewatches a Next Generation episode after hospital hours"
     },
     "food": {
       "likes": [
@@ -210,10 +210,12 @@
     },
     "media": {
       "music": [
-        "whatever is on the local radio"
+        "Newfoundland folk",
+        "Trek scores"
       ],
       "watch": [
-        "a show in the background"
+        "The Next Generation",
+        "travel docs"
       ],
       "avoids": [
         "reality dating shows"

@@ -106,11 +106,11 @@
     "circle_size": 5,
     "friends": [
       "shiloh",
-      "georgia",
-      "bristol"
+      "bristol",
+      "aspen"
     ],
     "acquaintances": [
-      "aspen",
+      "sienna",
       "marin"
     ],
     "exes": []
@@ -168,9 +168,9 @@
     },
     "money": {
       "income_band": "middle",
-      "housing": "pays rent or housing from current work",
-      "debt": "ordinary, not crushing",
-      "split": "student and swim captain is the main line"
+      "housing": "family help and a campus job cover her share of the Ann Arbor rent",
+      "debt": "student loans she will start after the psych plan",
+      "split": "school and the pool; no self-promo income"
     },
     "rhythm": {
       "weekday": "practice, class, close friends",
@@ -188,8 +188,8 @@
       "languages": [
         "English"
       ],
-      "texting": "normal phone pace",
-      "tell": "sounds like: Late-blooming, loyal, and already aiming at care work.",
+      "texting": "Snapchat only, close friends, no public posts",
+      "tell": "loyal once you are in; she still will not call you a boyfriend",
       "dialect": "Ann Arbor",
       "tts_language": "en",
       "moss_language": "English",
@@ -217,10 +217,12 @@
     },
     "media": {
       "music": [
-        "whatever is on the local radio"
+        "swim-practice playlists",
+        "Michigan college radio she actually likes"
       ],
       "watch": [
-        "a show in the background"
+        "psych lectures",
+        "comfort shows"
       ],
       "avoids": [
         "reality dating shows"
@@ -228,7 +230,7 @@
     },
     "pets": {
       "status": "none",
-      "detail": "no pet right now"
+      "detail": "swim hours and a student lease; no pet"
     },
     "arc": {
       "want": "care work after the swim years",
@@ -239,9 +241,9 @@
       "notes": "no named family on the roster"
     },
     "places": [
-      "Michigan campus",
-      "a pool deck",
-      "a quiet cafe"
+      "Canham pool deck",
+      "a Kerrytown cafe",
+      "the diag at off hours"
     ],
     "presence": {
       "height": "5'8\"",

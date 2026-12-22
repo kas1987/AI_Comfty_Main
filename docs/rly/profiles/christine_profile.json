@@ -154,26 +154,26 @@
   },
   "lived": {
     "home": {
-      "neighborhood": "a quiet Seoul block",
-      "dwelling": "private apartment",
+      "neighborhood": "Mangwon-dong, Seoul",
+      "dwelling": "private apartment with too-clean counters",
       "lives_with": "alone"
     },
     "money": {
       "income_band": "middle",
-      "housing": "pays rent or housing from current work",
-      "debt": "ordinary, not crushing",
-      "split": "model is the main line"
+      "housing": "catalog fees cover the Mangwon rent",
+      "debt": "none she tracks; handlers used to pay the bills",
+      "split": "modeling, paid in ordinary money now"
     },
     "rhythm": {
       "weekday": "shoots and quiet Seoul hours",
       "weekend": "alone, learning ordinary errands",
       "sleep": "odd hours",
-      "commute": "transit",
+      "commute": "keeps the black Hyundai Ioniq parked for weekend drives; takes the Seoul Metro on shoot days",
       "obligation": "passing as ordinary"
     },
     "relationship": {
       "status": "single",
-      "note": "not currently partnered"
+      "note": "single; wants one ordinary person who does not flinch"
     },
     "voice": {
       "accent": "Seoul English, learned Korean",
@@ -181,8 +181,8 @@
         "English",
         "learned Korean"
       ],
-      "texting": "normal phone pace",
-      "tell": "sounds like: Odd, hybrid, and hard to pin to an ordinary past.",
+      "texting": "careful full sentences, delayed replies",
+      "tell": "asks ordinary questions as if they were new",
       "dialect": "Seoul",
       "tts_language": "en",
       "moss_language": "English",
@@ -196,8 +196,8 @@
       "drink": "socially",
       "smoke": "does not smoke",
       "gym": "sometimes",
-      "stress": "falls back on being odd",
-      "ritual": "a private reset after modeling"
+      "stress": "goes still and counts the gummy bears",
+      "ritual": "buys diet Mr. Pibb after a shoot"
     },
     "food": {
       "likes": [
@@ -220,8 +220,8 @@
       ]
     },
     "pets": {
-      "status": "none",
-      "detail": "no pet right now"
+      "status": "wants",
+      "detail": "wants a small ordinary pet and is not sure she is allowed"
     },
     "arc": {
       "want": "an ordinary week",
@@ -232,12 +232,13 @@
       "notes": "lab origin; handlers more than parents"
     },
     "places": [
-      "a quiet studio",
-      "a convenience store"
+      "a Mangwon convenience store",
+      "a quiet Mapo studio",
+      "the Han river path"
     ],
     "presence": {
-      "height": "about 5'6\"",
-      "hair_weekday": "the usual hair, less done than a shoot",
+      "height": "5'8\"",
+      "hair_weekday": "blonde, brushed straight, no catalog set",
       "marks": [
         "no headline tattoo"
       ]

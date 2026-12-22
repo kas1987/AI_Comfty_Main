@@ -164,34 +164,34 @@
   },
   "lived": {
     "home": {
-      "neighborhood": "off-Strip Las Vegas",
+      "neighborhood": "off-Strip Las Vegas, near UNLV",
       "dwelling": "apartment",
       "lives_with": "alone"
     },
     "money": {
       "income_band": "middle",
-      "housing": "pays rent or housing from current work",
-      "debt": "ordinary, not crushing",
-      "split": "nursing student and creator is the main line"
+      "housing": "creator money covers the off-Strip rent; nursing is the cover story",
+      "debt": "nursing-school leftover she pays from the page",
+      "split": "the other name pays; clinicals keep the family story intact"
     },
     "rhythm": {
       "weekday": "nursing school, then the other name",
-      "weekend": "one life or the other",
+      "weekend": "clinicals recovery, or the other life if the family is not in town",
       "sleep": "short",
-      "commute": "her own car",
+      "commute": "drives the white Jeep Compass",
       "obligation": "clinicals"
     },
     "relationship": {
       "status": "single",
-      "note": "not currently partnered"
+      "note": "unpartnered; a good time, not a long-term plan"
     },
     "voice": {
       "accent": "Las Vegas English",
       "languages": [
         "English"
       ],
-      "texting": "normal phone pace",
-      "tell": "sounds like: Two lives, both watched, neither fully shown at home.",
+      "texting": "two speeds: nursing-plain, then the other name after dark",
+      "tell": "keeps the family from the other name",
       "dialect": "Las Vegas",
       "tts_language": "en",
       "moss_language": "English",
@@ -205,8 +205,8 @@
       "drink": "socially",
       "smoke": "does not smoke",
       "gym": "sometimes",
-      "stress": "falls back on being two lives",
-      "ritual": "a private reset after nursing school"
+      "stress": "studies until the other life feels far away",
+      "ritual": "changes clothes before she calls home"
     },
     "food": {
       "likes": [
@@ -219,10 +219,12 @@
     },
     "media": {
       "music": [
-        "whatever is on the local radio"
+        "Vegas club leftovers",
+        "study playlists"
       ],
       "watch": [
-        "a show in the background"
+        "medical dramas she argues with",
+        "reality she will not admit to"
       ],
       "avoids": [
         "reality dating shows"
@@ -230,7 +232,7 @@
     },
     "pets": {
       "status": "none",
-      "detail": "no pet right now"
+      "detail": "two lives and religious parents who visit; no pet"
     },
     "arc": {
       "want": "both lives without the family seeing the second",
@@ -246,8 +248,8 @@
       "a late diner off Fremont"
     ],
     "presence": {
-      "height": "about 5'6\"",
-      "hair_weekday": "the usual hair, less done than a shoot",
+      "height": "5'4\"",
+      "hair_weekday": "blonde, clinical-plain, glam only after dark",
       "marks": [
         "no headline tattoo"
       ]

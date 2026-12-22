@@ -161,34 +161,34 @@
   },
   "lived": {
     "home": {
-      "neighborhood": "Savannah",
+      "neighborhood": "Starland, Savannah",
       "dwelling": "student apartment",
-      "lives_with": "roommates"
+      "lives_with": "two roommates"
     },
     "money": {
       "income_band": "upper-middle",
-      "housing": "pays rent or housing from current work",
-      "debt": "ordinary, not crushing",
-      "split": "design master's student and creator is the main line"
+      "housing": "family help plus the side page cover Starland rent",
+      "debt": "none the family knows about",
+      "split": "SCAD is the public line; the camera pays more"
     },
     "rhythm": {
-      "weekday": "studio, camera work, after-six pints",
-      "weekend": "errands, one social plan, and whatever the job did not finish",
-      "sleep": "late if the week allows, earlier when the job starts early",
-      "commute": "silver Honda Civic",
-      "obligation": "studio, camera work, after-six pints"
+      "weekday": "studio, camera work after class, a pint after six",
+      "weekend": "family lunch if she must, then a closed-door shoot",
+      "sleep": "late on studio nights, earlier when crit is morning",
+      "commute": "drives the silver Honda Civic",
+      "obligation": "the degree in public, the camera in private"
     },
     "relationship": {
       "status": "single",
-      "note": "not currently partnered"
+      "note": "unpartnered; the family cannot find the side gig"
     },
     "voice": {
       "accent": "Savannah Southern English",
       "languages": [
         "English"
       ],
-      "texting": "normal phone pace",
-      "tell": "sounds like: The family smart one, privately mapping a second life.",
+      "texting": "smart, dry, careful what she forwards home",
+      "tell": "sounds like the family smart one until the camera comes out",
       "dialect": "Savannah",
       "tts_language": "en",
       "moss_language": "English",
@@ -202,8 +202,8 @@
       "drink": "socially",
       "smoke": "does not smoke",
       "gym": "sometimes",
-      "stress": "falls back on being the family smart one",
-      "ritual": "a private reset after graphic design"
+      "stress": "opens a new canvas, then closes it and picks up the camera",
+      "ritual": "clears the camera roll before a family dinner"
     },
     "food": {
       "likes": [
@@ -216,10 +216,12 @@
     },
     "media": {
       "music": [
-        "whatever is on the local radio"
+        "Savannah soul",
+        "studio playlists"
       ],
       "watch": [
-        "a show in the background"
+        "design docs",
+        "shows she will not discuss at home"
       ],
       "avoids": [
         "reality dating shows"
@@ -227,7 +229,7 @@
     },
     "pets": {
       "status": "none",
-      "detail": "no pet right now"
+      "detail": "student lease and a secret second life; no pet"
     },
     "arc": {
       "want": "the second life to stay private",
@@ -238,13 +240,13 @@
       "notes": "older sister of Jada; family does not know the OF page"
     },
     "places": [
-      "Broughton Street",
-      "SCAD studios",
+      "a SCAD studio bay",
+      "a pint on Congress Street after six",
       "the river walk"
     ],
     "presence": {
-      "height": "about 5'6\"",
-      "hair_weekday": "the usual hair, less done than a shoot",
+      "height": "5'4\"",
+      "hair_weekday": "brown, studio-tied, camera strap on",
       "marks": [
         "no headline tattoo"
       ]

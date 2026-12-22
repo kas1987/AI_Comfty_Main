@@ -112,9 +112,9 @@
     "acquaintances": [
       "luna",
       "leona",
+      "khaira",
       "daxia",
-      "charlie",
-      "marisol"
+      "charlie"
     ],
     "exes": []
   },
@@ -167,15 +167,15 @@
   },
   "lived": {
     "home": {
-      "neighborhood": "a quiet Berlin library street",
-      "dwelling": "small rented flat",
+      "neighborhood": "Prenzlauer Berg, Berlin",
+      "dwelling": "small rented Altbau flat",
       "lives_with": "alone"
     },
     "money": {
       "income_band": "middle",
-      "housing": "pays rent or housing from current work",
-      "debt": "ordinary, not crushing",
-      "split": "librarian is the main line"
+      "housing": "library salary covers the Prenzlauer Berg rent",
+      "debt": "a leftover MS loan she pays on the first",
+      "split": "librarian wage; nights out come after rent"
     },
     "rhythm": {
       "weekday": "library shifts, then a night bar",
@@ -186,7 +186,7 @@
     },
     "relationship": {
       "status": "single",
-      "note": "not currently partnered"
+      "note": "unpartnered; the Reaper does not keep the morning after"
     },
     "voice": {
       "accent": "Berlin German",
@@ -194,8 +194,8 @@
         "German",
         "English"
       ],
-      "texting": "normal phone pace",
-      "tell": "sounds like: Warm, present, and willing to be the loudest true thing in the room.",
+      "texting": "long messages after midnight, short ones on shift",
+      "tell": "starts quiet, then says the true thing out loud",
       "dialect": "Berlin",
       "tts_language": "de",
       "moss_language": "German",
@@ -209,8 +209,8 @@
       "drink": "socially",
       "smoke": "does not smoke",
       "gym": "sometimes",
-      "stress": "falls back on being warm",
-      "ritual": "a private reset after library work"
+      "stress": "rereads a Silmarillion chapter and then goes out anyway",
+      "ritual": "pins the braid for the desk, takes it down for the night"
     },
     "food": {
       "likes": [
@@ -234,8 +234,8 @@
       ]
     },
     "pets": {
-      "status": "none",
-      "detail": "no pet right now"
+      "status": "has",
+      "detail": "a gray cat named F\u00ebanor who owns the reading chair"
     },
     "arc": {
       "want": "a life that is loud on purpose",
@@ -246,13 +246,13 @@
       "notes": "no named family on the roster"
     },
     "places": [
-      "a library reading room",
-      "the U-Bahn",
-      "a night bar"
+      "a Prenzlauer Berg branch library",
+      "the U2 at Eberswalder",
+      "a late wine bar on Kastanienallee"
     ],
     "presence": {
       "height": "5'7\"",
-      "hair_weekday": "pinned for work, down after",
+      "hair_weekday": "brown, braided for the desk, down after close",
       "marks": [
         "reading glasses"
       ]

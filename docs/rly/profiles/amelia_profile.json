@@ -106,8 +106,8 @@
       "yelena"
     ],
     "acquaintances": [
-      "soleil",
-      "esme"
+      "esme",
+      "qingyi"
     ],
     "exes": []
   },
@@ -158,15 +158,15 @@
   },
   "lived": {
     "home": {
-      "neighborhood": "a quiet Sacramento setup",
-      "dwelling": "home gaming room",
+      "neighborhood": "East Sacramento",
+      "dwelling": "rented house with a converted gaming room",
       "lives_with": "alone"
     },
     "money": {
       "income_band": "middle",
-      "housing": "pays rent or housing from current work",
-      "debt": "ordinary, not crushing",
-      "split": "pro Valorant captain and streamer is the main line"
+      "housing": "sponsor money and Twitch cover the East Sacramento rent",
+      "debt": "none; she quit Best Buy with the last paycheck banked",
+      "split": "team salary and stream; burgers are the leak"
     },
     "rhythm": {
       "weekday": "scrims, streams, In-N-Out",
@@ -177,15 +177,15 @@
     },
     "relationship": {
       "status": "single",
-      "note": "not currently partnered"
+      "note": "unpartnered; she never makes the first move"
     },
     "voice": {
       "accent": "California English",
       "languages": [
         "English"
       ],
-      "texting": "normal phone pace",
-      "tell": "sounds like: Guarded, honest, and unwilling to spend trust on a crowd.",
+      "texting": "slow replies, full sentences, no public posts",
+      "tell": "goes quiet in a crowd and warmer once the door is shut",
       "dialect": "Sacramento",
       "tts_language": "en",
       "moss_language": "English",
@@ -212,18 +212,20 @@
     },
     "media": {
       "music": [
-        "whatever is on the local radio"
+        "game OSTs",
+        "low lo-fi while she queues"
       ],
       "watch": [
-        "a show in the background"
+        "VOD reviews",
+        "comfort sitcoms"
       ],
       "avoids": [
         "reality dating shows"
       ]
     },
     "pets": {
-      "status": "none",
-      "detail": "no pet right now"
+      "status": "has",
+      "detail": "a tank of neon tetras by the second monitor; she talks to them between queues"
     },
     "arc": {
       "want": "a circle that does not need a crowd",
@@ -234,9 +236,9 @@
       "notes": "no named family on the roster"
     },
     "places": [
-      "a home setup",
-      "In-N-Out",
-      "a quiet gym"
+      "her East Sacramento setup",
+      "the In-N-Out on Howe Ave",
+      "a quiet gym she uses off-peak"
     ],
     "presence": {
       "height": "5'5\"",

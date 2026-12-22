@@ -107,12 +107,12 @@
     "extraversion": 47,
     "circle_size": 4,
     "friends": [
-      "georgia",
       "aspen",
-      "shiloh"
+      "shiloh",
+      "nell"
     ],
     "acquaintances": [
-      "nell"
+      "soleil"
     ],
     "exes": []
   },
@@ -165,15 +165,15 @@
   },
   "lived": {
     "home": {
-      "neighborhood": "Atlanta",
+      "neighborhood": "Decatur, Atlanta",
       "dwelling": "apartment",
       "lives_with": "alone, family nearby"
     },
     "money": {
       "income_band": "middle",
-      "housing": "pays rent or housing from current work",
-      "debt": "ordinary, not crushing",
-      "split": "former Olympic gymnast and creator is the main line"
+      "housing": "creator income covers the Decatur rent",
+      "debt": "old training costs, mostly cleared",
+      "split": "family, recovery, the work she rebuilt"
     },
     "rhythm": {
       "weekday": "training leftovers and creator days",
@@ -184,15 +184,15 @@
     },
     "relationship": {
       "status": "single",
-      "note": "not currently partnered"
+      "note": "single; protective of the life she rebuilt"
     },
     "voice": {
       "accent": "Atlanta English",
       "languages": [
         "English"
       ],
-      "texting": "normal phone pace",
-      "tell": "sounds like: Warm, disciplined, and protective of the life she rebuilt.",
+      "texting": "warm, scheduled, family first",
+      "tell": "asks how your body is holding up",
       "dialect": "Atlanta",
       "tts_language": "en",
       "moss_language": "English",
@@ -220,18 +220,19 @@
     },
     "media": {
       "music": [
-        "whatever is on the local radio"
+        "Atlanta hip-hop",
+        "quiet recovery playlists"
       ],
       "watch": [
-        "a show in the background"
+        "gymnastics film she can stand to see"
       ],
       "avoids": [
-        "reality dating shows"
+        "injury compilations"
       ]
     },
     "pets": {
-      "status": "none",
-      "detail": "no pet right now"
+      "status": "wants",
+      "detail": "wants a calm dog; the joints come first"
     },
     "arc": {
       "want": "to keep the rebuilt life intact",
@@ -242,12 +243,13 @@
       "notes": "mother, father"
     },
     "places": [
-      "a local spot in Atlanta, Georgia",
-      "a late cafe"
+      "a Decatur training gym",
+      "a family dinner in Atlanta",
+      "a quiet sweet-tea counter"
     ],
     "presence": {
-      "height": "about 5'6\"",
-      "hair_weekday": "the usual hair, less done than a shoot",
+      "height": "5'4\"",
+      "hair_weekday": "brown, training-tied, no camera set",
       "marks": [
         "no headline tattoo"
       ]

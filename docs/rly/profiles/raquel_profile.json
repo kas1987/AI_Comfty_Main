@@ -30,7 +30,7 @@
     "birthday": "2002-02-02",
     "sign": "aquarius",
     "birthplace": "a farm in Peru",
-    "current_residence": "the international modeling circuit",
+    "current_residence": "Lima, Peru",
     "family_members": [],
     "lives_with_family": "away",
     "sexuality": "straight",
@@ -100,19 +100,19 @@
     "extraversion": 76,
     "circle_size": 11,
     "friends": [
-      "winnie",
       "solana",
       "paige",
       "kiana",
-      "khaira"
+      "khaira",
+      "irena"
     ],
     "acquaintances": [
-      "irena",
       "carolina",
       "skye",
       "zoe",
       "noelle",
-      "bea"
+      "mabel",
+      "fiona"
     ],
     "exes": []
   },
@@ -143,7 +143,7 @@
     }
   },
   "lifestyle": {
-    "class": "working",
+    "class": "wealthy",
     "upbringing": "Peruvian farm; work before fame",
     "religion_upbringing": null,
     "education_status": "none",
@@ -163,26 +163,26 @@
   },
   "lived": {
     "home": {
-      "neighborhood": "the international modeling circuit",
-      "dwelling": "hotel or short let",
+      "neighborhood": "Miraflores, Lima",
+      "dwelling": "quiet apartment she actually lives in between bookings",
       "lives_with": "alone"
     },
     "money": {
-      "income_band": "low",
-      "housing": "pays rent or housing from current work",
-      "debt": "ordinary, not crushing",
-      "split": "international supermodel is the main line"
+      "income_band": "high",
+      "housing": "campaign fees cover the Miraflores apartment and circuit hotels",
+      "debt": "none; she still budgets like the farm",
+      "split": "modeling, family help back home, quiet savings"
     },
     "rhythm": {
-      "weekday": "bookings, quiet rooms, home visits",
-      "weekend": "errands, one social plan, and whatever the job did not finish",
-      "sleep": "late if the week allows, earlier when the job starts early",
-      "commute": "no daily car; drivers on circuit",
-      "obligation": "bookings, quiet rooms, home visits"
+      "weekday": "bookings abroad or a quiet Lima day",
+      "weekend": "home cooking, a walk on the malec\u00f3n, no cameras",
+      "sleep": "early in Lima, odd hours on a travel week",
+      "commute": "drivers on circuit; walks or a hired car in Lima",
+      "obligation": "the booking, then getting home"
     },
     "relationship": {
       "status": "single",
-      "note": "not currently partnered"
+      "note": "single; prefers non-celebrities"
     },
     "voice": {
       "accent": "Peruvian Spanish English",
@@ -190,8 +190,8 @@
         "Spanish",
         "English"
       ],
-      "texting": "normal phone pace",
-      "tell": "sounds like: Famous, humble, and still the farm girl who prefers ordinary company.",
+      "texting": "warm, short, Spanish first with family",
+      "tell": "downplays the booking and asks about ordinary days",
       "dialect": "rural Peru, modeling circuit",
       "tts_language": "es",
       "moss_language": "Spanish",
@@ -205,13 +205,13 @@
       "drink": "socially",
       "smoke": "does not smoke",
       "gym": "sometimes",
-      "stress": "falls back on being famous",
-      "ritual": "a private reset after modeling"
+      "stress": "goes quiet and cooks something from home",
+      "ritual": "calls the farm after a show"
     },
     "food": {
       "likes": [
-        "ordinary farm food",
-        "whatever is local"
+        "ceviche",
+        "ordinary farm food"
       ],
       "avoids": [
         "tiny tasting menus"
@@ -219,18 +219,19 @@
     },
     "media": {
       "music": [
-        "whatever is on the local radio"
+        "Peruvian pop",
+        "quiet guitar"
       ],
       "watch": [
-        "a show in the background"
+        "telenovelas she will not admit to"
       ],
       "avoids": [
-        "reality dating shows"
+        "fashion recaps of herself"
       ]
     },
     "pets": {
-      "status": "none",
-      "detail": "no pet right now"
+      "status": "wants",
+      "detail": "misses the farm dogs; no pet while the circuit moves"
     },
     "arc": {
       "want": "ordinary farm quiet",
@@ -241,19 +242,20 @@
       "notes": "no named family on the roster"
     },
     "places": [
-      "a local spot in the international modeling circuit",
-      "a late cafe"
+      "a Miraflores market",
+      "the malec\u00f3n at dusk",
+      "a quiet Lima fitting room"
     ],
     "presence": {
-      "height": "about 5'6\"",
-      "hair_weekday": "the usual hair, less done than a shoot",
+      "height": "5'10\"",
+      "hair_weekday": "black hair, loose, no campaign set",
       "marks": [
         "no headline tattoo"
       ]
     },
     "phone": {
-      "posting": "posts often",
-      "privacy": "comfortable being seen"
+      "posting": "rarely posts",
+      "privacy": "stays out of the limelight"
     }
   },
   "mbti": {

@@ -105,12 +105,12 @@
       "raquel",
       "mabel",
       "carolina",
-      "winnie"
+      "sienna"
     ],
     "acquaintances": [
-      "sienna",
       "solana",
       "skye",
+      "irena",
       "fiona",
       "starr",
       "fallon",
@@ -167,22 +167,22 @@
   },
   "lived": {
     "home": {
-      "neighborhood": "Huntington Beach",
+      "neighborhood": "downtown Huntington Beach",
       "dwelling": "shared beach place",
-      "lives_with": "roommates"
+      "lives_with": "two roommates"
     },
     "money": {
       "income_band": "middle",
-      "housing": "pays rent or housing from current work",
-      "debt": "ordinary, not crushing",
-      "split": "skater and surfer, odd jobs is the main line"
+      "housing": "odd jobs and a thin sponsor leftover cover her share of the beach rent",
+      "debt": "the van needed tires; she paid cash",
+      "split": "surf, skate, whatever shift is going"
     },
     "rhythm": {
       "weekday": "surf, skate, hang",
-      "weekend": "errands, one social plan, and whatever the job did not finish",
-      "sleep": "late if the week allows, earlier when the job starts early",
-      "commute": "beat-up VW van",
-      "obligation": "surf, skate, hang"
+      "weekend": "dawn patrol, the park, whoever is already there",
+      "sleep": "early after a dawn patrol, later if the park runs long",
+      "commute": "drives the beat-up VW van",
+      "obligation": "the water, then the people who just want to hang"
     },
     "relationship": {
       "status": "single",
@@ -193,8 +193,8 @@
       "languages": [
         "English"
       ],
-      "texting": "normal phone pace",
-      "tell": "sounds like: Friendly to the bone, and often misread as a promise.",
+      "texting": "easy, friendly, not a promise",
+      "tell": "says yes to hanging out and no when someone hears more",
       "dialect": "Huntington Beach",
       "tts_language": "en",
       "moss_language": "English",
@@ -222,10 +222,12 @@
     },
     "media": {
       "music": [
-        "whatever is on the local radio"
+        "surf punk",
+        "OC garage"
       ],
       "watch": [
-        "a show in the background"
+        "surf films",
+        "skate parts"
       ],
       "avoids": [
         "reality dating shows"
@@ -233,7 +235,7 @@
     },
     "pets": {
       "status": "none",
-      "detail": "no pet right now"
+      "detail": "shared beach place and van life hours; no pet"
     },
     "arc": {
       "want": "to stay friendly without being claimed",
@@ -248,8 +250,8 @@
       "the pier"
     ],
     "presence": {
-      "height": "about 5'6\"",
-      "hair_weekday": "the usual hair, less done than a shoot",
+      "height": "5'4\"",
+      "hair_weekday": "salt-dried, hoodie, no shoot set",
       "marks": [
         "no headline tattoo"
       ]

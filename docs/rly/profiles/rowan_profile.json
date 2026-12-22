@@ -107,7 +107,7 @@
     ],
     "acquaintances": [
       "sienna",
-      "ione",
+      "finlay",
       "evelina"
     ],
     "exes": []
@@ -159,26 +159,26 @@
   },
   "lived": {
     "home": {
-      "neighborhood": "Calgary",
+      "neighborhood": "Beltline, Calgary",
       "dwelling": "apartment",
       "lives_with": "alone"
     },
     "money": {
       "income_band": "upper-middle",
-      "housing": "pays rent or housing from current work",
-      "debt": "ordinary, not crushing",
-      "split": "ecotourism firm owner is the main line"
+      "housing": "the firm covers Beltline rent",
+      "debt": "a 4Runner note from the last fleet buy",
+      "split": "tours pay the year; the party is the brand"
     },
     "rhythm": {
       "weekday": "the firm and the route",
-      "weekend": "a trip or the party after",
+      "weekend": "a trip if clients booked, or the party after a climb",
       "sleep": "early before a departure",
-      "commute": "truck",
+      "commute": "drives the white Toyota 4Runner",
       "obligation": "the clients"
     },
     "relationship": {
       "status": "single",
-      "note": "not currently partnered"
+      "note": "unpartnered; guests who cannot keep up do not get a second trip"
     },
     "voice": {
       "accent": "Canadian English",
@@ -186,8 +186,8 @@
         "English",
         "French"
       ],
-      "texting": "normal phone pace",
-      "tell": "sounds like: A guide who maps the wild trip and the party after it.",
+      "texting": "loud, practical, already packing",
+      "tell": "sells the wild trip and the night after it",
       "dialect": "Toronto, living in Calgary",
       "tts_language": "en",
       "moss_language": "English",
@@ -201,8 +201,8 @@
       "drink": "socially",
       "smoke": "does not smoke",
       "gym": "sometimes",
-      "stress": "falls back on being a guide who maps the wild trip and the party after it.",
-      "ritual": "a private reset after ecotourism"
+      "stress": "books a harder route and a colder morning",
+      "ritual": "checks the kit list before a departure"
     },
     "food": {
       "likes": [
@@ -215,10 +215,12 @@
     },
     "media": {
       "music": [
-        "whatever is on the local radio"
+        "Canadian indie",
+        "apres playlists"
       ],
       "watch": [
-        "a show in the background"
+        "climbing films",
+        "trip recaps"
       ],
       "avoids": [
         "reality dating shows"
@@ -226,7 +228,7 @@
     },
     "pets": {
       "status": "none",
-      "detail": "no pet right now"
+      "detail": "trip weeks; a pet would wait in Calgary alone"
     },
     "arc": {
       "want": "the wild trip and the party after",
@@ -242,8 +244,8 @@
       "a tour office"
     ],
     "presence": {
-      "height": "about 5'6\"",
-      "hair_weekday": "the usual hair, less done than a shoot",
+      "height": "5'9\"",
+      "hair_weekday": "brown, trail-tied, no office set",
       "marks": [
         "no headline tattoo"
       ]

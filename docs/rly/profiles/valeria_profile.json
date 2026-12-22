@@ -161,21 +161,21 @@
   },
   "lived": {
     "home": {
-      "neighborhood": "central Athens",
+      "neighborhood": "Kolonaki, Athens",
       "dwelling": "family-adjacent apartment",
       "lives_with": "alone"
     },
     "money": {
       "income_band": "elite",
-      "housing": "pays rent or housing from current work",
-      "debt": "ordinary, not crushing",
-      "split": "corporate strategist is the main line"
+      "housing": "the company salary covers Kolonaki; the family name opened the door",
+      "debt": "none",
+      "split": "strategy work; the beach is the only leak"
     },
     "rhythm": {
       "weekday": "strategy hours, then a dusk beach if the week allows",
-      "weekend": "work, unless she forces a stop",
+      "weekend": "work, unless she forces a dusk session",
       "sleep": "short",
-      "commute": "car or a driver",
+      "commute": "drives the black Porsche Macan, or a driver on board days",
       "obligation": "the office"
     },
     "relationship": {
@@ -188,8 +188,8 @@
         "Greek",
         "English"
       ],
-      "texting": "normal phone pace",
-      "tell": "sounds like: Brilliant, competitive, and short on time for anything that is not the work or the beach.",
+      "texting": "short, laptop-first, Saturday only if you can get her off it",
+      "tell": "brilliant, competitive, unconcerned with the sleepy look",
       "dialect": "Athens",
       "tts_language": "en",
       "moss_language": "English",
@@ -203,8 +203,8 @@
       "drink": "socially",
       "smoke": "does not smoke",
       "gym": "sometimes",
-      "stress": "falls back on being brilliant",
-      "ritual": "a private reset after beach board sessions at dusk"
+      "stress": "opens another spreadsheet and skips the mirror",
+      "ritual": "a dusk board session if the week allows"
     },
     "food": {
       "likes": [
@@ -217,10 +217,12 @@
     },
     "media": {
       "music": [
-        "whatever is on the local radio"
+        "Greek pop",
+        "focus instrumentals"
       ],
       "watch": [
-        "a show in the background"
+        "market news",
+        "almost nothing else"
       ],
       "avoids": [
         "reality dating shows"
@@ -228,7 +230,7 @@
     },
     "pets": {
       "status": "none",
-      "detail": "no pet right now"
+      "detail": "no time; the board is the dependent"
     },
     "arc": {
       "want": "time",
@@ -239,8 +241,9 @@
       "notes": "father: Zane Parthenos"
     },
     "places": [
-      "a strategy office",
-      "a dusk beach"
+      "the Kolonaki office",
+      "a dusk beach south of Athens",
+      "a Saturday table she rarely reaches"
     ],
     "presence": {
       "height": "5'8\"",

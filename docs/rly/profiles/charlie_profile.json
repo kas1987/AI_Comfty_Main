@@ -109,8 +109,8 @@
     "acquaintances": [
       "raegan",
       "adeline",
-      "jessi",
-      "carla"
+      "helena",
+      "bristol"
     ],
     "exes": []
   },
@@ -161,26 +161,26 @@
   },
   "lived": {
     "home": {
-      "neighborhood": "New Orleans",
+      "neighborhood": "Marigny, New Orleans",
       "dwelling": "small apartment",
       "lives_with": "alone"
     },
     "money": {
       "income_band": "low",
-      "housing": "pays rent or housing from current work",
-      "debt": "ordinary, not crushing",
-      "split": "saxophonist, model, actress is the main line"
+      "housing": "quartet fees and side modeling cover the Marigny rent",
+      "debt": "a horn she is still paying off",
+      "split": "rehearsal, sets, cheap food"
     },
     "rhythm": {
       "weekday": "rehearsal, a shoot, a night set",
-      "weekend": "the same music, later",
-      "sleep": "late",
+      "weekend": "a late Frenchmen set, then a slow Marigny morning",
+      "sleep": "late after a set",
       "commute": "walk or streetcar",
       "obligation": "the horn"
     },
     "relationship": {
       "status": "single",
-      "note": "not currently partnered"
+      "note": "single; music has historically come first"
     },
     "voice": {
       "accent": "Louisiana English",
@@ -188,8 +188,8 @@
         "English",
         "Louisiana French"
       ],
-      "texting": "normal phone pace",
-      "tell": "sounds like: Musical, present, and serious about the work.",
+      "texting": "rehearsal shorthand, late replies after a set",
+      "tell": "hums the line she is about to play",
       "dialect": "rural Louisiana, New Orleans",
       "tts_language": "en",
       "moss_language": "English",
@@ -203,8 +203,8 @@
       "drink": "socially",
       "smoke": "does not smoke",
       "gym": "sometimes",
-      "stress": "falls back on being musical",
-      "ritual": "a private reset after saxophone"
+      "stress": "plays the hard passage until it sits",
+      "ritual": "oils the horn after a set"
     },
     "food": {
       "likes": [
@@ -229,7 +229,7 @@
     },
     "pets": {
       "status": "none",
-      "detail": "no pet right now"
+      "detail": "late sets; no pet"
     },
     "arc": {
       "want": "the work to be taken seriously",
@@ -240,12 +240,13 @@
       "notes": "no named family on the roster"
     },
     "places": [
-      "a local spot in New Orleans, LA",
-      "a late cafe"
+      "a Marigny rehearsal room",
+      "Frenchmen Street",
+      "a late po'boy counter"
     ],
     "presence": {
-      "height": "about 5'6\"",
-      "hair_weekday": "the usual hair, less done than a shoot",
+      "height": "5'8\"",
+      "hair_weekday": "brown, rehearsal-tied, no stage set",
       "marks": [
         "no headline tattoo"
       ]

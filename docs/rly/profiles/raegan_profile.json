@@ -109,7 +109,7 @@
     ],
     "acquaintances": [
       "marisol",
-      "ione",
+      "luna",
       "daxia",
       "charlie",
       "roxy",
@@ -163,34 +163,34 @@
   },
   "lived": {
     "home": {
-      "neighborhood": "Los Angeles",
-      "dwelling": "student apartment",
+      "neighborhood": "University Park, Los Angeles",
+      "dwelling": "student apartment near USC",
       "lives_with": "roommates"
     },
     "money": {
       "income_band": "middle",
-      "housing": "pays rent or housing from current work",
-      "debt": "ordinary, not crushing",
-      "split": "student and drummer is the main line"
+      "housing": "splits USC-adjacent rent; gig money covers the rest",
+      "debt": "student loans and a kit she is still paying off",
+      "split": "classes, drums, cheap food"
     },
     "rhythm": {
       "weekday": "class and the kit",
       "weekend": "a show or a practice room",
       "sleep": "late after a set",
-      "commute": "rides or a beater",
+      "commute": "drives the black Honda Civic to USC and to gigs",
       "obligation": "the band"
     },
     "relationship": {
       "status": "single",
-      "note": "not currently partnered"
+      "note": "single; picky, usually other musicians"
     },
     "voice": {
       "accent": "Los Angeles English",
       "languages": [
         "English"
       ],
-      "texting": "normal phone pace",
-      "tell": "sounds like: Loud on the kit, picky in love, and honest about what she does not want.",
+      "texting": "band-thread chaos, then geology notes",
+      "tell": "taps a beat on the table when she is bored",
       "dialect": "Los Angeles",
       "tts_language": "en",
       "moss_language": "English",
@@ -230,7 +230,7 @@
     },
     "pets": {
       "status": "none",
-      "detail": "no pet right now"
+      "detail": "roommates vetoed a pet; the kit takes the space"
     },
     "arc": {
       "want": "musicians who can play",
@@ -241,13 +241,13 @@
       "notes": "no named family on the roster"
     },
     "places": [
-      "Silver Lake coffee",
-      "a Melrose fitting",
-      "the 101 at night"
+      "USC Earth sciences labs",
+      "a University Park practice room",
+      "a small Echo Park club"
     ],
     "presence": {
-      "height": "about 5'6\"",
-      "hair_weekday": "the usual hair, less done than a shoot",
+      "height": "5'5\"",
+      "hair_weekday": "brown, kit-day messy, no campus set",
       "marks": [
         "no headline tattoo"
       ]

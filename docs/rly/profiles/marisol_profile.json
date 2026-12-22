@@ -32,8 +32,8 @@
     "age_bracket": "20s",
     "birthday": "2001-04-04",
     "sign": "aries",
-    "birthplace": "Spain",
-    "current_residence": "Spain",
+    "birthplace": "Madrid, Spain",
+    "current_residence": "Madrid, Spain",
     "family_members": [],
     "lives_with_family": "away",
     "sexuality": "straight",
@@ -110,9 +110,9 @@
     "acquaintances": [
       "rayven",
       "luna",
-      "ione",
-      "finlay",
-      "adeline"
+      "daxia",
+      "amara",
+      "alessia"
     ],
     "exes": []
   },
@@ -162,26 +162,26 @@
   },
   "lived": {
     "home": {
-      "neighborhood": "Spain",
-      "dwelling": "apartment",
+      "neighborhood": "Malasa\u00f1a, Madrid",
+      "dwelling": "apartment above a late street",
       "lives_with": "alone"
     },
     "money": {
       "income_band": "upper-middle",
-      "housing": "pays rent or housing from current work",
-      "debt": "ordinary, not crushing",
-      "split": "actress, musician, influencer is the main line"
+      "housing": "acting and music fees cover the Malasa\u00f1a rent",
+      "debt": "small, from a lean year before the viral clip",
+      "split": "sets, music, travel"
     },
     "rhythm": {
       "weekday": "sets, music, travel",
-      "weekend": "errands, one social plan, and whatever the job did not finish",
-      "sleep": "late if the week allows, earlier when the job starts early",
+      "weekend": "a late set, a market morning, Krispy Kreme if she can find it",
+      "sleep": "late after a show, later on a travel week",
       "commute": "white Seat Leon",
       "obligation": "sets, music, travel"
     },
     "relationship": {
       "status": "single",
-      "note": "not currently partnered"
+      "note": "single; the stare keeps people careful"
     },
     "voice": {
       "accent": "Castilian Spanish",
@@ -189,8 +189,8 @@
         "Spanish",
         "English"
       ],
-      "texting": "normal phone pace",
-      "tell": "sounds like: Stage-present, musical, and able to take over a room without raising her voice.",
+      "texting": "voice notes in Spanish, short English captions",
+      "tell": "holds a look until the room goes quiet",
       "dialect": "Spain",
       "tts_language": "es",
       "moss_language": "Spanish",
@@ -204,32 +204,33 @@
       "drink": "socially",
       "smoke": "does not smoke",
       "gym": "sometimes",
-      "stress": "falls back on being stage-present",
-      "ritual": "a private reset after acting"
+      "stress": "rehearses until the scene is hers again",
+      "ritual": "hums the new song before bed"
     },
     "food": {
       "likes": [
-        "the local cheap plate",
-        "coffee"
+        "tortilla espa\u00f1ola",
+        "Krispy Kreme"
       ],
       "avoids": [
-        "food that tastes like a chain"
+        "food that tastes like a chain, except the donuts"
       ]
     },
     "media": {
       "music": [
-        "whatever is on the local radio"
+        "Spanish pop",
+        "her own demos"
       ],
       "watch": [
-        "a show in the background"
+        "films she is studying"
       ],
       "avoids": [
         "reality dating shows"
       ]
     },
     "pets": {
-      "status": "none",
-      "detail": "no pet right now"
+      "status": "wants",
+      "detail": "wants a cat; travel makes it hard"
     },
     "arc": {
       "want": "the stage without losing the music",
@@ -240,12 +241,13 @@
       "notes": "no named family on the roster"
     },
     "places": [
-      "a local spot in Spain",
-      "a late cafe"
+      "a Malasa\u00f1a rehearsal room",
+      "Mercado de San Ildefonso",
+      "a late Gran V\u00eda cafe"
     ],
     "presence": {
-      "height": "about 5'6\"",
-      "hair_weekday": "the usual hair, less done than a shoot",
+      "height": "5'8\"",
+      "hair_weekday": "dark hair, loose, no stage set",
       "marks": [
         "no headline tattoo"
       ]

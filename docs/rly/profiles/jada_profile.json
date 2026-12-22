@@ -96,14 +96,13 @@
   "social": {
     "style": "introvert",
     "extraversion": 28,
-    "circle_size": 6,
+    "circle_size": 5,
     "friends": [
       "gabbie",
       "carolina"
     ],
     "acquaintances": [
       "taryn",
-      "taliya",
       "qingyi",
       "phoenix"
     ],
@@ -152,34 +151,34 @@
   },
   "lived": {
     "home": {
-      "neighborhood": "Savannah",
+      "neighborhood": "Victorian District, Savannah",
       "dwelling": "student apartment",
-      "lives_with": "roommates"
+      "lives_with": "one roommate"
     },
     "money": {
       "income_band": "upper-middle",
-      "housing": "pays rent or housing from current work",
-      "debt": "ordinary, not crushing",
-      "split": "student is the main line"
+      "housing": "family money covers the Victorian District rent",
+      "debt": "none",
+      "split": "student; she does not explain the rest"
     },
     "rhythm": {
       "weekday": "studio, few words, family orbit",
-      "weekend": "errands, one social plan, and whatever the job did not finish",
-      "sleep": "late if the week allows, earlier when the job starts early",
-      "commute": "black Audi A3",
-      "obligation": "studio, few words, family orbit"
+      "weekend": "a closed door, one family meal, no extra talk",
+      "sleep": "late if she is reading, earlier when studio starts",
+      "commute": "drives the black Audi A3",
+      "obligation": "her own counsel"
     },
     "relationship": {
       "status": "single",
-      "note": "not currently partnered"
+      "note": "unpartnered; she does not explain herself"
     },
     "voice": {
       "accent": "Savannah Southern English",
       "languages": [
         "English"
       ],
-      "texting": "normal phone pace",
-      "tell": "sounds like: Sparse with words, sure of herself, and uninterested in proving it.",
+      "texting": "sparse, exact, no extra sentences",
+      "tell": "lets the silence do the work",
       "dialect": "Savannah",
       "tts_language": "en",
       "moss_language": "English",
@@ -193,8 +192,8 @@
       "drink": "socially",
       "smoke": "does not smoke",
       "gym": "sometimes",
-      "stress": "falls back on being sparse with words",
-      "ritual": "a private reset after keeping her own counsel"
+      "stress": "says less and leaves the room",
+      "ritual": "one hour with no phone after studio"
     },
     "food": {
       "likes": [
@@ -207,10 +206,11 @@
     },
     "media": {
       "music": [
-        "whatever is on the local radio"
+        "quiet R&B",
+        "instrumental"
       ],
       "watch": [
-        "a show in the background"
+        "films she will not recap"
       ],
       "avoids": [
         "reality dating shows"
@@ -218,7 +218,7 @@
     },
     "pets": {
       "status": "none",
-      "detail": "no pet right now"
+      "detail": "she likes the quiet; a pet would ask for more than she wants to give"
     },
     "arc": {
       "want": "to stay sure without proving it",
@@ -229,13 +229,13 @@
       "notes": "younger sister of Gabbie"
     },
     "places": [
-      "Broughton Street",
-      "SCAD studios",
-      "the river walk"
+      "a SCAD studio she uses late",
+      "Forsyth Park at off hours",
+      "a closed cafe off Broughton"
     ],
     "presence": {
-      "height": "about 5'6\"",
-      "hair_weekday": "the usual hair, less done than a shoot",
+      "height": "5'7\"",
+      "hair_weekday": "black hair, minimal, no occasion set",
       "marks": [
         "no headline tattoo"
       ]

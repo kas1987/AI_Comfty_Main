@@ -110,7 +110,7 @@
       "sienna"
     ],
     "acquaintances": [
-      "charlie"
+      "helena"
     ],
     "exes": []
   },
@@ -157,7 +157,7 @@
   },
   "lived": {
     "home": {
-      "neighborhood": "a cheap San Antonio edge",
+      "neighborhood": "West Side, San Antonio",
       "dwelling": "small rented room",
       "lives_with": "alone"
     },
@@ -236,9 +236,9 @@
       "notes": "the village she left"
     },
     "places": [
-      "a cheap San Antonio counter",
-      "a bus stop",
-      "a laundromat"
+      "a cheap West Side San Antonio counter",
+      "a VIA bus stop",
+      "a neighborhood laundromat"
     ],
     "presence": {
       "height": "5'4\"",

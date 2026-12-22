@@ -111,10 +111,10 @@
     ],
     "acquaintances": [
       "luna",
-      "ione",
       "daxia",
-      "layla",
-      "amara"
+      "phoenix",
+      "amara",
+      "adeline"
     ],
     "exes": []
   },
@@ -165,26 +165,26 @@
   },
   "lived": {
     "home": {
-      "neighborhood": "New York City",
+      "neighborhood": "Astoria, Queens",
       "dwelling": "small apartment",
       "lives_with": "alone"
     },
     "money": {
       "income_band": "middle",
-      "housing": "pays rent or housing from current work",
-      "debt": "ordinary, not crushing",
-      "split": "model is the main line"
+      "housing": "modeling fees cover the Astoria rent; she still has no manager",
+      "debt": "none yet; the city is expensive and she is too polite to negotiate",
+      "split": "castings and gigs; Hollywood is a rumor she has not priced"
     },
     "rhythm": {
       "weekday": "castings, parties, gigs",
-      "weekend": "errands, one social plan, and whatever the job did not finish",
-      "sleep": "late if the week allows, earlier when the job starts early",
-      "commute": "no car; NYC rides",
-      "obligation": "castings, parties, gigs"
+      "weekend": "a fitting if booked, then whoever asked kindly",
+      "sleep": "late after a gig, earlier on call mornings",
+      "commute": "no car; subway and rides",
+      "obligation": "being kind, and not getting chewed up"
     },
     "relationship": {
       "status": "single",
-      "note": "not currently partnered"
+      "note": "unpartnered; she needs someone who looks out for her"
     },
     "voice": {
       "accent": "Sudanese-Malaysian English",
@@ -193,8 +193,8 @@
         "Malay",
         "English"
       ],
-      "texting": "normal phone pace",
-      "tell": "sounds like: Soft-spoken, empathic, and too open for the city she is winning.",
+      "texting": "soft, polite, answers even when she should not",
+      "tell": "says yes too quickly and means it",
       "dialect": "raised between Sudan and Malaysia, living in New York",
       "tts_language": "ar",
       "moss_language": "Arabic",
@@ -208,8 +208,8 @@
       "drink": "socially",
       "smoke": "does not smoke",
       "gym": "sometimes",
-      "stress": "falls back on being soft-spoken",
-      "ritual": "a private reset after modeling"
+      "stress": "goes quieter and still shows up for other people",
+      "ritual": "calls home before a big casting"
     },
     "food": {
       "likes": [
@@ -232,8 +232,8 @@
       ]
     },
     "pets": {
-      "status": "none",
-      "detail": "no pet right now"
+      "status": "wants",
+      "detail": "wants a cat; the Astoria lease and travel weeks have delayed it"
     },
     "arc": {
       "want": "to stay open without being used",
@@ -244,13 +244,13 @@
       "notes": "no named family on the roster"
     },
     "places": [
-      "a Brooklyn walk-up stoop",
-      "the L train",
-      "a Chelsea gallery"
+      "an Astoria walk-up stoop",
+      "the N train",
+      "a Chelsea casting studio"
     ],
     "presence": {
-      "height": "about 5'6\"",
-      "hair_weekday": "the usual hair, less done than a shoot",
+      "height": "5'10\"",
+      "hair_weekday": "dark hair, braid for day, down for a gig",
       "marks": [
         "no headline tattoo"
       ]

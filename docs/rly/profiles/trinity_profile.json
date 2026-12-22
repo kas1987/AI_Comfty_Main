@@ -139,7 +139,7 @@
     }
   },
   "lifestyle": {
-    "class": "working",
+    "class": "upper_middle",
     "upbringing": "North Dakota reservation; drive as the way out",
     "religion_upbringing": null,
     "education_status": "completed",
@@ -159,34 +159,34 @@
   },
   "lived": {
     "home": {
-      "neighborhood": "Washington, D.C.",
-      "dwelling": "apartment",
+      "neighborhood": "Capitol Hill, Washington, D.C.",
+      "dwelling": "apartment she can leave without a laptop",
       "lives_with": "alone"
     },
     "money": {
-      "income_band": "low",
-      "housing": "pays rent or housing from current work",
-      "debt": "ordinary, not crushing",
-      "split": "Indigenous-rights lobbyist is the main line"
+      "income_band": "upper-middle",
+      "housing": "lobbyist salary covers the Capitol Hill rent",
+      "debt": "Yale law loans she is paying down",
+      "split": "the work, travel to field sites, little else"
     },
     "rhythm": {
       "weekday": "Hill days, offline breaks",
-      "weekend": "errands, one social plan, and whatever the job did not finish",
-      "sleep": "late if the week allows, earlier when the job starts early",
+      "weekend": "offline on purpose; basketball or a long walk, no phone",
+      "sleep": "late on Hill weeks, early when she is home in her head",
       "commute": "black Toyota Camry",
       "obligation": "Hill days, offline breaks"
     },
     "relationship": {
       "status": "single",
-      "note": "not currently partnered"
+      "note": "single; expects the same drive"
     },
     "voice": {
       "accent": "North Dakota English",
       "languages": [
         "English"
       ],
-      "texting": "normal phone pace",
-      "tell": "sounds like: Independent, driven, and heavy with the work she came to do.",
+      "texting": "precise, work-hours, silent on vacation",
+      "tell": "goes hard in the argument, then leaves the phone behind",
       "dialect": "reservation in North Dakota, working in D.C.",
       "tts_language": "en",
       "moss_language": "English",
@@ -199,9 +199,9 @@
     "habits": {
       "drink": "socially",
       "smoke": "does not smoke",
-      "gym": "sometimes",
-      "stress": "falls back on being independent",
-      "ritual": "a private reset after Indigenous lobbying"
+      "gym": "basketball when the week allows",
+      "stress": "compartmentalizes and goes offline",
+      "ritual": "leaves the phone in a drawer on a break"
     },
     "food": {
       "likes": [
@@ -214,18 +214,19 @@
     },
     "media": {
       "music": [
-        "whatever is on the local radio"
+        "hip-hop",
+        "powwow drum she plays quietly"
       ],
       "watch": [
-        "a show in the background"
+        "almost nothing on a break"
       ],
       "avoids": [
-        "reality dating shows"
+        "Hill gossip clips"
       ]
     },
     "pets": {
       "status": "none",
-      "detail": "no pet right now"
+      "detail": "travel and Hill hours leave no room for a pet"
     },
     "arc": {
       "want": "the work she came to do",
@@ -241,8 +242,8 @@
       "an offline weekend"
     ],
     "presence": {
-      "height": "about 5'6\"",
-      "hair_weekday": "the usual hair, less done than a shoot",
+      "height": "5'10\"",
+      "hair_weekday": "black hair, simple, no Hill camera set",
       "marks": [
         "no headline tattoo"
       ]

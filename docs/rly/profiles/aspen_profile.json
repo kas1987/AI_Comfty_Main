@@ -190,8 +190,8 @@
     },
     "rhythm": {
       "weekday": "a shoot or a conservatory hour",
-      "weekend": "whoever is hosting",
-      "sleep": "late on the water",
+      "weekend": "whoever is hosting, plus an hour with the plants if the yacht has a conservatory",
+      "sleep": "late on the water, earlier when a call time is at dawn",
       "commute": "tenders and drivers",
       "obligation": "being the guest who stays easy"
     },
@@ -205,8 +205,8 @@
         "Swedish",
         "English"
       ],
-      "texting": "warm, short, plant photos",
-      "tell": "talks about the plants before the party",
+      "texting": "soft, delayed, photos of plants more than plans",
+      "tell": "agrees easily, then does what she already wanted",
       "dialect": "Stockholm, yacht-circuit English",
       "tts_language": "en",
       "moss_language": "English",
@@ -220,8 +220,8 @@
       "drink": "socially",
       "smoke": "does not smoke",
       "gym": "sometimes",
-      "stress": "falls back on being soft",
-      "ritual": "a private reset after conservatory gardening"
+      "stress": "goes quieter and finds the nearest plant",
+      "ritual": "waters whatever is growing in the cabin"
     },
     "food": {
       "likes": [

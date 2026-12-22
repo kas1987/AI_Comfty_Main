@@ -28,8 +28,8 @@
     "age_bracket": "20s",
     "birthday": "2002-09-01",
     "sign": "virgo",
-    "birthplace": "a Midwestern suburb",
-    "current_residence": "a Midwestern suburb",
+    "birthplace": "Dayton, Ohio",
+    "current_residence": "Dayton, Ohio",
     "family_members": [],
     "lives_with_family": "near",
     "sexuality": "straight",
@@ -103,11 +103,11 @@
       "paige",
       "irena",
       "fiona",
-      "winnie"
+      "solana"
     ],
     "acquaintances": [
-      "solana",
       "sable",
+      "raquel",
       "kiana",
       "carolina",
       "bea"
@@ -160,34 +160,34 @@
   },
   "lived": {
     "home": {
-      "neighborhood": "a Midwestern suburb",
-      "dwelling": "apartment",
+      "neighborhood": "Oakwood, Dayton",
+      "dwelling": "apartment near the old neighborhood",
       "lives_with": "alone, family nearby"
     },
     "money": {
       "income_band": "middle",
-      "housing": "pays rent or housing from current work",
-      "debt": "ordinary, not crushing",
-      "split": "office coordinator is the main line"
+      "housing": "office wages cover the Oakwood rent",
+      "debt": "a small Camry loan",
+      "split": "work, groceries, the occasional drive home"
     },
     "rhythm": {
       "weekday": "work, home, unfinished almosts",
-      "weekend": "errands, one social plan, and whatever the job did not finish",
-      "sleep": "late if the week allows, earlier when the job starts early",
+      "weekend": "a diner breakfast, errands, one maybe-plan she does not send",
+      "sleep": "early on work nights, later when old memories keep her up",
       "commute": "silver Toyota Camry",
       "obligation": "work, home, unfinished almosts"
     },
     "relationship": {
       "status": "single",
-      "note": "not currently partnered"
+      "note": "single; the almost from home still sits there"
     },
     "voice": {
       "accent": "Midwestern English",
       "languages": [
         "English"
       ],
-      "texting": "normal phone pace",
-      "tell": "sounds like: Familiar, unfinished, and still the person who almost happened.",
+      "texting": "warm, familiar, slow to double-text",
+      "tell": "asks about home before she talks about herself",
       "dialect": "Midwestern suburb",
       "tts_language": "en",
       "moss_language": "English",
@@ -201,8 +201,8 @@
       "drink": "socially",
       "smoke": "does not smoke",
       "gym": "sometimes",
-      "stress": "falls back on being familiar",
-      "ritual": "a private reset after keeping in loose touch with home"
+      "stress": "drives the old streets and does not knock",
+      "ritual": "diner coffee on Saturday"
     },
     "food": {
       "likes": [
@@ -225,8 +225,8 @@
       ]
     },
     "pets": {
-      "status": "none",
-      "detail": "no pet right now"
+      "status": "wants",
+      "detail": "wants a dog; the apartment is still a maybe"
     },
     "arc": {
       "want": "to stop being the almost",
@@ -237,12 +237,13 @@
       "notes": "no named family on the roster"
     },
     "places": [
-      "a local spot in a Midwestern suburb",
-      "a late cafe"
+      "a Dayton diner on Far Hills",
+      "the old Oakwood block",
+      "a late grocery"
     ],
     "presence": {
-      "height": "about 5'6\"",
-      "hair_weekday": "the usual hair, less done than a shoot",
+      "height": "5'4\"",
+      "hair_weekday": "black hair, ordinary, no occasion set",
       "marks": [
         "no headline tattoo"
       ]

@@ -112,7 +112,7 @@
       "starr",
       "solana",
       "sable",
-      "kiana"
+      "marisol"
     ],
     "exes": []
   },
@@ -165,22 +165,22 @@
   },
   "lived": {
     "home": {
-      "neighborhood": "West Hollywood edge",
-      "dwelling": "rented apartment",
+      "neighborhood": "West Hollywood, just off Sunset",
+      "dwelling": "rented one-bedroom with valet",
       "lives_with": "alone"
     },
     "money": {
       "income_band": "upper-middle",
-      "housing": "pays rent or housing from current work",
-      "debt": "ordinary, not crushing",
-      "split": "socialite between relationships is the main line"
+      "housing": "family money plus leftover campaign checks cover WeHo rent",
+      "debt": "a Range Rover note she treats as rent",
+      "split": "kept lifestyle, not a wage"
     },
     "rhythm": {
-      "weekday": "parties, short romances, recovery days",
-      "weekend": "errands, one social plan, and whatever the job did not finish",
-      "sleep": "late if the week allows, earlier when the job starts early",
-      "commute": "white Range Rover",
-      "obligation": "parties, short romances, recovery days"
+      "weekday": "late coffee, a fitting, then whoever is hosting",
+      "weekend": "a recovery morning, then a party she already RSVP'd",
+      "sleep": "after 2 a.m. unless a call time is early",
+      "commute": "drives the white Range Rover",
+      "obligation": "being chosen, then leaving first"
     },
     "relationship": {
       "status": "single",
@@ -191,8 +191,8 @@
       "languages": [
         "English"
       ],
-      "texting": "normal phone pace",
-      "tell": "sounds like: Watchful, spare with loyalty, and already recording who stays.",
+      "texting": "voice notes, then silence when she is bored",
+      "tell": "asks who else is coming before she says yes",
       "dialect": "Los Angeles",
       "tts_language": "en",
       "moss_language": "English",
@@ -206,8 +206,8 @@
       "drink": "socially",
       "smoke": "does not smoke",
       "gym": "sometimes",
-      "stress": "falls back on being watchful",
-      "ritual": "a private reset after celebrity parties"
+      "stress": "goes quieter and starts listing who stayed",
+      "ritual": "checks the guest list before she leaves the apartment"
     },
     "food": {
       "likes": [
@@ -220,10 +220,11 @@
     },
     "media": {
       "music": [
-        "whatever is in the car"
+        "LA pop",
+        "whatever the party DJ is playing"
       ],
       "watch": [
-        "a show she can half-watch"
+        "a Bravo episode she will not admit to"
       ],
       "avoids": [
         "industry gossip podcasts"
@@ -231,7 +232,7 @@
     },
     "pets": {
       "status": "none",
-      "detail": "no pet right now"
+      "detail": "the WeHo lease bans pets; the Range Rover is the dependent"
     },
     "arc": {
       "want": "a room that does not leave",
@@ -247,8 +248,8 @@
       "the 101 at night"
     ],
     "presence": {
-      "height": "about 5'6\"",
-      "hair_weekday": "the usual hair, less done than a shoot",
+      "height": "5'5\"",
+      "hair_weekday": "black, blown out for night, claw-clipped by day",
       "marks": [
         "no headline tattoo"
       ]

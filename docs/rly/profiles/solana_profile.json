@@ -117,11 +117,11 @@
     ],
     "acquaintances": [
       "carolina",
-      "winnie",
       "skye",
       "paige",
       "mabel",
-      "alessia"
+      "alessia",
+      "starr"
     ],
     "exes": []
   },
@@ -171,34 +171,34 @@
   },
   "lived": {
     "home": {
-      "neighborhood": "Philadelphia",
+      "neighborhood": "Northern Liberties, Philadelphia",
       "dwelling": "cheap apartment",
       "lives_with": "alone"
     },
     "money": {
       "income_band": "low",
-      "housing": "pays rent or housing from current work",
-      "debt": "ordinary, not crushing",
-      "split": "cat-cafe volunteer and odd jobs is the main line"
+      "housing": "odd jobs cover Northern Liberties rent",
+      "debt": "a small leftover she pays slowly",
+      "split": "odd jobs; the cat cafe is unpaid"
     },
     "rhythm": {
-      "weekday": "cafe, tea, friends",
-      "weekend": "errands, one social plan, and whatever the job did not finish",
-      "sleep": "late if the week allows, earlier when the job starts early",
-      "commute": "shared family sedan",
-      "obligation": "cafe, tea, friends"
+      "weekday": "cafe volunteer hours, tea, friends",
+      "weekend": "the cafe, then a quiet night that is not Rayven's",
+      "sleep": "earlier than her sister, later if a friend needs tea",
+      "commute": "the shared family sedan when it is free; otherwise the El",
+      "obligation": "being her own person"
     },
     "relationship": {
       "status": "single",
-      "note": "not currently partnered"
+      "note": "unpartnered; tired of Rayven comparisons"
     },
     "voice": {
       "accent": "Philadelphia English",
       "languages": [
         "English"
       ],
-      "texting": "normal phone pace",
-      "tell": "sounds like: The kinder sister, warm, and tired of being compared.",
+      "texting": "warm, tea offers, no drama",
+      "tell": "brings lemon-ginger tea and changes the subject from her sister",
       "dialect": "Philadelphia",
       "tts_language": "en",
       "moss_language": "English",
@@ -212,8 +212,8 @@
       "drink": "socially",
       "smoke": "does not smoke",
       "gym": "sometimes",
-      "stress": "falls back on being the kinder sister",
-      "ritual": "a private reset after volunteering at the cat cafe"
+      "stress": "goes to the cafe and sits with the cats",
+      "ritual": "makes lemon-ginger tea before bed"
     },
     "food": {
       "likes": [
@@ -226,10 +226,12 @@
     },
     "media": {
       "music": [
-        "whatever is on the local radio"
+        "soft Philly indie",
+        "cafe playlists"
       ],
       "watch": [
-        "a show in the background"
+        "comfort shows",
+        "animal clips"
       ],
       "avoids": [
         "reality dating shows"
@@ -253,8 +255,8 @@
       "a cat cafe"
     ],
     "presence": {
-      "height": "about 5'6\"",
-      "hair_weekday": "the usual hair, less done than a shoot",
+      "height": "5'3\"",
+      "hair_weekday": "brown, cafe-tied, soft knits",
       "marks": [
         "no headline tattoo"
       ]

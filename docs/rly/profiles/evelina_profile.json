@@ -110,7 +110,7 @@
     "acquaintances": [
       "amara",
       "rowan",
-      "sable"
+      "esme"
     ],
     "exes": []
   },
@@ -161,26 +161,26 @@
   },
   "lived": {
     "home": {
-      "neighborhood": "Prague",
+      "neighborhood": "Vinohrady, Prague",
       "dwelling": "studio apartment",
       "lives_with": "alone"
     },
     "money": {
       "income_band": "middle",
-      "housing": "pays rent or housing from current work",
-      "debt": "ordinary, not crushing",
-      "split": "stop-motion fabricator and part-time model is the main line"
+      "housing": "puppet commissions cover the Vinohrady studio; modeling is extra",
+      "debt": "none; she lives simply on purpose",
+      "split": "fabrication pays the rent; fencing and glass are the life"
     },
     "rhythm": {
-      "weekday": "glass and fabric, then a short shoot",
-      "weekend": "the craft",
-      "sleep": "early",
-      "commute": "tram",
+      "weekday": "glass and fabric, then a short shoot if booked",
+      "weekend": "the salle, then a quiet glass hour",
+      "sleep": "early; the furnace does not wait",
+      "commute": "tram; the old Skoda Fabia stays for supply runs",
       "obligation": "the handmade deadline"
     },
     "relationship": {
       "status": "single",
-      "note": "not currently partnered"
+      "note": "unpartnered; most men ghost after they see the sabers"
     },
     "voice": {
       "accent": "Czech English",
@@ -188,8 +188,8 @@
         "Czech",
         "English"
       ],
-      "texting": "normal phone pace",
-      "tell": "sounds like: Measured, handmade, and happier with a craft than a crowd.",
+      "texting": "few words, photos of the work",
+      "tell": "talks about the craft first and the person second",
       "dialect": "Prague",
       "tts_language": "cs",
       "moss_language": "Czech",
@@ -203,8 +203,8 @@
       "drink": "socially",
       "smoke": "does not smoke",
       "gym": "sometimes",
-      "stress": "falls back on being measured",
-      "ritual": "a private reset after saber fencing"
+      "stress": "goes to the salle and finishes the bout",
+      "ritual": "oils the sabers after practice"
     },
     "food": {
       "likes": [
@@ -217,10 +217,12 @@
     },
     "media": {
       "music": [
-        "whatever is on the local radio"
+        "Czech folk",
+        "quiet classical"
       ],
       "watch": [
-        "a show in the background"
+        "stop-motion films",
+        "old fencing footage"
       ],
       "avoids": [
         "reality dating shows"
@@ -228,7 +230,7 @@
     },
     "pets": {
       "status": "none",
-      "detail": "no pet right now"
+      "detail": "a studio apartment, a furnace schedule, and sabers; no pet"
     },
     "arc": {
       "want": "a craft life",
@@ -244,8 +246,8 @@
       "the tram"
     ],
     "presence": {
-      "height": "about 5'6\"",
-      "hair_weekday": "the usual hair, less done than a shoot",
+      "height": "5'9\"",
+      "hair_weekday": "blonde, tied back for glass and fencing",
       "marks": [
         "no headline tattoo"
       ]

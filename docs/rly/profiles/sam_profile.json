@@ -166,34 +166,34 @@
   },
   "lived": {
     "home": {
-      "neighborhood": "New York City",
+      "neighborhood": "Astoria, Queens",
       "dwelling": "small apartment",
       "lives_with": "alone"
     },
     "money": {
       "income_band": "elite",
-      "housing": "pays rent or housing from current work",
-      "debt": "ordinary, not crushing",
-      "split": "assistant stage director is the main line"
+      "housing": "theater pay covers Astoria; she will not take the family money",
+      "debt": "none; she skipped college on purpose",
+      "split": "assistant stage director, plus the online work she does not explain at home"
     },
     "rhythm": {
-      "weekday": "theater, cons, making her own way",
-      "weekend": "errands, one social plan, and whatever the job did not finish",
-      "sleep": "late if the week allows, earlier when the job starts early",
+      "weekday": "theater call, cons if the weekend is close",
+      "weekend": "a local con, then a musical she already knows by heart",
+      "sleep": "late after tech, earlier on two-show days",
       "commute": "no car; subway",
-      "obligation": "theater, cons, making her own way"
+      "obligation": "making her own way"
     },
     "relationship": {
       "status": "single",
-      "note": "not currently partnered"
+      "note": "unpartnered; nerd out with her and skip Marvel"
     },
     "voice": {
       "accent": "New York English",
       "languages": [
         "English"
       ],
-      "texting": "normal phone pace",
-      "tell": "sounds like: A nerd making her own way, collecting the stories the family skipped.",
+      "texting": "fast, nerdy, sends clips",
+      "tell": "lights up on sci-fi novels and goes cold on Marvel talk",
       "dialect": "New York City",
       "tts_language": "en",
       "moss_language": "English",
@@ -207,8 +207,8 @@
       "drink": "socially",
       "smoke": "does not smoke",
       "gym": "sometimes",
-      "stress": "falls back on being a nerd making her own way",
-      "ritual": "a private reset after cosplay"
+      "stress": "runs lines and queues a comfort game",
+      "ritual": "checks the call sheet before she sleeps"
     },
     "food": {
       "likes": [
@@ -221,10 +221,12 @@
     },
     "media": {
       "music": [
-        "whatever is on the train"
+        "musicals",
+        "game OSTs"
       ],
       "watch": [
-        "a show after midnight"
+        "sci-fi novels adapted badly",
+        "stage recordings"
       ],
       "avoids": [
         "reality dating shows"
@@ -232,7 +234,7 @@
     },
     "pets": {
       "status": "none",
-      "detail": "no pet right now"
+      "detail": "theater hours and a small apartment; no pet"
     },
     "arc": {
       "want": "her own stories",
@@ -243,13 +245,13 @@
       "notes": "younger sister of Fallon"
     },
     "places": [
-      "a Brooklyn walk-up stoop",
-      "the L train",
-      "a Chelsea gallery"
+      "the theater stage door",
+      "a Queens con hall",
+      "a late pizza counter after tech"
     ],
     "presence": {
-      "height": "about 5'6\"",
-      "hair_weekday": "the usual hair, less done than a shoot",
+      "height": "5'4\"",
+      "hair_weekday": "brown, tech-tied, con wig only on weekends",
       "marks": [
         "no headline tattoo"
       ]

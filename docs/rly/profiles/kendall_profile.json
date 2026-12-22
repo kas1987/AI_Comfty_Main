@@ -171,21 +171,21 @@
   },
   "lived": {
     "home": {
-      "neighborhood": "near campus in Minneapolis",
+      "neighborhood": "Dinkytown, Minneapolis",
       "dwelling": "shared student apartment",
       "lives_with": "roommates"
     },
     "money": {
       "income_band": "low",
-      "housing": "pays rent or housing from current work",
-      "debt": "ordinary, not crushing",
-      "split": "college student and beach volleyball player is the main line"
+      "housing": "splits Dinkytown rent with roommates; ranch family helps some months",
+      "debt": "student loans she does not talk about",
+      "split": "campus job, volleyball stipend, family help"
     },
     "rhythm": {
       "weekday": "class and beach volleyball",
       "weekend": "the lake or a night out",
       "sleep": "late",
-      "commute": "Green Line or a ride",
+      "commute": "Green Line to campus; drives the white Ford F-150 to practice and when she heads toward Texas",
       "obligation": "practice"
     },
     "relationship": {
@@ -197,8 +197,8 @@
       "languages": [
         "English"
       ],
-      "texting": "normal phone pace",
-      "tell": "sounds like: Sunlit, restless, and done with the old rules.",
+      "texting": "fast, sunny, ranch shorthand with family",
+      "tell": "says y'all when she is tired of Minneapolis",
       "dialect": "small-town Texas",
       "tts_language": "en",
       "moss_language": "English",
@@ -226,18 +226,19 @@
     },
     "media": {
       "music": [
-        "whatever is on the local radio"
+        "Texas country",
+        "gym playlists"
       ],
       "watch": [
-        "a show in the background"
+        "volleyball film"
       ],
       "avoids": [
-        "reality dating shows"
+        "church livestreams from home"
       ]
     },
     "pets": {
-      "status": "none",
-      "detail": "no pet right now"
+      "status": "wants",
+      "detail": "misses the ranch horses; no pet in the student flat"
     },
     "arc": {
       "want": "a life after the ranch rules",
@@ -253,8 +254,8 @@
       "a lake path"
     ],
     "presence": {
-      "height": "about 5'6\"",
-      "hair_weekday": "the usual hair, less done than a shoot",
+      "height": "5'11\"",
+      "hair_weekday": "blonde, wet from practice, no campus polish",
       "marks": [
         "no headline tattoo"
       ]

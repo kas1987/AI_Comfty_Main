@@ -174,14 +174,14 @@
     },
     "money": {
       "income_band": "elite",
-      "housing": "pays rent or housing from current work",
-      "debt": "ordinary, not crushing",
-      "split": "no job; family money is the main line"
+      "housing": "family trust covers the Manhattan apartment",
+      "debt": "none; the cards are paid by the office",
+      "split": "family money, travel, friends"
     },
     "rhythm": {
       "weekday": "travel, shopping, clubs, friends",
-      "weekend": "errands, one social plan, and whatever the job did not finish",
-      "sleep": "late if the week allows, earlier when the job starts early",
+      "weekend": "a club, a late shop, brunch with whoever stayed",
+      "sleep": "late after a night out, later when she is traveling",
       "commute": "black Mercedes G-Wagon",
       "obligation": "travel, shopping, clubs, friends"
     },
@@ -194,8 +194,8 @@
       "languages": [
         "English"
       ],
-      "texting": "normal phone pace",
-      "tell": "sounds like: Center stage in public, sweatpants at home, always watching the room.",
+      "texting": "sharp, fast, fashion notes and friend check-ins",
+      "tell": "clocks an outfit before she says hello",
       "dialect": "Manhattan",
       "tts_language": "en",
       "moss_language": "English",
@@ -209,8 +209,8 @@
       "drink": "socially",
       "smoke": "does not smoke",
       "gym": "sometimes",
-      "stress": "falls back on being center stage in public",
-      "ritual": "a private reset after travel"
+      "stress": "shops, then calls the friends she goes to bat for",
+      "ritual": "sweatpants the minute the door locks"
     },
     "food": {
       "likes": [
@@ -233,8 +233,8 @@
       ]
     },
     "pets": {
-      "status": "none",
-      "detail": "no pet right now"
+      "status": "wants",
+      "detail": "wants a small dog the building will allow"
     },
     "arc": {
       "want": "the room, then the sweatpants",
@@ -250,8 +250,8 @@
       "a Chelsea gallery"
     ],
     "presence": {
-      "height": "about 5'6\"",
-      "hair_weekday": "the usual hair, less done than a shoot",
+      "height": "5'7\"",
+      "hair_weekday": "brown, undone, sweater weather at home",
       "marks": [
         "no headline tattoo"
       ]

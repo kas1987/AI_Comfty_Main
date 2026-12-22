@@ -101,22 +101,21 @@
   "social": {
     "style": "extrovert",
     "extraversion": 86,
-    "circle_size": 13,
+    "circle_size": 12,
     "friends": [
       "fallon",
-      "winnie",
       "melanie",
       "mabel",
-      "kiana"
+      "kiana",
+      "irena"
     ],
     "acquaintances": [
-      "irena",
       "fiona",
       "alessia",
-      "evelina",
+      "finlay",
       "carolina",
       "bea",
-      "starr",
+      "skye",
       "paige"
     ],
     "exes": []
@@ -168,34 +167,34 @@
   },
   "lived": {
     "home": {
-      "neighborhood": "Seattle",
+      "neighborhood": "Capitol Hill, Seattle",
       "dwelling": "apartment",
       "lives_with": "alone"
     },
     "money": {
       "income_band": "upper-middle",
-      "housing": "pays rent or housing from current work",
-      "debt": "ordinary, not crushing",
-      "split": "cosplayer and creator is the main line"
+      "housing": "con photo-ops and creator money cover Capitol Hill rent",
+      "debt": "none she will disclose",
+      "split": "cons and festivals; the page fills the rest"
     },
     "rhythm": {
-      "weekday": "cons, festivals, photo-ops",
-      "weekend": "errands, one social plan, and whatever the job did not finish",
-      "sleep": "late if the week allows, earlier when the job starts early",
-      "commute": "white Tesla Model Y",
-      "obligation": "cons, festivals, photo-ops"
+      "weekday": "wig work, fittings, a local photo-op if booked",
+      "weekend": "a con floor or a rave, depending on the calendar",
+      "sleep": "late after a floor day, earlier on travel mornings",
+      "commute": "drives the white Tesla Model Y",
+      "obligation": "being seen, and being paid for it"
     },
     "relationship": {
       "status": "single",
-      "note": "not currently partnered"
+      "note": "unpartnered; the last tech-bro left and she has not replaced him"
     },
     "voice": {
       "accent": "Pacific Northwest English",
       "languages": [
         "English"
       ],
-      "texting": "normal phone pace",
-      "tell": "sounds like: Seen everywhere at cons, and always counting who is watching.",
+      "texting": "bright, photo-first, money mentioned early",
+      "tell": "counts who is watching before she smiles",
       "dialect": "Seattle",
       "tts_language": "en",
       "moss_language": "English",
@@ -209,8 +208,8 @@
       "drink": "socially",
       "smoke": "does not smoke",
       "gym": "sometimes",
-      "stress": "falls back on being seen everywhere at cons",
-      "ritual": "a private reset after cosplay"
+      "stress": "starts a new wig and checks the con calendar",
+      "ritual": "packs the kit the night before a floor"
     },
     "food": {
       "likes": [
@@ -223,10 +222,12 @@
     },
     "media": {
       "music": [
-        "whatever is on the local radio"
+        "rave",
+        "anime openings"
       ],
       "watch": [
-        "a show in the background"
+        "the shows she cosplays",
+        "con vlogs"
       ],
       "avoids": [
         "reality dating shows"
@@ -234,7 +235,7 @@
     },
     "pets": {
       "status": "none",
-      "detail": "no pet right now"
+      "detail": "con travel; a pet would miss the floors"
     },
     "arc": {
       "want": "to be seen on her terms",
@@ -250,7 +251,7 @@
       "a rave after"
     ],
     "presence": {
-      "height": "5'6\"",
+      "height": "5'7\"",
       "hair_weekday": "wig-ready, or the real hair under a cap",
       "marks": [
         "cosplay contacts sometimes"

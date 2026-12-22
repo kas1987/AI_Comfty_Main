@@ -114,7 +114,7 @@
     ],
     "acquaintances": [
       "zoe",
-      "phoenix"
+      "qingyi"
     ],
     "exes": []
   },
@@ -170,20 +170,20 @@
     },
     "money": {
       "income_band": "elite",
-      "housing": "pays rent or housing from current work",
-      "debt": "ordinary, not crushing",
-      "split": "private; public face is gym and parties is the main line"
+      "housing": "royal household funds cover the LA house",
+      "debt": "none",
+      "split": "private money; public life is gym and dinners"
     },
     "rhythm": {
       "weekday": "gym, spa, coffee, closed evenings",
-      "weekend": "errands, one social plan, and whatever the job did not finish",
-      "sleep": "late if the week allows, earlier when the job starts early",
+      "weekend": "a closed dinner, a long drive, no cameras",
+      "sleep": "early after training, later after a Hollywood night",
       "commute": "black Range Rover",
       "obligation": "gym, spa, coffee, closed evenings"
     },
     "relationship": {
       "status": "single",
-      "note": "not currently partnered"
+      "note": "single; privacy first"
     },
     "voice": {
       "accent": "Swedish English",
@@ -191,8 +191,8 @@
         "Swedish",
         "English"
       ],
-      "texting": "normal phone pace",
-      "tell": "sounds like: Looks ordinary, stays private, and does not need the room to know her.",
+      "texting": "short, delayed, never the royal subject",
+      "tell": "changes the topic when family comes up",
       "dialect": "Stockholm, living in Los Angeles",
       "tts_language": "en",
       "moss_language": "English",
@@ -206,8 +206,8 @@
       "drink": "socially",
       "smoke": "does not smoke",
       "gym": "regular training",
-      "stress": "falls back on being looks ordinary",
-      "ritual": "a private reset after gym"
+      "stress": "goes to the gym and closes the evening",
+      "ritual": "checks the locks twice"
     },
     "food": {
       "likes": [
@@ -231,7 +231,7 @@
     },
     "pets": {
       "status": "none",
-      "detail": "no pet right now"
+      "detail": "no pet; security and privacy come first"
     },
     "arc": {
       "want": "to look ordinary",
@@ -247,8 +247,8 @@
       "the 101 at night"
     ],
     "presence": {
-      "height": "about 5'6\"",
-      "hair_weekday": "the usual hair, less done than a shoot",
+      "height": "5'9\"",
+      "hair_weekday": "blonde, gym-tied, no party set",
       "marks": [
         "no headline tattoo"
       ]

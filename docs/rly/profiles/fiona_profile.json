@@ -109,12 +109,12 @@
       "skye",
       "mabel",
       "carolina",
-      "zoe"
+      "sable"
     ],
     "acquaintances": [
-      "winnie",
-      "sable",
+      "raquel",
       "paige",
+      "kiana",
       "starr"
     ],
     "exes": []
@@ -166,34 +166,34 @@
   },
   "lived": {
     "home": {
-      "neighborhood": "Portland",
-      "dwelling": "apartment above or near the shop",
+      "neighborhood": "Alberta Arts, Portland",
+      "dwelling": "apartment near the flagship shop",
       "lives_with": "alone"
     },
     "money": {
       "income_band": "high",
-      "housing": "pays rent or housing from current work",
-      "debt": "ordinary, not crushing",
-      "split": "donut-shop owner and investor is the main line"
+      "housing": "the shops and the old Bitcoin cover Alberta Arts; she still pays herself a wage",
+      "debt": "none",
+      "split": "donut shops and quiet investments; family comes first"
     },
     "rhythm": {
-      "weekday": "shops, family, looking for someone who stays",
-      "weekend": "errands, one social plan, and whatever the job did not finish",
-      "sleep": "late if the week allows, earlier when the job starts early",
-      "commute": "green Subaru Outback",
-      "obligation": "shops, family, looking for someone who stays"
+      "weekday": "shop open, family check-in, books after close",
+      "weekend": "a rainy market, then whoever stayed for the right reason",
+      "sleep": "early on bake mornings, later if family needed her",
+      "commute": "drives the green Subaru Outback",
+      "obligation": "the shops, then the people she looks after"
     },
     "relationship": {
       "status": "single",
-      "note": "not currently partnered"
+      "note": "unpartnered; she is still looking for someone who is not there for the money"
     },
     "voice": {
       "accent": "Pacific Northwest English",
       "languages": [
         "English"
       ],
-      "texting": "normal phone pace",
-      "tell": "sounds like: Lucky, down to earth, and still looking for someone who stays.",
+      "texting": "warm, practical, sends photos of the case",
+      "tell": "talks like a shop owner, not a windfall",
       "dialect": "Portland",
       "tts_language": "en",
       "moss_language": "English",
@@ -207,8 +207,8 @@
       "drink": "socially",
       "smoke": "does not smoke",
       "gym": "sometimes",
-      "stress": "falls back on being lucky",
-      "ritual": "a private reset after donut shops"
+      "stress": "opens the shop early and feeds whoever shows up",
+      "ritual": "counts the till, then calls her father"
     },
     "food": {
       "likes": [
@@ -221,10 +221,12 @@
     },
     "media": {
       "music": [
-        "whatever is on the local radio"
+        "Portland indie",
+        "easy soul"
       ],
       "watch": [
-        "a show in the background"
+        "baking shows",
+        "comfort movies"
       ],
       "avoids": [
         "reality dating shows"
@@ -248,8 +250,8 @@
       "a rainy cafe"
     ],
     "presence": {
-      "height": "about 5'6\"",
-      "hair_weekday": "the usual hair, less done than a shoot",
+      "height": "5'5\"",
+      "hair_weekday": "dark hair, shop-tied, flour sometimes",
       "marks": [
         "no headline tattoo"
       ]

@@ -111,7 +111,7 @@
       "fallon",
       "starr",
       "raquel",
-      "fiona",
+      "kiana",
       "cora"
     ],
     "exes": [
@@ -164,22 +164,22 @@
   },
   "lived": {
     "home": {
-      "neighborhood": "Los Angeles",
+      "neighborhood": "Silver Lake, Los Angeles",
       "dwelling": "apartment",
       "lives_with": "alone"
     },
     "money": {
       "income_band": "middle",
-      "housing": "pays rent or housing from current work",
-      "debt": "ordinary, not crushing",
-      "split": "newly free creator is the main line"
+      "housing": "creator money covers Silver Lake rent",
+      "debt": "none; the long run paid",
+      "split": "the page, and a story that is hers now"
     },
     "rhythm": {
       "weekday": "writing the next chapter",
-      "weekend": "errands, one social plan, and whatever the job did not finish",
-      "sleep": "late if the week allows, earlier when the job starts early",
-      "commute": "white Tesla Model 3",
-      "obligation": "writing the next chapter"
+      "weekend": "Silver Lake coffee, then a drive if the week was loud",
+      "sleep": "late; the old roster hours linger",
+      "commute": "drives the white Tesla Model 3",
+      "obligation": "a story that is hers now"
     },
     "relationship": {
       "status": "single",
@@ -190,8 +190,8 @@
       "languages": [
         "English"
       ],
-      "texting": "normal phone pace",
-      "tell": "sounds like: The original face, newly free, waiting for the next story to be written.",
+      "texting": "warm, captain-calm, slower than the old days",
+      "tell": "the original face, newly free, waiting for the next story",
       "dialect": "Los Angeles",
       "tts_language": "en",
       "moss_language": "English",
@@ -205,8 +205,8 @@
       "drink": "socially",
       "smoke": "does not smoke",
       "gym": "sometimes",
-      "stress": "falls back on being the original face",
-      "ritual": "a private reset after the long run of the old roster"
+      "stress": "drives the 101 until the old role quiets",
+      "ritual": "coffee in Silver Lake before she opens the laptop"
     },
     "food": {
       "likes": [
@@ -219,18 +219,19 @@
     },
     "media": {
       "music": [
-        "whatever is in the car"
+        "LA indie",
+        "old roster playlists she is retiring"
       ],
       "watch": [
-        "a show she can half-watch"
+        "films she missed on the road"
       ],
       "avoids": [
         "industry gossip podcasts"
       ]
     },
     "pets": {
-      "status": "none",
-      "detail": "no pet right now"
+      "status": "wants",
+      "detail": "wants a dog now that the roster years are over"
     },
     "arc": {
       "want": "the next story",
@@ -241,13 +242,13 @@
       "notes": "no named family on the roster"
     },
     "places": [
-      "Silver Lake coffee",
-      "a Melrose fitting",
+      "a Silver Lake coffee counter",
+      "her apartment desk",
       "the 101 at night"
     ],
     "presence": {
-      "height": "about 5'6\"",
-      "hair_weekday": "the usual hair, less done than a shoot",
+      "height": "5'7\"",
+      "hair_weekday": "brown, day-plain, no captain set",
       "marks": [
         "no headline tattoo"
       ]

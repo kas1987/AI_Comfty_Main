@@ -115,8 +115,8 @@
       "cora",
       "zoe",
       "alessia",
-      "georgia",
-      "freya"
+      "jessi",
+      "charlie"
     ],
     "exes": []
   },
@@ -166,26 +166,26 @@
   },
   "lived": {
     "home": {
-      "neighborhood": "Milan fashion district edge",
-      "dwelling": "small rented flat",
+      "neighborhood": "Isola, Milan",
+      "dwelling": "small rented flat with Alabama photos on the fridge",
       "lives_with": "alone"
     },
     "money": {
-      "income_band": "low",
-      "housing": "pays rent or housing from current work",
-      "debt": "ordinary, not crushing",
-      "split": "Vogue model is the main line"
+      "income_band": "high",
+      "housing": "Vogue fees cover the Isola rent",
+      "debt": "none; she still flinches at trailer-park bills",
+      "split": "bookings, with a stash sent home to Alabama"
     },
     "rhythm": {
       "weekday": "fittings and castings",
-      "weekend": "watching both rooms",
-      "sleep": "late",
-      "commute": "Metro",
-      "obligation": "the booking"
+      "weekend": "the range, a call home, both rooms at once",
+      "sleep": "late after a booking, earlier when she flies home",
+      "commute": "Milan Metro on fitting days; drives the black Cadillac Escalade to the range and out of town",
+      "obligation": "the booking, then the Alabama call"
     },
     "relationship": {
       "status": "single",
-      "note": "not currently partnered"
+      "note": "single; Milan dates, Alabama standards"
     },
     "voice": {
       "accent": "Alabama English under Milan Italian",
@@ -206,34 +206,37 @@
     },
     "habits": {
       "drink": "socially",
-      "smoke": "does not smoke",
+      "smoke": "vapes and chews tobacco",
       "gym": "sometimes",
-      "stress": "falls back on being a walking contradiction",
-      "ritual": "a private reset after Vogue bookings"
+      "stress": "goes to the range and calls Alabama",
+      "ritual": "a tin of tobacco after a fitting"
     },
     "food": {
       "likes": [
         "espresso",
-        "simple pasta"
+        "biscuits and gravy when she can find them",
+        "caviar"
       ],
       "avoids": [
-        "heavy American brunch"
+        "a meal that pretends she never left the trailer park"
       ]
     },
     "media": {
       "music": [
-        "whatever is on the local radio"
+        "country radio from home",
+        "Italian pop in the car"
       ],
       "watch": [
-        "a show in the background"
+        "Mudfest clips",
+        "a cooking show"
       ],
       "avoids": [
-        "reality dating shows"
+        "fashion recaps of herself"
       ]
     },
     "pets": {
-      "status": "none",
-      "detail": "no pet right now"
+      "status": "wants",
+      "detail": "misses the yard dogs from Alabama; no pet in the Milan flat"
     },
     "arc": {
       "want": "a room that is only hers",
@@ -244,13 +247,13 @@
       "notes": "half-sister; Alabama family still calls"
     },
     "places": [
-      "a fitting studio",
-      "the Metro",
+      "an Isola fitting studio",
+      "a Milan shooting range",
       "a late aperitivo"
     ],
     "presence": {
-      "height": "about 5'6\"",
-      "hair_weekday": "the usual hair, less done than a shoot",
+      "height": "5'9\"",
+      "hair_weekday": "honey-blonde, less platinum than a Vogue day",
       "marks": [
         "no headline tattoo"
       ]

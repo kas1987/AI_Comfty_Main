@@ -153,22 +153,22 @@
   },
   "lived": {
     "home": {
-      "neighborhood": "Brooklyn",
+      "neighborhood": "Bushwick, Brooklyn",
       "dwelling": "walk-up",
       "lives_with": "alone"
     },
     "money": {
       "income_band": "middle",
-      "housing": "pays rent or housing from current work",
-      "debt": "ordinary, not crushing",
-      "split": "fantasy author and script consultant is the main line"
+      "housing": "consult checks and a thin royalty cover the Bushwick walk-up",
+      "debt": "a small credit-card leftover from a dry royalty month",
+      "split": "consults pay the month; the novel is the long bet"
     },
     "rhythm": {
-      "weekday": "writing days, consults, night walks",
-      "weekend": "errands, one social plan, and whatever the job did not finish",
-      "sleep": "late if the week allows, earlier when the job starts early",
-      "commute": "no car; subway",
-      "obligation": "writing days, consults, night walks"
+      "weekday": "writing mornings, consults if booked, night walks",
+      "weekend": "a bookstore crawl, then pages she still owes",
+      "sleep": "late when a chapter is open, earlier after a consult day",
+      "commute": "no car; the L train",
+      "obligation": "the draft"
     },
     "relationship": {
       "status": "single",
@@ -179,8 +179,8 @@
       "languages": [
         "English"
       ],
-      "texting": "normal phone pace",
-      "tell": "sounds like: Story-minded, particular, and always rewriting the last scene.",
+      "texting": "rewrites the text twice, then sends the shorter one",
+      "tell": "talks in scenes and notices who is performing",
       "dialect": "Brooklyn",
       "tts_language": "en",
       "moss_language": "English",
@@ -194,8 +194,8 @@
       "drink": "socially",
       "smoke": "does not smoke",
       "gym": "sometimes",
-      "stress": "falls back on being story-minded",
-      "ritual": "a private reset after fantasy novels"
+      "stress": "rewrites the last scene until it tells the truth",
+      "ritual": "night walk after the last page, phone on silent"
     },
     "food": {
       "likes": [
@@ -208,18 +208,20 @@
     },
     "media": {
       "music": [
-        "whatever is on the local radio"
+        "Brooklyn indie",
+        "dark folk"
       ],
       "watch": [
-        "a show in the background"
+        "fantasy adaptations she hates",
+        "director commentaries"
       ],
       "avoids": [
         "reality dating shows"
       ]
     },
     "pets": {
-      "status": "none",
-      "detail": "no pet right now"
+      "status": "has",
+      "detail": "a black cat who sits on the manuscript pile"
     },
     "arc": {
       "want": "to finish the book",
@@ -230,13 +232,13 @@
       "notes": "no named family on the roster"
     },
     "places": [
-      "a Brooklyn walk-up stoop",
-      "the L train",
-      "a neighborhood bar"
+      "a Bushwick walk-up stoop",
+      "the L at Jefferson",
+      "a neighborhood bar that knows her order"
     ],
     "presence": {
-      "height": "about 5'6\"",
-      "hair_weekday": "the usual hair, less done than a shoot",
+      "height": "5'5\"",
+      "hair_weekday": "brown, unstyled, the unique look she already has",
       "marks": [
         "no headline tattoo"
       ]
