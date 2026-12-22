@@ -1,0 +1,67 @@
+{
+  "schema": "rly.identity_lock.v1",
+  "slug": "xara",
+  "name": "Xara",
+  "trigger": "rlyxara",
+  "series": "RLY Thot Shots",
+  "lora_relpath": "Krea2\\characters\\RLY_Thot\\Xara\\RLY-thot_shot-KREA2-xara-v1-trigger-rlyxara.safetensors",
+  "lora_sha256": "7bd318273ee4d9ab3d34b488dbbdc937e7329c9401837119aeb4f36d404cea3c",
+  "author_frames": [
+    "01.jpg",
+    "02.jpg",
+    "03.jpg",
+    "04.jpg",
+    "05.jpg",
+    "06.jpg",
+    "07.jpg",
+    "08.jpg",
+    "09.jpg",
+    "10.jpg"
+  ],
+  "trusted_frames": [
+    "02.jpg",
+    "05.jpg",
+    "08.jpg",
+    "10.jpg"
+  ],
+  "appearance": {
+    "hair_color": "red",
+    "hair_length": "long",
+    "eye_color": "green",
+    "skin_tone": "fair",
+    "face_shape": "oval"
+  },
+  "body": {
+    "body_type": "hourglass",
+    "bust_size_class": "small",
+    "bust_shape_hang": "natural_teardrop",
+    "breast_status": "natural"
+  },
+  "recipe": {
+    "host": null,
+    "lora_strength": null,
+    "clip_strength": null,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "steps": 12,
+    "cfg": 1.0,
+    "width": 832,
+    "height": 1216,
+    "seed": 42042
+  },
+  "conflicts": [
+    {
+      "source": "Models\\loras\\Krea2\\characters\\RLY_Thot\\Xara\\character.json#veil.lora_strength_bounds",
+      "field": "lora_strength",
+      "lock_value": "unlocked",
+      "other_value": "0.6-0.85"
+    },
+    {
+      "source": "Civitai model 2851935 version 3225108",
+      "field": "lora_strength",
+      "lock_value": "unlocked",
+      "other_value": "1.0"
+    }
+  ],
+  "review_status": "unreviewed"
+}

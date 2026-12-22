@@ -1,0 +1,69 @@
+{
+  "schema": "rly.identity_lock.v1",
+  "slug": "kiana",
+  "name": "Kiana",
+  "trigger": "rlykiana",
+  "series": "RLY Thot Shots",
+  "lora_relpath": "Krea2\\characters\\RLY_Thot\\Kiana\\RLY-thot_shot-KREA2-kiana-v1-trigger-rlykiana.safetensors",
+  "lora_sha256": "8f7d74c5d2bfeb2895e3da8e69305b866223246b3e96ee27a1059f6f5bf6d632",
+  "author_frames": [
+    "01.jpg",
+    "02.jpg",
+    "03.jpg",
+    "04.jpg",
+    "05.jpg",
+    "06.jpg",
+    "07.jpg",
+    "08.jpg",
+    "09.jpg",
+    "10.jpg"
+  ],
+  "trusted_frames": [
+    "02.jpg",
+    "03.jpg",
+    "04.jpg",
+    "06.jpg",
+    "08.jpg",
+    "09.jpg"
+  ],
+  "appearance": {
+    "hair_color": "black",
+    "hair_length": "long",
+    "eye_color": "brown",
+    "skin_tone": "tan",
+    "face_shape": "oval"
+  },
+  "body": {
+    "body_type": "hourglass",
+    "bust_size_class": "large",
+    "bust_shape_hang": "natural_teardrop",
+    "breast_status": "natural"
+  },
+  "recipe": {
+    "host": null,
+    "lora_strength": null,
+    "clip_strength": null,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "steps": 12,
+    "cfg": 1.0,
+    "width": 832,
+    "height": 1216,
+    "seed": 42042
+  },
+  "conflicts": [
+    {
+      "source": "Models\\loras\\Krea2\\characters\\RLY_Thot\\Kiana\\character.json#veil.lora_strength_bounds",
+      "field": "lora_strength",
+      "lock_value": "unlocked",
+      "other_value": "0.6-0.85"
+    },
+    {
+      "source": "Civitai model 2590260 version 3181582",
+      "field": "lora_strength",
+      "lock_value": "unlocked",
+      "other_value": "1.0"
+    }
+  ],
+  "review_status": "unreviewed"
+}

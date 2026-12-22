@@ -1,0 +1,279 @@
+{
+  "schema": "rly.character_profile.v2",
+  "slug": "zoe",
+  "name": "Zoe",
+  "trigger": "rlyzoe",
+  "background": [
+    "Zoe has been in RLY's harem for a long time as Captain and original face of the Thots. She's earned her freedom (Like Skye ). Her story is now yours to write.",
+    "I said I'd never release her publicly, but it only seems right for her to be #50. Treat her well \ud83e\udd72"
+  ],
+  "personality": "The original face, newly free, waiting for the next story to be written.",
+  "vibe": "synthwave_runner",
+  "archetype": "Radiant Muse (Solar Chroma)",
+  "motifs": [
+    "neon",
+    "headphones"
+  ],
+  "hobbies": [
+    "the long run of the old roster"
+  ],
+  "likes": [
+    "being treated well",
+    "a story that is hers now"
+  ],
+  "dislikes": [
+    "being kept as a mascot",
+    "an unfinished goodbye"
+  ],
+  "vitals": {
+    "age_years": 24,
+    "age_bracket": "20s",
+    "birthday": "2002-12-18",
+    "sign": "sagittarius",
+    "birthplace": "Los Angeles, CA",
+    "current_residence": "Los Angeles, CA",
+    "family_members": [],
+    "lives_with_family": "away",
+    "sexuality": "bisexual",
+    "sexuality_note": "The author card left her story open; Veil canon starts that story without closing it."
+  },
+  "prompt_clauses": {
+    "appearance": "a young woman (rlyzoe), blonde long hair, brown eyes, light skin, white/caucasian, oval face, almond eyes",
+    "body": "hourglass build. large bust, heavy teardrop. natural breasts."
+  },
+  "prompt_body": {
+    "author_card": {
+      "body_type": "hourglass",
+      "bust_size_class": "large",
+      "bust_shape_hang": "natural_teardrop",
+      "breast_status": "natural"
+    },
+    "generated_consensus": null,
+    "repeatable": {
+      "status": "unlocked",
+      "body_type": null,
+      "bust_size_class": null,
+      "bust_shape_hang": null,
+      "breast_status": null
+    },
+    "measurement_ranges": {
+      "status": "authored",
+      "class_source": "veil_canon",
+      "body_type": "hourglass",
+      "bust_size_class": "large",
+      "numeric": {
+        "units": "in",
+        "bust": "36-38",
+        "waist": "24-26",
+        "hips": "36-38"
+      }
+    },
+    "veil_target": {
+      "status": "intended",
+      "breast_status": "natural",
+      "bust_size_class": "large",
+      "bust_shape_hang": "heavy_teardrop"
+    }
+  },
+  "canon_status": "authored",
+  "review_status": "unreviewed",
+  "veil_bond": {
+    "status": "assigned",
+    "sister": "witness",
+    "role": "The One Who Watches",
+    "traits": [
+      "silent",
+      "omnipresent",
+      "non-judgmental",
+      "unsettling",
+      "patient"
+    ],
+    "direction": "Watching and recording. Sparse speech, long attention."
+  },
+  "personality_layers": {
+    "primary": "The original face, newly free, waiting for the next story to be written.",
+    "tertiary": "The captain surface is the old record. The hidden weighing is whether the next story is actually hers.",
+    "sister_primary": "Watching, recording, and sparse with speech.",
+    "sister_tertiary": "Weighing what was true against what only looked finished."
+  },
+  "social": {
+    "style": "extrovert",
+    "extraversion": 70,
+    "circle_size": 10,
+    "friends": [
+      "alessia",
+      "raegan",
+      "melanie",
+      "helga",
+      "helena"
+    ],
+    "acquaintances": [
+      "fallon",
+      "starr",
+      "raquel",
+      "fiona",
+      "cora"
+    ],
+    "exes": [
+      "skye"
+    ]
+  },
+  "desire": {
+    "status": "authored",
+    "experience": "very_experienced",
+    "attracted_to": [
+      "being treated well",
+      "women and men"
+    ],
+    "turn_ons": [
+      "a story that is hers",
+      "being met after the old roster"
+    ],
+    "turn_offs": [
+      "being kept as a mascot"
+    ],
+    "kinks": [
+      "switching",
+      "history-aware intimacy"
+    ],
+    "measures": {
+      "dominance": 50,
+      "novelty": 60,
+      "romance": 58,
+      "exhibition": 54,
+      "intensity": 62
+    }
+  },
+  "lifestyle": {
+    "class": "middle",
+    "upbringing": "Los Angeles; long roster years",
+    "religion_upbringing": null,
+    "education_status": "none",
+    "college": null,
+    "field": null,
+    "profession": "newly free creator",
+    "past_jobs": [
+      "roster captain work"
+    ],
+    "clothes": [
+      "LA casual",
+      "camera-ready layers"
+    ],
+    "car": "white Tesla Model 3",
+    "daily_life": "writing the next chapter"
+  },
+  "lived": {
+    "home": {
+      "neighborhood": "Los Angeles",
+      "dwelling": "apartment",
+      "lives_with": "alone"
+    },
+    "money": {
+      "income_band": "middle",
+      "housing": "pays rent or housing from current work",
+      "debt": "ordinary, not crushing",
+      "split": "newly free creator is the main line"
+    },
+    "rhythm": {
+      "weekday": "writing the next chapter",
+      "weekend": "errands, one social plan, and whatever the job did not finish",
+      "sleep": "late if the week allows, earlier when the job starts early",
+      "commute": "white Tesla Model 3",
+      "obligation": "writing the next chapter"
+    },
+    "relationship": {
+      "status": "single",
+      "note": "ex of Skye; writing the next chapter"
+    },
+    "voice": {
+      "accent": "Los Angeles English",
+      "languages": [
+        "English"
+      ],
+      "texting": "normal phone pace",
+      "tell": "sounds like: The original face, newly free, waiting for the next story to be written.",
+      "dialect": "Los Angeles",
+      "tts_language": "en",
+      "moss_language": "English",
+      "sample": "The old face is still the one they ask for. I want the next story.",
+      "sample_language": "en",
+      "clone_note": "Use an LA English reference clip.",
+      "visual_alignment": "aligned",
+      "visual_note": "Look, origin, and accent agree. Author look: a young woman (rlyzoe), blonde long hair, brown eyes, light skin, white/caucasian, oval face, almond eyes"
+    },
+    "habits": {
+      "drink": "socially",
+      "smoke": "does not smoke",
+      "gym": "sometimes",
+      "stress": "falls back on being the original face",
+      "ritual": "a private reset after the long run of the old roster"
+    },
+    "food": {
+      "likes": [
+        "tacos",
+        "late drive-thru"
+      ],
+      "avoids": [
+        "sad desk salads"
+      ]
+    },
+    "media": {
+      "music": [
+        "whatever is in the car"
+      ],
+      "watch": [
+        "a show she can half-watch"
+      ],
+      "avoids": [
+        "industry gossip podcasts"
+      ]
+    },
+    "pets": {
+      "status": "none",
+      "detail": "no pet right now"
+    },
+    "arc": {
+      "want": "the next story",
+      "problem": "the original face is still the one people ask for"
+    },
+    "family_life": {
+      "closeness": "away",
+      "notes": "no named family on the roster"
+    },
+    "places": [
+      "Silver Lake coffee",
+      "a Melrose fitting",
+      "the 101 at night"
+    ],
+    "presence": {
+      "height": "about 5'6\"",
+      "hair_weekday": "the usual hair, less done than a shoot",
+      "marks": [
+        "no headline tattoo"
+      ]
+    },
+    "phone": {
+      "posting": "posts often",
+      "privacy": "comfortable being seen"
+    }
+  },
+  "mbti": {
+    "type": "ENFJ",
+    "inspiration": "Taylor Swift",
+    "borrowed": "the original face waiting for the next story",
+    "why": "Newly free, still able to hold a room."
+  },
+  "health": {
+    "status": "none",
+    "conditions": [],
+    "notes": "no authored health layer"
+  },
+  "service": {
+    "status": "none",
+    "country": null,
+    "kind": null,
+    "role": null,
+    "years": null,
+    "note": null
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "schema": "rly.identity_lock.v1",
+  "slug": "freya",
+  "name": "Freya",
+  "trigger": "rlyfreya",
+  "series": "RLY Thot Shots",
+  "lora_relpath": "Krea2\\characters\\RLY_Thot\\Freya\\RLY-thot_shot-KREA2-freya-v1-trigger-rlyfreya.safetensors",
+  "lora_sha256": "35e6618f2f8e0834c74b46463084487c05282b44bdcbeb228e9e274e7442464c",
+  "author_frames": [
+    "01.jpg",
+    "02.jpg",
+    "03.jpg",
+    "04.jpg",
+    "05.jpg",
+    "06.jpg",
+    "07.jpg",
+    "08.jpg",
+    "09.jpg",
+    "10.jpg"
+  ],
+  "trusted_frames": [
+    "03.jpg"
+  ],
+  "appearance": {
+    "hair_color": "blonde",
+    "hair_length": "long",
+    "eye_color": "blue",
+    "skin_tone": "light",
+    "face_shape": "oval"
+  },
+  "body": {
+    "body_type": "hourglass",
+    "bust_size_class": "small",
+    "bust_shape_hang": "natural_teardrop",
+    "breast_status": "natural"
+  },
+  "recipe": {
+    "host": null,
+    "lora_strength": null,
+    "clip_strength": null,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "steps": 12,
+    "cfg": 1.0,
+    "width": 832,
+    "height": 1216,
+    "seed": 42042
+  },
+  "conflicts": [
+    {
+      "source": "Models\\loras\\Krea2\\characters\\RLY_Thot\\Freya\\character.json#veil.lora_strength_bounds",
+      "field": "lora_strength",
+      "lock_value": "unlocked",
+      "other_value": "0.6-0.85"
+    },
+    {
+      "source": "Civitai model 2952743 version 3344382",
+      "field": "lora_strength",
+      "lock_value": "unlocked",
+      "other_value": "1.0"
+    }
+  ],
+  "review_status": "unreviewed"
+}

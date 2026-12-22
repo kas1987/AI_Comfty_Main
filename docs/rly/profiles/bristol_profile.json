@@ -1,0 +1,276 @@
+{
+  "schema": "rly.character_profile.v2",
+  "slug": "bristol",
+  "name": "Bristol",
+  "trigger": "rlybristol",
+  "background": [
+    "Bristol is a school teacher in Johannesburg, South Africa. The job barely pays rent, so she's out here blowing up the Internet for real money. Doing a damn good job, too. She currently makes $100K/month on OF alone.",
+    "Believe it or not, she would actually prefer to be a housewife. She's banking the money now while she can, but her goal is to be a stay-at-home mom with a traditional-style nuclear family, and she is on the lookout for someone who can give that to her. As soon as that arrives, she'll drop the OF and settle down."
+  ],
+  "personality": "Gentle in public, deliberate about the home she wants.",
+  "vibe": "solar_chroma",
+  "archetype": "Radiant Muse (Solar Chroma)",
+  "motifs": [
+    "blonde",
+    "sunlight"
+  ],
+  "hobbies": [
+    "teaching",
+    "saving toward a household"
+  ],
+  "likes": [
+    "a traditional family",
+    "quiet evenings"
+  ],
+  "dislikes": [
+    "the job that barely pays rent",
+    "being treated as only the OF money"
+  ],
+  "vitals": {
+    "age_years": 26,
+    "age_bracket": "20s",
+    "birthday": "2000-10-08",
+    "sign": "libra",
+    "birthplace": "Johannesburg, South Africa",
+    "current_residence": "Johannesburg, South Africa",
+    "family_members": [
+      "mother",
+      "father"
+    ],
+    "lives_with_family": "near",
+    "sexuality": "straight",
+    "sexuality_note": null
+  },
+  "prompt_clauses": {
+    "appearance": "a young woman (rlybristol), blonde long hair, green eyes, light skin, white/caucasian, oval face, almond eyes",
+    "body": "hourglass build. large bust, heavy teardrop. natural breasts."
+  },
+  "prompt_body": {
+    "author_card": {
+      "body_type": "hourglass",
+      "bust_size_class": "small",
+      "bust_shape_hang": "natural_teardrop",
+      "breast_status": null
+    },
+    "generated_consensus": null,
+    "repeatable": {
+      "status": "unlocked",
+      "body_type": null,
+      "bust_size_class": null,
+      "bust_shape_hang": null,
+      "breast_status": null
+    },
+    "measurement_ranges": {
+      "status": "authored",
+      "class_source": "veil_canon",
+      "body_type": "hourglass",
+      "bust_size_class": "large",
+      "numeric": {
+        "units": "in",
+        "bust": "36-38",
+        "waist": "24-26",
+        "hips": "36-38"
+      }
+    },
+    "veil_target": {
+      "status": "intended",
+      "breast_status": "natural",
+      "bust_size_class": "large",
+      "bust_shape_hang": "heavy_teardrop"
+    }
+  },
+  "canon_status": "authored",
+  "review_status": "unreviewed",
+  "veil_bond": {
+    "status": "assigned",
+    "sister": "solenne",
+    "role": "Keeper of Warmth",
+    "traits": [
+      "radiant",
+      "maternal",
+      "deliberate",
+      "secretly grieving",
+      "protective"
+    ],
+    "direction": "Domestic warmth and protection. Comfort is real, and grief stays under the surface."
+  },
+  "personality_layers": {
+    "primary": "Gentle in public, deliberate about the home she wants.",
+    "tertiary": "The OF money is the surface plan; the hidden wish is a household, and she is already measuring who could hold it.",
+    "sister_primary": "Genuine warmth, protection, and domestic care.",
+    "sister_tertiary": "Secretly grieving, and measuring whether comfort is making someone complacent."
+  },
+  "social": {
+    "style": "ambivert",
+    "extraversion": 48,
+    "circle_size": 5,
+    "friends": [
+      "aspen",
+      "xara",
+      "shiloh"
+    ],
+    "acquaintances": [
+      "kat",
+      "noelle"
+    ],
+    "exes": []
+  },
+  "desire": {
+    "status": "authored",
+    "experience": "experienced",
+    "attracted_to": [
+      "a partner who can hold a household"
+    ],
+    "turn_ons": [
+      "quiet evenings",
+      "being chosen for the life"
+    ],
+    "turn_offs": [
+      "being treated as only the money"
+    ],
+    "kinks": [
+      "vanilla romance",
+      "domestic intimacy"
+    ],
+    "measures": {
+      "dominance": 32,
+      "novelty": 28,
+      "romance": 84,
+      "exhibition": 40,
+      "intensity": 38
+    }
+  },
+  "lifestyle": {
+    "class": "working",
+    "upbringing": "Johannesburg teacher household; rent first",
+    "religion_upbringing": "Christian household",
+    "education_status": "completed",
+    "college": "University of Johannesburg",
+    "field": "education",
+    "profession": "school teacher",
+    "past_jobs": [
+      "after-school tutor",
+      "church nursery helper"
+    ],
+    "clothes": [
+      "classroom modest",
+      "off-duty soft glam"
+    ],
+    "car": "older Toyota Corolla",
+    "daily_life": "school days, content nights, saving"
+  },
+  "lived": {
+    "home": {
+      "neighborhood": "Johannesburg",
+      "dwelling": "small rented flat",
+      "lives_with": "alone"
+    },
+    "money": {
+      "income_band": "high creator, low wage",
+      "housing": "rent barely covered by teaching",
+      "debt": "small",
+      "split": "teacher wage plus creator money"
+    },
+    "rhythm": {
+      "weekday": "classroom, then content at night",
+      "weekend": "the home she is trying to build",
+      "sleep": "early on school nights",
+      "commute": "local transit",
+      "obligation": "the class and the second job"
+    },
+    "relationship": {
+      "status": "single",
+      "note": "not currently partnered"
+    },
+    "voice": {
+      "accent": "South African English",
+      "languages": [
+        "English",
+        "Afrikaans"
+      ],
+      "texting": "normal phone pace",
+      "tell": "sounds like: Gentle in public, deliberate about the home she wants.",
+      "dialect": "Johannesburg",
+      "tts_language": "en",
+      "moss_language": "English",
+      "sample": "The class comes first. The other work waits until evening.",
+      "sample_language": "en",
+      "clone_note": "XTTS has no Afrikaans code. Clone from a South African English reference.",
+      "visual_alignment": "aligned",
+      "visual_note": "South African English. A white Johannesburg look is ordinary and does not need a different accent."
+    },
+    "habits": {
+      "drink": "socially",
+      "smoke": "does not smoke",
+      "gym": "sometimes",
+      "stress": "falls back on being gentle in public",
+      "ritual": "a private reset after teaching"
+    },
+    "food": {
+      "likes": [
+        "braai leftovers",
+        "coffee"
+      ],
+      "avoids": [
+        "food that is only a photo"
+      ]
+    },
+    "media": {
+      "music": [
+        "whatever is on the local radio"
+      ],
+      "watch": [
+        "a show in the background"
+      ],
+      "avoids": [
+        "reality dating shows"
+      ]
+    },
+    "pets": {
+      "status": "none",
+      "detail": "no pet right now"
+    },
+    "arc": {
+      "want": "a home that is hers",
+      "problem": "the teacher wage does not build it"
+    },
+    "family_life": {
+      "closeness": "near",
+      "notes": "mother, father"
+    },
+    "places": [
+      "a classroom",
+      "a late content night"
+    ],
+    "presence": {
+      "height": "about 5'6\"",
+      "hair_weekday": "the usual hair, less done than a shoot",
+      "marks": [
+        "no headline tattoo"
+      ]
+    },
+    "phone": {
+      "posting": "posts sometimes",
+      "privacy": "keeps some of the day offline"
+    }
+  },
+  "mbti": {
+    "type": "ISFJ",
+    "inspiration": "Dolly Parton",
+    "borrowed": "gentle in public, deliberate about home",
+    "why": "The teacher day is real. The home she wants is the point."
+  },
+  "health": {
+    "status": "none",
+    "conditions": [],
+    "notes": "no authored health layer"
+  },
+  "service": {
+    "status": "none",
+    "country": null,
+    "kind": null,
+    "role": null,
+    "years": null,
+    "note": null
+  }
+}

@@ -1,0 +1,366 @@
+# RLY Veil character playbook
+
+Cookbook for taking the 82 RLY Thot LoRA cards and turning them into working
+Veil characters. Measured 2026-12-21 on `D:\.000_CUI`.
+
+Read this when you need to rebuild, extend, or explain the roster. The
+decision records stay in [`docs/adr/`](../adr/README.md). This file is the
+sequence, the findings, and the lessons.
+
+## What this work is
+
+The live shelf is `Models\loras\Krea2\characters\RLY_Thot`. Each folder has a
+`character.json` author card. Those cards stay frozen sidecars: LoRA trigger,
+plates, Civitai bio, and extracted appearance.
+
+The hub profiles in `docs/rly/profiles/` are the Veil working canon. The
+studio took the cards over and wrote a fuller person on top: vitals, sister
+bond, personality coin, social circle, desire, lifestyle, lived week, MBTI,
+and voice.
+
+The Veil itself lives at `E:\.30_Veil`. Sister lore comes from
+`E:\.30_Veil\13_agents\roster_index.json` and
+`E:\.30_Veil\10_canon\LORE_BIBLE.md`.
+
+## Two layers
+
+| Layer | Path | Rule |
+|---|---|---|
+| Author card | `Models\loras\Krea2\characters\RLY_Thot\{Name}\character.json` | Frozen. Do not rewrite. |
+| Identity lock | `docs/rly/{slug}_identity_lock.json` | Face and body-class pin from author plates. 51 lock-ready, 31 blocked. |
+| Prompt alignment | `docs/rly/prompt_alignments.json` | First-run identity prompt per LoRA. Author-card trigger, appearance, and body. |
+| Hub profile | `docs/rly/profiles/{slug}_profile.json` | Veil working canon. |
+| Canon store | `docs/rly/veil_canon_build_set.json` | Source applied by `author --all`. |
+| Schema | `docs/rly/character_profile.schema.json` | `rly.character_profile.v2`. |
+
+A re-emit from the shelf must preserve authored canon. `emit --all` plus
+`preserve_lifestyle_fields` keeps hobbies, likes, sister bond, social,
+desire, lifestyle, lived, and MBTI.
+
+## File map
+
+| File | Job |
+|---|---|
+| `docs/rly/build_set.json` | First ten authored slugs. |
+| `docs/rly/veil_sisters.json` | Nine Sisters, roles, traits, personality coins. |
+| `docs/rly/veil_sister_map.json` | One sister per slug. |
+| `docs/rly/social_graph.json` | Mutual friends, acquaintances, exes. |
+| `docs/rly/voice_roster.json` | Accent, XTTS language, sample line, visual alignment. |
+| `docs/rly/psychometrics.json` | Derived micro and macro psychometric scores. |
+| `docs/rly/reviews/` | Timestamped five-profile HITL lived-in reviews. |
+| `apps/rly-hitl/` | Vite + Rust HITL profile viewer. |
+| `docs/rly/roster_index.json` | Lock-ready vs blocked cards. |
+| `docs/rly/prompt_alignments.json` | First-run identity prompts for all 82 LoRAs. |
+| `scripts/rly_character_profile.py` | Validate, emit, author. |
+| `scripts/rly_identity_lock.py` | Identity-lock census and emit. |
+| `scripts/rly_prompt_alignment.py` | Prompt-alignment census, emit, and validate. |
+| `scripts/hub_tests/test_rly_character_profile.py` | Hermetic profile tests. |
+
+## Cookbook
+
+Run these from `D:\.000_CUI`. Each step ends when the named check passes.
+
+### 1. Census the shelf
+
+```text
+python scripts/rly_identity_lock.py census
+python scripts/rly_roster_census.py
+```
+
+Done when you know the live folder count, which cards are lock-ready, and
+which cards are blocked. On 2026-12-21 the shelf had 82 folders, 51
+lock-ready cards, and 31 blocked cards.
+
+### 2. Keep identity locks separate from profiles
+
+```text
+python scripts/rly_identity_lock.py validate --all
+```
+
+Done when every lock-ready slug has a lock and every blocked card stays
+unlocked. Host and strength stay unlocked until a graded pass. Profiles do
+not replace locks.
+
+### 2b. Pin first-run prompt alignments
+
+```text
+python scripts/rly_prompt_alignment.py census
+python scripts/rly_prompt_alignment.py emit
+python scripts/rly_prompt_alignment.py validate
+```
+
+Done when all 82 cards have a first-run identity prompt. Use the author-card
+trigger, appearance, and body. Keep the Veil body as a separate intended
+prompt. Do not invent look for trigger-only cards. Do not lock repeatable
+body, host, or strength in this step.
+
+### 3. Emit extracted profiles
+
+```text
+python scripts/rly_character_profile.py emit --all
+python scripts/rly_character_profile.py validate --all
+```
+
+Done when 82 profiles exist and validate. Extracted profiles copy bio,
+personality, and appearance from the author card. They do not invent
+hobbies.
+
+### 4. Author Veil canon on the hub profiles
+
+Write the new facts into `docs/rly/veil_canon_build_set.json`, then:
+
+```text
+python scripts/rly_character_profile.py author --all
+python scripts/rly_character_profile.py validate --all
+```
+
+Done when `canon_status` is `authored` on all 82 and validate is 82/82.
+Author cards stay untouched.
+
+Start with a small build set if the schema is new. This roster started with
+ten, then took the remaining 72.
+
+### 5. Add one canon layer at a time
+
+Use this order. Each layer has an ADR.
+
+1. Background, personality, prompt body. ADR 0010.
+2. Vitals: age, birthday, sign, birthplace, family, sexuality. ADR 0011,
+   superseded by 0012 once Veil canon left the author cards.
+3. Freeze author cards; hub profiles become Veil canon. ADR 0012.
+4. Tie each character to one Veil sister. ADR 0013.
+5. Primary and tertiary personality from that sister's coin. ADR 0014.
+6. Extraversion and a mutual social graph. ADR 0015.
+7. A few mutual ex pairs. ADR 0016.
+8. Age-gated desire. ADR 0017.
+9. Lifestyle: class, school, work, clothes, car. ADR 0018.
+10. Lived week: home, money, rhythm, voice, habits, and the rest. ADR 0019.
+11. MBTI plus famous-person inspiration. ADR 0020.
+12. Specific accents and TTS sample lines. ADR 0021.
+13. Visual accent alignment, with allowed exceptions. ADR 0022.
+14. Deterministic micro and macro psychometrics. ADR 0025.
+15. Sparse health layers: mental, medical, unevaluated funk. ADR 0026.
+16. Sparse national service. ADR 0027.
+
+Done when the new field is on all 82 profiles, the schema requires it, the
+validator checks it, and a test covers the hard cases. For ADR 0025, done
+when `docs/rly/psychometrics.json` rebuilds cleanly from the 82 profiles.
+
+### 6. HITL lived-in review
+
+Do this after every canon or lived-in layer. Validate 82/82 is not a
+finished person. ADR 0028.
+
+1. Pull five profiles: one strong card, one exception, one later layer,
+   one thin card, and one under-21 card when those types still exist.
+2. Score completeness, creativity, realism, and agentic versus HITL
+   perception.
+3. Write a timestamped file:
+   `docs/rly/reviews/YYYY-MM-DDTHHMM-five-profile-hitl-review.md`.
+4. Turn the findings into an adjustment queue. Add human lived-in layers
+   to the thin cards before the next layer, or in the next pass.
+5. Leave `review_status: unreviewed` until a human signs the card.
+6. Open the live viewer when you want the cards themselves:
+   `.00_Starter_BATs\Start_RLY_HITL_Viewer.ps1`. The Vite UI is
+   http://127.0.0.1:5174. The Rust API is http://127.0.0.1:8788.
+   The viewer chrome follows VS Code Dark Modern.
+
+Done when the review file exists, the five scores are recorded, and the
+adjustment queue names the next lived-in fixes.
+
+First baseline: [`reviews/2026-12-21T1226-five-profile-hitl-review.md`](reviews/2026-12-21T1226-five-profile-hitl-review.md).
+Roster consolidation: [`reviews/2026-12-21T1230-roster-hitl-consolidated.md`](reviews/2026-12-21T1230-roster-hitl-consolidated.md).
+
+### 7. Gate the change
+
+```text
+python scripts/rly_character_profile.py validate --all
+pytest scripts/hub_tests/test_rly_character_profile.py
+python scripts/audit_adrs.py --strict
+python scripts/check_knowledge.py
+```
+
+Done when validate is 82/82, the profile tests pass, and the ADR audit is
+clean.
+
+## Findings
+
+These are the facts that changed the work.
+
+1. **The author cards are thin.** All 82 have a biography. 69 have a
+   signature personality. None have hobbies, likes, or dislikes. Birthdays
+   are absent, so a sign cannot be computed from the card.
+2. **Generated stills already drifted.** Aspen's 53-still VLM rollup read
+   large bust 39/53 against an author-card small bust. Prompt body and
+   identity lock have to stay separate.
+3. **Identity lock and Veil canon are different jobs.** A lock pins face
+   and body class. A profile holds the person. 31 cards cannot lock yet,
+   mostly for a missing body field or zero trusted frames. Those 31 still
+   have profiles.
+4. **Christine's card lore leaked.** The Civitai bio said she was almost 50
+   in earth years and still looked 22. The user overrode age to 22, then
+   asked to wipe the hybrid-aging lore from the Veil background. Birthday
+   became `2004-05-30`, sign Gemini.
+5. **`local` is not an accent.** After the first lived pass, 64 of 82
+   voices said accent `local`. That is useless for TTS.
+6. **XTTS does not take an accent name.** It takes a language code. Accent
+   comes from a 6–10 second speaker WAV in `TTS\voices\`. No reference clip
+   ships with the hub.
+7. **Look and accent do not always match.** People grow up anywhere. A
+   forced face-to-accent rule would flatten the roster.
+8. **Template fill looks finished and is not.** After the lived pass, many
+   fields were present and generic: 75 still texted at a normal phone pace,
+   72 still had default height and weekday hair, 64 still had accent
+   `local` before the voice pass.
+9. **Under-21 sexual metadata is out of bounds.** Georgia, Ione, Taliya,
+   and Winnie stay `desire.status: withheld`.
+10. **Numeric score systems, a full religion engine, and rigid city
+    reconciliations were left out on purpose.**
+
+## Results
+
+Measured 2026-12-21 after ADR 0022.
+
+| Item | Result |
+|---|---|
+| Profiles | 82 authored, validate 82/82 |
+| Sister counts | Mira 10, Vael 10, Solenne 9, Lyra 9, Shadow 9, Nyth 9, Thessa 9, Witness 9, Ashara 8 |
+| Social styles | 43 ambivert, 21 extrovert, 18 introvert |
+| Circle size | 2 to 15, mutual edges |
+| Ex pairs | Skye/Zoe, Layla/Chelsea, Farrah/Bea |
+| Desire | 78 authored, 4 withheld |
+| Virgins, 21+ | Esha, Jessi, Nairne |
+| Lifestyle class | 39 middle, 21 working, 11 upper middle, 5 wealthy, 5 elite, 1 lower middle |
+| Religious upbringing | 12 characters, a minority on purpose |
+| Education | 20 completed, 15 current, 22 some, 20 none, 5 dropout |
+| MBTI | all 16 types present |
+| Accents | 69 distinct; none say `local` |
+| XTTS languages | en 65, es 3, de 2, fr 2, zh-cn 2, ar 2, it 2, hi 1, cs 1, pt 1, ru 1 |
+| Visual alignment | 62 aligned, 15 lived elsewhere, 5 look differs |
+| Review | 82 still `unreviewed` |
+| Identity locks | 51 ready, 31 blocked |
+| Veil body target | intended natural, large, heavy teardrop; not yet proven by a prompt pass |
+
+### Allowed visual exceptions
+
+The user accepted these as ordinary population patterns.
+
+| Slug | Alignment | Why it stays |
+|---|---|---|
+| Sable | lived elsewhere | Half-Japanese look, Seattle upbringing, Pacific Northwest English. |
+| Farrah | lived elsewhere | Adopted from Slovakia as a baby. American accent. |
+| Asha | aligned | Blasian look, Atlanta accent. |
+| Jessi | look differs | Rural Mexican village bio. Spanish accent stays. Author look is blonde and blue-eyed. |
+| Christine | look differs | Author look is Northern European. Working voice is Seoul English with learned Korean. |
+| Trinity, Taliya, Marisol | look differs | Bio and accent follow the lived origin. Coarse card labels such as `latin american` stay on the frozen card and are noted. |
+
+## How to use a profile
+
+Read `docs/rly/profiles/{slug}_profile.json`.
+
+- Scene and personality: `personality`, `personality_layers`, `veil_bond`, `mbti`.
+- Week and place: `lifestyle`, `lived`.
+- Cast a voice: `lived.voice.accent`, `tts_language`, `sample`, `clone_note`, `visual_alignment`.
+- TTS lookup: `docs/rly/voice_roster.json`.
+- Compare characters: `python scripts/rly_psychometrics.py show {slug}` and `macro`.
+- Face lock: `docs/rly/{slug}_identity_lock.json` if the card is lock-ready.
+- First-run identity prompt: `docs/rly/prompt_alignments.json`. Use `first_run_prompt`. Keep `veil_prompt` separate until a controlled pass locks the Veil body.
+
+XTTS one-shot, from `D:\.000_CUI`:
+
+```text
+TTS\Start_XTTS.bat --text "Todavía estoy aprendiendo la ciudad. No me apures." --language es --speaker-wav voices\ref.wav
+```
+
+Use the profile sample and `tts_language`. Put the reference WAV in
+`TTS\voices\` when the accent matters. Stop XTTS before a Comfy or
+LatentSync queue. Details: [`TTS/README.md`](../../TTS/README.md).
+
+Swedish, Danish, Finnish, Greek, Irish, Jamaican, and similar accents stay
+on English synthesis. The clone note names the reference you need.
+
+## Reflective knowledge
+
+Keep these when the next person extends the roster.
+
+1. **Take the cards over on the hub, not on the shelf.** The user kept
+   author cards separate because the profiles are the Veil characters.
+2. **Existing bios win.** Named colleges, sisters, yachts, dorms, and
+   couches stay. Gaps are authored. Creative is allowed. Contradiction is
+   not.
+3. **One sister, one coin.** Primary is the dominant personality. Tertiary
+   is the other side of that sister's coin, not an opposite.
+4. **Social edges are mutual.** Circle size follows extraversion. An ex is
+   not a current friend.
+5. **Age gates desire.** Under 21 stays withheld. A few adults can be
+   virgins.
+6. **Religion is a minority field.** Most characters have
+   `religion_upbringing: null`. A realistic few keep an upbringing.
+7. **MBTI and famous names are shorthand.** Inspiration is a public-persona
+   flavor. It is not a claim that the character is that person, and it is
+   not a clinical type for the real person. Introvert social style keeps an
+   I type. Extrovert style keeps an E type.
+8. **Accent follows upbringing.** Birthplace is a clue. Residence is a
+   clue. The years she actually lived somewhere decide the voice.
+9. **Visual alignment is a note, not a law.** Record `aligned`,
+   `lived_elsewhere`, or `look_differs`. Do not rewrite the author look to
+   force a match.
+10. **Present fields are not finished fields.** Validate checks that a
+    value exists. It does not check that the value is specific. After a
+    bulk author pass, count the template strings.
+11. **Christine is the leak test.** If a later emit brings back age 49 or
+    the hybrid-aging lore, preserve and canon apply are broken.
+12. **Do not invent lock fields.** A blocked card stays unlocked.
+13. **Measurement ranges on a profile are prompt filler.** Atlas owns
+    measurement math. The identity lock still pins author-card body class.
+14. **The intended Veil body is natural, large, heavy teardrop.** It stays
+    intended until a controlled prompt pass shows it holds. Host wording
+    for that hang is in [`host_bust_prompting.md`](host_bust_prompting.md).
+    When a shape LoRA or size slider is loaded, trigger it and keep the
+    size words plain.
+15. **Scratch author scripts are not the gate.** The gate is
+    `author --all`, validate, pytest, and the ADR audit.
+16. **Psychometrics are derived.** Rebuild `docs/rly/psychometrics.json`
+    after any profile edit. Do not hand-edit the scores.
+17. **A filled schema is not a finished person.** After each layer, run
+    the five-profile HITL review and add lived-in adjustments before
+    calling the roster done.
+
+## Still open
+
+- All 82 profiles are `review_status: unreviewed`.
+- Lived texture still has generic leftovers on the thinner cards: texting
+  pace, housing, debt, height, weekday hair, pets, weekend, sleep.
+- The 2026-12-21 12:26 EST five-profile review queued Mabel, Phoenix,
+  Winnie, and Jessi for the next human lived-in pass.
+- The 2026-12-21 12:30 EST consolidated report ranks P0 contradictions,
+  P1 thin cards, and P2 roster-wide template seams.
+- No TTS WAVs have been generated from the voice roster.
+- No controlled prompt pass has locked the Veil body target. Host wording is in [`host_bust_prompting.md`](host_bust_prompting.md). Four candidate Moss hang files are still in Downloads and unscored.
+- 62 cards have never been rendered. 13 have only Civitai example stills. First-run identity prompts are pinned in `prompt_alignments.json`.
+- Four cards stay trigger-only: Chelsea, Cora, Raegan, Steph.
+- Annika's trained trigger is `rllyannika`. The filename says `rlyannika`.
+- 31 cards remain identity-lock blocked.
+- The RLY hub files from this loop were still untracked or uncommitted at
+  the time of writing. Session end still wants `check_knowledge`, commit,
+  pull, and push when tracked files change.
+
+## Command card
+
+```text
+python scripts/rly_identity_lock.py census
+python scripts/rly_identity_lock.py validate --all
+python scripts/rly_prompt_alignment.py census
+python scripts/rly_prompt_alignment.py validate
+python scripts/rly_character_profile.py emit --all
+python scripts/rly_character_profile.py author --all
+python scripts/rly_character_profile.py validate --all
+python scripts/rly_psychometrics.py build
+python scripts/rly_psychometrics.py validate
+pytest scripts/hub_tests/test_rly_character_profile.py
+python scripts/audit_rly_atlas.py --strict
+python scripts/audit_adrs.py --strict
+python scripts/check_knowledge.py
+```
+
+HITL review files live in [`reviews/`](reviews/2026-12-21T1230-roster-hitl-consolidated.md).

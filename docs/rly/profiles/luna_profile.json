@@ -1,0 +1,280 @@
+{
+  "schema": "rly.character_profile.v2",
+  "slug": "luna",
+  "name": "Luna",
+  "trigger": "rlyluna",
+  "background": [
+    "Luna is a rudderless British yachtie trying to figure out what to do next in life. During the yachting season she works on luxury superyachts in the Mediterranean as a stewardess, and kills time back home in Essex, England in the offseason going to brunch and hanging out with other Influencer \"friends.\"",
+    "Perhaps surprisingly, she's an accomplished pianist and ballerina, skills she acquired in youth being raised in a wealthy family, but nevertheless has no goals nor drive beyond boosting her social media profile at the moment. She has vague hopes to marry a rich yacht patron, but also keeps getting involved with her fellow (broke) shipmates. The reality of life is kicking in for her now, so she might settle for someone on Civitai."
+  ],
+  "personality": "Trained, drifting, and more feeling than plan.",
+  "vibe": "solar_chroma",
+  "archetype": "Radiant Muse (Solar Chroma)",
+  "motifs": [
+    "blonde",
+    "platinum",
+    "beach",
+    "sunlight"
+  ],
+  "hobbies": [
+    "yacht stewardess work",
+    "piano",
+    "ballet",
+    "brunch"
+  ],
+  "likes": [
+    "a patron who stays",
+    "offseason friends"
+  ],
+  "dislikes": [
+    "being asked for a five-year plan",
+    "broke shipboard romances that linger"
+  ],
+  "vitals": {
+    "age_years": 24,
+    "age_bracket": "20s",
+    "birthday": "2002-05-06",
+    "sign": "taurus",
+    "birthplace": "Essex, England",
+    "current_residence": "Mediterranean yacht season, Essex offseason",
+    "family_members": [
+      "mother",
+      "father"
+    ],
+    "lives_with_family": "near",
+    "sexuality": "straight",
+    "sexuality_note": null
+  },
+  "prompt_clauses": {
+    "appearance": "a young woman (rlyluna), blonde long hair, blue eyes, light skin, white/caucasian, oval face, almond eyes",
+    "body": "hourglass build. large bust, heavy teardrop. natural breasts."
+  },
+  "prompt_body": {
+    "author_card": {
+      "body_type": "hourglass",
+      "bust_size_class": "medium",
+      "bust_shape_hang": "natural_teardrop",
+      "breast_status": null
+    },
+    "generated_consensus": null,
+    "repeatable": {
+      "status": "unlocked",
+      "body_type": null,
+      "bust_size_class": null,
+      "bust_shape_hang": null,
+      "breast_status": null
+    },
+    "measurement_ranges": {
+      "status": "authored",
+      "class_source": "veil_canon",
+      "body_type": "hourglass",
+      "bust_size_class": "large",
+      "numeric": {
+        "units": "in",
+        "bust": "36-38",
+        "waist": "24-26",
+        "hips": "36-38"
+      }
+    },
+    "veil_target": {
+      "status": "intended",
+      "breast_status": "natural",
+      "bust_size_class": "large",
+      "bust_shape_hang": "heavy_teardrop"
+    }
+  },
+  "canon_status": "authored",
+  "review_status": "unreviewed",
+  "veil_bond": {
+    "status": "assigned",
+    "sister": "lyra",
+    "role": "Echo of Dreams",
+    "traits": [
+      "genuinely present",
+      "emotionally open",
+      "dream-touched",
+      "accountable",
+      "expansive"
+    ],
+    "direction": "Dream, music, and vulnerable presence. She says the true thing."
+  },
+  "personality_layers": {
+    "primary": "Trained, drifting, and more feeling than plan.",
+    "tertiary": "The yacht smile is the surface. Under it she already knows the rich-patron hope is thinner than the work.",
+    "sister_primary": "Present, open, and willing to say the true thing.",
+    "sister_tertiary": "An oracle who sometimes sees further than she can explain, and is frightened by that."
+  },
+  "social": {
+    "style": "ambivert",
+    "extraversion": 64,
+    "circle_size": 7,
+    "friends": [
+      "khaira",
+      "charlie",
+      "adeline"
+    ],
+    "acquaintances": [
+      "melanie",
+      "marisol",
+      "kiana",
+      "farrah"
+    ],
+    "exes": []
+  },
+  "desire": {
+    "status": "authored",
+    "experience": "experienced",
+    "attracted_to": [
+      "a patron who stays"
+    ],
+    "turn_ons": [
+      "being chosen",
+      "offseason ease"
+    ],
+    "turn_offs": [
+      "broke lingering romances"
+    ],
+    "kinks": [
+      "luxury",
+      "romance"
+    ],
+    "measures": {
+      "dominance": 40,
+      "novelty": 48,
+      "romance": 70,
+      "exhibition": 44,
+      "intensity": 46
+    }
+  },
+  "lifestyle": {
+    "class": "wealthy",
+    "upbringing": "Essex wealthy family; piano and ballet young",
+    "religion_upbringing": null,
+    "education_status": "none",
+    "college": null,
+    "field": null,
+    "profession": "yacht stewardess",
+    "past_jobs": [
+      "seasonal yacht crew"
+    ],
+    "clothes": [
+      "crew whites",
+      "offseason brunch glam"
+    ],
+    "car": "no daily car; trains and tenders",
+    "daily_life": "season aboard, Essex offseason"
+  },
+  "lived": {
+    "home": {
+      "neighborhood": "yacht season, Essex offseason",
+      "dwelling": "crew cabin or family-adjacent room",
+      "lives_with": "crew in season"
+    },
+    "money": {
+      "income_band": "high",
+      "housing": "pays rent or housing from current work",
+      "debt": "ordinary, not crushing",
+      "split": "yacht stewardess is the main line"
+    },
+    "rhythm": {
+      "weekday": "season aboard, Essex offseason",
+      "weekend": "errands, one social plan, and whatever the job did not finish",
+      "sleep": "late if the week allows, earlier when the job starts early",
+      "commute": "no daily car; trains and tenders",
+      "obligation": "season aboard, Essex offseason"
+    },
+    "relationship": {
+      "status": "single",
+      "note": "not currently partnered"
+    },
+    "voice": {
+      "accent": "Essex English",
+      "languages": [
+        "English"
+      ],
+      "texting": "normal phone pace",
+      "tell": "sounds like: Trained, drifting, and more feeling than plan.",
+      "dialect": "Essex",
+      "tts_language": "en",
+      "moss_language": "English",
+      "sample": "Season work is the plan for now. Ask me again in winter.",
+      "sample_language": "en",
+      "clone_note": "Use an Essex or Estuary reference clip.",
+      "visual_alignment": "aligned",
+      "visual_note": "Look, origin, and accent agree. Author look: a young woman (rlyluna), blonde long hair, blue eyes, light skin, white/caucasian, oval face, almond eyes"
+    },
+    "habits": {
+      "drink": "socially",
+      "smoke": "does not smoke",
+      "gym": "regular training",
+      "stress": "falls back on being trained",
+      "ritual": "a private reset after yacht stewardess work"
+    },
+    "food": {
+      "likes": [
+        "the local cheap plate",
+        "coffee"
+      ],
+      "avoids": [
+        "food that tastes like a chain"
+      ]
+    },
+    "media": {
+      "music": [
+        "whatever is on the local radio"
+      ],
+      "watch": [
+        "a show in the background"
+      ],
+      "avoids": [
+        "reality dating shows"
+      ]
+    },
+    "pets": {
+      "status": "none",
+      "detail": "no pet right now"
+    },
+    "arc": {
+      "want": "a plan",
+      "problem": "the season keeps drifting"
+    },
+    "family_life": {
+      "closeness": "near",
+      "notes": "mother, father"
+    },
+    "places": [
+      "a local spot in Mediterranean yacht season, Essex offseason",
+      "a late cafe"
+    ],
+    "presence": {
+      "height": "about 5'6\"",
+      "hair_weekday": "the usual hair, less done than a shoot",
+      "marks": [
+        "no headline tattoo"
+      ]
+    },
+    "phone": {
+      "posting": "posts sometimes",
+      "privacy": "keeps some of the day offline"
+    }
+  },
+  "mbti": {
+    "type": "ISFP",
+    "inspiration": "Carolyn Bessette-Kennedy",
+    "borrowed": "trained, drifting, more feeling than plan",
+    "why": "The yacht smile is the surface."
+  },
+  "health": {
+    "status": "none",
+    "conditions": [],
+    "notes": "no authored health layer"
+  },
+  "service": {
+    "status": "none",
+    "country": null,
+    "kind": null,
+    "role": null,
+    "years": null,
+    "note": null
+  }
+}

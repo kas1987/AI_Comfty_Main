@@ -1,0 +1,3166 @@
+{
+  "schema": "rly.psychometrics.v2",
+  "formula_version": "rly.psychometrics.v2",
+  "measured": "2026-12-21",
+  "note": "Deterministic studio psychometric scores derived from authored RLY hub profiles. Not a clinical assessment. Under-21 desire measures stay null.",
+  "micro": [
+    {
+      "slug": "adeline",
+      "sister": "lyra",
+      "social_style": "ambivert",
+      "age_years": 25,
+      "mbti": "ENFJ",
+      "profile_sha256": "cda48f981894d17dfc2b5bef6307fc5e3564ec97cd74be27da17b642d3ac9d76",
+      "big_five": {
+        "openness": 83,
+        "conscientiousness": 70,
+        "extraversion": 64,
+        "agreeableness": 70,
+        "neuroticism": 31
+      },
+      "mbti_axes": {
+        "ei": 64,
+        "sn": 68,
+        "tf": 68,
+        "jp": 68
+      },
+      "social": {
+        "circle_size": 8,
+        "friend_count": 3,
+        "acquaintance_count": 5,
+        "ex_count": 0
+      },
+      "desire": {
+        "status": "authored",
+        "dominance": 62,
+        "novelty": 70,
+        "romance": 48,
+        "exhibition": 55,
+        "intensity": 68
+      }
+    },
+    {
+      "slug": "alessia",
+      "sister": "witness",
+      "social_style": "extrovert",
+      "age_years": 24,
+      "mbti": "ENTJ",
+      "profile_sha256": "d6ae5dfcced41e2d2d318572ad3ed303714abab3e8e1fd8c4601e5601a73c7a1",
+      "big_five": {
+        "openness": 76,
+        "conscientiousness": 62,
+        "extraversion": 72,
+        "agreeableness": 43,
+        "neuroticism": 33
+      },
+      "mbti_axes": {
+        "ei": 72,
+        "sn": 68,
+        "tf": 32,
+        "jp": 68
+      },
+      "social": {
+        "circle_size": 11,
+        "friend_count": 5,
+        "acquaintance_count": 6,
+        "ex_count": 0
+      },
+      "desire": {
+        "status": "authored",
+        "dominance": 58,
+        "novelty": 74,
+        "romance": 28,
+        "exhibition": 66,
+        "intensity": 60
+      }
+    },
+    {
+      "slug": "amara",
+      "sister": "thessa",
+      "social_style": "ambivert",
+      "age_years": 23,
+      "mbti": "ENTJ",
+      "profile_sha256": "b67a1f2fccb650a49377df28dcc7a552967146bc34c6d461334a44957769a6cd",
+      "big_five": {
+        "openness": 89,
+        "conscientiousness": 69,
+        "extraversion": 56,
+        "agreeableness": 38,
+        "neuroticism": 33
+      },
+      "mbti_axes": {
+        "ei": 56,
+        "sn": 68,
+        "tf": 32,
+        "jp": 68
+      },
+      "social": {
+        "circle_size": 8,
+        "friend_count": 3,
+        "acquaintance_count": 5,
+        "ex_count": 0
+      },
+      "desire": {
+        "status": "authored",
+        "dominance": 55,
+        "novelty": 78,
+        "romance": 40,
+        "exhibition": 62,
+        "intensity": 64
+      }
+    },
+    {
+      "slug": "amelia",
+      "sister": "nyth",
+      "social_style": "introvert",
+      "age_years": 22,
+      "mbti": "INTJ",
+      "profile_sha256": "4800040390d0639800d22c156bab9afc9f6659f94bd5ffef468476e13ad99b17",
+      "big_five": {
+        "openness": 65,
+        "conscientiousness": 58,
+        "extraversion": 32,
+        "agreeableness": 38,
+        "neuroticism": 44
+      },
+      "mbti_axes": {
+        "ei": 32,
+        "sn": 68,
+        "tf": 32,
+        "jp": 68
+      },
+      "social": {
+        "circle_size": 4,
+        "friend_count": 2,
+        "acquaintance_count": 2,
+        "ex_count": 0
+      },
+      "desire": {
+        "status": "authored",
+        "dominance": 28,
+        "novelty": 32,
+        "romance": 72,
+        "exhibition": 12,
+        "intensity": 40
+      }
+    },
+    {
+      "slug": "annika",
+      "sister": "nyth",
+      "social_style": "ambivert",
+      "age_years": 24,
+      "mbti": "INTJ",
+      "profile_sha256": "45f11a416d3ed769681378fa2e1a3e6cb4a76ced77b6b74a05531303cae81de7",
+      "big_five": {
+        "openness": 84,
+        "conscientiousness": 70,
+        "extraversion": 41,
+        "agreeableness": 32,
+        "neuroticism": 41
+      },
+      "mbti_axes": {
+        "ei": 41,
+        "sn": 68,
+        "tf": 32,
+        "jp": 68
+      },
+      "social": {
+        "circle_size": 5,
+        "friend_count": 3,
+        "acquaintance_count": 2,
+        "ex_count": 0
+      },
+      "desire": {
+        "status": "authored",
+        "dominance": 74,
+        "novelty": 58,
+        "romance": 36,
+        "exhibition": 30,
+        "intensity": 70
+      }
+    },
+    {
+      "slug": "asha",
+      "sister": "solenne",
+      "social_style": "ambivert",
+      "age_years": 22,
+      "mbti": "ISFJ",
+      "profile_sha256": "bdbd53f10e0444d710e7f24ac8d341b900d20c9453de4f03e0f7382b63b25330",
+      "big_five": {
+        "openness": 41,
+        "conscientiousness": 67,
+        "extraversion": 47,
+        "agreeableness": 71,
+        "neuroticism": 38
+      },
+      "mbti_axes": {
+        "ei": 47,
+        "sn": 32,
+        "tf": 68,
+        "jp": 68
+      },
+      "social": {
+        "circle_size": 4,
+        "friend_count": 3,
+        "acquaintance_count": 1,
+        "ex_count": 0
+      },
+      "desire": {
+        "status": "authored",
+        "dominance": 34,
+        "novelty": 30,
+        "romance": 76,
+        "exhibition": 22,
+        "intensity": 42
+      }
+    },
+    {
+      "slug": "aspen",
+      "sister": "solenne",
+      "social_style": "ambivert",
+      "age_years": 23,
+      "mbti": "ISFP",
+      "profile_sha256": "768686643d920a9c1e9b7cbfdb4549061482342279a302352f28558b2229e110",
+      "big_five": {
+        "openness": 53,
+        "conscientiousness": 34,
+        "extraversion": 44,
+        "agreeableness": 71,
+        "neuroticism": 35
+      },
+      "mbti_axes": {
+        "ei": 44,
+        "sn": 32,
+        "tf": 68,
+        "jp": 32
+      },
+      "social": {
+        "circle_size": 5,
+        "friend_count": 3,
+        "acquaintance_count": 2,
+        "ex_count": 0
+      },
+      "desire": {
+        "status": "authored",
+        "dominance": 30,
+        "novelty": 48,
+        "romance": 68,
+        "exhibition": 50,
+        "intensity": 46
+      }
+    },
+    {
+      "slug": "bea",
+      "sister": "vael",
+      "social_style": "extrovert",
+      "age_years": 21,
+      "mbti": "ESTP",
+      "profile_sha256": "942ee4a5c14cecc00b4eb4fee3eda27187d620c274fff835d61c9eaab83bcfe7",
+      "big_five": {
+        "openness": 55,
+        "conscientiousness": 30,
+        "extraversion": 80,
+        "agreeableness": 32,
+        "neuroticism": 37
+      },
+      "mbti_axes": {
+        "ei": 80,
+        "sn": 32,
+        "tf": 32,
+        "jp": 32
+      },
+      "social": {
+        "circle_size": 11,
+        "friend_count": 5,
+        "acquaintance_count": 6,
+        "ex_count": 1
+      },
+      "desire": {
+        "status": "authored",
+        "dominance": 60,
+        "novelty": 88,
+        "romance": 18,
+        "exhibition": 82,
+        "intensity": 86
+      }
+    },
+    {
+      "slug": "briana",
+      "sister": "thessa",
+      "social_style": "ambivert",
+      "age_years": 23,
+      "mbti": "ENTP",
+      "profile_sha256": "2b4c5b795ecc85cc6bcf63a2a2a7588bf6b94d130c959ca173a961c03f40ab1c",
+      "big_five": {
+        "openness": 75,
+        "conscientiousness": 46,
+        "extraversion": 52,
+        "agreeableness": 38,
+        "neuroticism": 34
+      },
+      "mbti_axes": {
+        "ei": 52,
+        "sn": 68,
+        "tf": 32,
+        "jp": 32
+      },
+      "social": {
+        "circle_size": 4,
+        "friend_count": 3,
+        "acquaintance_count": 1,
+        "ex_count": 0
+      },
+      "desire": {
+        "status": "authored",
+        "dominance": 52,
+        "novelty": 64,
+        "romance": 42,
+        "exhibition": 78,
+        "intensity": 58
+      }
+    },
+    {
+      "slug": "bristol",
+      "sister": "solenne",
+      "social_style": "ambivert",
+      "age_years": 26,
+      "mbti": "ISFJ",
+      "profile_sha256": "2af7977916edfa09c2901806b65bc699b1ed768ac5dca7fa38f70abffb2e2c1b",
+      "big_five": {
+        "openness": 46,
+        "conscientiousness": 70,
+        "extraversion": 48,
+        "agreeableness": 71,
+        "neuroticism": 33
+      },
+      "mbti_axes": {
+        "ei": 48,
+        "sn": 32,
+        "tf": 68,
+        "jp": 68
+      },
+      "social": {
+        "circle_size": 5,
+        "friend_count": 3,
+        "acquaintance_count": 2,
+        "ex_count": 0
+      },
+      "desire": {
+        "status": "authored",
+        "dominance": 32,
+        "novelty": 28,
+        "romance": 84,
+        "exhibition": 40,
+        "intensity": 38
+      }
+    },
+    {
+      "slug": "carla",
+      "sister": "nyth",
+      "social_style": "ambivert",
+      "age_years": 24,
+      "mbti": "ENFP",
+      "profile_sha256": "33751d965a3d9f1a74bd00f64fc58a9e3be2ccdfeb94da612c7570902d1fe6fb",
+      "big_five": {
+        "openness": 81,
+        "conscientiousness": 46,
+        "extraversion": 44,
+        "agreeableness": 56,
+        "neuroticism": 40
+      },
+      "mbti_axes": {
+        "ei": 44,
+        "sn": 68,
+        "tf": 68,
+        "jp": 32
+      },
+      "social": {
+        "circle_size": 5,
+        "friend_count": 3,
+        "acquaintance_count": 2,
+        "ex_count": 0
+      },
+      "desire": {
+        "status": "authored",
+        "dominance": 48,
+        "novelty": 72,
+        "romance": 62,
+        "exhibition": 44,
+        "intensity": 70
+      }
+    },
+    {
+      "slug": "carolina",
+      "sister": "mira",
+      "social_style": "extrovert",
+      "age_years": 23,
+      "mbti": "ESFJ",
+      "profile_sha256": "be3d78a1db14ac94017bb9ed6189b36f74025933395ce6d26d5a5830e26e8075",
+      "big_five": {
+        "openness": 46,
+        "conscientiousness": 70,
+        "extraversion": 84,
+        "agreeableness": 74,
+        "neuroticism": 19
+      },
+      "mbti_axes": {
+        "ei": 84,
+        "sn": 32,
+        "tf": 68,
+        "jp": 68
+      },
+      "social": {
+        "circle_size": 14,
+        "friend_count": 5,
+        "acquaintance_count": 9,
+        "ex_count": 0
+      },
+      "desire": {
+        "status": "authored",
+        "dominance": 36,
+        "novelty": 40,
+        "romance": 82,
+        "exhibition": 38,
+        "intensity": 48
+      }
+    },
+    {
+      "slug": "charlie",
+      "sister": "lyra",
+      "social_style": "ambivert",
+      "age_years": 24,
+      "mbti": "ISFP",
+      "profile_sha256": "42e313169c9c2dca6220129cf649ab6f25fab8b2d9ec15f13f294d0572956be1",
+      "big_five": {
+        "openness": 56,
+        "conscientiousness": 38,
+        "extraversion": 55,
+        "agreeableness": 67,
+        "neuroticism": 34
+      },
+      "mbti_axes": {
+        "ei": 55,
+        "sn": 32,
+        "tf": 68,
+        "jp": 32
+      },
+      "social": {
+        "circle_size": 7,
+        "friend_count": 3,
+        "acquaintance_count": 4,
+        "ex_count": 0
+      },
+      "desire": {
+        "status": "authored",
+        "dominance": 40,
+        "novelty": 46,
+        "romance": 74,
+        "exhibition": 42,
+        "intensity": 52
+      }
+    },
+    {
+      "slug": "chelsea",
+      "sister": "ashara",
+      "social_style": "introvert",
+      "age_years": 24,
+      "mbti": "INFP",
+      "profile_sha256": "f1f9db6b762563543f56176b2186d970bda9eb27362d77384d307d6df2026f9b",
+      "big_five": {
+        "openness": 72,
+        "conscientiousness": 46,
+        "extraversion": 36,
+        "agreeableness": 58,
+        "neuroticism": 45
+      },
+      "mbti_axes": {
+        "ei": 36,
+        "sn": 68,
+        "tf": 68,
+        "jp": 32
+      },
+      "social": {
+        "circle_size": 2,
+        "friend_count": 2,
+        "acquaintance_count": 0,
+        "ex_count": 1
+      },
+      "desire": {
+        "status": "authored",
+        "dominance": 44,
+        "novelty": 60,
+        "romance": 58,
+        "exhibition": 28,
+        "intensity": 50
+      }
+    },
+    {
+      "slug": "chloe",
+      "sister": "shadow",
+      "social_style": "introvert",
+      "age_years": 23,
+      "mbti": "INFP",
+      "profile_sha256": "2cd92f09ba311d90b05d9e158335ab4b7ca84e57d9b096180c1bf02bd09200d9",
+      "big_five": {
+        "openness": 81,
+        "conscientiousness": 38,
+        "extraversion": 33,
+        "agreeableness": 57,
+        "neuroticism": 56
+      },
+      "mbti_axes": {
+        "ei": 33,
+        "sn": 68,
+        "tf": 68,
+        "jp": 32
+      },
+      "social": {
+        "circle_size": 3,
+        "friend_count": 2,
+        "acquaintance_count": 1,
+        "ex_count": 0
+      },
+      "desire": {
+        "status": "authored",
+        "dominance": 46,
+        "novelty": 80,
+        "romance": 34,
+        "exhibition": 48,
+        "intensity": 66
+      }
+    },
+    {
+      "slug": "christine",
+      "sister": "ashara",
+      "social_style": "introvert",
+      "age_years": 22,
+      "mbti": "INTP",
+      "profile_sha256": "42b678f7f6c8a5b33911bf3e835db5f84ee4b8dee7404689080f1f19380d2312",
+      "big_five": {
+        "openness": 77,
+        "conscientiousness": 34,
+        "extraversion": 29,
+        "agreeableness": 34,
+        "neuroticism": 48
+      },
+      "mbti_axes": {
+        "ei": 29,
+        "sn": 68,
+        "tf": 32,
+        "jp": 32
+      },
+      "social": {
+        "circle_size": 3,
+        "friend_count": 2,
+        "acquaintance_count": 1,
+        "ex_count": 0
+      },
+      "desire": {
+        "status": "authored",
+        "dominance": 38,
+        "novelty": 55,
+        "romance": 50,
+        "exhibition": 20,
+        "intensity": 44
+      }
+    },
+    {
+      "slug": "cora",
+      "sister": "witness",
+      "social_style": "ambivert",
+      "age_years": 24,
+      "mbti": "ISTJ",
+      "profile_sha256": "b71a80ea15e41ef227c116b852baf1dc61f808a12102289eb6eca398f588d0e9",
+      "big_five": {
+        "openness": 59,
+        "conscientiousness": 70,
+        "extraversion": 43,
+        "agreeableness": 40,
+        "neuroticism": 39
+      },
+      "mbti_axes": {
+        "ei": 43,
+        "sn": 32,
+        "tf": 32,
+        "jp": 68
+      },
+      "social": {
+        "circle_size": 5,
+        "friend_count": 3,
+        "acquaintance_count": 2,
+        "ex_count": 0
+      },
+      "desire": {
+        "status": "authored",
+        "dominance": 42,
+        "novelty": 58,
+        "romance": 54,
+        "exhibition": 60,
+        "intensity": 52
+      }
+    },
+    {
+      "slug": "daxia",
+      "sister": "lyra",
+      "social_style": "ambivert",
+      "age_years": 22,
+      "mbti": "ENFP",
+      "profile_sha256": "ac8751f4aa1ee8cc7a15db68de290710f8c699759b8a4f5165e56332d6cc269d",
+      "big_five": {
+        "openness": 76,
+        "conscientiousness": 46,
+        "extraversion": 63,
+        "agreeableness": 64,
+        "neuroticism": 31
+      },
+      "mbti_axes": {
+        "ei": 63,
+        "sn": 68,
+        "tf": 68,
+        "jp": 32
+      },
+      "social": {
+        "circle_size": 6,
+        "friend_count": 3,
+        "acquaintance_count": 3,
+        "ex_count": 0
+      },
+      "desire": {
+        "status": "authored",
+        "dominance": 34,
+        "novelty": 42,
+        "romance": 70,
+        "exhibition": 24,
+        "intensity": 40
+      }
+    },
+    {
+      "slug": "emersyn",
+      "sister": "thessa",
+      "social_style": "ambivert",
+      "age_years": 25,
+      "mbti": "ISTJ",
+      "profile_sha256": "693373f31b26be6ddcf96cee66db6cf5e23ed618060b944c6672ea718eeb3a1a",
+      "big_five": {
+        "openness": 47,
+        "conscientiousness": 79,
+        "extraversion": 51,
+        "agreeableness": 38,
+        "neuroticism": 34
+      },
+      "mbti_axes": {
+        "ei": 51,
+        "sn": 32,
+        "tf": 32,
+        "jp": 68
+      },
+      "social": {
+        "circle_size": 4,
+        "friend_count": 3,
+        "acquaintance_count": 1,
+        "ex_count": 0
+      },
+      "desire": {
+        "status": "authored",
+        "dominance": 50,
+        "novelty": 56,
+        "romance": 40,
+        "exhibition": 36,
+        "intensity": 62
+      }
+    },
+    {
+      "slug": "esha",
+      "sister": "shadow",
+      "social_style": "introvert",
+      "age_years": 21,
+      "mbti": "INFJ",
+      "profile_sha256": "ce9c050ceccb25eff29bfe5976aabb60360173821dceecc9fdc1e0e5e0fb880d",
+      "big_five": {
+        "openness": 72,
+        "conscientiousness": 69,
+        "extraversion": 30,
+        "agreeableness": 57,
+        "neuroticism": 49
+      },
+      "mbti_axes": {
+        "ei": 30,
+        "sn": 68,
+        "tf": 68,
+        "jp": 68
+      },
+      "social": {
+        "circle_size": 2,
+        "friend_count": 2,
+        "acquaintance_count": 0,
+        "ex_count": 0
+      },
+      "desire": {
+        "status": "authored",
+        "dominance": 30,
+        "novelty": 28,
+        "romance": 64,
+        "exhibition": 10,
+        "intensity": 28
+      }
+    },
+    {
+      "slug": "esme",
+      "sister": "nyth",
+      "social_style": "ambivert",
+      "age_years": 24,
+      "mbti": "INTJ",
+      "profile_sha256": "c6b370a42f943f9f1dbc77f160fa6e94c8f4d013567d4bb11e7725619d51bbe4",
+      "big_five": {
+        "openness": 85,
+        "conscientiousness": 70,
+        "extraversion": 47,
+        "agreeableness": 28,
+        "neuroticism": 39
+      },
+      "mbti_axes": {
+        "ei": 47,
+        "sn": 68,
+        "tf": 32,
+        "jp": 68
+      },
+      "social": {
+        "circle_size": 6,
+        "friend_count": 3,
+        "acquaintance_count": 3,
+        "ex_count": 0
+      },
+      "desire": {
+        "status": "authored",
+        "dominance": 68,
+        "novelty": 66,
+        "romance": 46,
+        "exhibition": 50,
+        "intensity": 64
+      }
+    },
+    {
+      "slug": "evelina",
+      "sister": "thessa",
+      "social_style": "ambivert",
+      "age_years": 24,
+      "mbti": "ISTP",
+      "profile_sha256": "28f1a8bd34ba51fb69bd54dd0f22f4a98bc316b09d30fa8f4e6901b4e17693bc",
+      "big_five": {
+        "openness": 55,
+        "conscientiousness": 38,
+        "extraversion": 52,
+        "agreeableness": 38,
+        "neuroticism": 34
+      },
+      "mbti_axes": {
+        "ei": 52,
+        "sn": 32,
+        "tf": 32,
+        "jp": 32
+      },
+      "social": {
+        "circle_size": 6,
+        "friend_count": 3,
+        "acquaintance_count": 3,
+        "ex_count": 0
+      },
+      "desire": {
+        "status": "authored",
+        "dominance": 48,
+        "novelty": 44,
+        "romance": 62,
+        "exhibition": 18,
+        "intensity": 46
+      }
+    },
+    {
+      "slug": "fallon",
+      "sister": "witness",
+      "social_style": "extrovert",
+      "age_years": 24,
+      "mbti": "ESFP",
+      "profile_sha256": "c073fdcb319d52a77a24be16648d33ff9edf2b10c62442c581f52bf4bda05bb3",
+      "big_five": {
+        "openness": 56,
+        "conscientiousness": 38,
+        "extraversion": 88,
+        "agreeableness": 56,
+        "neuroticism": 24
+      },
+      "mbti_axes": {
+        "ei": 88,
+        "sn": 32,
+        "tf": 68,
+        "jp": 32
+      },
+      "social": {
+        "circle_size": 11,
+        "friend_count": 5,
+        "acquaintance_count": 6,
+        "ex_count": 0
+      },
+      "desire": {
+        "status": "authored",
+        "dominance": 64,
+        "novelty": 70,
+        "romance": 36,
+        "exhibition": 76,
+        "intensity": 62
+      }
+    },
+    {
+      "slug": "farrah",
+      "sister": "shadow",
+      "social_style": "extrovert",
+      "age_years": 22,
+      "mbti": "ESFP",
+      "profile_sha256": "58d43f4129a1f8a11fe26c31f0dde1c73f3506a033f7974ea583458b9de1603c",
+      "big_five": {
+        "openness": 58,
+        "conscientiousness": 30,
+        "extraversion": 78,
+        "agreeableness": 61,
+        "neuroticism": 47
+      },
+      "mbti_axes": {
+        "ei": 78,
+        "sn": 32,
+        "tf": 68,
+        "jp": 32
+      },
+      "social": {
+        "circle_size": 9,
+        "friend_count": 5,
+        "acquaintance_count": 4,
+        "ex_count": 1
+      },
+      "desire": {
+        "status": "authored",
+        "dominance": 50,
+        "novelty": 90,
+        "romance": 22,
+        "exhibition": 84,
+        "intensity": 78
+      }
+    },
+    {
+      "slug": "finlay",
+      "sister": "vael",
+      "social_style": "ambivert",
+      "age_years": 24,
+      "mbti": "ESTP",
+      "profile_sha256": "2f3eae2663186bf91b75d6f214521e6af9dbe4288c223376614bcba704916afb",
+      "big_five": {
+        "openness": 55,
+        "conscientiousness": 30,
+        "extraversion": 65,
+        "agreeableness": 41,
+        "neuroticism": 34
+      },
+      "mbti_axes": {
+        "ei": 65,
+        "sn": 32,
+        "tf": 32,
+        "jp": 32
+      },
+      "social": {
+        "circle_size": 7,
+        "friend_count": 3,
+        "acquaintance_count": 4,
+        "ex_count": 0
+      },
+      "desire": {
+        "status": "authored",
+        "dominance": 70,
+        "novelty": 62,
+        "romance": 40,
+        "exhibition": 34,
+        "intensity": 80
+      }
+    },
+    {
+      "slug": "fiona",
+      "sister": "mira",
+      "social_style": "extrovert",
+      "age_years": 24,
+      "mbti": "ESFJ",
+      "profile_sha256": "97f49af895a0ad4d9fe613f7233bb9a1e04ea42bcd5bdb4a7293ab3fdd2f62d2",
+      "big_five": {
+        "openness": 43,
+        "conscientiousness": 65,
+        "extraversion": 77,
+        "agreeableness": 68,
+        "neuroticism": 22
+      },
+      "mbti_axes": {
+        "ei": 77,
+        "sn": 32,
+        "tf": 68,
+        "jp": 68
+      },
+      "social": {
+        "circle_size": 9,
+        "friend_count": 5,
+        "acquaintance_count": 4,
+        "ex_count": 0
+      },
+      "desire": {
+        "status": "authored",
+        "dominance": 38,
+        "novelty": 40,
+        "romance": 74,
+        "exhibition": 36,
+        "intensity": 44
+      }
+    },
+    {
+      "slug": "freya",
+      "sister": "vael",
+      "social_style": "ambivert",
+      "age_years": 24,
+      "mbti": "INTP",
+      "profile_sha256": "2003f9ed5a815532bbd0fa97d9861cfaecea35aa04f334d4302f50837751f636",
+      "big_five": {
+        "openness": 72,
+        "conscientiousness": 46,
+        "extraversion": 57,
+        "agreeableness": 24,
+        "neuroticism": 40
+      },
+      "mbti_axes": {
+        "ei": 57,
+        "sn": 68,
+        "tf": 32,
+        "jp": 32
+      },
+      "social": {
+        "circle_size": 8,
+        "friend_count": 3,
+        "acquaintance_count": 5,
+        "ex_count": 0
+      },
+      "desire": {
+        "status": "authored",
+        "dominance": 66,
+        "novelty": 58,
+        "romance": 34,
+        "exhibition": 28,
+        "intensity": 68
+      }
+    },
+    {
+      "slug": "gabbie",
+      "sister": "thessa",
+      "social_style": "ambivert",
+      "age_years": 23,
+      "mbti": "INTJ",
+      "profile_sha256": "6c0b7d885864f6897b01b355eeff0690bcc17c057d71310d00d3c7ed642d2244",
+      "big_five": {
+        "openness": 74,
+        "conscientiousness": 66,
+        "extraversion": 43,
+        "agreeableness": 38,
+        "neuroticism": 37
+      },
+      "mbti_axes": {
+        "ei": 43,
+        "sn": 68,
+        "tf": 32,
+        "jp": 68
+      },
+      "social": {
+        "circle_size": 4,
+        "friend_count": 3,
+        "acquaintance_count": 1,
+        "ex_count": 0
+      },
+      "desire": {
+        "status": "authored",
+        "dominance": 42,
+        "novelty": 60,
+        "romance": 48,
+        "exhibition": 72,
+        "intensity": 56
+      }
+    },
+    {
+      "slug": "genoveva",
+      "sister": "vael",
+      "social_style": "ambivert",
+      "age_years": 24,
+      "mbti": "ESTP",
+      "profile_sha256": "6515b37c4df0b7fc15375c206696e45484b3d28af9d71664aa6cb61e6fc1d5b2",
+      "big_five": {
+        "openness": 55,
+        "conscientiousness": 43,
+        "extraversion": 58,
+        "agreeableness": 24,
+        "neuroticism": 36
+      },
+      "mbti_axes": {
+        "ei": 58,
+        "sn": 32,
+        "tf": 32,
+        "jp": 32
+      },
+      "social": {
+        "circle_size": 8,
+        "friend_count": 3,
+        "acquaintance_count": 5,
+        "ex_count": 0
+      },
+      "desire": {
+        "status": "authored",
+        "dominance": 76,
+        "novelty": 64,
+        "romance": 38,
+        "exhibition": 48,
+        "intensity": 78
+      }
+    },
+    {
+      "slug": "georgia",
+      "sister": "solenne",
+      "social_style": "ambivert",
+      "age_years": 20,
+      "mbti": "ISFP",
+      "profile_sha256": "25e820bbf776a4b67ca4cfa7b1d89caa231582997023b8d5e85007317571d716",
+      "big_five": {
+        "openness": 49,
+        "conscientiousness": 37,
+        "extraversion": 44,
+        "agreeableness": 71,
+        "neuroticism": 35
+      },
+      "mbti_axes": {
+        "ei": 44,
+        "sn": 32,
+        "tf": 68,
+        "jp": 32
+      },
+      "social": {
+        "circle_size": 5,
+        "friend_count": 3,
+        "acquaintance_count": 2,
+        "ex_count": 0
+      },
+      "desire": {
+        "status": "withheld",
+        "dominance": null,
+        "novelty": null,
+        "romance": null,
+        "exhibition": null,
+        "intensity": null
+      }
+    },
+    {
+      "slug": "haley",
+      "sister": "vael",
+      "social_style": "ambivert",
+      "age_years": 21,
+      "mbti": "ESTP",
+      "profile_sha256": "5e561f934ce1889cae6121b205569c648323216d8b3f993f0caa05dc02a07895",
+      "big_five": {
+        "openness": 43,
+        "conscientiousness": 41,
+        "extraversion": 52,
+        "agreeableness": 32,
+        "neuroticism": 38
+      },
+      "mbti_axes": {
+        "ei": 52,
+        "sn": 32,
+        "tf": 32,
+        "jp": 32
+      },
+      "social": {
+        "circle_size": 4,
+        "friend_count": 3,
+        "acquaintance_count": 1,
+        "ex_count": 0
+      },
+      "desire": {
+        "status": "authored",
+        "dominance": 46,
+        "novelty": 40,
+        "romance": 60,
+        "exhibition": 22,
+        "intensity": 54
+      }
+    },
+    {
+      "slug": "helena",
+      "sister": "witness",
+      "social_style": "ambivert",
+      "age_years": 24,
+      "mbti": "ENFJ",
+      "profile_sha256": "a361c0cc9cb5f87842d08784e8c53135230bd45120d689fa1f6c557e0a53cc66",
+      "big_five": {
+        "openness": 85,
+        "conscientiousness": 58,
+        "extraversion": 58,
+        "agreeableness": 60,
+        "neuroticism": 34
+      },
+      "mbti_axes": {
+        "ei": 58,
+        "sn": 68,
+        "tf": 68,
+        "jp": 68
+      },
+      "social": {
+        "circle_size": 8,
+        "friend_count": 3,
+        "acquaintance_count": 5,
+        "ex_count": 0
+      },
+      "desire": {
+        "status": "authored",
+        "dominance": 58,
+        "novelty": 62,
+        "romance": 44,
+        "exhibition": 52,
+        "intensity": 64
+      }
+    },
+    {
+      "slug": "helga",
+      "sister": "shadow",
+      "social_style": "introvert",
+      "age_years": 23,
+      "mbti": "INTJ",
+      "profile_sha256": "04c77d029b38536b5cc1be5c5c6b4fb6bb6630454a89d7e9fa77ad236d36608f",
+      "big_five": {
+        "openness": 78,
+        "conscientiousness": 68,
+        "extraversion": 24,
+        "agreeableness": 38,
+        "neuroticism": 51
+      },
+      "mbti_axes": {
+        "ei": 24,
+        "sn": 68,
+        "tf": 32,
+        "jp": 68
+      },
+      "social": {
+        "circle_size": 4,
+        "friend_count": 2,
+        "acquaintance_count": 2,
+        "ex_count": 0
+      },
+      "desire": {
+        "status": "authored",
+        "dominance": 54,
+        "novelty": 36,
+        "romance": 48,
+        "exhibition": 14,
+        "intensity": 58
+      }
+    },
+    {
+      "slug": "ione",
+      "sister": "lyra",
+      "social_style": "ambivert",
+      "age_years": 20,
+      "mbti": "ISFP",
+      "profile_sha256": "301adcd23d208955b909f8395abd9a2c9b273e65823338d8335a6cd4e9f38634",
+      "big_five": {
+        "openness": 49,
+        "conscientiousness": 37,
+        "extraversion": 61,
+        "agreeableness": 67,
+        "neuroticism": 32
+      },
+      "mbti_axes": {
+        "ei": 61,
+        "sn": 32,
+        "tf": 68,
+        "jp": 32
+      },
+      "social": {
+        "circle_size": 7,
+        "friend_count": 3,
+        "acquaintance_count": 4,
+        "ex_count": 0
+      },
+      "desire": {
+        "status": "withheld",
+        "dominance": null,
+        "novelty": null,
+        "romance": null,
+        "exhibition": null,
+        "intensity": null
+      }
+    },
+    {
+      "slug": "irena",
+      "sister": "mira",
+      "social_style": "extrovert",
+      "age_years": 24,
+      "mbti": "ESFJ",
+      "profile_sha256": "3d98a6ae588370077e840dbc4cd5f2303653393a65cc3d94170ae5edc5f92666",
+      "big_five": {
+        "openness": 41,
+        "conscientiousness": 62,
+        "extraversion": 77,
+        "agreeableness": 74,
+        "neuroticism": 22
+      },
+      "mbti_axes": {
+        "ei": 77,
+        "sn": 32,
+        "tf": 68,
+        "jp": 68
+      },
+      "social": {
+        "circle_size": 10,
+        "friend_count": 5,
+        "acquaintance_count": 5,
+        "ex_count": 0
+      },
+      "desire": {
+        "status": "authored",
+        "dominance": 40,
+        "novelty": 32,
+        "romance": 86,
+        "exhibition": 28,
+        "intensity": 50
+      }
+    },
+    {
+      "slug": "jada",
+      "sister": "shadow",
+      "social_style": "introvert",
+      "age_years": 22,
+      "mbti": "INTJ",
+      "profile_sha256": "8260df2d2f02633a2ca6b05cdb9795d7670793bfdafadabbc497f5a7ca7a9c59",
+      "big_five": {
+        "openness": 62,
+        "conscientiousness": 66,
+        "extraversion": 28,
+        "agreeableness": 38,
+        "neuroticism": 50
+      },
+      "mbti_axes": {
+        "ei": 28,
+        "sn": 68,
+        "tf": 32,
+        "jp": 68
+      },
+      "social": {
+        "circle_size": 6,
+        "friend_count": 2,
+        "acquaintance_count": 4,
+        "ex_count": 0
+      },
+      "desire": {
+        "status": "authored",
+        "dominance": 62,
+        "novelty": 34,
+        "romance": 30,
+        "exhibition": 16,
+        "intensity": 48
+      }
+    },
+    {
+      "slug": "jessi",
+      "sister": "ashara",
+      "social_style": "ambivert",
+      "age_years": 22,
+      "mbti": "ISFJ",
+      "profile_sha256": "f40dcd0f3ec8318a551ecef0f731d14fae1cd44cb1fcf9a9447cf182aa769ee9",
+      "big_five": {
+        "openness": 45,
+        "conscientiousness": 58,
+        "extraversion": 43,
+        "agreeableness": 58,
+        "neuroticism": 43
+      },
+      "mbti_axes": {
+        "ei": 43,
+        "sn": 32,
+        "tf": 68,
+        "jp": 68
+      },
+      "social": {
+        "circle_size": 4,
+        "friend_count": 3,
+        "acquaintance_count": 1,
+        "ex_count": 0
+      },
+      "desire": {
+        "status": "authored",
+        "dominance": 22,
+        "novelty": 24,
+        "romance": 70,
+        "exhibition": 8,
+        "intensity": 22
+      }
+    },
+    {
+      "slug": "kat",
+      "sister": "solenne",
+      "social_style": "ambivert",
+      "age_years": 21,
+      "mbti": "ISFJ",
+      "profile_sha256": "82a7800e7fc4f5f0fe4ebadca8d6f3047a8b04a6ba4b3bfa06584bb3e94460b3",
+      "big_five": {
+        "openness": 43,
+        "conscientiousness": 78,
+        "extraversion": 49,
+        "agreeableness": 74,
+        "neuroticism": 33
+      },
+      "mbti_axes": {
+        "ei": 49,
+        "sn": 32,
+        "tf": 68,
+        "jp": 68
+      },
+      "social": {
+        "circle_size": 5,
+        "friend_count": 3,
+        "acquaintance_count": 2,
+        "ex_count": 0
+      },
+      "desire": {
+        "status": "authored",
+        "dominance": 32,
+        "novelty": 30,
+        "romance": 68,
+        "exhibition": 12,
+        "intensity": 36
+      }
+    },
+    {
+      "slug": "kendall",
+      "sister": "vael",
+      "social_style": "ambivert",
+      "age_years": 21,
+      "mbti": "ESFP",
+      "profile_sha256": "9149ed6ba138833d2a10fae9617de599738850a490597cf55513b4ad6fce8f9a",
+      "big_five": {
+        "openness": 61,
+        "conscientiousness": 54,
+        "extraversion": 61,
+        "agreeableness": 52,
+        "neuroticism": 35
+      },
+      "mbti_axes": {
+        "ei": 61,
+        "sn": 32,
+        "tf": 68,
+        "jp": 32
+      },
+      "social": {
+        "circle_size": 8,
+        "friend_count": 3,
+        "acquaintance_count": 5,
+        "ex_count": 0
+      },
+      "desire": {
+        "status": "authored",
+        "dominance": 52,
+        "novelty": 76,
+        "romance": 34,
+        "exhibition": 40,
+        "intensity": 66
+      }
+    },
+    {
+      "slug": "khaira",
+      "sister": "lyra",
+      "social_style": "extrovert",
+      "age_years": 23,
+      "mbti": "ENFJ",
+      "profile_sha256": "9d5ec8f35e23eb5a110b1567ce7a3d07e8b834d74a80d1d9f47253655966ee38",
+      "big_five": {
+        "openness": 79,
+        "conscientiousness": 58,
+        "extraversion": 76,
+        "agreeableness": 73,
+        "neuroticism": 27
+      },
+      "mbti_axes": {
+        "ei": 76,
+        "sn": 68,
+        "tf": 68,
+        "jp": 68
+      },
+      "social": {
+        "circle_size": 10,
+        "friend_count": 5,
+        "acquaintance_count": 5,
+        "ex_count": 0
+      },
+      "desire": {
+        "status": "authored",
+        "dominance": 28,
+        "novelty": 38,
+        "romance": 80,
+        "exhibition": 46,
+        "intensity": 40
+      }
+    },
+    {
+      "slug": "kiana",
+      "sister": "mira",
+      "social_style": "extrovert",
+      "age_years": 21,
+      "mbti": "ESFP",
+      "profile_sha256": "52558edb4b2a8f705f07738b04e810ccb3833572bd9478e5426eb272445a24ee",
+      "big_five": {
+        "openness": 50,
+        "conscientiousness": 51,
+        "extraversion": 77,
+        "agreeableness": 68,
+        "neuroticism": 22
+      },
+      "mbti_axes": {
+        "ei": 77,
+        "sn": 32,
+        "tf": 68,
+        "jp": 32
+      },
+      "social": {
+        "circle_size": 10,
+        "friend_count": 5,
+        "acquaintance_count": 5,
+        "ex_count": 0
+      },
+      "desire": {
+        "status": "authored",
+        "dominance": 34,
+        "novelty": 36,
+        "romance": 62,
+        "exhibition": 24,
+        "intensity": 42
+      }
+    },
+    {
+      "slug": "layla",
+      "sister": "nyth",
+      "social_style": "ambivert",
+      "age_years": 21,
+      "mbti": "ISTJ",
+      "profile_sha256": "99d46d54295762bce5e1a5486208f99281fda652e107bcf3fdb8148e1f0f6ff1",
+      "big_five": {
+        "openness": 46,
+        "conscientiousness": 65,
+        "extraversion": 40,
+        "agreeableness": 36,
+        "neuroticism": 41
+      },
+      "mbti_axes": {
+        "ei": 40,
+        "sn": 32,
+        "tf": 32,
+        "jp": 68
+      },
+      "social": {
+        "circle_size": 5,
+        "friend_count": 3,
+        "acquaintance_count": 2,
+        "ex_count": 1
+      },
+      "desire": {
+        "status": "authored",
+        "dominance": 58,
+        "novelty": 50,
+        "romance": 54,
+        "exhibition": 26,
+        "intensity": 60
+      }
+    },
+    {
+      "slug": "leona",
+      "sister": "lyra",
+      "social_style": "ambivert",
+      "age_years": 23,
+      "mbti": "INFP",
+      "profile_sha256": "c66a0726491e1d6260237635f36a31cd92697e37eaba0dba89fd742b6bea1d6a",
+      "big_five": {
+        "openness": 69,
+        "conscientiousness": 38,
+        "extraversion": 45,
+        "agreeableness": 67,
+        "neuroticism": 37
+      },
+      "mbti_axes": {
+        "ei": 45,
+        "sn": 68,
+        "tf": 68,
+        "jp": 32
+      },
+      "social": {
+        "circle_size": 6,
+        "friend_count": 3,
+        "acquaintance_count": 3,
+        "ex_count": 0
+      },
+      "desire": {
+        "status": "authored",
+        "dominance": 36,
+        "novelty": 34,
+        "romance": 56,
+        "exhibition": 30,
+        "intensity": 40
+      }
+    },
+    {
+      "slug": "luna",
+      "sister": "lyra",
+      "social_style": "ambivert",
+      "age_years": 24,
+      "mbti": "ISFP",
+      "profile_sha256": "048e50d811e82abb9172949e3090513b70d903bdeb310bed4116d783fe88f986",
+      "big_five": {
+        "openness": 47,
+        "conscientiousness": 40,
+        "extraversion": 64,
+        "agreeableness": 64,
+        "neuroticism": 35
+      },
+      "mbti_axes": {
+        "ei": 64,
+        "sn": 32,
+        "tf": 68,
+        "jp": 32
+      },
+      "social": {
+        "circle_size": 7,
+        "friend_count": 3,
+        "acquaintance_count": 4,
+        "ex_count": 0
+      },
+      "desire": {
+        "status": "authored",
+        "dominance": 40,
+        "novelty": 48,
+        "romance": 70,
+        "exhibition": 44,
+        "intensity": 46
+      }
+    },
+    {
+      "slug": "mabel",
+      "sister": "mira",
+      "social_style": "extrovert",
+      "age_years": 24,
+      "mbti": "ESFJ",
+      "profile_sha256": "51732738be889d92d04b5365ba07d0d8c8e8ce90bdccbe2d357fe5b55f43d56e",
+      "big_five": {
+        "openness": 38,
+        "conscientiousness": 70,
+        "extraversion": 77,
+        "agreeableness": 74,
+        "neuroticism": 22
+      },
+      "mbti_axes": {
+        "ei": 77,
+        "sn": 32,
+        "tf": 68,
+        "jp": 68
+      },
+      "social": {
+        "circle_size": 10,
+        "friend_count": 5,
+        "acquaintance_count": 5,
+        "ex_count": 0
+      },
+      "desire": {
+        "status": "authored",
+        "dominance": 30,
+        "novelty": 26,
+        "romance": 78,
+        "exhibition": 16,
+        "intensity": 32
+      }
+    },
+    {
+      "slug": "marin",
+      "sister": "solenne",
+      "social_style": "introvert",
+      "age_years": 22,
+      "mbti": "ISFP",
+      "profile_sha256": "3a4d5a0b48e65f389b2f7dcc28d9868c32c2374a5cb93112ef0336c286135013",
+      "big_five": {
+        "openness": 48,
+        "conscientiousness": 45,
+        "extraversion": 22,
+        "agreeableness": 74,
+        "neuroticism": 42
+      },
+      "mbti_axes": {
+        "ei": 22,
+        "sn": 32,
+        "tf": 68,
+        "jp": 32
+      },
+      "social": {
+        "circle_size": 3,
+        "friend_count": 2,
+        "acquaintance_count": 1,
+        "ex_count": 0
+      },
+      "desire": {
+        "status": "authored",
+        "dominance": 44,
+        "novelty": 52,
+        "romance": 48,
+        "exhibition": 14,
+        "intensity": 58
+      }
+    },
+    {
+      "slug": "marisol",
+      "sister": "lyra",
+      "social_style": "ambivert",
+      "age_years": 25,
+      "mbti": "ENFJ",
+      "profile_sha256": "169fa6fd506ba3609d4fad564b583465353072634f7453c445ce45f2a31a7fbb",
+      "big_five": {
+        "openness": 86,
+        "conscientiousness": 70,
+        "extraversion": 63,
+        "agreeableness": 67,
+        "neuroticism": 31
+      },
+      "mbti_axes": {
+        "ei": 63,
+        "sn": 68,
+        "tf": 68,
+        "jp": 68
+      },
+      "social": {
+        "circle_size": 8,
+        "friend_count": 3,
+        "acquaintance_count": 5,
+        "ex_count": 0
+      },
+      "desire": {
+        "status": "authored",
+        "dominance": 60,
+        "novelty": 58,
+        "romance": 50,
+        "exhibition": 80,
+        "intensity": 64
+      }
+    },
+    {
+      "slug": "marley",
+      "sister": "ashara",
+      "social_style": "introvert",
+      "age_years": 23,
+      "mbti": "INFP",
+      "profile_sha256": "18a16be24465b6929a28d21625578af5ef645760bf5ce144315a7a84a1263c0f",
+      "big_five": {
+        "openness": 61,
+        "conscientiousness": 38,
+        "extraversion": 38,
+        "agreeableness": 58,
+        "neuroticism": 49
+      },
+      "mbti_axes": {
+        "ei": 38,
+        "sn": 68,
+        "tf": 68,
+        "jp": 32
+      },
+      "social": {
+        "circle_size": 3,
+        "friend_count": 2,
+        "acquaintance_count": 1,
+        "ex_count": 0
+      },
+      "desire": {
+        "status": "authored",
+        "dominance": 34,
+        "novelty": 30,
+        "romance": 82,
+        "exhibition": 28,
+        "intensity": 42
+      }
+    },
+    {
+      "slug": "melanie",
+      "sister": "witness",
+      "social_style": "extrovert",
+      "age_years": 22,
+      "mbti": "ESTP",
+      "profile_sha256": "669224586ba2a4b966dfc4f591bd28393b5d1477871f03d1b64861150f442e00",
+      "big_five": {
+        "openness": 49,
+        "conscientiousness": 46,
+        "extraversion": 78,
+        "agreeableness": 40,
+        "neuroticism": 27
+      },
+      "mbti_axes": {
+        "ei": 78,
+        "sn": 32,
+        "tf": 32,
+        "jp": 32
+      },
+      "social": {
+        "circle_size": 9,
+        "friend_count": 5,
+        "acquaintance_count": 4,
+        "ex_count": 0
+      },
+      "desire": {
+        "status": "authored",
+        "dominance": 56,
+        "novelty": 62,
+        "romance": 40,
+        "exhibition": 86,
+        "intensity": 58
+      }
+    },
+    {
+      "slug": "nairne",
+      "sister": "ashara",
+      "social_style": "introvert",
+      "age_years": 21,
+      "mbti": "INFJ",
+      "profile_sha256": "c490b29dc3628f89a466654a6b4e66f13ca525888092e5c7bf8ab1c4b8238432",
+      "big_five": {
+        "openness": 68,
+        "conscientiousness": 58,
+        "extraversion": 34,
+        "agreeableness": 61,
+        "neuroticism": 50
+      },
+      "mbti_axes": {
+        "ei": 34,
+        "sn": 68,
+        "tf": 68,
+        "jp": 68
+      },
+      "social": {
+        "circle_size": 2,
+        "friend_count": 2,
+        "acquaintance_count": 0,
+        "ex_count": 0
+      },
+      "desire": {
+        "status": "authored",
+        "dominance": 26,
+        "novelty": 22,
+        "romance": 74,
+        "exhibition": 8,
+        "intensity": 24
+      }
+    },
+    {
+      "slug": "nell",
+      "sister": "solenne",
+      "social_style": "introvert",
+      "age_years": 23,
+      "mbti": "INFJ",
+      "profile_sha256": "4546a77575edb708f64571880e9904bce57145b9e16772ab9212a623ead7395b",
+      "big_five": {
+        "openness": 67,
+        "conscientiousness": 67,
+        "extraversion": 26,
+        "agreeableness": 68,
+        "neuroticism": 41
+      },
+      "mbti_axes": {
+        "ei": 26,
+        "sn": 68,
+        "tf": 68,
+        "jp": 68
+      },
+      "social": {
+        "circle_size": 3,
+        "friend_count": 2,
+        "acquaintance_count": 1,
+        "ex_count": 0
+      },
+      "desire": {
+        "status": "authored",
+        "dominance": 30,
+        "novelty": 24,
+        "romance": 80,
+        "exhibition": 10,
+        "intensity": 36
+      }
+    },
+    {
+      "slug": "nevaeh",
+      "sister": "ashara",
+      "social_style": "introvert",
+      "age_years": 23,
+      "mbti": "INFP",
+      "profile_sha256": "a1f02ed130b623d035625464d90518a42bbbc33fbd96d5ca7d9d8b52dc90ee43",
+      "big_five": {
+        "openness": 74,
+        "conscientiousness": 38,
+        "extraversion": 34,
+        "agreeableness": 58,
+        "neuroticism": 46
+      },
+      "mbti_axes": {
+        "ei": 34,
+        "sn": 68,
+        "tf": 68,
+        "jp": 32
+      },
+      "social": {
+        "circle_size": 3,
+        "friend_count": 2,
+        "acquaintance_count": 1,
+        "ex_count": 0
+      },
+      "desire": {
+        "status": "authored",
+        "dominance": 42,
+        "novelty": 64,
+        "romance": 46,
+        "exhibition": 34,
+        "intensity": 52
+      }
+    },
+    {
+      "slug": "noelle",
+      "sister": "vael",
+      "social_style": "ambivert",
+      "age_years": 24,
+      "mbti": "ESTJ",
+      "profile_sha256": "7f992532bf6283f940f51f962fcaa59cf0c7ca9fab95fa54d0463d262ded4046",
+      "big_five": {
+        "openness": 45,
+        "conscientiousness": 71,
+        "extraversion": 61,
+        "agreeableness": 32,
+        "neuroticism": 35
+      },
+      "mbti_axes": {
+        "ei": 61,
+        "sn": 32,
+        "tf": 32,
+        "jp": 68
+      },
+      "social": {
+        "circle_size": 8,
+        "friend_count": 3,
+        "acquaintance_count": 5,
+        "ex_count": 0
+      },
+      "desire": {
+        "status": "authored",
+        "dominance": 54,
+        "novelty": 40,
+        "romance": 70,
+        "exhibition": 28,
+        "intensity": 58
+      }
+    },
+    {
+      "slug": "paige",
+      "sister": "mira",
+      "social_style": "extrovert",
+      "age_years": 22,
+      "mbti": "ESFP",
+      "profile_sha256": "b395e4b83cdb6b75554e81be6e5bd86684352a0894ba65eab938536250dbfaea",
+      "big_five": {
+        "openness": 46,
+        "conscientiousness": 38,
+        "extraversion": 83,
+        "agreeableness": 71,
+        "neuroticism": 20
+      },
+      "mbti_axes": {
+        "ei": 83,
+        "sn": 32,
+        "tf": 68,
+        "jp": 32
+      },
+      "social": {
+        "circle_size": 13,
+        "friend_count": 5,
+        "acquaintance_count": 8,
+        "ex_count": 0
+      },
+      "desire": {
+        "status": "authored",
+        "dominance": 36,
+        "novelty": 50,
+        "romance": 48,
+        "exhibition": 32,
+        "intensity": 46
+      }
+    },
+    {
+      "slug": "phoenix",
+      "sister": "shadow",
+      "social_style": "introvert",
+      "age_years": 23,
+      "mbti": "ISTJ",
+      "profile_sha256": "3bae04a1bdf141935859a9d12428a1c8d3dc757d254aa48a2110d66f8cffee6c",
+      "big_five": {
+        "openness": 48,
+        "conscientiousness": 62,
+        "extraversion": 25,
+        "agreeableness": 44,
+        "neuroticism": 51
+      },
+      "mbti_axes": {
+        "ei": 25,
+        "sn": 32,
+        "tf": 32,
+        "jp": 68
+      },
+      "social": {
+        "circle_size": 5,
+        "friend_count": 2,
+        "acquaintance_count": 3,
+        "ex_count": 0
+      },
+      "desire": {
+        "status": "authored",
+        "dominance": 48,
+        "novelty": 34,
+        "romance": 52,
+        "exhibition": 12,
+        "intensity": 50
+      }
+    },
+    {
+      "slug": "qingyi",
+      "sister": "shadow",
+      "social_style": "introvert",
+      "age_years": 23,
+      "mbti": "INFJ",
+      "profile_sha256": "c2b0da25feafc05c7eb4f175db395a27524b2140eedf67f7b91d779582f92f93",
+      "big_five": {
+        "openness": 84,
+        "conscientiousness": 66,
+        "extraversion": 31,
+        "agreeableness": 58,
+        "neuroticism": 49
+      },
+      "mbti_axes": {
+        "ei": 31,
+        "sn": 68,
+        "tf": 68,
+        "jp": 68
+      },
+      "social": {
+        "circle_size": 4,
+        "friend_count": 2,
+        "acquaintance_count": 2,
+        "ex_count": 0
+      },
+      "desire": {
+        "status": "authored",
+        "dominance": 46,
+        "novelty": 58,
+        "romance": 36,
+        "exhibition": 54,
+        "intensity": 56
+      }
+    },
+    {
+      "slug": "raegan",
+      "sister": "lyra",
+      "social_style": "extrovert",
+      "age_years": 21,
+      "mbti": "ESTP",
+      "profile_sha256": "0a95b68f8cd1383b4b23e7b8c6a235925f6a92a4177e2a782f7cfbf8e5b84233",
+      "big_five": {
+        "openness": 50,
+        "conscientiousness": 48,
+        "extraversion": 68,
+        "agreeableness": 44,
+        "neuroticism": 30
+      },
+      "mbti_axes": {
+        "ei": 68,
+        "sn": 32,
+        "tf": 32,
+        "jp": 32
+      },
+      "social": {
+        "circle_size": 11,
+        "friend_count": 5,
+        "acquaintance_count": 6,
+        "ex_count": 0
+      },
+      "desire": {
+        "status": "authored",
+        "dominance": 50,
+        "novelty": 60,
+        "romance": 42,
+        "exhibition": 48,
+        "intensity": 62
+      }
+    },
+    {
+      "slug": "raquel",
+      "sister": "mira",
+      "social_style": "extrovert",
+      "age_years": 24,
+      "mbti": "ESFJ",
+      "profile_sha256": "c6b94363684a4b66d013be3625acd5ce505d2842fd06c8741f9b5969ee3b988b",
+      "big_five": {
+        "openness": 51,
+        "conscientiousness": 58,
+        "extraversion": 76,
+        "agreeableness": 71,
+        "neuroticism": 22
+      },
+      "mbti_axes": {
+        "ei": 76,
+        "sn": 32,
+        "tf": 68,
+        "jp": 68
+      },
+      "social": {
+        "circle_size": 11,
+        "friend_count": 5,
+        "acquaintance_count": 6,
+        "ex_count": 0
+      },
+      "desire": {
+        "status": "authored",
+        "dominance": 34,
+        "novelty": 30,
+        "romance": 76,
+        "exhibition": 20,
+        "intensity": 40
+      }
+    },
+    {
+      "slug": "rayven",
+      "sister": "vael",
+      "social_style": "ambivert",
+      "age_years": 23,
+      "mbti": "ENTP",
+      "profile_sha256": "cd6c055120c9f8d9c540d3532606362306e0317d385c5bbb3925b485b2bc83b3",
+      "big_five": {
+        "openness": 71,
+        "conscientiousness": 30,
+        "extraversion": 60,
+        "agreeableness": 23,
+        "neuroticism": 35
+      },
+      "mbti_axes": {
+        "ei": 60,
+        "sn": 68,
+        "tf": 32,
+        "jp": 32
+      },
+      "social": {
+        "circle_size": 8,
+        "friend_count": 3,
+        "acquaintance_count": 5,
+        "ex_count": 0
+      },
+      "desire": {
+        "status": "authored",
+        "dominance": 38,
+        "novelty": 56,
+        "romance": 44,
+        "exhibition": 40,
+        "intensity": 64
+      }
+    },
+    {
+      "slug": "rowan",
+      "sister": "thessa",
+      "social_style": "ambivert",
+      "age_years": 25,
+      "mbti": "ENTP",
+      "profile_sha256": "082f06bd4cb3e4497682d35958ddaace6192cc4da0f1cb4bbf38e163ca8b9e52",
+      "big_five": {
+        "openness": 84,
+        "conscientiousness": 46,
+        "extraversion": 56,
+        "agreeableness": 34,
+        "neuroticism": 33
+      },
+      "mbti_axes": {
+        "ei": 56,
+        "sn": 68,
+        "tf": 32,
+        "jp": 32
+      },
+      "social": {
+        "circle_size": 6,
+        "friend_count": 3,
+        "acquaintance_count": 3,
+        "ex_count": 0
+      },
+      "desire": {
+        "status": "authored",
+        "dominance": 52,
+        "novelty": 74,
+        "romance": 40,
+        "exhibition": 46,
+        "intensity": 68
+      }
+    },
+    {
+      "slug": "roxy",
+      "sister": "vael",
+      "social_style": "extrovert",
+      "age_years": 24,
+      "mbti": "ESTP",
+      "profile_sha256": "1d7e5111f68134767cc47eebd3a451e5db8cdd7a7c6e428d435314c629873ebc",
+      "big_five": {
+        "openness": 54,
+        "conscientiousness": 34,
+        "extraversion": 70,
+        "agreeableness": 32,
+        "neuroticism": 32
+      },
+      "mbti_axes": {
+        "ei": 70,
+        "sn": 32,
+        "tf": 32,
+        "jp": 32
+      },
+      "social": {
+        "circle_size": 10,
+        "friend_count": 5,
+        "acquaintance_count": 5,
+        "ex_count": 0
+      },
+      "desire": {
+        "status": "authored",
+        "dominance": 78,
+        "novelty": 82,
+        "romance": 24,
+        "exhibition": 80,
+        "intensity": 84
+      }
+    },
+    {
+      "slug": "sable",
+      "sister": "witness",
+      "social_style": "extrovert",
+      "age_years": 22,
+      "mbti": "ESFP",
+      "profile_sha256": "e188f97133a3c0f36e6c5d199b6ed856441eec6d3d3d6970543677579393094a",
+      "big_five": {
+        "openness": 56,
+        "conscientiousness": 38,
+        "extraversion": 86,
+        "agreeableness": 60,
+        "neuroticism": 29
+      },
+      "mbti_axes": {
+        "ei": 86,
+        "sn": 32,
+        "tf": 68,
+        "jp": 32
+      },
+      "social": {
+        "circle_size": 13,
+        "friend_count": 5,
+        "acquaintance_count": 8,
+        "ex_count": 0
+      },
+      "desire": {
+        "status": "authored",
+        "dominance": 44,
+        "novelty": 68,
+        "romance": 38,
+        "exhibition": 82,
+        "intensity": 60
+      }
+    },
+    {
+      "slug": "sam",
+      "sister": "ashara",
+      "social_style": "ambivert",
+      "age_years": 22,
+      "mbti": "INFP",
+      "profile_sha256": "1f2abc68d3ae171ffa1b3a9195d844ec102cf9404f16d881944dac9d8eb5b7d2",
+      "big_five": {
+        "openness": 71,
+        "conscientiousness": 34,
+        "extraversion": 42,
+        "agreeableness": 61,
+        "neuroticism": 43
+      },
+      "mbti_axes": {
+        "ei": 42,
+        "sn": 68,
+        "tf": 68,
+        "jp": 32
+      },
+      "social": {
+        "circle_size": 6,
+        "friend_count": 3,
+        "acquaintance_count": 3,
+        "ex_count": 0
+      },
+      "desire": {
+        "status": "authored",
+        "dominance": 34,
+        "novelty": 48,
+        "romance": 64,
+        "exhibition": 28,
+        "intensity": 40
+      }
+    },
+    {
+      "slug": "shiloh",
+      "sister": "solenne",
+      "social_style": "ambivert",
+      "age_years": 22,
+      "mbti": "ISFJ",
+      "profile_sha256": "b85e29aa47d3a2dea5c3390596f1b0930758fb3e4516271b7b17b150196852ed",
+      "big_five": {
+        "openness": 52,
+        "conscientiousness": 72,
+        "extraversion": 46,
+        "agreeableness": 71,
+        "neuroticism": 34
+      },
+      "mbti_axes": {
+        "ei": 46,
+        "sn": 32,
+        "tf": 68,
+        "jp": 68
+      },
+      "social": {
+        "circle_size": 6,
+        "friend_count": 3,
+        "acquaintance_count": 3,
+        "ex_count": 0
+      },
+      "desire": {
+        "status": "authored",
+        "dominance": 32,
+        "novelty": 28,
+        "romance": 66,
+        "exhibition": 14,
+        "intensity": 36
+      }
+    },
+    {
+      "slug": "sienna",
+      "sister": "witness",
+      "social_style": "ambivert",
+      "age_years": 22,
+      "mbti": "INFJ",
+      "profile_sha256": "cb488cb18bca19b26849bbe57169aeaca22319ef69c3588aff022c0f79359593",
+      "big_five": {
+        "openness": 73,
+        "conscientiousness": 68,
+        "extraversion": 55,
+        "agreeableness": 60,
+        "neuroticism": 35
+      },
+      "mbti_axes": {
+        "ei": 55,
+        "sn": 68,
+        "tf": 68,
+        "jp": 68
+      },
+      "social": {
+        "circle_size": 8,
+        "friend_count": 3,
+        "acquaintance_count": 5,
+        "ex_count": 0
+      },
+      "desire": {
+        "status": "authored",
+        "dominance": 40,
+        "novelty": 62,
+        "romance": 50,
+        "exhibition": 34,
+        "intensity": 52
+      }
+    },
+    {
+      "slug": "skye",
+      "sister": "mira",
+      "social_style": "extrovert",
+      "age_years": 23,
+      "mbti": "ENFP",
+      "profile_sha256": "0590d9eee867629bff4b5cf2461e3861286591c3eb04670e6e4c5b39e3606ddb",
+      "big_five": {
+        "openness": 76,
+        "conscientiousness": 34,
+        "extraversion": 92,
+        "agreeableness": 68,
+        "neuroticism": 17
+      },
+      "mbti_axes": {
+        "ei": 92,
+        "sn": 68,
+        "tf": 68,
+        "jp": 32
+      },
+      "social": {
+        "circle_size": 15,
+        "friend_count": 5,
+        "acquaintance_count": 10,
+        "ex_count": 1
+      },
+      "desire": {
+        "status": "authored",
+        "dominance": 48,
+        "novelty": 84,
+        "romance": 46,
+        "exhibition": 70,
+        "intensity": 72
+      }
+    },
+    {
+      "slug": "sloan",
+      "sister": "witness",
+      "social_style": "ambivert",
+      "age_years": 23,
+      "mbti": "INFJ",
+      "profile_sha256": "c780c43aed19909ea096f8a4ff0448eb4ca6e46e2b5a90f1ca48bace4d0ff8ac",
+      "big_five": {
+        "openness": 76,
+        "conscientiousness": 69,
+        "extraversion": 62,
+        "agreeableness": 60,
+        "neuroticism": 33
+      },
+      "mbti_axes": {
+        "ei": 62,
+        "sn": 68,
+        "tf": 68,
+        "jp": 68
+      },
+      "social": {
+        "circle_size": 6,
+        "friend_count": 3,
+        "acquaintance_count": 3,
+        "ex_count": 0
+      },
+      "desire": {
+        "status": "authored",
+        "dominance": 50,
+        "novelty": 76,
+        "romance": 28,
+        "exhibition": 80,
+        "intensity": 70
+      }
+    },
+    {
+      "slug": "solana",
+      "sister": "mira",
+      "social_style": "extrovert",
+      "age_years": 22,
+      "mbti": "ESFJ",
+      "profile_sha256": "3030e8a83ba7d1e218688cce296475878cafffb7f92c9c20fc77afc0ed97f155",
+      "big_five": {
+        "openness": 42,
+        "conscientiousness": 62,
+        "extraversion": 81,
+        "agreeableness": 71,
+        "neuroticism": 20
+      },
+      "mbti_axes": {
+        "ei": 81,
+        "sn": 32,
+        "tf": 68,
+        "jp": 68
+      },
+      "social": {
+        "circle_size": 11,
+        "friend_count": 5,
+        "acquaintance_count": 6,
+        "ex_count": 0
+      },
+      "desire": {
+        "status": "authored",
+        "dominance": 30,
+        "novelty": 36,
+        "romance": 78,
+        "exhibition": 32,
+        "intensity": 40
+      }
+    },
+    {
+      "slug": "soleil",
+      "sister": "nyth",
+      "social_style": "introvert",
+      "age_years": 24,
+      "mbti": "INTJ",
+      "profile_sha256": "d112045da85d3fcb20250e3904a87024ac8ed8e9b6776ed0202ce85c2aafa375",
+      "big_five": {
+        "openness": 85,
+        "conscientiousness": 65,
+        "extraversion": 39,
+        "agreeableness": 36,
+        "neuroticism": 41
+      },
+      "mbti_axes": {
+        "ei": 39,
+        "sn": 68,
+        "tf": 32,
+        "jp": 68
+      },
+      "social": {
+        "circle_size": 4,
+        "friend_count": 2,
+        "acquaintance_count": 2,
+        "ex_count": 0
+      },
+      "desire": {
+        "status": "authored",
+        "dominance": 64,
+        "novelty": 80,
+        "romance": 22,
+        "exhibition": 48,
+        "intensity": 66
+      }
+    },
+    {
+      "slug": "starr",
+      "sister": "vael",
+      "social_style": "extrovert",
+      "age_years": 27,
+      "mbti": "ESTJ",
+      "profile_sha256": "ae24c0b14af742961b2c11fedbb653e2e65dc7b2d5cd87bf53f6034cc111c465",
+      "big_five": {
+        "openness": 46,
+        "conscientiousness": 71,
+        "extraversion": 82,
+        "agreeableness": 31,
+        "neuroticism": 28
+      },
+      "mbti_axes": {
+        "ei": 82,
+        "sn": 32,
+        "tf": 32,
+        "jp": 68
+      },
+      "social": {
+        "circle_size": 14,
+        "friend_count": 5,
+        "acquaintance_count": 9,
+        "ex_count": 0
+      },
+      "desire": {
+        "status": "authored",
+        "dominance": 80,
+        "novelty": 50,
+        "romance": 34,
+        "exhibition": 40,
+        "intensity": 76
+      }
+    },
+    {
+      "slug": "steph",
+      "sister": "thessa",
+      "social_style": "ambivert",
+      "age_years": 24,
+      "mbti": "ISTJ",
+      "profile_sha256": "37f46e6abe47f776834bafe5c1b69c67e3115f1aa4bb7af05029c877d83dc3be",
+      "big_five": {
+        "openness": 43,
+        "conscientiousness": 70,
+        "extraversion": 54,
+        "agreeableness": 38,
+        "neuroticism": 33
+      },
+      "mbti_axes": {
+        "ei": 54,
+        "sn": 32,
+        "tf": 32,
+        "jp": 68
+      },
+      "social": {
+        "circle_size": 6,
+        "friend_count": 3,
+        "acquaintance_count": 3,
+        "ex_count": 0
+      },
+      "desire": {
+        "status": "authored",
+        "dominance": 36,
+        "novelty": 40,
+        "romance": 52,
+        "exhibition": 30,
+        "intensity": 48
+      }
+    },
+    {
+      "slug": "taliya",
+      "sister": "shadow",
+      "social_style": "introvert",
+      "age_years": 20,
+      "mbti": "INTP",
+      "profile_sha256": "be81df4fccba78544edb4afa9d45065b939f82c99ce1db825be39c03a102160f",
+      "big_five": {
+        "openness": 79,
+        "conscientiousness": 45,
+        "extraversion": 18,
+        "agreeableness": 37,
+        "neuroticism": 53
+      },
+      "mbti_axes": {
+        "ei": 18,
+        "sn": 68,
+        "tf": 32,
+        "jp": 32
+      },
+      "social": {
+        "circle_size": 4,
+        "friend_count": 2,
+        "acquaintance_count": 2,
+        "ex_count": 0
+      },
+      "desire": {
+        "status": "withheld",
+        "dominance": null,
+        "novelty": null,
+        "romance": null,
+        "exhibition": null,
+        "intensity": null
+      }
+    },
+    {
+      "slug": "tanya",
+      "sister": "thessa",
+      "social_style": "ambivert",
+      "age_years": 22,
+      "mbti": "ENTJ",
+      "profile_sha256": "30a10c928493d05ab6c71259c0efc66a1eb3e63e7334c3261e544d34257957dc",
+      "big_five": {
+        "openness": 80,
+        "conscientiousness": 79,
+        "extraversion": 53,
+        "agreeableness": 38,
+        "neuroticism": 38
+      },
+      "mbti_axes": {
+        "ei": 53,
+        "sn": 68,
+        "tf": 32,
+        "jp": 68
+      },
+      "social": {
+        "circle_size": 4,
+        "friend_count": 3,
+        "acquaintance_count": 1,
+        "ex_count": 0
+      },
+      "desire": {
+        "status": "authored",
+        "dominance": 60,
+        "novelty": 58,
+        "romance": 32,
+        "exhibition": 42,
+        "intensity": 62
+      }
+    },
+    {
+      "slug": "taryn",
+      "sister": "shadow",
+      "social_style": "introvert",
+      "age_years": 23,
+      "mbti": "INFP",
+      "profile_sha256": "f702749b2229a46c859f9503fd579eedaee25cf6cd995d76ea5b36f49401a1c0",
+      "big_five": {
+        "openness": 67,
+        "conscientiousness": 34,
+        "extraversion": 24,
+        "agreeableness": 58,
+        "neuroticism": 51
+      },
+      "mbti_axes": {
+        "ei": 24,
+        "sn": 68,
+        "tf": 68,
+        "jp": 32
+      },
+      "social": {
+        "circle_size": 4,
+        "friend_count": 2,
+        "acquaintance_count": 2,
+        "ex_count": 0
+      },
+      "desire": {
+        "status": "authored",
+        "dominance": 40,
+        "novelty": 46,
+        "romance": 50,
+        "exhibition": 36,
+        "intensity": 48
+      }
+    },
+    {
+      "slug": "tessa",
+      "sister": "ashara",
+      "social_style": "introvert",
+      "age_years": 24,
+      "mbti": "INTP",
+      "profile_sha256": "7ba22fed0276c5c56842b318225940ae12d198eca9f50c8707c492e7f0e32618",
+      "big_five": {
+        "openness": 74,
+        "conscientiousness": 41,
+        "extraversion": 34,
+        "agreeableness": 38,
+        "neuroticism": 46
+      },
+      "mbti_axes": {
+        "ei": 34,
+        "sn": 68,
+        "tf": 32,
+        "jp": 32
+      },
+      "social": {
+        "circle_size": 2,
+        "friend_count": 2,
+        "acquaintance_count": 0,
+        "ex_count": 0
+      },
+      "desire": {
+        "status": "authored",
+        "dominance": 58,
+        "novelty": 66,
+        "romance": 34,
+        "exhibition": 40,
+        "intensity": 60
+      }
+    },
+    {
+      "slug": "trinity",
+      "sister": "nyth",
+      "social_style": "ambivert",
+      "age_years": 26,
+      "mbti": "ENTJ",
+      "profile_sha256": "69735ec2aa70d2099aa764ff53afb36662962f5830cd6325919db1384c49f29a",
+      "big_five": {
+        "openness": 70,
+        "conscientiousness": 70,
+        "extraversion": 43,
+        "agreeableness": 39,
+        "neuroticism": 40
+      },
+      "mbti_axes": {
+        "ei": 43,
+        "sn": 68,
+        "tf": 32,
+        "jp": 68
+      },
+      "social": {
+        "circle_size": 4,
+        "friend_count": 3,
+        "acquaintance_count": 1,
+        "ex_count": 0
+      },
+      "desire": {
+        "status": "authored",
+        "dominance": 70,
+        "novelty": 44,
+        "romance": 48,
+        "exhibition": 22,
+        "intensity": 68
+      }
+    },
+    {
+      "slug": "trish",
+      "sister": "thessa",
+      "social_style": "ambivert",
+      "age_years": 23,
+      "mbti": "ISTP",
+      "profile_sha256": "3deb053f0216982326aeae704d419061e8b5ecdb987e2c1bdb165eb7a7cb1fdd",
+      "big_five": {
+        "openness": 51,
+        "conscientiousness": 37,
+        "extraversion": 49,
+        "agreeableness": 38,
+        "neuroticism": 35
+      },
+      "mbti_axes": {
+        "ei": 49,
+        "sn": 32,
+        "tf": 32,
+        "jp": 32
+      },
+      "social": {
+        "circle_size": 6,
+        "friend_count": 3,
+        "acquaintance_count": 3,
+        "ex_count": 0
+      },
+      "desire": {
+        "status": "authored",
+        "dominance": 46,
+        "novelty": 72,
+        "romance": 36,
+        "exhibition": 50,
+        "intensity": 64
+      }
+    },
+    {
+      "slug": "valeria",
+      "sister": "nyth",
+      "social_style": "ambivert",
+      "age_years": 23,
+      "mbti": "ENTJ",
+      "profile_sha256": "774eb95ddacaff07fe403ff6ee9a6b766380e7634b29060ada9194c6ff11f40e",
+      "big_five": {
+        "openness": 79,
+        "conscientiousness": 70,
+        "extraversion": 42,
+        "agreeableness": 39,
+        "neuroticism": 40
+      },
+      "mbti_axes": {
+        "ei": 42,
+        "sn": 68,
+        "tf": 32,
+        "jp": 68
+      },
+      "social": {
+        "circle_size": 5,
+        "friend_count": 3,
+        "acquaintance_count": 2,
+        "ex_count": 0
+      },
+      "desire": {
+        "status": "authored",
+        "dominance": 62,
+        "novelty": 54,
+        "romance": 28,
+        "exhibition": 36,
+        "intensity": 60
+      }
+    },
+    {
+      "slug": "winnie",
+      "sister": "mira",
+      "social_style": "extrovert",
+      "age_years": 19,
+      "mbti": "ESFJ",
+      "profile_sha256": "78263b410d0f49dd4e074456a0e6bfa2f034a471135d5d411338b303e14c00b9",
+      "big_five": {
+        "openness": 46,
+        "conscientiousness": 57,
+        "extraversion": 78,
+        "agreeableness": 71,
+        "neuroticism": 21
+      },
+      "mbti_axes": {
+        "ei": 78,
+        "sn": 32,
+        "tf": 68,
+        "jp": 68
+      },
+      "social": {
+        "circle_size": 11,
+        "friend_count": 5,
+        "acquaintance_count": 6,
+        "ex_count": 0
+      },
+      "desire": {
+        "status": "withheld",
+        "dominance": null,
+        "novelty": null,
+        "romance": null,
+        "exhibition": null,
+        "intensity": null
+      }
+    },
+    {
+      "slug": "xara",
+      "sister": "solenne",
+      "social_style": "ambivert",
+      "age_years": 22,
+      "mbti": "INFJ",
+      "profile_sha256": "8f70596ca1ee9d084b511b6b77b29f9d2b380657aab956a8a05ecb15d7e227f1",
+      "big_five": {
+        "openness": 75,
+        "conscientiousness": 69,
+        "extraversion": 52,
+        "agreeableness": 74,
+        "neuroticism": 32
+      },
+      "mbti_axes": {
+        "ei": 52,
+        "sn": 68,
+        "tf": 68,
+        "jp": 68
+      },
+      "social": {
+        "circle_size": 6,
+        "friend_count": 3,
+        "acquaintance_count": 3,
+        "ex_count": 0
+      },
+      "desire": {
+        "status": "authored",
+        "dominance": 34,
+        "novelty": 40,
+        "romance": 74,
+        "exhibition": 30,
+        "intensity": 42
+      }
+    },
+    {
+      "slug": "yelena",
+      "sister": "nyth",
+      "social_style": "ambivert",
+      "age_years": 23,
+      "mbti": "INTJ",
+      "profile_sha256": "fdf0bea1466d2753000f8740392764d23eabe8cea61ef79f35f89910ec3f05ee",
+      "big_five": {
+        "openness": 77,
+        "conscientiousness": 66,
+        "extraversion": 43,
+        "agreeableness": 39,
+        "neuroticism": 40
+      },
+      "mbti_axes": {
+        "ei": 43,
+        "sn": 68,
+        "tf": 32,
+        "jp": 68
+      },
+      "social": {
+        "circle_size": 5,
+        "friend_count": 3,
+        "acquaintance_count": 2,
+        "ex_count": 0
+      },
+      "desire": {
+        "status": "authored",
+        "dominance": 56,
+        "novelty": 38,
+        "romance": 72,
+        "exhibition": 24,
+        "intensity": 64
+      }
+    },
+    {
+      "slug": "zoe",
+      "sister": "witness",
+      "social_style": "extrovert",
+      "age_years": 24,
+      "mbti": "ENFJ",
+      "profile_sha256": "23c604aabc3f17a61e2b284ac3135e7098168e8fe715c235728b364bdbc6622b",
+      "big_five": {
+        "openness": 70,
+        "conscientiousness": 58,
+        "extraversion": 70,
+        "agreeableness": 60,
+        "neuroticism": 30
+      },
+      "mbti_axes": {
+        "ei": 70,
+        "sn": 68,
+        "tf": 68,
+        "jp": 68
+      },
+      "social": {
+        "circle_size": 10,
+        "friend_count": 5,
+        "acquaintance_count": 5,
+        "ex_count": 1
+      },
+      "desire": {
+        "status": "authored",
+        "dominance": 50,
+        "novelty": 60,
+        "romance": 58,
+        "exhibition": 54,
+        "intensity": 62
+      }
+    }
+  ],
+  "macro": {
+    "roster": {
+      "openness": {
+        "n": 82,
+        "mean": 63,
+        "median": 62,
+        "min": 38,
+        "max": 89,
+        "bands": {
+          "low": 0,
+          "mid": 43,
+          "high": 39
+        },
+        "lowest": [
+          "mabel",
+          "asha",
+          "irena"
+        ],
+        "highest": [
+          "amara",
+          "marisol",
+          "soleil"
+        ]
+      },
+      "conscientiousness": {
+        "n": 82,
+        "mean": 54,
+        "median": 58,
+        "min": 30,
+        "max": 79,
+        "bands": {
+          "low": 10,
+          "mid": 43,
+          "high": 29
+        },
+        "lowest": [
+          "bea",
+          "farrah",
+          "finlay"
+        ],
+        "highest": [
+          "tanya",
+          "emersyn",
+          "kat"
+        ]
+      },
+      "extraversion": {
+        "n": 82,
+        "mean": 54,
+        "median": 52,
+        "min": 18,
+        "max": 92,
+        "bands": {
+          "low": 15,
+          "mid": 46,
+          "high": 21
+        },
+        "lowest": [
+          "taliya",
+          "marin",
+          "helga"
+        ],
+        "highest": [
+          "skye",
+          "fallon",
+          "sable"
+        ]
+      },
+      "agreeableness": {
+        "n": 82,
+        "mean": 52,
+        "median": 58,
+        "min": 23,
+        "max": 74,
+        "bands": {
+          "low": 12,
+          "mid": 45,
+          "high": 25
+        },
+        "lowest": [
+          "rayven",
+          "freya",
+          "genoveva"
+        ],
+        "highest": [
+          "xara",
+          "marin",
+          "mabel"
+        ]
+      },
+      "neuroticism": {
+        "n": 82,
+        "mean": 36,
+        "median": 35,
+        "min": 17,
+        "max": 56,
+        "bands": {
+          "low": 37,
+          "mid": 45,
+          "high": 0
+        },
+        "lowest": [
+          "skye",
+          "carolina",
+          "paige"
+        ],
+        "highest": [
+          "chloe",
+          "taliya",
+          "taryn"
+        ]
+      }
+    },
+    "by_sister": {
+      "ashara": {
+        "n": 8,
+        "big_five_mean": {
+          "openness": 68,
+          "conscientiousness": 43,
+          "extraversion": 36,
+          "agreeableness": 53,
+          "neuroticism": 46
+        }
+      },
+      "lyra": {
+        "n": 9,
+        "big_five_mean": {
+          "openness": 66,
+          "conscientiousness": 49,
+          "extraversion": 62,
+          "agreeableness": 65,
+          "neuroticism": 32
+        }
+      },
+      "mira": {
+        "n": 10,
+        "big_five_mean": {
+          "openness": 48,
+          "conscientiousness": 57,
+          "extraversion": 80,
+          "agreeableness": 71,
+          "neuroticism": 21
+        }
+      },
+      "nyth": {
+        "n": 9,
+        "big_five_mean": {
+          "openness": 75,
+          "conscientiousness": 64,
+          "extraversion": 41,
+          "agreeableness": 38,
+          "neuroticism": 41
+        }
+      },
+      "shadow": {
+        "n": 9,
+        "big_five_mean": {
+          "openness": 70,
+          "conscientiousness": 53,
+          "extraversion": 32,
+          "agreeableness": 50,
+          "neuroticism": 51
+        }
+      },
+      "solenne": {
+        "n": 9,
+        "big_five_mean": {
+          "openness": 53,
+          "conscientiousness": 60,
+          "extraversion": 42,
+          "agreeableness": 72,
+          "neuroticism": 36
+        }
+      },
+      "thessa": {
+        "n": 9,
+        "big_five_mean": {
+          "openness": 66,
+          "conscientiousness": 59,
+          "extraversion": 52,
+          "agreeableness": 38,
+          "neuroticism": 35
+        }
+      },
+      "vael": {
+        "n": 10,
+        "big_five_mean": {
+          "openness": 56,
+          "conscientiousness": 45,
+          "extraversion": 65,
+          "agreeableness": 32,
+          "neuroticism": 35
+        }
+      },
+      "witness": {
+        "n": 9,
+        "big_five_mean": {
+          "openness": 67,
+          "conscientiousness": 56,
+          "extraversion": 68,
+          "agreeableness": 53,
+          "neuroticism": 32
+        }
+      }
+    },
+    "by_social_style": {
+      "ambivert": {
+        "n": 43,
+        "big_five_mean": {
+          "openness": 64,
+          "conscientiousness": 56,
+          "extraversion": 52,
+          "agreeableness": 50,
+          "neuroticism": 36
+        }
+      },
+      "extrovert": {
+        "n": 21,
+        "big_five_mean": {
+          "openness": 54,
+          "conscientiousness": 51,
+          "extraversion": 79,
+          "agreeableness": 59,
+          "neuroticism": 26
+        }
+      },
+      "introvert": {
+        "n": 18,
+        "big_five_mean": {
+          "openness": 70,
+          "conscientiousness": 52,
+          "extraversion": 30,
+          "agreeableness": 51,
+          "neuroticism": 48
+        }
+      }
+    },
+    "by_age_band": {
+      "adult": {
+        "n": 78,
+        "big_five_mean": {
+          "openness": 63,
+          "conscientiousness": 55,
+          "extraversion": 54,
+          "agreeableness": 52,
+          "neuroticism": 36
+        }
+      },
+      "under_21": {
+        "n": 4,
+        "big_five_mean": {
+          "openness": 56,
+          "conscientiousness": 44,
+          "extraversion": 50,
+          "agreeableness": 62,
+          "neuroticism": 35
+        }
+      }
+    },
+    "desire_authored": {
+      "dominance": {
+        "n": 78,
+        "mean": 47
+      },
+      "novelty": {
+        "n": 78,
+        "mean": 52
+      },
+      "romance": {
+        "n": 78,
+        "mean": 53
+      },
+      "exhibition": {
+        "n": 78,
+        "mean": 40
+      },
+      "intensity": {
+        "n": 78,
+        "mean": 55
+      }
+    },
+    "withheld_desire": [
+      "georgia",
+      "ione",
+      "taliya",
+      "winnie"
+    ]
+  }
+}

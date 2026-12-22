@@ -1,0 +1,277 @@
+{
+  "schema": "rly.character_profile.v2",
+  "slug": "cora",
+  "name": "Cora",
+  "trigger": "rlycora",
+  "background": [
+    "Cora is a 24y/o events and fashion photographer from Dublin. She started to gather quite a following on social media by taking wild, candid behind-the-scenes shots at Influencer and B-list parties in the UK. From there she expanded her business internationally, now regularly hired as the Principal Photographer for the largest concerts and events in the world.",
+    "On Civitai, however, she's likely more famous for being Xara's older sister. She would attend parties with Xara as her plus-1/photographer and cross-post the BTS content from her account. If you like Xara, you'll probably like Cora.",
+    "Fun Fact: Cora is LGBTIQCAPGNGFNBA+."
+  ],
+  "personality": "The one with the camera, recording what the party forgets.",
+  "vibe": null,
+  "archetype": null,
+  "motifs": [],
+  "hobbies": [
+    "event photography",
+    "concert pits",
+    "behind-the-scenes posts"
+  ],
+  "likes": [
+    "candid frames",
+    "working beside Xara"
+  ],
+  "dislikes": [
+    "posed influencer smiles",
+    "being only the older sister"
+  ],
+  "vitals": {
+    "age_years": 24,
+    "age_bracket": null,
+    "birthday": "2002-09-23",
+    "sign": "libra",
+    "birthplace": "Dublin, Ireland",
+    "current_residence": "Dublin, Ireland",
+    "family_members": [
+      "sister: Xara"
+    ],
+    "lives_with_family": "near",
+    "sexuality": "queer",
+    "sexuality_note": "Cora's card names her LGBTIQCAPGNGFNBA+."
+  },
+  "prompt_clauses": {
+    "appearance": "trigger rlycora",
+    "body": "hourglass build. large bust, heavy teardrop. natural breasts."
+  },
+  "prompt_body": {
+    "author_card": {
+      "body_type": null,
+      "bust_size_class": null,
+      "bust_shape_hang": null,
+      "breast_status": null
+    },
+    "generated_consensus": null,
+    "repeatable": {
+      "status": "unlocked",
+      "body_type": null,
+      "bust_size_class": null,
+      "bust_shape_hang": null,
+      "breast_status": null
+    },
+    "measurement_ranges": {
+      "status": "authored",
+      "class_source": "veil_canon",
+      "body_type": null,
+      "bust_size_class": "large",
+      "numeric": {
+        "units": "in",
+        "bust": "36-38",
+        "waist": "24-26",
+        "hips": "36-38"
+      }
+    },
+    "veil_target": {
+      "status": "intended",
+      "breast_status": "natural",
+      "bust_size_class": "large",
+      "bust_shape_hang": "heavy_teardrop"
+    }
+  },
+  "canon_status": "authored",
+  "review_status": "unreviewed",
+  "veil_bond": {
+    "status": "assigned",
+    "sister": "witness",
+    "role": "The One Who Watches",
+    "traits": [
+      "silent",
+      "omnipresent",
+      "non-judgmental",
+      "unsettling",
+      "patient"
+    ],
+    "direction": "Watching and recording. Sparse speech, long attention."
+  },
+  "personality_layers": {
+    "primary": "The one with the camera, recording what the party forgets.",
+    "tertiary": "The candid frame is not gossip. It is a quiet weighing of who was actually there.",
+    "sister_primary": "Watching, recording, and sparse with speech.",
+    "sister_tertiary": "Weighing what was true against what only looked finished."
+  },
+  "social": {
+    "style": "ambivert",
+    "extraversion": 43,
+    "circle_size": 5,
+    "friends": [
+      "xara",
+      "sienna",
+      "helena"
+    ],
+    "acquaintances": [
+      "melanie",
+      "zoe"
+    ],
+    "exes": []
+  },
+  "desire": {
+    "status": "authored",
+    "experience": "experienced",
+    "attracted_to": [
+      "women and men",
+      "candid people"
+    ],
+    "turn_ons": [
+      "being seen without posing"
+    ],
+    "turn_offs": [
+      "posed performance"
+    ],
+    "kinks": [
+      "voyeur-adjacent photography play",
+      "queer intimacy"
+    ],
+    "measures": {
+      "dominance": 42,
+      "novelty": 58,
+      "romance": 54,
+      "exhibition": 60,
+      "intensity": 52
+    }
+  },
+  "lifestyle": {
+    "class": "middle",
+    "upbringing": "Dublin household; camera always around",
+    "religion_upbringing": null,
+    "education_status": "completed",
+    "college": "Technological University Dublin",
+    "field": "photography",
+    "profession": "events and fashion photographer",
+    "past_jobs": [
+      "wedding second shooter",
+      "club photographer"
+    ],
+    "clothes": [
+      "black work layers",
+      "camera strap",
+      "party boots"
+    ],
+    "car": "silver Volkswagen Golf",
+    "daily_life": "shoots, pits, travel"
+  },
+  "lived": {
+    "home": {
+      "neighborhood": "Dublin",
+      "dwelling": "shared flat",
+      "lives_with": "roommates; Xara nearby"
+    },
+    "money": {
+      "income_band": "middle",
+      "housing": "pays rent or housing from current work",
+      "debt": "ordinary, not crushing",
+      "split": "events and fashion photographer is the main line"
+    },
+    "rhythm": {
+      "weekday": "shoots, pits, travel",
+      "weekend": "errands, one social plan, and whatever the job did not finish",
+      "sleep": "late if the week allows, earlier when the job starts early",
+      "commute": "silver Volkswagen Golf",
+      "obligation": "shoots, pits, travel"
+    },
+    "relationship": {
+      "status": "single",
+      "note": "not currently partnered"
+    },
+    "voice": {
+      "accent": "Dublin English",
+      "languages": [
+        "English",
+        "Irish"
+      ],
+      "texting": "normal phone pace",
+      "tell": "sounds like: The one with the camera, recording what the party forgets.",
+      "dialect": "Dublin",
+      "tts_language": "en",
+      "moss_language": "English",
+      "sample": "Hold still. The party is about to forget this.",
+      "sample_language": "en",
+      "clone_note": "Use an Irish English reference clip.",
+      "visual_alignment": "aligned",
+      "visual_note": "Look, origin, and accent agree. Author look: trigger rlycora"
+    },
+    "habits": {
+      "drink": "socially",
+      "smoke": "does not smoke",
+      "gym": "sometimes",
+      "stress": "falls back on being the one with the camera",
+      "ritual": "a private reset after event photography"
+    },
+    "food": {
+      "likes": [
+        "chipper chips",
+        "brown bread"
+      ],
+      "avoids": [
+        "overpriced hotel breakfast"
+      ]
+    },
+    "media": {
+      "music": [
+        "Irish indie",
+        "pub trad"
+      ],
+      "watch": [
+        "a match or a crime drama"
+      ],
+      "avoids": [
+        "American campus comedies"
+      ]
+    },
+    "pets": {
+      "status": "none",
+      "detail": "no pet right now"
+    },
+    "arc": {
+      "want": "to keep the camera and the party separate",
+      "problem": "she is always the one recording"
+    },
+    "family_life": {
+      "closeness": "close to Xara",
+      "notes": "older sister of Xara"
+    },
+    "places": [
+      "Trinity green",
+      "a Camden Street pub",
+      "the DART"
+    ],
+    "presence": {
+      "height": "about 5'6\"",
+      "hair_weekday": "the usual hair, less done than a shoot",
+      "marks": [
+        "no headline tattoo"
+      ]
+    },
+    "phone": {
+      "posting": "posts sometimes",
+      "privacy": "keeps some of the day offline"
+    }
+  },
+  "mbti": {
+    "type": "ISTJ",
+    "inspiration": "Annie Leibovitz",
+    "borrowed": "recording what the party forgets",
+    "why": "The camera is a record, not gossip."
+  },
+  "health": {
+    "status": "none",
+    "conditions": [],
+    "notes": "no authored health layer"
+  },
+  "service": {
+    "status": "none",
+    "country": null,
+    "kind": null,
+    "role": null,
+    "years": null,
+    "note": null
+  }
+}

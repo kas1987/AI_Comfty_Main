@@ -1,0 +1,66 @@
+{
+  "schema": "rly.identity_lock.v1",
+  "slug": "qingyi",
+  "name": "Qingyi",
+  "trigger": "rlyqingyi",
+  "series": "RLY Thot Shots",
+  "lora_relpath": "Krea2\\characters\\RLY_Thot\\Qingyi\\RLY-thot_shot-KREA2-qingyi-v1-rlyqingyi.safetensors",
+  "lora_sha256": "681849e1c2cf946c7bd0a806d2654e558332832d84a4b3ef18ef75537604d2c1",
+  "author_frames": [
+    "01.jpg",
+    "02.jpg",
+    "03.jpg",
+    "04.jpg",
+    "05.jpg",
+    "06.jpg",
+    "07.jpg",
+    "08.jpg",
+    "09.jpg",
+    "10.jpg"
+  ],
+  "trusted_frames": [
+    "04.jpg",
+    "07.jpg",
+    "09.jpg"
+  ],
+  "appearance": {
+    "hair_color": "black",
+    "hair_length": "long",
+    "eye_color": "brown",
+    "skin_tone": "light",
+    "face_shape": "oval"
+  },
+  "body": {
+    "body_type": "hourglass",
+    "bust_size_class": "small",
+    "bust_shape_hang": "natural_teardrop",
+    "breast_status": "natural"
+  },
+  "recipe": {
+    "host": null,
+    "lora_strength": null,
+    "clip_strength": null,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "steps": 12,
+    "cfg": 1.0,
+    "width": 832,
+    "height": 1216,
+    "seed": 42042
+  },
+  "conflicts": [
+    {
+      "source": "Models\\loras\\Krea2\\characters\\RLY_Thot\\Qingyi\\character.json#veil.lora_strength_bounds",
+      "field": "lora_strength",
+      "lock_value": "unlocked",
+      "other_value": "0.6-0.85"
+    },
+    {
+      "source": "Civitai model 2625535 version 3139931",
+      "field": "lora_strength",
+      "lock_value": "unlocked",
+      "other_value": "1.0"
+    }
+  ],
+  "review_status": "unreviewed"
+}

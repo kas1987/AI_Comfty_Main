@@ -1,0 +1,283 @@
+{
+  "schema": "rly.character_profile.v2",
+  "slug": "fallon",
+  "name": "Fallon",
+  "trigger": "rlyfallon",
+  "background": [
+    "Fallon is a stereotypical high maintenance trust fund yuppie from New York City. She's always traveling, shopping or clubbing. No one knows if she has a job, but we all suspect not. She's strong-willed and quick-witted with the ability to tear you to shreds with biting commentary on your appearance or (lack of) fashion sense. In public she is the center of attention, but at home she's a sweat pants and sweater type. She's a gal's gal and always goes to bat for her friends. Your mom will either love her or hate her."
+  ],
+  "personality": "Center stage in public, sweatpants at home, always watching the room.",
+  "vibe": "bohemian_artist",
+  "archetype": "Undone Romantic (Bohemian Artist)",
+  "motifs": [
+    "blanket"
+  ],
+  "hobbies": [
+    "travel",
+    "shopping",
+    "club nights"
+  ],
+  "likes": [
+    "friends she can go to bat for",
+    "a sharp outfit"
+  ],
+  "dislikes": [
+    "bad fashion",
+    "being asked what she actually does"
+  ],
+  "vitals": {
+    "age_years": 24,
+    "age_bracket": "20s",
+    "birthday": "2002-06-12",
+    "sign": "gemini",
+    "birthplace": "New York City, NY",
+    "current_residence": "New York City, NY",
+    "family_members": [
+      "sister: Sam",
+      "parents"
+    ],
+    "lives_with_family": "near",
+    "sexuality": "straight",
+    "sexuality_note": null
+  },
+  "prompt_clauses": {
+    "appearance": "a young woman (rlyfallon), brown long hair, brown eyes, light skin, white/caucasian, oval face, almond eyes",
+    "body": "hourglass build. large bust, heavy teardrop. natural breasts."
+  },
+  "prompt_body": {
+    "author_card": {
+      "body_type": "hourglass",
+      "bust_size_class": "small",
+      "bust_shape_hang": "natural_teardrop",
+      "breast_status": "natural"
+    },
+    "generated_consensus": null,
+    "repeatable": {
+      "status": "unlocked",
+      "body_type": null,
+      "bust_size_class": null,
+      "bust_shape_hang": null,
+      "breast_status": null
+    },
+    "measurement_ranges": {
+      "status": "authored",
+      "class_source": "veil_canon",
+      "body_type": "hourglass",
+      "bust_size_class": "large",
+      "numeric": {
+        "units": "in",
+        "bust": "36-38",
+        "waist": "24-26",
+        "hips": "36-38"
+      }
+    },
+    "veil_target": {
+      "status": "intended",
+      "breast_status": "natural",
+      "bust_size_class": "large",
+      "bust_shape_hang": "heavy_teardrop"
+    }
+  },
+  "canon_status": "authored",
+  "review_status": "unreviewed",
+  "veil_bond": {
+    "status": "assigned",
+    "sister": "witness",
+    "role": "The One Who Watches",
+    "traits": [
+      "silent",
+      "omnipresent",
+      "non-judgmental",
+      "unsettling",
+      "patient"
+    ],
+    "direction": "Watching and recording. Sparse speech, long attention."
+  },
+  "personality_layers": {
+    "primary": "Center stage in public, sweatpants at home, always watching the room.",
+    "tertiary": "The commentary is the record. Under it she is weighing who actually stood up for a friend.",
+    "sister_primary": "Watching, recording, and sparse with speech.",
+    "sister_tertiary": "Weighing what was true against what only looked finished."
+  },
+  "social": {
+    "style": "extrovert",
+    "extraversion": 88,
+    "circle_size": 11,
+    "friends": [
+      "sam",
+      "leona",
+      "khaira",
+      "sable",
+      "zoe"
+    ],
+    "acquaintances": [
+      "kendall",
+      "starr",
+      "skye",
+      "paige",
+      "carolina",
+      "farrah"
+    ],
+    "exes": []
+  },
+  "desire": {
+    "status": "authored",
+    "experience": "very_experienced",
+    "attracted_to": [
+      "a sharp look",
+      "people who can take the commentary"
+    ],
+    "turn_ons": [
+      "being the center",
+      "a dressed-up night"
+    ],
+    "turn_offs": [
+      "bad fashion",
+      "being ordinary"
+    ],
+    "kinks": [
+      "exhibition",
+      "luxury"
+    ],
+    "measures": {
+      "dominance": 64,
+      "novelty": 70,
+      "romance": 36,
+      "exhibition": 76,
+      "intensity": 62
+    }
+  },
+  "lifestyle": {
+    "class": "elite",
+    "upbringing": "New York trust-fund childhood; staff and schools",
+    "religion_upbringing": null,
+    "education_status": "some",
+    "college": "a year at NYU",
+    "field": "undeclared",
+    "profession": "no job; family money",
+    "past_jobs": [
+      "none that stuck"
+    ],
+    "clothes": [
+      "runway casual",
+      "home sweatpants",
+      "sharp coats"
+    ],
+    "car": "black Mercedes G-Wagon",
+    "daily_life": "travel, shopping, clubs, friends"
+  },
+  "lived": {
+    "home": {
+      "neighborhood": "Manhattan",
+      "dwelling": "family-backed apartment",
+      "lives_with": "alone"
+    },
+    "money": {
+      "income_band": "elite",
+      "housing": "pays rent or housing from current work",
+      "debt": "ordinary, not crushing",
+      "split": "no job; family money is the main line"
+    },
+    "rhythm": {
+      "weekday": "travel, shopping, clubs, friends",
+      "weekend": "errands, one social plan, and whatever the job did not finish",
+      "sleep": "late if the week allows, earlier when the job starts early",
+      "commute": "black Mercedes G-Wagon",
+      "obligation": "travel, shopping, clubs, friends"
+    },
+    "relationship": {
+      "status": "single",
+      "note": "dates, does not settle"
+    },
+    "voice": {
+      "accent": "New York English",
+      "languages": [
+        "English"
+      ],
+      "texting": "normal phone pace",
+      "tell": "sounds like: Center stage in public, sweatpants at home, always watching the room.",
+      "dialect": "Manhattan",
+      "tts_language": "en",
+      "moss_language": "English",
+      "sample": "Watch the room. Then we can talk about the sweatpants.",
+      "sample_language": "en",
+      "clone_note": "Use a New York English reference clip.",
+      "visual_alignment": "aligned",
+      "visual_note": "Look, origin, and accent agree. Author look: a young woman (rlyfallon), brown long hair, brown eyes, light skin, white/caucasian, oval face, almond eyes"
+    },
+    "habits": {
+      "drink": "socially",
+      "smoke": "does not smoke",
+      "gym": "sometimes",
+      "stress": "falls back on being center stage in public",
+      "ritual": "a private reset after travel"
+    },
+    "food": {
+      "likes": [
+        "bodega egg sandwich",
+        "late pizza"
+      ],
+      "avoids": [
+        "tourist tasting menus"
+      ]
+    },
+    "media": {
+      "music": [
+        "whatever is on the train"
+      ],
+      "watch": [
+        "a show after midnight"
+      ],
+      "avoids": [
+        "reality dating shows"
+      ]
+    },
+    "pets": {
+      "status": "none",
+      "detail": "no pet right now"
+    },
+    "arc": {
+      "want": "the room, then the sweatpants",
+      "problem": "the family money keeps the stage lit"
+    },
+    "family_life": {
+      "closeness": "close to Sam, still on family money",
+      "notes": "older sister of Sam"
+    },
+    "places": [
+      "a Brooklyn walk-up stoop",
+      "the L train",
+      "a Chelsea gallery"
+    ],
+    "presence": {
+      "height": "about 5'6\"",
+      "hair_weekday": "the usual hair, less done than a shoot",
+      "marks": [
+        "no headline tattoo"
+      ]
+    },
+    "phone": {
+      "posting": "posts often",
+      "privacy": "comfortable being seen"
+    }
+  },
+  "mbti": {
+    "type": "ESFP",
+    "inspiration": "Paris Hilton",
+    "borrowed": "center stage in public, sweatpants at home",
+    "why": "She watches the room even when she is the room."
+  },
+  "health": {
+    "status": "none",
+    "conditions": [],
+    "notes": "no authored health layer"
+  },
+  "service": {
+    "status": "none",
+    "country": null,
+    "kind": null,
+    "role": null,
+    "years": null,
+    "note": null
+  }
+}

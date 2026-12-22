@@ -1,0 +1,267 @@
+{
+  "schema": "rly.character_profile.v2",
+  "slug": "nevaeh",
+  "name": "Nevaeh",
+  "trigger": "rlynevaeh",
+  "background": [
+    "Nevaeh is pure 1990s Hip-Hop vibes. She fell asleep one day in 1991 at 23 years old and somehow woke up in 2026 at the same age. She's here now.",
+    "You'll find her in Windhelm at the docks.",
+    "Note : This LoRA was aggressively trained on Z-Image (\"base\"), but also works very well with ZiT (Turbo)."
+  ],
+  "personality": "A 1990s pulse dropped into now, still listening for the old year.",
+  "vibe": "bohemian_artist",
+  "archetype": "Undone Romantic (Bohemian Artist)",
+  "motifs": [
+    "braid"
+  ],
+  "hobbies": [
+    "hip-hop",
+    "dockside nights"
+  ],
+  "likes": [
+    "people who do not treat her as a costume"
+  ],
+  "dislikes": [
+    "being asked to explain the sleep"
+  ],
+  "vitals": {
+    "age_years": 23,
+    "age_bracket": "20s",
+    "birthday": "1968-08-12",
+    "sign": "leo",
+    "birthplace": "the United States, 1991 life",
+    "current_residence": "a city she is still learning in 2026",
+    "family_members": [],
+    "lives_with_family": "away",
+    "sexuality": "straight",
+    "sexuality_note": "Asleep in 1991 at 23 and woke in 2026 still 23. Birthday year is the 1991 life."
+  },
+  "prompt_clauses": {
+    "appearance": "a young woman (rlynevaeh), black long hair, brown eyes, dark skin, african american, oval face, almond eyes",
+    "body": "hourglass build. large bust, heavy teardrop. natural breasts."
+  },
+  "prompt_body": {
+    "author_card": {
+      "body_type": "hourglass",
+      "bust_size_class": "large",
+      "bust_shape_hang": "natural_teardrop",
+      "breast_status": "natural"
+    },
+    "generated_consensus": null,
+    "repeatable": {
+      "status": "unlocked",
+      "body_type": null,
+      "bust_size_class": null,
+      "bust_shape_hang": null,
+      "breast_status": null
+    },
+    "measurement_ranges": {
+      "status": "authored",
+      "class_source": "veil_canon",
+      "body_type": "hourglass",
+      "bust_size_class": "large",
+      "numeric": {
+        "units": "in",
+        "bust": "36-38",
+        "waist": "24-26",
+        "hips": "36-38"
+      }
+    },
+    "veil_target": {
+      "status": "intended",
+      "breast_status": "natural",
+      "bust_size_class": "large",
+      "bust_shape_hang": "heavy_teardrop"
+    }
+  },
+  "canon_status": "authored",
+  "review_status": "unreviewed",
+  "veil_bond": {
+    "status": "assigned",
+    "sister": "ashara",
+    "role": "Mirror of Memory",
+    "traits": [
+      "reflective",
+      "recursive",
+      "uncanny",
+      "patient"
+    ],
+    "direction": "Memory, mirrors, and what someone tried to forget."
+  },
+  "personality_layers": {
+    "primary": "A 1990s pulse dropped into now, still listening for the old year.",
+    "tertiary": "The vibe is the surface. The deeper mirror is a life that does not match the year she woke into.",
+    "sister_primary": "Reflective, patient, and fluent in mirrors and memory.",
+    "sister_tertiary": "Holding up what someone chose to forget, without accusing them of forgetting."
+  },
+  "social": {
+    "style": "introvert",
+    "extraversion": 34,
+    "circle_size": 3,
+    "friends": [
+      "sam",
+      "marley"
+    ],
+    "acquaintances": [
+      "christine"
+    ],
+    "exes": []
+  },
+  "desire": {
+    "status": "authored",
+    "experience": "experienced",
+    "attracted_to": [
+      "people who do not treat her as a costume"
+    ],
+    "turn_ons": [
+      "1990s heat",
+      "being met now"
+    ],
+    "turn_offs": [
+      "being asked to explain the sleep"
+    ],
+    "kinks": [
+      "retro role play"
+    ],
+    "measures": {
+      "dominance": 42,
+      "novelty": 64,
+      "romance": 46,
+      "exhibition": 34,
+      "intensity": 52
+    }
+  },
+  "lifestyle": {
+    "class": "working",
+    "upbringing": "1991 American city kid; hip-hop as the weather",
+    "religion_upbringing": null,
+    "education_status": "some",
+    "college": "a 1990s community college stretch",
+    "field": "undeclared",
+    "profession": "finding work in 2026",
+    "past_jobs": [
+      "record-store clerk",
+      "club door"
+    ],
+    "clothes": [
+      "90s denim",
+      "gold hoops",
+      "windbreakers"
+    ],
+    "car": "no current car",
+    "daily_life": "docks, music, learning the new year"
+  },
+  "lived": {
+    "home": {
+      "neighborhood": "a 2026 city she is still learning",
+      "dwelling": "temporary room",
+      "lives_with": "alone"
+    },
+    "money": {
+      "income_band": "low",
+      "housing": "pays rent or housing from current work",
+      "debt": "ordinary, not crushing",
+      "split": "finding work in 2026 is the main line"
+    },
+    "rhythm": {
+      "weekday": "docks, music, learning the new year",
+      "weekend": "errands, one social plan, and whatever the job did not finish",
+      "sleep": "late if the week allows, earlier when the job starts early",
+      "commute": "no current car",
+      "obligation": "docks, music, learning the new year"
+    },
+    "relationship": {
+      "status": "single",
+      "note": "not currently partnered"
+    },
+    "voice": {
+      "accent": "1990s American English",
+      "languages": [
+        "English"
+      ],
+      "texting": "does not text like 2026",
+      "tell": "asks what year a song is from",
+      "dialect": "United States, 1991 life",
+      "tts_language": "en",
+      "moss_language": "English",
+      "sample": "What year is this song from? I still cannot tell.",
+      "sample_language": "en",
+      "clone_note": "Use a General American reference with older cadence.",
+      "visual_alignment": "aligned",
+      "visual_note": "Look, origin, and accent agree. Author look: a young woman (rlynevaeh), black long hair, brown eyes, dark skin, african american, oval face, almond eyes"
+    },
+    "habits": {
+      "drink": "socially",
+      "smoke": "does not smoke",
+      "gym": "sometimes",
+      "stress": "falls back on being a 1990s pulse dropped into now",
+      "ritual": "a private reset after hip-hop"
+    },
+    "food": {
+      "likes": [
+        "1990s diner food",
+        "whatever is familiar"
+      ],
+      "avoids": [
+        "food with a QR code"
+      ]
+    },
+    "media": {
+      "music": [
+        "1990s radio"
+      ],
+      "watch": [
+        "old tapes if she can find them"
+      ],
+      "avoids": [
+        "2026 feeds"
+      ]
+    },
+    "pets": {
+      "status": "none",
+      "detail": "no pet right now"
+    },
+    "arc": {
+      "want": "a 2026 job that makes sense",
+      "problem": "the year is wrong"
+    },
+    "family_life": {
+      "closeness": "away",
+      "notes": "no named family on the roster"
+    },
+    "places": [
+      "a local spot in a city she is still learning in 2026",
+      "a late cafe"
+    ],
+    "presence": {
+      "height": "about 5'6\"",
+      "hair_weekday": "the usual hair, less done than a shoot",
+      "marks": [
+        "no headline tattoo"
+      ]
+    },
+    "phone": {
+      "posting": "almost none",
+      "privacy": "the phone itself is new"
+    }
+  },
+  "mbti": {
+    "type": "INFP",
+    "inspiration": "Winona Ryder",
+    "borrowed": "a 1990s pulse dropped into now",
+    "why": "Still listening for the old year."
+  },
+  "health": {
+    "status": "none",
+    "conditions": [],
+    "notes": "no authored health layer"
+  },
+  "service": {
+    "status": "none",
+    "country": null,
+    "kind": null,
+    "role": null,
+    "years": null,
+    "note": null
+  }
+}

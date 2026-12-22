@@ -1,7 +1,10 @@
 # Architecture decision records — D:\.000_CUI
 
 `docs/adr/` records decisions this runtime hub owns: which host renders a lane, what a
-generation run pins, and where this repository's job stops and a sibling's starts.
+generation run pins, which RLY identity lock a character still must match, and where
+this repository's job stops and a sibling's starts.
+The RLY takeover sequence, findings, and open work are in
+[`docs/rly/PLAYBOOK.md`](../rly/PLAYBOOK.md).
 Numbers are qualified by folder in prose: write
 `docs/adr/0002-bust-gravity-generation-cells-and-framing.md`, never an unqualified
 number when a sibling sequence could apply.
@@ -22,6 +25,29 @@ Sibling homes that outrank this repo on their own subjects:
 | `docs/adr/0005-workflow-library-lanes-and-museum-placement.md` | Workflow lanes, museum placement, production audit scope | Accepted 2026-12-21; User (auto-accept recommended) + Agent; see record |
 | `docs/adr/0006-krea2-quick-loop-templates-and-seams.md` | Krea-2 quick-loop templates (`Studio/Templates/`) and interjection seams | Accepted 2026-12-21; User (auto-accept recommended) + Agent; see record |
 | `docs/adr/0007-weight-download-integrity-boundary.md` | Verify queued weights before publication | Accepted 2026-12-21; implemented, expanded sidecar suite has an unavailable optional dependency |
+| `docs/adr/0008-rly-aspen-identity-lock.md` | Tracked RLY Aspen identity lock; author plates win; host and strength stay unlocked until graded | Accepted 2026-12-21; User (auto-accept recommended) + Agent; validator landed |
+| `docs/adr/0009-rly-roster-identity-locks.md` | Lock-ready RLY roster identity locks; blocked cards stay unlocked | Accepted 2026-12-21; User + Agent; 51 locks landed |
+| `docs/adr/0010-rly-character-profiles-and-prompt-body.md` | RLY character profiles for background, personality, and prompt body | Accepted 2026-12-21; User + Agent; 82 profiles landed |
+| `docs/adr/0011-rly-profile-vitals-and-measurement-ranges.md` | Sourced RLY vitals; birthday, sign, and numeric measurements stay unlocked until evidenced | Accepted 2026-12-21; User + Agent; profile schema v2 landed |
+| `docs/adr/0012-rly-veil-canon-profiles-stay-off-author-cards.md` | Authored Veil canon lives on hub profiles; author cards stay sidecars | Accepted 2026-12-21; User + Agent; first ten profiles authored |
+| `docs/adr/0013-rly-roster-veil-sister-alignment.md` | Each RLY Veil character is tied to one Veil sister | Accepted 2026-12-21; User + Agent; 82 profiles authored and sister-tied |
+| `docs/adr/0014-rly-sister-personality-coin.md` | RLY primary and tertiary personality follow the sister coin | Accepted 2026-12-21; User + Agent; 82 personality layers landed |
+| `docs/adr/0015-rly-social-circles-follow-extraversion.md` | RLY social circles follow extraversion | Accepted 2026-12-21; User + Agent; 82 social circles landed |
+| `docs/adr/0016-rly-bisexual-former-partners.md` | A few bisexual RLY characters have former partners | Accepted 2026-12-21; User + Agent; three ex pairs landed |
+| `docs/adr/0017-rly-desire-spectrum-age-gated.md` | RLY desire is authored for ages 21 and older | Accepted 2026-12-21; User + Agent; 78 authored, 4 withheld |
+| `docs/adr/0018-rly-lifestyle-class-and-work.md` | RLY lifestyle covers class, school, work, clothes, and car | Accepted 2026-12-21; User + Agent; 82 lifestyles landed |
+| `docs/adr/0019-rly-lived-in-home-and-week.md` | RLY profiles carry lived-in home, week, and presence | Accepted 2026-12-21; User + Agent; 82 lived blocks landed |
+| `docs/adr/0020-rly-mbti-and-famous-inspiration.md` | RLY characters carry an MBTI type and a famous-person inspiration | Accepted 2026-12-21; User + Agent; 82 MBTI types landed |
+| `docs/adr/0021-rly-voice-accents-for-tts.md` | RLY voices carry specific accents and TTS sample lines | Accepted 2026-12-21; User + Agent; 82 voice blocks landed |
+| `docs/adr/0022-rly-visual-accent-alignment.md` | RLY accents record visual alignment without forcing a match | Accepted 2026-12-21; User + Agent; 82 visual notes landed |
+| `docs/adr/0023-rly-atlas-cross-artifact-audit-and-hardening.md` | Cross-artifact RLY Atlas audit seam and validator hardening across ADRs 0008–0022 | Accepted 2026-12-21; User (auto-accept recommended) + Agent; implemented and verified |
+| `docs/adr/0024-rly-atlas-frozen-sql-projection.md` | Frozen, deterministic, schema-driven SQLite projection of the RLY Atlas | Accepted 2026-12-21; User + Agent; DDL, builder, views, and tests landed |
+| `docs/adr/0025-rly-deterministic-psychometrics.md` | RLY profiles have deterministic micro and macro psychometrics (`rly.psychometrics.v2` + SQLite projection) | Accepted 2026-12-21; User (auto-accept recommended) + Agent; hardened v2 and projected into rly_atlas.db |
+| `docs/adr/0026-rly-sparse-health-layers.md` | A few RLY profiles carry mental, medical, or unevaluated health layers | Accepted 2026-12-21; User + Agent; 8 authored, 74 none |
+| `docs/adr/0027-rly-sparse-national-service.md` | One or two RLY profiles carry ordinary national service | Accepted 2026-12-21; User + Agent; Phoenix and Annika authored |
+| `docs/adr/0028-rly-hitl-lived-in-review.md` | RLY profile work includes a timestamped HITL lived-in review | Accepted 2026-12-21; User + Agent; first five-profile review recorded |
+| `docs/adr/0029-rly-hitl-profile-viewer.md` | RLY HITL review uses a local Vite and Rust profile viewer | Accepted 2026-12-21; User + Agent; viewer landed |
+| `docs/adr/0030-rly-prompt-alignments.md` | RLY first-run prompt alignments pin author-card identity clauses | Accepted 2026-12-21; User + Agent; 82-card roster landed |
 
 ## Template
 

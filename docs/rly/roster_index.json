@@ -1,0 +1,295 @@
+{
+  "schema": "rly.roster_index.v1",
+  "measured": "2026-12-21",
+  "shelf": "Models\\loras\\Krea2\\characters\\RLY_Thot",
+  "ready": [
+    "adeline",
+    "alessia",
+    "amelia",
+    "asha",
+    "aspen",
+    "bea",
+    "carla",
+    "charlie",
+    "daxia",
+    "emersyn",
+    "esha",
+    "esme",
+    "evelina",
+    "fallon",
+    "farrah",
+    "finlay",
+    "fiona",
+    "freya",
+    "gabbie",
+    "genoveva",
+    "georgia",
+    "haley",
+    "ione",
+    "irena",
+    "kat",
+    "kendall",
+    "kiana",
+    "layla",
+    "leona",
+    "nairne",
+    "nell",
+    "nevaeh",
+    "noelle",
+    "phoenix",
+    "qingyi",
+    "raquel",
+    "rayven",
+    "rowan",
+    "sienna",
+    "skye",
+    "sloan",
+    "soleil",
+    "starr",
+    "taliya",
+    "tessa",
+    "trish",
+    "valeria",
+    "winnie",
+    "xara",
+    "yelena",
+    "zoe"
+  ],
+  "blocked": [
+    {
+      "folder": "Amara",
+      "slug": "amara",
+      "blockers": [
+        "body"
+      ]
+    },
+    {
+      "folder": "Annika",
+      "slug": "annika",
+      "blockers": [
+        "trusted_frames",
+        "body"
+      ]
+    },
+    {
+      "folder": "Briana",
+      "slug": "briana",
+      "blockers": [
+        "body"
+      ]
+    },
+    {
+      "folder": "Bristol",
+      "slug": "bristol",
+      "blockers": [
+        "body"
+      ]
+    },
+    {
+      "folder": "Carolina",
+      "slug": "carolina",
+      "blockers": [
+        "body"
+      ]
+    },
+    {
+      "folder": "Chelsea",
+      "slug": "chelsea",
+      "blockers": [
+        "author_frames",
+        "trusted_frames",
+        "appearance",
+        "face_shape",
+        "body"
+      ]
+    },
+    {
+      "folder": "Chloe",
+      "slug": "chloe",
+      "blockers": [
+        "trusted_frames"
+      ]
+    },
+    {
+      "folder": "Christine",
+      "slug": "christine",
+      "blockers": [
+        "body"
+      ]
+    },
+    {
+      "folder": "Cora",
+      "slug": "cora",
+      "blockers": [
+        "author_frames",
+        "trusted_frames",
+        "appearance",
+        "face_shape",
+        "body"
+      ]
+    },
+    {
+      "folder": "Helena",
+      "slug": "helena",
+      "blockers": [
+        "body"
+      ]
+    },
+    {
+      "folder": "Helga",
+      "slug": "helga",
+      "blockers": [
+        "body"
+      ]
+    },
+    {
+      "folder": "Jada",
+      "slug": "jada",
+      "blockers": [
+        "body"
+      ]
+    },
+    {
+      "folder": "Jessi",
+      "slug": "jessi",
+      "blockers": [
+        "body"
+      ]
+    },
+    {
+      "folder": "Khaira",
+      "slug": "khaira",
+      "blockers": [
+        "body"
+      ]
+    },
+    {
+      "folder": "Luna",
+      "slug": "luna",
+      "blockers": [
+        "body"
+      ]
+    },
+    {
+      "folder": "Mabel",
+      "slug": "mabel",
+      "blockers": [
+        "body"
+      ]
+    },
+    {
+      "folder": "Marin",
+      "slug": "marin",
+      "blockers": [
+        "body"
+      ]
+    },
+    {
+      "folder": "Marisol",
+      "slug": "marisol",
+      "blockers": [
+        "body"
+      ]
+    },
+    {
+      "folder": "Marley",
+      "slug": "marley",
+      "blockers": [
+        "body"
+      ]
+    },
+    {
+      "folder": "Melanie",
+      "slug": "melanie",
+      "blockers": [
+        "body"
+      ]
+    },
+    {
+      "folder": "Paige",
+      "slug": "paige",
+      "blockers": [
+        "trusted_frames"
+      ]
+    },
+    {
+      "folder": "Raegan",
+      "slug": "raegan",
+      "blockers": [
+        "author_frames",
+        "trusted_frames",
+        "appearance",
+        "face_shape",
+        "body"
+      ]
+    },
+    {
+      "folder": "Roxy",
+      "slug": "roxy",
+      "blockers": [
+        "body"
+      ]
+    },
+    {
+      "folder": "Sable",
+      "slug": "sable",
+      "blockers": [
+        "trusted_frames"
+      ]
+    },
+    {
+      "folder": "Sam",
+      "slug": "sam",
+      "blockers": [
+        "trusted_frames"
+      ]
+    },
+    {
+      "folder": "Shiloh",
+      "slug": "shiloh",
+      "blockers": [
+        "body"
+      ]
+    },
+    {
+      "folder": "Solana",
+      "slug": "solana",
+      "blockers": [
+        "body"
+      ]
+    },
+    {
+      "folder": "Steph",
+      "slug": "steph",
+      "blockers": [
+        "author_frames",
+        "trusted_frames",
+        "appearance",
+        "face_shape",
+        "body"
+      ]
+    },
+    {
+      "folder": "Tanya",
+      "slug": "tanya",
+      "blockers": [
+        "trusted_frames"
+      ]
+    },
+    {
+      "folder": "Taryn",
+      "slug": "taryn",
+      "blockers": [
+        "trusted_frames",
+        "body"
+      ]
+    },
+    {
+      "folder": "Trinity",
+      "slug": "trinity",
+      "blockers": [
+        "body"
+      ]
+    }
+  ]
+}

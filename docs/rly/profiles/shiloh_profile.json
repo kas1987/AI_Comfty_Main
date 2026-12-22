@@ -1,0 +1,284 @@
+{
+  "schema": "rly.character_profile.v2",
+  "slug": "shiloh",
+  "name": "Shiloh",
+  "trigger": "rlyshiloh",
+  "background": [
+    "Shiloh is a nerdy, sporty pre-med college student at FIU in Miami, FL. Both her parents are immigrants (from Lebanon) as well as MDs, so she's completing her medical degree at all costs. She is also on the Volleyball team, the Rowing team, volunteers at various homeless shelters downtown and works as a Server at a popular Italian restaurant to help pay for her extracurricular lifestyle.",
+    "And hey, she refuses to trim her eyebrows, so don't ask. She claims they give her Biblical Samson-like powers.",
+    "Usage:",
+    "ZiB: Strength ~1.0",
+    "ZiT: Strength 1.4-1.6"
+  ],
+  "personality": "Studious, sporty, and already practicing the care she will give.",
+  "vibe": "cottagecore_botanist",
+  "archetype": "Domestic Sanctuary (Botanist)",
+  "motifs": [
+    "tea",
+    "plant"
+  ],
+  "hobbies": [
+    "pre-med",
+    "volleyball",
+    "rowing",
+    "shelter volunteering",
+    "serving"
+  ],
+  "likes": [
+    "her untrimmed eyebrows",
+    "a packed useful day"
+  ],
+  "dislikes": [
+    "being asked to tidy the brows",
+    "falling behind the medical track"
+  ],
+  "vitals": {
+    "age_years": 22,
+    "age_bracket": "20s",
+    "birthday": "2004-02-28",
+    "sign": "pisces",
+    "birthplace": "Lebanon, raised toward Miami",
+    "current_residence": "Miami, FL",
+    "family_members": [
+      "mother",
+      "father"
+    ],
+    "lives_with_family": "near",
+    "sexuality": "straight",
+    "sexuality_note": null
+  },
+  "prompt_clauses": {
+    "appearance": "a young woman (rlyshiloh), brown long hair, brown eyes, light skin, latin american, oval face, almond eyes",
+    "body": "hourglass build. large bust, heavy teardrop. natural breasts."
+  },
+  "prompt_body": {
+    "author_card": {
+      "body_type": "hourglass",
+      "bust_size_class": "medium",
+      "bust_shape_hang": "natural_teardrop",
+      "breast_status": null
+    },
+    "generated_consensus": null,
+    "repeatable": {
+      "status": "unlocked",
+      "body_type": null,
+      "bust_size_class": null,
+      "bust_shape_hang": null,
+      "breast_status": null
+    },
+    "measurement_ranges": {
+      "status": "authored",
+      "class_source": "veil_canon",
+      "body_type": "hourglass",
+      "bust_size_class": "large",
+      "numeric": {
+        "units": "in",
+        "bust": "36-38",
+        "waist": "24-26",
+        "hips": "36-38"
+      }
+    },
+    "veil_target": {
+      "status": "intended",
+      "breast_status": "natural",
+      "bust_size_class": "large",
+      "bust_shape_hang": "heavy_teardrop"
+    }
+  },
+  "canon_status": "authored",
+  "review_status": "unreviewed",
+  "veil_bond": {
+    "status": "assigned",
+    "sister": "solenne",
+    "role": "Keeper of Warmth",
+    "traits": [
+      "radiant",
+      "maternal",
+      "deliberate",
+      "secretly grieving",
+      "protective"
+    ],
+    "direction": "Domestic warmth and protection. Comfort is real, and grief stays under the surface."
+  },
+  "personality_layers": {
+    "primary": "Studious, sporty, and already practicing the care she will give.",
+    "tertiary": "The packed useful day is the surface. The hidden side is how much of that care is for everyone except herself.",
+    "sister_primary": "Genuine warmth, protection, and domestic care.",
+    "sister_tertiary": "Secretly grieving, and measuring whether comfort is making someone complacent."
+  },
+  "social": {
+    "style": "ambivert",
+    "extraversion": 46,
+    "circle_size": 6,
+    "friends": [
+      "xara",
+      "kat",
+      "aspen"
+    ],
+    "acquaintances": [
+      "georgia",
+      "bristol",
+      "asha"
+    ],
+    "exes": []
+  },
+  "desire": {
+    "status": "authored",
+    "experience": "inexperienced",
+    "attracted_to": [
+      "a packed useful day",
+      "kind partners"
+    ],
+    "turn_ons": [
+      "being cared for back"
+    ],
+    "turn_offs": [
+      "being asked to tidy herself for someone"
+    ],
+    "kinks": [
+      "sensual"
+    ],
+    "measures": {
+      "dominance": 32,
+      "novelty": 28,
+      "romance": 66,
+      "exhibition": 14,
+      "intensity": 36
+    }
+  },
+  "lifestyle": {
+    "class": "middle",
+    "upbringing": "Lebanese immigrant doctors' household in Miami",
+    "religion_upbringing": null,
+    "education_status": "current",
+    "college": "Florida International University",
+    "field": "pre-med",
+    "profession": "student, server, athlete",
+    "past_jobs": [
+      "restaurant server",
+      "shelter volunteer"
+    ],
+    "clothes": [
+      "scrubs-adjacent casual",
+      "team kit",
+      "simple gold"
+    ],
+    "car": "silver Honda Civic",
+    "daily_life": "class, teams, serving, volunteering"
+  },
+  "lived": {
+    "home": {
+      "neighborhood": "Miami",
+      "dwelling": "student apartment",
+      "lives_with": "roommates"
+    },
+    "money": {
+      "income_band": "middle",
+      "housing": "pays rent or housing from current work",
+      "debt": "ordinary, not crushing",
+      "split": "student, server, athlete is the main line"
+    },
+    "rhythm": {
+      "weekday": "class, a serving shift, training",
+      "weekend": "recovery or a beach hour",
+      "sleep": "short",
+      "commute": "rides or transit",
+      "obligation": "the three jobs of the week"
+    },
+    "relationship": {
+      "status": "single",
+      "note": "not currently partnered"
+    },
+    "voice": {
+      "accent": "Lebanese-American English",
+      "languages": [
+        "Arabic",
+        "English"
+      ],
+      "texting": "normal phone pace",
+      "tell": "sounds like: Studious, sporty, and already practicing the care she will give.",
+      "dialect": "Lebanese family, living in Miami",
+      "tts_language": "ar",
+      "moss_language": "Arabic",
+      "sample": "\u0628\u0639\u062f \u0627\u0644\u0645\u0646\u0627\u0648\u0628\u0629 \u0623\u062f\u0631\u0633. \u0644\u0627 \u062a\u0646\u062a\u0638\u0631\u0646\u064a \u0641\u064a \u0627\u0644\u0645\u0637\u0639\u0645.",
+      "sample_language": "ar",
+      "clone_note": "XTTS can speak Arabic. Clone English from a Lebanese-American reference.",
+      "visual_alignment": "lived_elsewhere",
+      "visual_note": "Lebanese parents, raised toward Miami. Accent stays Lebanese-American English. The card label latin american is coarse."
+    },
+    "habits": {
+      "drink": "socially",
+      "smoke": "does not smoke",
+      "gym": "sometimes",
+      "stress": "falls back on being studious",
+      "ritual": "a private reset after pre-med"
+    },
+    "food": {
+      "likes": [
+        "Cuban sandwich",
+        "cafecito"
+      ],
+      "avoids": [
+        "bland hotel breakfast"
+      ]
+    },
+    "media": {
+      "music": [
+        "whatever is on the local radio"
+      ],
+      "watch": [
+        "a show in the background"
+      ],
+      "avoids": [
+        "reality dating shows"
+      ]
+    },
+    "pets": {
+      "status": "none",
+      "detail": "no pet right now"
+    },
+    "arc": {
+      "want": "the care work she is practicing",
+      "problem": "the serving shifts pay the week"
+    },
+    "family_life": {
+      "closeness": "near",
+      "notes": "mother, father"
+    },
+    "places": [
+      "FIU campus",
+      "a Calle Ocho counter",
+      "the beach at dusk"
+    ],
+    "presence": {
+      "height": "about 5'6\"",
+      "hair_weekday": "the usual hair, less done than a shoot",
+      "marks": [
+        "no headline tattoo"
+      ]
+    },
+    "phone": {
+      "posting": "posts sometimes",
+      "privacy": "keeps some of the day offline"
+    }
+  },
+  "mbti": {
+    "type": "ISFJ",
+    "inspiration": "Simone Biles",
+    "borrowed": "studious, sporty, practicing the care she will give",
+    "why": "The packed useful day is the surface."
+  },
+  "health": {
+    "status": "none",
+    "conditions": [],
+    "notes": "no authored health layer"
+  },
+  "service": {
+    "status": "none",
+    "country": null,
+    "kind": null,
+    "role": null,
+    "years": null,
+    "note": null
+  }
+}

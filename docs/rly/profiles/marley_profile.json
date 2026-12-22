@@ -1,0 +1,273 @@
+{
+  "schema": "rly.character_profile.v2",
+  "slug": "marley",
+  "name": "Marley",
+  "trigger": "rlymarley",
+  "background": [
+    "An ethereal goddess in human form. She has never been able to keep a boyfriend because they keep leaving her. They're always telling her that she's \"too good\" for them and that she \"deserves better.\" They're right. She's basically perfect. Her worst characteristic is that she refuses skip the intro credits on Netflix . I know, right?! Disgusting."
+  ],
+  "personality": "Too much for the people who leave, still replaying why they went.",
+  "vibe": "uv_synthwave",
+  "archetype": "Night Siren (UV Synthwave)",
+  "motifs": [
+    "smoky eye",
+    "purple"
+  ],
+  "hobbies": [
+    "Netflix with the intros left on"
+  ],
+  "likes": [
+    "being treated as a person rather than a prize"
+  ],
+  "dislikes": [
+    "partners who leave because she is too good",
+    "skipped intro credits"
+  ],
+  "vitals": {
+    "age_years": 23,
+    "age_bracket": "20s",
+    "birthday": "2003-01-09",
+    "sign": "capricorn",
+    "birthplace": "Nashville, Tennessee",
+    "current_residence": "Nashville, Tennessee",
+    "family_members": [],
+    "lives_with_family": "away",
+    "sexuality": "straight",
+    "sexuality_note": "The author card never named a city."
+  },
+  "prompt_clauses": {
+    "appearance": "a young woman (rlymarley), blonde long hair, blue eyes, light skin, white/caucasian, oval face, almond eyes",
+    "body": "hourglass build. large bust, heavy teardrop. natural breasts."
+  },
+  "prompt_body": {
+    "author_card": {
+      "body_type": "hourglass",
+      "bust_size_class": "medium",
+      "bust_shape_hang": "natural_teardrop",
+      "breast_status": null
+    },
+    "generated_consensus": null,
+    "repeatable": {
+      "status": "unlocked",
+      "body_type": null,
+      "bust_size_class": null,
+      "bust_shape_hang": null,
+      "breast_status": null
+    },
+    "measurement_ranges": {
+      "status": "authored",
+      "class_source": "veil_canon",
+      "body_type": "hourglass",
+      "bust_size_class": "large",
+      "numeric": {
+        "units": "in",
+        "bust": "36-38",
+        "waist": "24-26",
+        "hips": "36-38"
+      }
+    },
+    "veil_target": {
+      "status": "intended",
+      "breast_status": "natural",
+      "bust_size_class": "large",
+      "bust_shape_hang": "heavy_teardrop"
+    }
+  },
+  "canon_status": "authored",
+  "review_status": "unreviewed",
+  "veil_bond": {
+    "status": "assigned",
+    "sister": "ashara",
+    "role": "Mirror of Memory",
+    "traits": [
+      "reflective",
+      "recursive",
+      "uncanny",
+      "patient"
+    ],
+    "direction": "Memory, mirrors, and what someone tried to forget."
+  },
+  "personality_layers": {
+    "primary": "Too much for the people who leave, still replaying why they went.",
+    "tertiary": "The goddess story is what others wrote. She is holding the leftover question they would not stay to answer.",
+    "sister_primary": "Reflective, patient, and fluent in mirrors and memory.",
+    "sister_tertiary": "Holding up what someone chose to forget, without accusing them of forgetting."
+  },
+  "social": {
+    "style": "introvert",
+    "extraversion": 38,
+    "circle_size": 3,
+    "friends": [
+      "tessa",
+      "nevaeh"
+    ],
+    "acquaintances": [
+      "chelsea"
+    ],
+    "exes": []
+  },
+  "desire": {
+    "status": "authored",
+    "experience": "experienced",
+    "attracted_to": [
+      "being treated as a person"
+    ],
+    "turn_ons": [
+      "being stayed for"
+    ],
+    "turn_offs": [
+      "being left for being too good"
+    ],
+    "kinks": [
+      "romance",
+      "praise"
+    ],
+    "measures": {
+      "dominance": 34,
+      "novelty": 30,
+      "romance": 82,
+      "exhibition": 28,
+      "intensity": 42
+    }
+  },
+  "lifestyle": {
+    "class": "middle",
+    "upbringing": "Nashville ordinary; looks arrived before plans",
+    "religion_upbringing": null,
+    "education_status": "some",
+    "college": "a Nashville community college",
+    "field": "general studies",
+    "profession": "between jobs",
+    "past_jobs": [
+      "boutique clerk",
+      "hostess"
+    ],
+    "clothes": [
+      "soft glam",
+      "easy dresses"
+    ],
+    "car": "white Nissan Rogue",
+    "daily_life": "home, Netflix, careful dating"
+  },
+  "lived": {
+    "home": {
+      "neighborhood": "Nashville",
+      "dwelling": "apartment",
+      "lives_with": "alone"
+    },
+    "money": {
+      "income_band": "middle",
+      "housing": "pays rent or housing from current work",
+      "debt": "ordinary, not crushing",
+      "split": "between jobs is the main line"
+    },
+    "rhythm": {
+      "weekday": "home, Netflix, careful dating",
+      "weekend": "errands, one social plan, and whatever the job did not finish",
+      "sleep": "late if the week allows, earlier when the job starts early",
+      "commute": "white Nissan Rogue",
+      "obligation": "home, Netflix, careful dating"
+    },
+    "relationship": {
+      "status": "single",
+      "note": "still replaying why they left"
+    },
+    "voice": {
+      "accent": "Nashville Southern English",
+      "languages": [
+        "English"
+      ],
+      "texting": "normal phone pace",
+      "tell": "sounds like: Too much for the people who leave, still replaying why they went.",
+      "dialect": "Nashville",
+      "tts_language": "en",
+      "moss_language": "English",
+      "sample": "I keep replaying it. I know. I am trying to stop.",
+      "sample_language": "en",
+      "clone_note": "Use a Southern US reference clip.",
+      "visual_alignment": "aligned",
+      "visual_note": "Look, origin, and accent agree. Author look: a young woman (rlymarley), blonde long hair, blue eyes, light skin, white/caucasian, oval face, almond eyes"
+    },
+    "habits": {
+      "drink": "socially",
+      "smoke": "does not smoke",
+      "gym": "sometimes",
+      "stress": "falls back on being too much for the people who leave",
+      "ritual": "a private reset after Netflix with the intros left on"
+    },
+    "food": {
+      "likes": [
+        "hot chicken",
+        "biscuit"
+      ],
+      "avoids": [
+        "food that is all foam"
+      ]
+    },
+    "media": {
+      "music": [
+        "whatever is on the local radio"
+      ],
+      "watch": [
+        "a show in the background"
+      ],
+      "avoids": [
+        "reality dating shows"
+      ]
+    },
+    "pets": {
+      "status": "none",
+      "detail": "no pet right now"
+    },
+    "arc": {
+      "want": "to stop replaying it",
+      "problem": "the quiet apartment keeps the tape running"
+    },
+    "family_life": {
+      "closeness": "away",
+      "notes": "no named family on the roster"
+    },
+    "places": [
+      "a quiet apartment",
+      "a late diner"
+    ],
+    "presence": {
+      "height": "about 5'6\"",
+      "hair_weekday": "the usual hair, less done than a shoot",
+      "marks": [
+        "no headline tattoo"
+      ]
+    },
+    "phone": {
+      "posting": "rarely posts",
+      "privacy": "private by default"
+    }
+  },
+  "mbti": {
+    "type": "INFP",
+    "inspiration": "Amy Winehouse",
+    "borrowed": "too much for the people who leave",
+    "why": "Still replaying why they went."
+  },
+  "health": {
+    "status": "authored",
+    "conditions": [
+      {
+        "kind": "unevaluated",
+        "name": "low mood",
+        "evaluated": false,
+        "course": "active",
+        "note": "In a funk. She keeps replaying why people leave. No one has evaluated it."
+      }
+    ],
+    "notes": "Unevaluated low mood. Not a diagnosis."
+  },
+  "service": {
+    "status": "none",
+    "country": null,
+    "kind": null,
+    "role": null,
+    "years": null,
+    "note": null
+  }
+}

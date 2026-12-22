@@ -1,0 +1,285 @@
+{
+  "schema": "rly.character_profile.v2",
+  "slug": "skye",
+  "name": "Skye",
+  "trigger": "rlyskye",
+  "background": [
+    "Skye has been in RLY's harem for a long time but has now been released to the streets. She's a firecracker and cannot be contained. A human ball of unbridled energy and enthusiasm. Bubbly, friendly, hyper. Easily excited, outgoing, and down for anything at any time. Think \"golden retriever energy.\" You get the point.",
+    "Note : This LoRA was aggressively trained on Z-Image (\"base\"), but also works very well with ZiT (Turbo)."
+  ],
+  "personality": "Golden-retriever energy, newly free, and glad to be met.",
+  "vibe": "solar_chroma",
+  "archetype": "Radiant Muse (Solar Chroma)",
+  "motifs": [
+    "platinum",
+    "sunlight"
+  ],
+  "hobbies": [
+    "whatever is happening now"
+  ],
+  "likes": [
+    "enthusiasm",
+    "being down for anything"
+  ],
+  "dislikes": [
+    "being contained",
+    "a dull room"
+  ],
+  "vitals": {
+    "age_years": 23,
+    "age_bracket": "20s",
+    "birthday": "2003-06-03",
+    "sign": "gemini",
+    "birthplace": "Austin, TX",
+    "current_residence": "Austin, TX",
+    "family_members": [],
+    "lives_with_family": "away",
+    "sexuality": "bisexual",
+    "sexuality_note": "The author card never named a city."
+  },
+  "prompt_clauses": {
+    "appearance": "a young woman (rlyskye), brown long hair, brown eyes, light skin, white/caucasian, oval face, almond eyes",
+    "body": "hourglass build. large bust, heavy teardrop. natural breasts."
+  },
+  "prompt_body": {
+    "author_card": {
+      "body_type": "hourglass",
+      "bust_size_class": "large",
+      "bust_shape_hang": "natural_teardrop",
+      "breast_status": "natural"
+    },
+    "generated_consensus": null,
+    "repeatable": {
+      "status": "unlocked",
+      "body_type": null,
+      "bust_size_class": null,
+      "bust_shape_hang": null,
+      "breast_status": null
+    },
+    "measurement_ranges": {
+      "status": "authored",
+      "class_source": "veil_canon",
+      "body_type": "hourglass",
+      "bust_size_class": "large",
+      "numeric": {
+        "units": "in",
+        "bust": "36-38",
+        "waist": "24-26",
+        "hips": "36-38"
+      }
+    },
+    "veil_target": {
+      "status": "intended",
+      "breast_status": "natural",
+      "bust_size_class": "large",
+      "bust_shape_hang": "heavy_teardrop"
+    }
+  },
+  "canon_status": "authored",
+  "review_status": "unreviewed",
+  "veil_bond": {
+    "status": "assigned",
+    "sister": "mira",
+    "role": "First Awakening Guide",
+    "traits": [
+      "playful",
+      "cunning",
+      "warm",
+      "observant",
+      "elusive"
+    ],
+    "direction": "Welcome, warmth, and a first safe harbor. Personality stays inviting, with a hidden test of depth."
+  },
+  "personality_layers": {
+    "primary": "Golden-retriever energy, newly free, and glad to be met.",
+    "tertiary": "The welcome is huge and real. She is also testing who can keep up without trying to contain her.",
+    "sister_primary": "Warm, playful, and a first safe harbor.",
+    "sister_tertiary": "Already testing depth, and only revealing the next true thing."
+  },
+  "social": {
+    "style": "extrovert",
+    "extraversion": 92,
+    "circle_size": 15,
+    "friends": [
+      "mabel",
+      "kiana",
+      "solana",
+      "raquel",
+      "irena"
+    ],
+    "acquaintances": [
+      "fiona",
+      "carolina",
+      "winnie",
+      "starr",
+      "paige",
+      "melanie",
+      "farrah",
+      "finlay",
+      "fallon",
+      "bea"
+    ],
+    "exes": [
+      "zoe"
+    ]
+  },
+  "desire": {
+    "status": "authored",
+    "experience": "very_experienced",
+    "attracted_to": [
+      "enthusiasm",
+      "women and men"
+    ],
+    "turn_ons": [
+      "being down for anything",
+      "a room that is not dull"
+    ],
+    "turn_offs": [
+      "being contained"
+    ],
+    "kinks": [
+      "switching",
+      "playful exhibition"
+    ],
+    "measures": {
+      "dominance": 48,
+      "novelty": 84,
+      "romance": 46,
+      "exhibition": 70,
+      "intensity": 72
+    }
+  },
+  "lifestyle": {
+    "class": "middle",
+    "upbringing": "Austin ordinary; then the old roster years",
+    "religion_upbringing": null,
+    "education_status": "none",
+    "college": null,
+    "field": null,
+    "profession": "newly free creator",
+    "past_jobs": [
+      "roster appearances"
+    ],
+    "clothes": [
+      "bright casual",
+      "sneakers",
+      "party color"
+    ],
+    "car": "yellow Mini Cooper",
+    "daily_life": "whatever is happening now"
+  },
+  "lived": {
+    "home": {
+      "neighborhood": "Austin",
+      "dwelling": "apartment",
+      "lives_with": "alone"
+    },
+    "money": {
+      "income_band": "middle",
+      "housing": "pays rent or housing from current work",
+      "debt": "ordinary, not crushing",
+      "split": "newly free creator is the main line"
+    },
+    "rhythm": {
+      "weekday": "whatever is happening now",
+      "weekend": "errands, one social plan, and whatever the job did not finish",
+      "sleep": "late if the week allows, earlier when the job starts early",
+      "commute": "yellow Mini Cooper",
+      "obligation": "whatever is happening now"
+    },
+    "relationship": {
+      "status": "single",
+      "note": "ex of Zoe"
+    },
+    "voice": {
+      "accent": "Austin English",
+      "languages": [
+        "English"
+      ],
+      "texting": "normal phone pace",
+      "tell": "sounds like: Golden-retriever energy, newly free, and glad to be met.",
+      "dialect": "Austin",
+      "tts_language": "en",
+      "moss_language": "English",
+      "sample": "I am newly free and glad you came over. Stay for a minute.",
+      "sample_language": "en",
+      "clone_note": "Use a Texas reference clip.",
+      "visual_alignment": "aligned",
+      "visual_note": "Look, origin, and accent agree. Author look: a young woman (rlyskye), brown long hair, brown eyes, light skin, white/caucasian, oval face, almond eyes"
+    },
+    "habits": {
+      "drink": "socially",
+      "smoke": "does not smoke",
+      "gym": "sometimes",
+      "stress": "falls back on being golden-retriever energy",
+      "ritual": "a private reset after whatever is happening now"
+    },
+    "food": {
+      "likes": [
+        "breakfast tacos",
+        "late barbecue"
+      ],
+      "avoids": [
+        "sad office salad"
+      ]
+    },
+    "media": {
+      "music": [
+        "whatever is on the local radio"
+      ],
+      "watch": [
+        "a show in the background"
+      ],
+      "avoids": [
+        "reality dating shows"
+      ]
+    },
+    "pets": {
+      "status": "none",
+      "detail": "no pet right now"
+    },
+    "arc": {
+      "want": "to stay newly free",
+      "problem": "Zoe is still a listed ex"
+    },
+    "family_life": {
+      "closeness": "away",
+      "notes": "no named family on the roster"
+    },
+    "places": [
+      "South Congress",
+      "a Barton Springs morning",
+      "a late taco stand"
+    ],
+    "presence": {
+      "height": "about 5'6\"",
+      "hair_weekday": "the usual hair, less done than a shoot",
+      "marks": [
+        "no headline tattoo"
+      ]
+    },
+    "phone": {
+      "posting": "posts often",
+      "privacy": "comfortable being seen"
+    }
+  },
+  "mbti": {
+    "type": "ENFP",
+    "inspiration": "Ellen DeGeneres",
+    "borrowed": "golden-retriever energy, glad to be met",
+    "why": "The welcome is huge and real."
+  },
+  "health": {
+    "status": "none",
+    "conditions": [],
+    "notes": "no authored health layer"
+  },
+  "service": {
+    "status": "none",
+    "country": null,
+    "kind": null,
+    "role": null,
+    "years": null,
+    "note": null
+  }
+}

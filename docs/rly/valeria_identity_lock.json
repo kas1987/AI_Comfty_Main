@@ -1,0 +1,62 @@
+{
+  "schema": "rly.identity_lock.v1",
+  "slug": "valeria",
+  "name": "Valeria",
+  "trigger": "rlyvaleria",
+  "series": "RLY Thot Shots",
+  "lora_relpath": "Krea2\\characters\\RLY_Thot\\Valeria\\RLY-thot_shot-KREA2-valeria-v1-trigger-rlyvaleria.safetensors",
+  "lora_sha256": "b3223306e8a8ead8be8f8afa99a95d1d69b6721afa6f2ffc7a3ab5d11394500b",
+  "author_frames": [
+    "01.jpg",
+    "02.jpg",
+    "03.jpg",
+    "04.jpg",
+    "05.jpg",
+    "06.jpg",
+    "07.jpg"
+  ],
+  "trusted_frames": [
+    "02.jpg",
+    "06.jpg"
+  ],
+  "appearance": {
+    "hair_color": "dark brown",
+    "hair_length": "long",
+    "eye_color": "brown",
+    "skin_tone": "light",
+    "face_shape": "oval"
+  },
+  "body": {
+    "body_type": "slim",
+    "bust_size_class": "small",
+    "bust_shape_hang": "natural_teardrop",
+    "breast_status": "natural"
+  },
+  "recipe": {
+    "host": null,
+    "lora_strength": null,
+    "clip_strength": null,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "steps": 12,
+    "cfg": 1.0,
+    "width": 832,
+    "height": 1216,
+    "seed": 42042
+  },
+  "conflicts": [
+    {
+      "source": "Models\\loras\\Krea2\\characters\\RLY_Thot\\Valeria\\character.json#veil.lora_strength_bounds",
+      "field": "lora_strength",
+      "lock_value": "unlocked",
+      "other_value": "0.6-0.85"
+    },
+    {
+      "source": "Civitai model 2692908 version 3121258",
+      "field": "lora_strength",
+      "lock_value": "unlocked",
+      "other_value": "1.0"
+    }
+  ],
+  "review_status": "unreviewed"
+}

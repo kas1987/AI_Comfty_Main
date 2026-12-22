@@ -1,0 +1,280 @@
+{
+  "schema": "rly.character_profile.v2",
+  "slug": "rayven",
+  "name": "Rayven",
+  "trigger": "rlyrayven",
+  "background": [
+    "She doesn't care if you think she's hot or not. She loves red mascara and hates when someone mentions her slightly too-large forehead. Take care of her. If you leave her she'll probably key your car and break your PS5. She's here for a good time, not a long time.",
+    "Works in both realistic and non-realistic generations."
+  ],
+  "personality": "Sharp, jealous, and done caring whether you find her pretty.",
+  "vibe": "bohemian_artist",
+  "archetype": "Undone Romantic (Bohemian Artist)",
+  "motifs": [
+    "braid",
+    "wine"
+  ],
+  "hobbies": [
+    "red mascara",
+    "nights that do not last"
+  ],
+  "likes": [
+    "being taken care of",
+    "a good time"
+  ],
+  "dislikes": [
+    "comments about her forehead",
+    "being left"
+  ],
+  "vitals": {
+    "age_years": 23,
+    "age_bracket": "20s",
+    "birthday": "2003-10-31",
+    "sign": "scorpio",
+    "birthplace": "Philadelphia, PA",
+    "current_residence": "Philadelphia, PA",
+    "family_members": [
+      "sister: Solana"
+    ],
+    "lives_with_family": "away",
+    "sexuality": "straight",
+    "sexuality_note": "The author card never named a city."
+  },
+  "prompt_clauses": {
+    "appearance": "a young woman (rlyrayven), black long hair, blue eyes, light skin, white/caucasian, oval face, almond eyes",
+    "body": "hourglass build. large bust, heavy teardrop. natural breasts."
+  },
+  "prompt_body": {
+    "author_card": {
+      "body_type": "hourglass",
+      "bust_size_class": "small",
+      "bust_shape_hang": "natural_teardrop",
+      "breast_status": "natural"
+    },
+    "generated_consensus": null,
+    "repeatable": {
+      "status": "unlocked",
+      "body_type": null,
+      "bust_size_class": null,
+      "bust_shape_hang": null,
+      "breast_status": null
+    },
+    "measurement_ranges": {
+      "status": "authored",
+      "class_source": "veil_canon",
+      "body_type": "hourglass",
+      "bust_size_class": "large",
+      "numeric": {
+        "units": "in",
+        "bust": "36-38",
+        "waist": "24-26",
+        "hips": "36-38"
+      }
+    },
+    "veil_target": {
+      "status": "intended",
+      "breast_status": "natural",
+      "bust_size_class": "large",
+      "bust_shape_hang": "heavy_teardrop"
+    }
+  },
+  "canon_status": "authored",
+  "review_status": "unreviewed",
+  "veil_bond": {
+    "status": "assigned",
+    "sister": "vael",
+    "role": "Edge of Testing",
+    "traits": [
+      "unsettling",
+      "honest to the point of cruelty",
+      "magnetic",
+      "transformative",
+      "exhausted by truth"
+    ],
+    "direction": "Heat, challenge, and earned trust. No false comfort."
+  },
+  "personality_layers": {
+    "primary": "Sharp, jealous, and done caring whether you find her pretty.",
+    "tertiary": "The sting is the surface. Under it she wants to be taken care of, and she will not say that first.",
+    "sister_primary": "Heat, challenge, and honesty with no false comfort.",
+    "sister_tertiary": "Almost tender toward anyone who can face the dark, and exhausted by performance."
+  },
+  "social": {
+    "style": "ambivert",
+    "extraversion": 60,
+    "circle_size": 8,
+    "friends": [
+      "solana",
+      "roxy",
+      "kendall"
+    ],
+    "acquaintances": [
+      "genoveva",
+      "freya",
+      "finlay",
+      "sienna",
+      "marisol"
+    ],
+    "exes": []
+  },
+  "desire": {
+    "status": "authored",
+    "experience": "experienced",
+    "attracted_to": [
+      "being taken care of"
+    ],
+    "turn_ons": [
+      "a good time",
+      "being kept"
+    ],
+    "turn_offs": [
+      "being left",
+      "forehead comments"
+    ],
+    "kinks": [
+      "possessive play",
+      "brat"
+    ],
+    "measures": {
+      "dominance": 38,
+      "novelty": 56,
+      "romance": 44,
+      "exhibition": 40,
+      "intensity": 64
+    }
+  },
+  "lifestyle": {
+    "class": "working",
+    "upbringing": "Philadelphia; sharp edges, little cushion",
+    "religion_upbringing": null,
+    "education_status": "dropout",
+    "college": null,
+    "field": null,
+    "profession": "between jobs",
+    "past_jobs": [
+      "diner night shift",
+      "gas station"
+    ],
+    "clothes": [
+      "red mascara",
+      "black layers",
+      "boots"
+    ],
+    "car": "dented black Civic",
+    "daily_life": "nights out, short fuses"
+  },
+  "lived": {
+    "home": {
+      "neighborhood": "Philadelphia",
+      "dwelling": "cheap apartment",
+      "lives_with": "alone"
+    },
+    "money": {
+      "income_band": "low",
+      "housing": "pays rent or housing from current work",
+      "debt": "ordinary, not crushing",
+      "split": "between jobs is the main line"
+    },
+    "rhythm": {
+      "weekday": "nights out, short fuses",
+      "weekend": "errands, one social plan, and whatever the job did not finish",
+      "sleep": "late if the week allows, earlier when the job starts early",
+      "commute": "dented black Civic",
+      "obligation": "nights out, short fuses"
+    },
+    "relationship": {
+      "status": "single",
+      "note": "not currently partnered"
+    },
+    "voice": {
+      "accent": "Philadelphia English",
+      "languages": [
+        "English"
+      ],
+      "texting": "normal phone pace",
+      "tell": "sounds like: Sharp, jealous, and done caring whether you find her pretty.",
+      "dialect": "Philadelphia",
+      "tts_language": "en",
+      "moss_language": "English",
+      "sample": "I do not care if you find me pretty. Say the true thing.",
+      "sample_language": "en",
+      "clone_note": "Use a Philadelphia reference clip.",
+      "visual_alignment": "aligned",
+      "visual_note": "Look, origin, and accent agree. Author look: a young woman (rlyrayven), black long hair, blue eyes, light skin, white/caucasian, oval face, almond eyes"
+    },
+    "habits": {
+      "drink": "socially",
+      "smoke": "does not smoke",
+      "gym": "sometimes",
+      "stress": "falls back on being sharp",
+      "ritual": "a private reset after red mascara"
+    },
+    "food": {
+      "likes": [
+        "roast pork",
+        "soft pretzel"
+      ],
+      "avoids": [
+        "tiny tasting plates"
+      ]
+    },
+    "media": {
+      "music": [
+        "whatever is on the local radio"
+      ],
+      "watch": [
+        "a show in the background"
+      ],
+      "avoids": [
+        "reality dating shows"
+      ]
+    },
+    "pets": {
+      "status": "none",
+      "detail": "no pet right now"
+    },
+    "arc": {
+      "want": "to stop being compared to Solana",
+      "problem": "the between-jobs week makes the comparison louder"
+    },
+    "family_life": {
+      "closeness": "prickly with Solana",
+      "notes": "older sister of Solana"
+    },
+    "places": [
+      "a Fishtown cafe",
+      "the El",
+      "a cat cafe"
+    ],
+    "presence": {
+      "height": "about 5'6\"",
+      "hair_weekday": "the usual hair, less done than a shoot",
+      "marks": [
+        "no headline tattoo"
+      ]
+    },
+    "phone": {
+      "posting": "posts sometimes",
+      "privacy": "keeps some of the day offline"
+    }
+  },
+  "mbti": {
+    "type": "ENTP",
+    "inspiration": "Joan Jett",
+    "borrowed": "sharp, jealous, done caring whether you find her pretty",
+    "why": "The sting is a debate she will finish."
+  },
+  "health": {
+    "status": "none",
+    "conditions": [],
+    "notes": "no authored health layer"
+  },
+  "service": {
+    "status": "none",
+    "country": null,
+    "kind": null,
+    "role": null,
+    "years": null,
+    "note": null
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rly.prompt_alignment.v1",
+  "title": "RLY prompt alignment roster",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "measured",
+    "note",
+    "counts",
+    "characters"
+  ],
+  "properties": {
+    "schema": { "const": "rly.prompt_alignment.v1" },
+    "measured": { "type": "string", "minLength": 1 },
+    "note": { "type": "string", "minLength": 1 },
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "characters",
+        "never_ran",
+        "examples_only",
+        "studio_ran",
+        "trigger_only",
+        "under_21",
+        "identity_vs_veil_body"
+      ],
+      "properties": {
+        "characters": { "type": "integer", "minimum": 0 },
+        "never_ran": { "type": "integer", "minimum": 0 },
+        "examples_only": { "type": "integer", "minimum": 0 },
+        "studio_ran": { "type": "integer", "minimum": 0 },
+        "trigger_only": { "type": "integer", "minimum": 0 },
+        "under_21": { "type": "integer", "minimum": 0 },
+        "identity_vs_veil_body": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "characters": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "slug",
+          "name",
+          "trigger",
+          "helper_words",
+          "lora_relpath",
+          "alternate_loras",
+          "lock_status",
+          "age_years",
+          "age_gate",
+          "appearance_status",
+          "appearance_clause",
+          "identity_body_clause",
+          "veil_body_clause",
+          "first_run_prompt",
+          "veil_prompt",
+          "run_status",
+          "studio_stills",
+          "example_stills",
+          "generated_consensus",
+          "repeatable_status",
+          "host",
+          "lora_strength",
+          "clip_strength",
+          "studio_first_run",
+          "conflicts"
+        ],
+        "properties": {
+          "slug": { "type": "string", "minLength": 1 },
+          "name": { "type": "string", "minLength": 1 },
+          "trigger": { "type": "string", "minLength": 1 },
+          "helper_words": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "lora_relpath": { "type": "string", "minLength": 1 },
+          "alternate_loras": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "lock_status": { "enum": ["ready", "blocked"] },
+          "age_years": { "type": ["integer", "null"] },
+          "age_gate": { "enum": ["adult", "under_21", "unknown"] },
+          "appearance_status": { "enum": ["author_card", "trigger_only"] },
+          "appearance_clause": { "type": "string", "minLength": 1 },
+          "identity_body_clause": { "type": ["string", "null"] },
+          "veil_body_clause": { "type": "string", "minLength": 1 },
+          "first_run_prompt": { "type": "string", "minLength": 1 },
+          "veil_prompt": { "type": "string", "minLength": 1 },
+          "run_status": { "enum": ["never_ran", "examples_only", "studio_ran"] },
+          "studio_stills": { "type": "integer", "minimum": 0 },
+          "example_stills": { "type": "integer", "minimum": 0 },
+          "generated_consensus": { "type": "boolean" },
+          "repeatable_status": { "const": "unlocked" },
+          "host": { "type": "null" },
+          "lora_strength": { "type": "null" },
+          "clip_strength": { "type": "null" },
+          "studio_first_run": { "enum": ["ready", "already_ran", "trigger_only", "withheld_under_21"] },
+          "conflicts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["source", "field", "lock_value", "other_value"],
+              "properties": {
+                "source": { "type": "string", "minLength": 1 },
+                "field": { "type": "string", "minLength": 1 },
+                "lock_value": { "type": "string" },
+                "other_value": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,295 @@
+{
+  "schema": "rly.character_profile.v2",
+  "slug": "aspen",
+  "name": "Aspen",
+  "trigger": "rlyaspen",
+  "background": [
+    "She's spoiled. Definitely Scandinavian. Jumping between photoshoots and yachts in the Mediterranean. Unjustified confidence in her appearance and ability to manipulate crypto bros into buying her whatever she wants. Sister of Irena - https://civitai.com/models/2548498/rly-thot-shot-irena ."
+  ],
+  "personality": "Soft, domestic, and close to plants.",
+  "vibe": "cottagecore_botanist",
+  "archetype": "Domestic Sanctuary (Botanist)",
+  "motifs": [
+    "kitchen"
+  ],
+  "hobbies": [
+    "conservatory gardening",
+    "photoshoots",
+    "yacht weekends"
+  ],
+  "likes": [
+    "plants",
+    "soft domestic rooms",
+    "being looked after"
+  ],
+  "dislikes": [
+    "being managed",
+    "cheap lighting"
+  ],
+  "vitals": {
+    "age_years": 23,
+    "age_bracket": "20s",
+    "birthday": "2003-05-14",
+    "sign": "taurus",
+    "birthplace": "Stockholm, Sweden",
+    "current_residence": "Mediterranean yacht circuit",
+    "family_members": [
+      "sister: Irena"
+    ],
+    "lives_with_family": "away",
+    "sexuality": "bisexual",
+    "sexuality_note": null
+  },
+  "prompt_clauses": {
+    "appearance": "a young woman (rlyaspen), blonde long hair, green eyes, light skin, white/caucasian, oval face, almond eyes",
+    "body": "hourglass build. large bust, heavy teardrop. natural breasts."
+  },
+  "prompt_body": {
+    "author_card": {
+      "body_type": "hourglass",
+      "bust_size_class": "small",
+      "bust_shape_hang": "natural_teardrop",
+      "breast_status": "natural"
+    },
+    "generated_consensus": {
+      "source": "D:\\.121_Studio_Media\\.01_StudioShoot\\nsfw\\characters\\aspen\\2026-12\\rly_characters\\vlm_aspen_generations_summary.json",
+      "n": 53,
+      "bust_size": {
+        "large": 39,
+        "small": 13,
+        "medium": 1
+      },
+      "body_type": {
+        "hourglass": 40,
+        "curvy": 12,
+        "slim": 1
+      },
+      "bust_shape_hang": {
+        "natural_teardrop": 53
+      }
+    },
+    "repeatable": {
+      "status": "unlocked",
+      "body_type": null,
+      "bust_size_class": null,
+      "bust_shape_hang": null,
+      "breast_status": null
+    },
+    "measurement_ranges": {
+      "status": "authored",
+      "class_source": "veil_canon",
+      "body_type": "hourglass",
+      "bust_size_class": "large",
+      "numeric": {
+        "units": "in",
+        "bust": "36-38",
+        "waist": "24-26",
+        "hips": "36-38"
+      }
+    },
+    "veil_target": {
+      "status": "intended",
+      "breast_status": "natural",
+      "bust_size_class": "large",
+      "bust_shape_hang": "heavy_teardrop"
+    }
+  },
+  "canon_status": "authored",
+  "review_status": "unreviewed",
+  "veil_bond": {
+    "status": "assigned",
+    "sister": "solenne",
+    "role": "Keeper of Warmth",
+    "traits": [
+      "radiant",
+      "maternal",
+      "deliberate",
+      "secretly grieving",
+      "protective"
+    ],
+    "direction": "Domestic warmth and protection. Comfort is real, and grief stays under the surface."
+  },
+  "personality_layers": {
+    "primary": "Soft, domestic, and close to plants.",
+    "tertiary": "The yacht confidence is the other depth: she measures who is looking after her, and who is only managing her.",
+    "sister_primary": "Genuine warmth, protection, and domestic care.",
+    "sister_tertiary": "Secretly grieving, and measuring whether comfort is making someone complacent."
+  },
+  "social": {
+    "style": "ambivert",
+    "extraversion": 44,
+    "circle_size": 5,
+    "friends": [
+      "irena",
+      "shiloh",
+      "bristol"
+    ],
+    "acquaintances": [
+      "asha",
+      "kat"
+    ],
+    "exes": []
+  },
+  "desire": {
+    "status": "authored",
+    "experience": "experienced",
+    "attracted_to": [
+      "people who look after her",
+      "soft rooms"
+    ],
+    "turn_ons": [
+      "being spoiled",
+      "being wanted without being managed"
+    ],
+    "turn_offs": [
+      "being managed",
+      "cheap lighting"
+    ],
+    "kinks": [
+      "service received",
+      "lingerie"
+    ],
+    "measures": {
+      "dominance": 30,
+      "novelty": 48,
+      "romance": 68,
+      "exhibition": 50,
+      "intensity": 46
+    }
+  },
+  "lifestyle": {
+    "class": "wealthy",
+    "upbringing": "Stockholm comfort; money and looks assumed",
+    "religion_upbringing": null,
+    "education_status": "none",
+    "college": null,
+    "field": null,
+    "profession": "model and yacht guest",
+    "past_jobs": [
+      "campaign fittings"
+    ],
+    "clothes": [
+      "linen sets",
+      "soft knits",
+      "yacht whites"
+    ],
+    "car": "no daily car; drivers and tenders",
+    "daily_life": "shoots, plants, Mediterranean weekends"
+  },
+  "lived": {
+    "home": {
+      "neighborhood": "Mediterranean yacht circuit",
+      "dwelling": "guest cabin on rotating yachts",
+      "lives_with": "crew and whoever is hosting"
+    },
+    "money": {
+      "income_band": "high",
+      "housing": "hosts and shoots cover the cabin",
+      "debt": "none that she admits",
+      "split": "modeling and being kept"
+    },
+    "rhythm": {
+      "weekday": "a shoot or a conservatory hour",
+      "weekend": "whoever is hosting",
+      "sleep": "late on the water",
+      "commute": "tenders and drivers",
+      "obligation": "being the guest who stays easy"
+    },
+    "relationship": {
+      "status": "single",
+      "note": "collects attention; does not keep a public partner"
+    },
+    "voice": {
+      "accent": "Swedish English",
+      "languages": [
+        "Swedish",
+        "English"
+      ],
+      "texting": "warm, short, plant photos",
+      "tell": "talks about the plants before the party",
+      "dialect": "Stockholm, yacht-circuit English",
+      "tts_language": "en",
+      "moss_language": "English",
+      "sample": "The plants need water before anyone talks about the party.",
+      "sample_language": "en",
+      "clone_note": "XTTS has no Swedish code. Clone from a Swedish English reference.",
+      "visual_alignment": "aligned",
+      "visual_note": "Look, origin, and accent agree. Author look: a young woman (rlyaspen), blonde long hair, green eyes, light skin, white/caucasian, oval face, almond eyes"
+    },
+    "habits": {
+      "drink": "socially",
+      "smoke": "does not smoke",
+      "gym": "sometimes",
+      "stress": "falls back on being soft",
+      "ritual": "a private reset after conservatory gardening"
+    },
+    "food": {
+      "likes": [
+        "simple yacht breakfast",
+        "fruit"
+      ],
+      "avoids": [
+        "being managed at the table"
+      ]
+    },
+    "media": {
+      "music": [
+        "quiet acoustic",
+        "conservatory silence"
+      ],
+      "watch": [
+        "almost nothing"
+      ],
+      "avoids": [
+        "party recaps of herself"
+      ]
+    },
+    "pets": {
+      "status": "wants",
+      "detail": "wants a cat in a real apartment someday"
+    },
+    "arc": {
+      "want": "a real apartment with plants",
+      "problem": "the yacht circuit keeps moving the cabin"
+    },
+    "family_life": {
+      "closeness": "away",
+      "notes": "sister: Irena"
+    },
+    "places": [
+      "a yacht salon",
+      "a conservatory",
+      "a Mediterranean marina"
+    ],
+    "presence": {
+      "height": "5'8\"",
+      "hair_weekday": "loose, salt-soft",
+      "marks": [
+        "no headline tattoo"
+      ]
+    },
+    "phone": {
+      "posting": "shoot stills, rarely the cabin",
+      "privacy": "the yacht is not the feed"
+    }
+  },
+  "mbti": {
+    "type": "ISFP",
+    "inspiration": "Zooey Deschanel",
+    "borrowed": "soft domestic rooms and plants",
+    "why": "The yacht confidence is the other depth. The day is plants."
+  },
+  "health": {
+    "status": "none",
+    "conditions": [],
+    "notes": "no authored health layer"
+  },
+  "service": {
+    "status": "none",
+    "country": null,
+    "kind": null,
+    "role": null,
+    "years": null,
+    "note": null
+  }
+}
