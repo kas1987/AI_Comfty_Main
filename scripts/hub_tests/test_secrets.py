@@ -178,6 +178,7 @@ def test_cli_sync_json_and_resolve_wrapper(
     assert payload["DISCORD_BOT_TOKEN"] == DISCORD_NON_MT
     assert payload["CIVITAI_API_TOKEN_ALT"] == CIV_2
 
+    monkeypatch.setattr(secrets, "DEFAULT_HUB_ROOT", tmp_path)
     monkeypatch.setenv("DISCORD_BOT_TOKEN", "env_discord_override")
     rc_wrap = resolve_surf_token.main(["discord", "--surf-path", str(surf_file)])
     assert rc_wrap == 0

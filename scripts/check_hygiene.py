@@ -111,12 +111,14 @@ def main() -> int:
     warnings: list[str] = []
     checked = 0
 
-    text_paths = [
+    # Binary types still need index bytes so the 5 MB ceiling can be judged from the
+    # commit, not the working tree. UTF-8 / conflict-marker checks skip BINARY_EXT later.
+    blob_paths = [
         rel
         for rel in tracked
-        if Path(rel).suffix.lower() not in FORBIDDEN_EXT | SIDECAR_EXT | BINARY_EXT
+        if Path(rel).suffix.lower() not in FORBIDDEN_EXT | SIDECAR_EXT
     ]
-    blobs = read_index_blobs(text_paths)
+    blobs = read_index_blobs(blob_paths)
 
     for rel in tracked:
         suffix = Path(rel).suffix.lower()
