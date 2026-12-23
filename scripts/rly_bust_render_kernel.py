@@ -39,7 +39,7 @@ _WORKFLOW = (
     _COMFY_ROOT / "user" / "default" / "workflows" / "Bench" / "RLY"
     / "RLY_Character_Still.json"
 )
-_CONVERTER_PATH = _REPO_ROOT / ".scratch" / "workflow_ui_to_api.py"
+_CONVERTER_PATH = Path(__file__).resolve().parent / "workflow_ui_to_api.py"
 _AUTHOR_SHELF = _REPO_ROOT / "Models" / "loras" / "Krea2" / "characters" / "RLY_Thot"
 _ROUTER_PYTHON = Path(r"E:\.000_Repos\Chromatic_Router\.venv\Scripts\python.exe")
 _INVALID_IMAGE = (OSError, SyntaxError, ValueError, Image.DecompressionBombError)
