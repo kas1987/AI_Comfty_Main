@@ -101,6 +101,8 @@ logs/
 # Root hygiene
 /_tmp_*
 /.scratch_*.py
+/.scratch/
+/_per_Gemini/
 /__pycache__/
 file_metadata.csv
 collect_file_metadata.py
