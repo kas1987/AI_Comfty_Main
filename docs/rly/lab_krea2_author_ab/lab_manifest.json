@@ -1,0 +1,109 @@
+{
+  "schema": "rly.lab_krea2_author_ab.v1",
+  "created": "2026-12-23",
+  "status": "exploratory_lab",
+  "production_defaults_locked": true,
+  "adrs": [
+    "docs/adr/0045-rly-lab-prompt-density-secondary-triggers-and-headroom.md",
+    "docs/adr/0046-rly-lab-resolution-tiled-vae-and-highlight-rolloff.md",
+    "docs/adr/0047-rly-lab-two-stage-krea2-sampler-and-shift-sweep.md",
+    "docs/adr/0048-rly-lab-quarantined-challenger-weights-and-conditioning-rebalance.md"
+  ],
+  "fences": {
+    "gpu_auto_run": false,
+    "modify_model_hosts": false,
+    "modify_prompt_alignments": false,
+    "delete_existing_weights": false,
+    "allow_1p5x_bilinear_upscale": false,
+    "require_true_strength_zero_base": true
+  },
+  "controls": {
+    "seed": 104100,
+    "anchor_slugs": ["phoenix", "aspen", "amara", "christine"],
+    "studio_host_control": "Krea-2\\NSFW\\FP8 (native 4070)\\gonzaLomoKrea2_v50_fp8.safetensors",
+    "studio_clip": "qwen3vl_4b_fp8_scaled.safetensors",
+    "studio_vae": "qwen_image_vae.safetensors",
+    "latent_node": "EmptySD3LatentImage"
+  },
+  "prompt_arms_adr_0045": [
+    {"id": "P0_control", "desc": "Concise ~30w first_run_prompt from prompt_alignments.json"},
+    {"id": "P1_helpers_headroom", "desc": "P0 + exact secondary trainedWords + explicit headroom clause"},
+    {"id": "P2_author_prose_sanitized", "desc": "200-260w sanitized author-style prose + P1 helpers + headroom (no artifacts)"},
+    {"id": "P2h_author_prose_hex", "desc": "Optional P2 + #RRGGBB wardrobe/accent hex cues"}
+  ],
+  "resolution_arms_adr_0046": [
+    {"id": "R0_1mp", "width": 832, "height": 1216, "mp": 1.01, "vae_decode": "VAEDecode"},
+    {"id": "R1_18mp", "width": 1152, "height": 1536, "mp": 1.77, "vae_decode": "VAEDecodeTiled(512,64)"},
+    {"id": "R2_25mp", "width": 1352, "height": 1824, "mp": 2.47, "vae_decode": "VAEDecodeTiled(512,64)"}
+  ],
+  "sampler_arms_adr_0047": [
+    {"id": "S0_control", "stages": [{"sampler": "euler", "scheduler": "simple", "steps": 12, "cfg": 1.0, "denoise": 1.0}]},
+    {"id": "S1_lds_ab2", "stages": [{"sampler": "lds_krea_sampler", "scheduler": "simple", "steps": 8, "cfg": 1.0, "denoise": 1.0}]},
+    {"id": "S2_christine_2stage", "aura_shift": 5.0, "stages": [{"sampler": "dpmpp_sde", "scheduler": "beta57", "steps": 5, "cfg": 1.0, "denoise": 1.0}, {"sampler": "dpmpp_sde", "scheduler": "beta57", "steps": 3, "cfg": 1.0, "denoise": 0.45}]},
+    {"id": "S3_jada_2stage", "stages": [{"sampler": "er_sde", "scheduler": "beta", "steps": 9, "cfg": 1.0, "denoise": 1.0}, {"sampler": "exp_heun_2_x0", "scheduler": "sgm_uniform", "steps": 3, "cfg": 1.0, "denoise": 0.3}]}
+  ],
+  "evaluation_gates": {
+    "normalize_long_edge_px": 1024,
+    "author_verified_lap1024_ref": 393.4,
+    "target_spec_clip_pct_max": 0.2,
+    "require_arcface_cosine": true,
+    "require_human_eye_read": true
+  },
+  "challenger_weights_adr_0048": [
+    {
+      "name": "realism_engine_krea2_v3.1.safetensors",
+      "kind": "lora",
+      "dest_rel": "Models/loras/Krea2/style/realism/realism_engine_krea2_v3.1.safetensors",
+      "model_id": 2688234,
+      "version_id": 3109006,
+      "file_id": 2988982,
+      "size_bytes": 1562410296,
+      "sha256": "a6712629445a2e91a616568e82befa8c8c7518e891a0f7c9918138634b5b54a5",
+      "download_url": "https://civitai.com/api/download/models/3109006?fileId=2988982",
+      "provenance": "Matches Bea/33.jpg Lora hash + Civitai 67.9k dl (v3.0/v3.1)"
+    },
+    {
+      "name": "SICK_OLLIE_Krea2-int8_convrot.safetensors",
+      "kind": "checkpoint",
+      "dest_rel": "Models/diffusion_models/Krea-2/NSFW/INT/SICK_OLLIE_Krea2-int8_convrot.safetensors",
+      "model_id": 2676616,
+      "version_id": 3154408,
+      "file_id": 3035672,
+      "size_bytes": 13148995440,
+      "sha256": "afde753b7f8b13a529cf9d10a2422c490e40a130c9157c9b56743107f511eed8",
+      "download_url": "https://civitai.com/api/download/models/3154408?fileId=3035672",
+      "provenance": "Matches Bea/33.jpg Model hash + Civitai 23.9k dl (9.4% up/dl)"
+    },
+    {
+      "name": "krea2_turbo_fp8_scaled.safetensors",
+      "kind": "checkpoint",
+      "dest_rel": "Models/diffusion_models/Krea-2/NSFW/FP8 (native 4070)/krea2_turbo_fp8_scaled.safetensors",
+      "model_id": 2732656,
+      "version_id": 3072332,
+      "file_id": 2951489,
+      "size_bytes": 13141730784,
+      "sha256": "eb4dd8c612cfd10f64f25b057e6e6bbcb5737c94a7372177e456dbf7579502f1",
+      "download_url": "https://civitai.com/api/download/models/3072332?fileId=2951489",
+      "provenance": "Matches Carla/20.jpg Model hash (krea2Turbo_v10_2951489) + Civitai 32.5k dl (9.5% up/dl)"
+    },
+    {
+      "name": "krea2_turbo_int8_convrot.safetensors",
+      "kind": "checkpoint",
+      "dest_rel": "Models/diffusion_models/Krea-2/NSFW/INT/krea2_turbo_int8_convrot.safetensors",
+      "model_id": 2726029,
+      "version_id": 3091481,
+      "file_id": 2971089,
+      "size_bytes": 13492686496,
+      "sha256": "8e4eeda70dd5037ab1ba2bef6b417f9f901e26093117cf397f741fc1fdaaf3f1",
+      "download_url": "https://civitai.com/api/download/models/3091481?fileId=2971089",
+      "provenance": "Matches Christine/Jada Official Comfy-Org INT8 + Civitai 23.6k dl (7.0% up/dl)"
+    }
+  ],
+  "inspection_repos_adr_0048": [
+    {
+      "name": "comfyui-krea2-conditioning",
+      "url": "https://github.com/huwhitememes/comfyui-krea2-conditioning.git",
+      "install_policy": "inspect_only_outside_allowlist"
+    }
+  ]
+}
