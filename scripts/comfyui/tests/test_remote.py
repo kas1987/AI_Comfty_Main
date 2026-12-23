@@ -174,6 +174,18 @@ def test_probe_loopback_csrf_responses(monkeypatch):
     monkeypatch.setattr("urllib.request.urlopen", raise_403)
     assert probe_loopback_csrf_for_tailnet("kspc.tail88a74b.ts.net") is False
 
+    def raise_500(req, timeout):
+        raise urllib.error.HTTPError(req.full_url, 500, "Internal Server Error", None, None)
+
+    monkeypatch.setattr("urllib.request.urlopen", raise_500)
+    assert probe_loopback_csrf_for_tailnet("kspc.tail88a74b.ts.net") is False
+
+    def raise_404(req, timeout):
+        raise urllib.error.HTTPError(req.full_url, 404, "Not Found", None, None)
+
+    monkeypatch.setattr("urllib.request.urlopen", raise_404)
+    assert probe_loopback_csrf_for_tailnet("kspc.tail88a74b.ts.net") is False
+
     def raise_offline(req, timeout):
         raise urllib.error.URLError("refused")
 

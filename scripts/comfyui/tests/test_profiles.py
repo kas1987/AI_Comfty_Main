@@ -95,9 +95,43 @@ def test_studio_environment_is_profile_scoped() -> None:
 def test_build_environment_sets_narrowed_tailnet_suffix_and_respects_override() -> None:
     env = build_environment({})
     assert env["COMFYUI_TRUST_TAILNET_SUFFIX"] == ".tail88a74b.ts.net"
+    assert env["COMFYUI_TRUST_TAILNET_HOSTS"] == "kspc.tail88a74b.ts.net"
 
-    override = build_environment({"COMFYUI_TRUST_TAILNET_SUFFIX": ".custom.ts.net"})
+    override = build_environment(
+        {
+            "COMFYUI_TRUST_TAILNET_SUFFIX": ".custom.ts.net",
+            "COMFYUI_TRUST_TAILNET_HOSTS": "desktop.custom.ts.net",
+        }
+    )
     assert override["COMFYUI_TRUST_TAILNET_SUFFIX"] == ".custom.ts.net"
+    assert override["COMFYUI_TRUST_TAILNET_HOSTS"] == "desktop.custom.ts.net"
+
+
+def test_art_expected_node_modules_cover_whitelist_python_packs() -> None:
+    required = {
+        "custom_nodes.websocket_image_save",
+        "custom_nodes.ComfyUI-GGUF",
+        "custom_nodes.ComfyUI-Pixaroma",
+        "custom_nodes.ComfyUI_PromptManager",
+        "custom_nodes.ComfyUI_essentials",
+        "custom_nodes.ComfyUI-Impact-Pack",
+        "custom_nodes.ComfyUI-Impact-Subpack",
+        "custom_nodes.ComfyUI_UltimateSDUpscale",
+        "custom_nodes.comfyui-reactor-node",
+        "custom_nodes.Atlas",
+        "custom_nodes.SesquiLSR",
+        "custom_nodes.Chromatic_Nodes",
+        "custom_nodes.Chromatic_Photo_Studio",
+        "custom_nodes.RedNight_Studio",
+        "custom_nodes.QuietRig-RLY",
+        "custom_nodes.comfyui-krea2edit",
+        "custom_nodes.comfyui-krea2-controlnet",
+        "custom_nodes.ComfyUI-LivePortraitKJ",
+        "custom_nodes.moss_image_charref",
+        "custom_nodes.comfyui_controlnet_aux",
+    }
+    assert required <= set(ART.expected_node_modules)
+    assert "custom_nodes.comfyui-image-browser" not in ART.expected_node_modules
 
 
 def test_missing_installed_whitelist_entries_are_reported(tmp_path: Path) -> None:

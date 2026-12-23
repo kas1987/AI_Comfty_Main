@@ -91,10 +91,13 @@ ART = RuntimeProfile(
         "DepthAnythingV2Preprocessor",
     ),
     expected_node_modules=(
+        "custom_nodes.websocket_image_save",
         "custom_nodes.ComfyUI-GGUF",
         "custom_nodes.ComfyUI-Pixaroma",
+        "custom_nodes.ComfyUI_PromptManager",
         "custom_nodes.ComfyUI_essentials",
         "custom_nodes.ComfyUI-Impact-Pack",
+        "custom_nodes.ComfyUI-Impact-Subpack",
         "custom_nodes.ComfyUI_UltimateSDUpscale",
         "custom_nodes.comfyui-reactor-node",
         "custom_nodes.Atlas",
@@ -102,6 +105,10 @@ ART = RuntimeProfile(
         "custom_nodes.Chromatic_Nodes",
         "custom_nodes.Chromatic_Photo_Studio",
         "custom_nodes.RedNight_Studio",
+        "custom_nodes.QuietRig-RLY",
+        "custom_nodes.comfyui-krea2edit",
+        "custom_nodes.comfyui-krea2-controlnet",
+        "custom_nodes.ComfyUI-LivePortraitKJ",
         "custom_nodes.moss_image_charref",
         "custom_nodes.comfyui_controlnet_aux",
     ),
@@ -234,7 +241,9 @@ def build_environment(base: dict[str, str] | None = None, profile: RuntimeProfil
     env["PYTHONUTF8"] = "1"
     env["PYTHONIOENCODING"] = "utf-8"
     # Tailscale Serve may present loopback Host while the browser Origin is the tailnet DNS name.
+    # Trust the desktop Self DNS only; suffix remains for older launch env compatibility.
     env.setdefault("COMFYUI_TRUST_TAILNET_SUFFIX", ".tail88a74b.ts.net")
+    env.setdefault("COMFYUI_TRUST_TAILNET_HOSTS", "kspc.tail88a74b.ts.net")
     if profile is not None:
         env.update(dict(profile.environment))
     return env

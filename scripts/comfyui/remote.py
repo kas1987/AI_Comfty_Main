@@ -161,8 +161,9 @@ def probe_loopback_csrf_for_tailnet(origin_host: str, *, port: int = 8188, timeo
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             return resp.status == 200
-    except urllib.error.HTTPError as exc:
-        return exc.code != 403
+    except urllib.error.HTTPError:
+        # 403 is the CSRF reject. Other HTTP errors (404/500/...) are not a pass.
+        return False
     except (urllib.error.URLError, TimeoutError, OSError):
         return False
 
@@ -215,7 +216,7 @@ def probe_remote_comfy(
         if host.endswith(".ts.net") and not probe_loopback_csrf_for_tailnet(host, timeout=timeout):
             http_ok = False
             issues.append(
-                "Loopback CSRF check failed: restart ComfyUI-Art so COMFYUI_TRUST_TAILNET_SUFFIX is applied."
+                "Loopback CSRF check failed: restart ComfyUI-Art so the tailnet CSRF allowlist is applied."
             )
 
     ok = http_ok and (ws_ok is not False)

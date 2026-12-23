@@ -47,7 +47,12 @@ def _load_origin_middleware():
         pytest.skip("ComfyUI-Art/server.py not present (bare clone)")
     source = SERVER_PY.read_text(encoding="utf-8")
     tree = ast.parse(source, filename=str(SERVER_PY))
-    wanted = {"is_loopback", "create_origin_only_middleware"}
+    wanted = {
+        "is_loopback",
+        "_normalize_origin_host",
+        "trusted_tailnet_origin_hosts",
+        "create_origin_only_middleware",
+    }
     nodes = [
         node for node in tree.body
         if isinstance(node, ast.FunctionDef) and node.name in wanted
@@ -82,6 +87,7 @@ def _call(middleware, headers: dict[str, str], method: str = "GET") -> int:
         (".tail88a74b.ts.net", "127.0.0.1:8188", "https://kspc.tail88a74b.ts.net", 200),
         (".tail88a74b.ts.net", "127.0.0.1:8188", "https://kspc.tail88a74b.ts.net:443", 200),
         (".tail88a74b.ts.net", "127.0.0.1:8188", "https://KSPC.TAIL88A74B.TS.NET", 200),
+        (".tail88a74b.ts.net", "127.0.0.1:8188", "https://ks-lap.tail88a74b.ts.net", 403),
         (".tail88a74b.ts.net", "127.0.0.1:8188", "https://evil.ts.net", 403),
         ("tail88a74b.ts.net", "127.0.0.1:8188", "https://eviltail88a74b.ts.net", 403),
         ("", "127.0.0.1:8188", "https://kspc.tail88a74b.ts.net", 403),
@@ -95,6 +101,7 @@ def test_tailnet_origin_csrf_matrix(
     origin: str,
     expected: int,
 ) -> None:
+    monkeypatch.delenv("COMFYUI_TRUST_TAILNET_HOSTS", raising=False)
     if suffix:
         monkeypatch.setenv("COMFYUI_TRUST_TAILNET_SUFFIX", suffix)
     else:
@@ -103,7 +110,17 @@ def test_tailnet_origin_csrf_matrix(
     assert _call(middleware, {"Host": host, "Origin": origin}) == expected
 
 
+def test_tailnet_origin_csrf_exact_hosts_env(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("COMFYUI_TRUST_TAILNET_HOSTS", "kspc.tail88a74b.ts.net")
+    monkeypatch.setenv("COMFYUI_TRUST_TAILNET_SUFFIX", ".tail88a74b.ts.net")
+    middleware = _load_origin_middleware()
+    assert _call(middleware, {"Host": "127.0.0.1:8188", "Origin": "https://kspc.tail88a74b.ts.net"}) == 200
+    assert _call(middleware, {"Host": "127.0.0.1:8188", "Origin": "https://ks-lap.tail88a74b.ts.net"}) == 403
+    assert _call(middleware, {"Host": "127.0.0.1:8188", "Origin": "https://evil.ts.net"}) == 403
+
+
 def test_cross_site_sec_fetch_site_rejected(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv("COMFYUI_TRUST_TAILNET_HOSTS", raising=False)
     monkeypatch.setenv("COMFYUI_TRUST_TAILNET_SUFFIX", ".tail88a74b.ts.net")
     middleware = _load_origin_middleware()
     assert _call(middleware, {"Sec-Fetch-Site": "cross-site"}) == 403
