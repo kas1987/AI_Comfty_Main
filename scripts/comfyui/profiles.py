@@ -114,7 +114,19 @@ ART = RuntimeProfile(
         "RedNight_Studio",
     ),
     enable_manager=False,
-    withheld_packs=("chromatic_guard",),
+    # Installed under ComfyUI-Art/custom_nodes but not sanctioned for Art launch.
+    # 2026-12-23 scan of 86 workflow JSONs (84 UI graphs): none of these packs'
+    # node classes appear. cnr_id/node_versions leftovers are not runtime use.
+    withheld_packs=(
+        "chromatic_guard",
+        "cg-use-everywhere",  # unused: 0/84 UI graphs use Use Everywhere nodes
+        "comfyui-easy-use",  # unused: 0/84 UI graphs use easy* nodes
+        "comfyui-gguf-loader",  # redundant with sanctioned ComfyUI-GGUF; leftover cnr_id on core UNETLoader only
+        "comfyui-kjnodes",  # unused: 0/84 UI graphs; LivePortraitKJ is a separate allowlisted pack
+        "comfyui-starnodes-modelconverter",  # unused converter/lab pack; not a production Art dependency
+        "lds_krea_sampler",  # LoRA Dataset Studio helper; 0 Art workflow graphs reference LDSKrea2PresetSampler
+        "rgthree-comfy",  # unused: 0 rgthree node types; slider graphs only retain node_versions metadata
+    ),
 )
 
 AUDIO = RuntimeProfile(

@@ -202,7 +202,8 @@ def test_art_reports_chromatic_guard_as_withheld() -> None:
     )
 
     assert "chromatic_guard" not in ART.whitelist
-    assert report.warnings == ("withheld by policy: chromatic_guard",)
+    assert report.warnings == tuple(f"withheld by policy: {pack}" for pack in ART.withheld_packs)
+    assert "withheld by policy: chromatic_guard" in report.warnings
 
 
 def test_optional_pack_absence_warns_without_failing_readiness() -> None:
