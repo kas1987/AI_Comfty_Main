@@ -22,7 +22,7 @@ Gallery/profile review uses **Atlas Viewer** (`:8000`). Former Matrix Seeding Hu
 | **LoRA Manager** | Plugin on Art `:8188` when Art is up. No standalone headless starter. |
 | **Atlas Viewer** | http://127.0.0.1:8000 | `D:\.101_Persona_Metadata_Atlas\viewer\api` — uvicorn | Profile + image review (tailnet: `Start_Remote_Review_Stack.ps1`) |
 | **Atlas Calibration Review** | http://127.0.0.1:8765 | `D:\.101_Persona_Metadata_Atlas\.venv\Scripts\python.exe scripts\calibration_review_daemon.py start --slug lolly_gartner` | HITL plate / field-challenge / VLM queue. Loopback only. Stop with `calibration_review_daemon.py stop`. |
-| **Kohya_ss** (char LoRA train) | http://127.0.0.1:7860 | `.00_Starter_BATs\Start_Kohya.bat` | Character LoRA training; datasets → `D:\.003_LoRA_Lab\data\training\`; weights → `Models/loras/Krea2/characters/` — ops: [`../.003_LoRA_Lab/docs/training/`](../.003_LoRA_Lab/docs/training/) |
+| **Kohya_ss** (char LoRA train) | http://127.0.0.1:7860 | `.00_Starter_BATs\Start_Kohya.bat` | Character LoRA training; datasets → `D:\.003_LoRA_Lab\data\training\`; weights → `Models/loras/Krea2/characters/` — ops: [LoRA Lab training guide](file:///D:/.003_LoRA_Lab/docs/training/README.md) |
 
 > **SDXL-era caveat (2026-11-22):** the character-LoRA caption method in
 > `D:\.102_Chromatic_Tele\.70_NSFW_Pipeline\agents\research\2026-10-12-lora-caption-first-pass.md` was researched against
