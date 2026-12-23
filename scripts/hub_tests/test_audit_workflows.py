@@ -16,7 +16,9 @@ if str(SCRIPTS_DIR) not in sys.path:
 import audit_workflows  # noqa: E402
 from audit_workflows import (  # noqa: E402
     apply_fixes,
+    audit_graph,
     fetch_object_info,
+    is_missing_input_fixture,
     is_museum_rel,
     is_production_lane,
     is_template_lane,
@@ -217,3 +219,69 @@ def test_fetch_object_info_unreachable_missing_cache_exits_2(
 
     assert exc_info.value.code == 2
     assert "no cache exists" in capsys.readouterr().err
+
+
+def _write_graph(path: Path, nodes: list[dict]) -> None:
+    path.write_text(json.dumps({"nodes": nodes}), encoding="utf-8")
+
+
+def test_is_missing_input_fixture_only_for_load_image_nodes() -> None:
+    assert is_missing_input_fixture("LoadImage", "image", "pigeon_src.png")
+    assert is_missing_input_fixture("PixaromaLoadImageMini", "image", "Bunny.jpg")
+    assert not is_missing_input_fixture("UNETLoader", "unet_name", "model.safetensors")
+    assert not is_missing_input_fixture("LoadImage", "upload", "image")
+
+
+def test_audit_graph_classifies_missing_loadimage_fixture(tmp_path: Path) -> None:
+    graph_path = tmp_path / "bench.json"
+    _write_graph(
+        graph_path,
+        [{"id": 1, "type": "LoadImage", "widgets_values": ["pigeon_src.png", "image"]}],
+    )
+    object_info = {
+        "LoadImage": {
+            "input": {"required": {"image": [["example.png"], {}]}},
+        }
+    }
+    result = audit_graph(graph_path, object_info, {}, input_root=tmp_path / "input")
+    assert result["verdict"] == "MISSING_INPUT"
+    assert result["errors"] == []
+    assert any("MISSING_INPUT" in message and "pigeon_src.png" in message for message in result["missing_input"])
+
+
+def test_audit_graph_keeps_missing_weight_as_broken(tmp_path: Path) -> None:
+    graph_path = tmp_path / "weight.json"
+    _write_graph(
+        graph_path,
+        [{"id": 2, "type": "UNETLoader", "widgets_values": ["gone.safetensors", "default"]}],
+    )
+    object_info = {
+        "UNETLoader": {
+            "input": {
+                "required": {
+                    "unet_name": [["live.safetensors"], {}],
+                    "weight_dtype": [["default"], {}],
+                }
+            }
+        }
+    }
+    result = audit_graph(graph_path, object_info, {}, input_root=tmp_path / "input")
+    assert result["verdict"] == "BROKEN"
+    assert any("missing weight" in message for message in result["errors"])
+    assert result["missing_input"] == []
+
+
+def test_audit_graph_keeps_unknown_class_as_broken(tmp_path: Path) -> None:
+    graph_path = tmp_path / "unknown.json"
+    _write_graph(graph_path, [{"id": 3, "type": "DefinitelyMissingNode", "widgets_values": []}])
+    result = audit_graph(graph_path, {}, {}, input_root=tmp_path / "input")
+    assert result["verdict"] == "BROKEN"
+    assert any("unknown node class" in message for message in result["errors"])
+
+
+def test_audit_graph_skips_non_ui_json(tmp_path: Path) -> None:
+    graph_path = tmp_path / "RANGES.json"
+    graph_path.write_text(json.dumps({"sliders": []}), encoding="utf-8")
+    result = audit_graph(graph_path, {}, {}, input_root=tmp_path / "input")
+    assert result["verdict"] == "SKIP"
+    assert result["warnings"] == ["not a UI graph"]

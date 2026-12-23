@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 """Audit saved ComfyUI graphs against the live Art runtime.
 
-A saved workflow fails in two ways the ComfyUI sidebar cannot show you:
+A saved workflow fails in ways the ComfyUI sidebar cannot show you:
 
 * a node class the running server does not have (custom node removed or renamed);
 * a combo widget pointing at a file the server no longer lists (weight deleted, LoRA
-  renamed, shelf reorganised).
+  renamed, shelf reorganised);
+* a ``LoadImage`` / ``PixaromaLoadImageMini`` fixture that is not in Art's input
+  listing (``MISSING_INPUT``). That is a missing sample image, not a missing
+  custom-node class or a missing ``.safetensors`` / ``.gguf`` weight.
 
 Both stay silent until you open the graph and see red nodes. This script reads ``/object_info``
 from Art and checks every graph under ``ComfyUI-Art/user/default/workflows`` against it. By default it is **read-only**: it prints a verdict per graph and
@@ -22,10 +25,19 @@ to name the input in the message.
 Art must be up for a live audit. ``--offline`` reuses the cached ``/object_info`` snapshot, but a
 stale cache hides exactly the deletions this script exists to find, so the report says so.
 
+Two JSON files under the workflow root are not UI graphs and stay ``SKIP``:
+``Bench/Sliders/RANGES.json`` (slider-lab sidecar) and
+``Studio/Chromatic_Studio/Aspen_3D_Rig_Demo_API.json`` (API-format export).
+
+The three Bench graphs that currently fail a full audit do so only because their
+sample input images are absent from ``ComfyUI-Art/input``. ``--production``
+already excludes those Bench lanes.
+
 Usage:
     python scripts/audit_workflows.py                     # both roots, verdicts + top findings
     python scripts/audit_workflows.py --root workflows    # one root only
     python scripts/audit_workflows.py --only-broken       # hide the graphs that are fine
+    python scripts/audit_workflows.py --production        # production lanes only
     python scripts/audit_workflows.py --json scripts/artifacts/workflow_audit.json
     python scripts/audit_workflows.py --md scripts/artifacts/workflow_audit.md
     python scripts/audit_workflows.py --offline           # cached /object_info
@@ -41,7 +53,8 @@ a GGUF graph pointed at a ``.safetensors`` needs ``UNETLoader`` plus the ``weigh
 
 Reports belong in ``scripts/artifacts/`` (git-ignored): they are snapshots, not sources.
 
-Exit codes: 0 = every graph loads, 1 = at least one graph is broken, 2 = no snapshot available.
+Exit codes: 0 = every graph loads, 1 = at least one graph is broken or missing a
+required input fixture, 2 = no snapshot available.
 """
 
 from __future__ import annotations
@@ -60,6 +73,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 ART_URL = "http://127.0.0.1:8188"
 WORKFLOW_ROOT = REPO_ROOT / "ComfyUI-Art" / "user" / "default"
 MODELS_ROOT = REPO_ROOT / "Models"
+INPUT_ROOT = REPO_ROOT / "ComfyUI-Art" / "input"
 CACHE_PATH = REPO_ROOT / "scripts" / "artifacts" / "comfy_object_info.json"
 
 DEFAULT_ROOTS = ("workflows",)
@@ -90,6 +104,14 @@ MODE_BYPASS = 4
 
 MODEL_EXT = re.compile(r"\.(safetensors|gguf|ckpt|pt|pth|bin|onnx)$", re.I)
 MODEL_SUFFIXES = {".safetensors", ".gguf", ".ckpt", ".pt", ".pth", ".bin", ".onnx"}
+IMAGE_EXT = re.compile(r"\.(png|jpe?g|webp|bmp|gif|tif?f)$", re.I)
+IMAGE_LOADERS = {
+    "LoadImage",
+    "LoadImageMask",
+    "LoadImageOutput",
+    "PixaromaLoadImageMini",
+}
+IMAGE_INPUT_NAMES = {"image", "image_path"}
 
 # Diffusion-model loaders and the widget slots each expects. The class decides which extensions its
 # ``unet_name`` combo lists, so a graph saved against the GGUF loader cannot be pointed at a
@@ -325,25 +347,51 @@ def resolve_model(value: str, model_type: str | None,
     return "ambiguous", f"{len(same_type)} files share that name ({same_type[0][1]} ...)"
 
 
-def audit_graph(path: Path, object_info: dict, disk: dict[str, list[tuple[str, str]]]) -> dict:
+def is_missing_input_fixture(node_type: str, input_name: str | None, value: str) -> bool:
+    """True when a LoadImage-style combo names a sample file the runtime does not list."""
+    if node_type not in IMAGE_LOADERS:
+        return False
+    if input_name not in IMAGE_INPUT_NAMES:
+        return False
+    return bool(IMAGE_EXT.search(value) or Path(value.replace("/", "\\")).suffix)
+
+
+def input_fixture_detail(value: str, input_root: Path | None) -> str:
+    if input_root is None:
+        return value
+    candidate = input_root / value.replace("/", "\\")
+    if candidate.is_file():
+        return f"{value} (on disk but not in the live input listing)"
+    return f"{value} (not under {input_root})"
+
+
+def audit_graph(
+    path: Path,
+    object_info: dict,
+    disk: dict[str, list[tuple[str, str]]],
+    input_root: Path | None = None,
+) -> dict:
     try:
         graph = json.loads(path.read_text(encoding="utf-8-sig"))
     except (json.JSONDecodeError, UnicodeDecodeError) as exc:
         return {"path": path, "verdict": "BROKEN", "errors": [f"unreadable JSON: {exc}"],
-                "stale": [], "warnings": []}
+                "stale": [], "warnings": [], "missing_input": []}
 
     if not isinstance(graph, dict):
         return {"path": path, "verdict": "BROKEN", "errors": ["top level is not an object"],
-                "stale": [], "warnings": []}
+                "stale": [], "warnings": [], "missing_input": []}
     if "nodes" not in graph and "definitions" not in graph:
         # API-format export or a stray sidecar; still valid JSON, just not an openable graph.
-        return {"path": path, "verdict": "SKIP", "errors": [], "stale": [], "warnings": ["not a UI graph"]}
+        return {"path": path, "verdict": "SKIP", "errors": [], "stale": [],
+                "warnings": ["not a UI graph"], "missing_input": []}
 
     broken: list[str] = []
     stale: list[str] = []
     warnings: list[str] = []
+    missing_input: list[str] = []
     soft: list[str] = []  # findings under muted/bypassed nodes
     internal = subgraph_names(graph)
+    fixtures_root = INPUT_ROOT if input_root is None else input_root
 
     for node in graph_nodes(graph):
         node_type = str(node.get("type") or "")
@@ -385,8 +433,13 @@ def audit_graph(path: Path, object_info: dict, disk: dict[str, list[tuple[str, s
                 continue  # position drifted; the value is still valid somewhere on this class
             if not MODEL_EXT.search(value):
                 if allowed is not None:
-                    (soft if muted else broken).append(
-                        f"{where} {name}: value not offered -- {value}{suffix}")
+                    if is_missing_input_fixture(node_type, name, value):
+                        detail = input_fixture_detail(value, fixtures_root)
+                        (soft if muted else missing_input).append(
+                            f"{where} {name}: MISSING_INPUT -- {detail}{suffix}")
+                    else:
+                        (soft if muted else broken).append(
+                            f"{where} {name}: value not offered -- {value}{suffix}")
                 continue  # free text such as a filename_prefix
             # A weight path: the combo cannot settle it (Chromatic_LoraPicker stores it as a
             # STRING), so resolve the name against the shelves that exist now.
@@ -411,6 +464,8 @@ def audit_graph(path: Path, object_info: dict, disk: dict[str, list[tuple[str, s
 
     if broken:
         verdict = "BROKEN"
+    elif missing_input:
+        verdict = "MISSING_INPUT"
     elif stale:
         verdict = "STALE"
     elif warnings or soft:
@@ -418,7 +473,7 @@ def audit_graph(path: Path, object_info: dict, disk: dict[str, list[tuple[str, s
     else:
         verdict = "OK"
     return {"path": path, "verdict": verdict, "errors": broken + soft,
-            "stale": stale, "warnings": warnings}
+            "stale": stale, "warnings": warnings, "missing_input": missing_input}
 
 
 # -------------------------------------------------------------------------- repair
@@ -773,7 +828,7 @@ def main() -> int:
                             print(f"  fix  {name}/{graph_path.relative_to(root)}\n"
                                   f"         {old}\n"
                                   f"      -> {new}")
-            result = audit_graph(graph_path, object_info, disk)
+            result = audit_graph(graph_path, object_info, disk, input_root=INPUT_ROOT)
             result["root"] = name
             result["rel"] = str(graph_path.relative_to(root))
             results.append(result)
@@ -788,22 +843,28 @@ def main() -> int:
     for root, counts in sorted(by_root.items()):
         print(f"  {root:<16} {sum(counts.values()):>4} graphs    "
               f"OK {counts['OK']:>4}    STALE {counts['STALE']:>3}    "
-              f"BROKEN {counts['BROKEN']:>3}    WARN {counts['WARN']:>3}    "
-              f"SKIP {counts['SKIP']:>2}")
+              f"BROKEN {counts['BROKEN']:>3}    MISSING_INPUT {counts['MISSING_INPUT']:>3}    "
+              f"WARN {counts['WARN']:>3}    SKIP {counts['SKIP']:>2}")
     print("\n  STALE = the weight is on disk but the graph holds the pre-reorg path (repairable)")
     print("  BROKEN = a node class or a weight file does not exist at all (needs a download)")
+    print("  MISSING_INPUT = a LoadImage-style sample file is not in the live input listing")
+    skipped = [r for r in results if r["verdict"] == "SKIP"]
+    if skipped:
+        print("  SKIP = JSON that is not an openable UI graph:")
+        for result in skipped:
+            print(f"        {result['root']}/{result['rel']}")
 
     if not args.only_broken:
         tally: dict[str, int] = defaultdict(int)
         for result in results:
-            for message in result["errors"] + result["stale"] + result["warnings"]:
+            for message in result["errors"] + result.get("missing_input", []) + result["stale"] + result["warnings"]:
                 tally[re.sub(r"#\d+", "#N", message)] += 1
         if tally:
             print("\nmost common findings:")
             for message, count in sorted(tally.items(), key=lambda kv: -kv[1])[:12]:
                 print(f"  {count:>3}x  {message}")
 
-    order = {"BROKEN": 0, "STALE": 1, "WARN": 2}
+    order = {"BROKEN": 0, "MISSING_INPUT": 1, "STALE": 2, "WARN": 3}
     flagged = [r for r in results if r["verdict"] in order]
     if flagged:
         print(f"\n{len(flagged)} graph(s) need attention (broken first):")
@@ -811,11 +872,18 @@ def main() -> int:
             print(f"\n  [{result['verdict']}] {result['root']}/{result['rel']}")
             for message in result["errors"][:8]:
                 print(f"        XX  {message}")
+            for message in result.get("missing_input", [])[:8]:
+                print(f"        MI  {message}")
             for message in result["stale"][:8]:
                 print(f"        ~~  {message}")
             for message in result["warnings"][:8]:
                 print(f"        !!  {message}")
-            hidden = (len(result["errors"]) + len(result["stale"]) + len(result["warnings"])) - 24
+            hidden = (
+                len(result["errors"])
+                + len(result.get("missing_input", []))
+                + len(result["stale"])
+                + len(result["warnings"])
+            ) - 32
             if hidden > 0:
                 print(f"        ..  {hidden} more (use --json for the full list)")
 
@@ -836,17 +904,20 @@ def main() -> int:
                  f"Runtime: {len(object_info)} node classes from `{provenance}`. "
                  f"Weights indexed: {sum(len(v) for v in disk.values())} under `{MODELS_ROOT}`.", "",
                  "`STALE` = the weight is on disk under a different shelf, so the graph holds a "
-                 "pre-reorg path and is repairable. `BROKEN` = the class or the file is absent.", "",
-                 "| Root | Graphs | OK | STALE | BROKEN | WARN | SKIP |",
-                 "|---|---|---|---|---|---|---|"]
+                 "pre-reorg path and is repairable. `BROKEN` = the class or the file is absent. "
+                 "`MISSING_INPUT` = a LoadImage-style sample file is not in the live input listing.", "",
+                 "| Root | Graphs | OK | STALE | BROKEN | MISSING_INPUT | WARN | SKIP |",
+                 "|---|---|---|---|---|---|---|---|"]
         for root, counts in sorted(by_root.items()):
             lines.append(f"| `{root}` | {sum(counts.values())} | {counts['OK']} | "
-                         f"{counts['STALE']} | {counts['BROKEN']} | {counts['WARN']} | {counts['SKIP']} |")
+                         f"{counts['STALE']} | {counts['BROKEN']} | {counts['MISSING_INPUT']} | "
+                         f"{counts['WARN']} | {counts['SKIP']} |")
         lines += ["", "## Graphs needing attention", ""]
         for result in sorted((r for r in results if r["verdict"] in order),
                              key=lambda r: (order[r["verdict"]], r["root"], r["rel"])):
             lines += [f"### `{result['root']}/{result['rel']}` — {result['verdict']}", ""]
             lines += [f"- **broken** {message}" for message in result["errors"]]
+            lines += [f"- **missing input** {message}" for message in result.get("missing_input", [])]
             lines += [f"- _moved_ {message}" for message in result["stale"]]
             lines += [f"- warn {message}" for message in result["warnings"]]
             lines.append("")
@@ -854,10 +925,11 @@ def main() -> int:
         print(f"wrote {out}")
 
     print()
-    print(f"{by_verdict['BROKEN']} broken, {by_verdict['STALE']} stale-path, "
+    print(f"{by_verdict['BROKEN']} broken, {by_verdict['MISSING_INPUT']} missing-input, "
+          f"{by_verdict['STALE']} stale-path, "
           f"{by_verdict['WARN']} warn, {by_verdict['OK']} ok, "
           f"{by_verdict['SKIP']} skipped across {len(results)} files")
-    return 1 if by_verdict["BROKEN"] else 0
+    return 1 if by_verdict["BROKEN"] or by_verdict["MISSING_INPUT"] else 0
 
 
 if __name__ == "__main__":
