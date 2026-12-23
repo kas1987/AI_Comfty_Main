@@ -30,10 +30,10 @@ Rule: **if a doc needs a host path, it cites this file.** Do not restate the inv
 
 | Role | Host | Root | Quants on disk | Weights | GB |
 |---|---|---|---|---:|---:|
-| **Primary (NSFW + photoreal + LoRA stack)** | **Krea-2** | `Models\diffusion_models\Krea-2\` | FP8, GGUF, INT8, NVFP4 | 13 | 146.58 |
+| **Primary (NSFW + photoreal + LoRA stack)** | **Krea-2** | `Models\diffusion_models\Krea-2\` | FP8, GGUF, INT8, NVFP4 | 10 | 114.96 |
 | **Secondary (candid realism + fast ideation)** | **MOSS-Image** | `Models\diffusion_models\MOSS\` | FP8, INT8 ConvRot | 9 | 45.07 |
 
-## Krea-2 — all 13 weights
+## Krea-2 — all 10 live weights (3 archived 2026-12-23)
 
 ComfyUI widget paths are relative to `Models\diffusion_models\`, **single backslash** (a doubled
 separator is an HTTP 400, not a style question):
@@ -53,15 +53,14 @@ for shelf tools.
 | 12.84 | `Krea-2\NSFW\FP8 (native 4070)\GonzalomoRedefinedFp8.safetensors` | no (added 2026-12-18; GonzaLomo + FinePorn v7 merge) |
 | 12.24 | `Krea-2\NSFW\FP8 (native 4070)\Krea2-SAT-DirtyUncut-fp8.safetensors` | no |
 | 12.24 | `Krea-2\NSFW\FP8 (native 4070)\Krea2-Ronin-V1-fp8.safetensors` | no |
-| 12.24 | `Krea-2\NSFW\FP8 (native 4070)\krea2_coloss_turbo_nsfw_fp8_scaled.safetensors` | no |
-| 12.24 | `Krea-2\NSFW\FP8 (native 4070)\Krea2-Serendipity-V3-fp8.safetensors` | no |
 | 11.94 | `Krea-2\NSFW\FP8 (native 4070)\lustify-v10-krea-turbo-fp8.safetensors` | yes — 21 graphs |
 | 7.74 | `Krea-2\NSFW\GGUF\lustifyNSFWCheckpoint_v10Krea2_3002352.gguf` | no |
 | 12.57 | `Krea-2\NSFW\INT\CyberRealistic_Krea2_V4.0_int8_convrot.safetensors` | no (#1 `krea2_xy` speed/quality) |
 | 13.16 | `Krea-2\NSFW\INT\finepornV6TurboNSFW_v6INT8.safetensors` | no (added 2026-12-18; 36–39% faster than V7 NVFP4) |
-| 12.25 | `Krea-2\NSFW\INT\krea2EditSNOFSMerge_v16-int8_convrot.safetensors` | no (added 2026-12-18; v1.6 upgrade over v1.5 NVFP4) |
+| 12.25 | `Krea-2\NSFW\INT\krea2EditSNOFSMerge_v16-int8_convrot.safetensors` | yes — 5 Edit graphs (retained 2026-12-23) |
 | 7.75 | `Krea-2\NSFW\NVFP\FinePorn_V7_NVFP4.safetensors` | no |
-| 7.15 | `Krea-2\NSFW\NVFP\krea2EditSNOFSMerge_v15-nvfp4.safetensors` | yes — 6 graphs |
+
+**Archived 2026-12-23 (`31.63 GB`, reversible):** `krea2EditSNOFSMerge_v15-nvfp4.safetensors` (`7.15 GB`), `krea2_coloss_turbo_nsfw_fp8_scaled.safetensors` (`12.24 GB`), and `Krea2-Serendipity-V3-fp8.safetensors` (`12.24 GB`) moved to `Models\_archive\2026-12-23_retired_krea2\` (`0` live workflows; undo manifest inside).
 
 The same host appears at several quantisations because VRAM headroom, not preference, picks between
 them. The "no" rows are kept seats, not dead weight: three UNET targets cover every live graph, but a

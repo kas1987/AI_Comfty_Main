@@ -29,6 +29,6 @@
 ## Cross-Repo & D:\ Stack Contract
 
 - **Master Matrix:** [`D:\.000_Studio_Brain\10-Repos\Cross_Repo_Contracts.md`](file:///D:/.000_Studio_Brain/10-Repos/Cross_Repo_Contracts.md) (Tier 1 repo code/ADRs win on conflict; mark stale notes `status: stale`).
-- **D:\ Stack & Mutex:** [`C:\Users\kas41\docs\D_STACK_AGENT_SURFACE.md`](file:///C:/Users/kas41/docs/D_STACK_AGENT_SURFACE.md) — run `python -m chromatic_router status` before ComfyUI (`:8188`), LM Studio, or Ollama workloads.
+- **D:\ Stack & Mutex:** [`C:\Users\kas41\docs\D_STACK_AGENT_SURFACE.md`](file:///C:/Users/kas41/docs/D_STACK_AGENT_SURFACE.md) — run `chromatic-router status` (shim → `E:\.000_Repos\Chromatic_Router\.venv\Scripts\python.exe -m chromatic_router`) before ComfyUI (`:8188`), LM Studio, or Ollama workloads. Use `D:\.000_CUI\ComfyUI-Art\.venv\Scripts\python.exe` for CV/ML/torch/pytest; bare `python` is for pure-stdlib gates only (`check_pytest.py` auto-re-execs the Art `.venv` on workstations).
 - **Parallel Agents:** Main checkout = Cursor; parallel/headless work = sibling `.wt/<repo>/<name>` worktree; handoffs → `D:\.000_Studio_Brain\00-Inbox\`.
 - **This Repo's Boundary:** Owns ComfyUI-Art (`:8188`), `Models/`, and `models.db`; `:8791` hub is retired; taxonomy & pipeline DBs live in `D:\.102_Chromatic_Tele`.

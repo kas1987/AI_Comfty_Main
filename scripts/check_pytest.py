@@ -14,6 +14,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import os
 import platform
 import subprocess
 import sys
@@ -190,6 +191,29 @@ def runner_version() -> str:
     return f"python {platform.python_version()} / pytest {pytest_version}"
 
 
+def _preferred_venv_python() -> Path | None:
+    candidate = REPO_ROOT / "ComfyUI-Art" / ".venv" / "Scripts" / "python.exe"
+    return candidate if candidate.is_file() else None
+
+
+def _maybe_reexec_venv(argv: list[str] | None, env: str, no_reexec: bool) -> int | None:
+    if no_reexec or env != "workstation" or os.environ.get("CHECK_PYTEST_NO_REEXEC") == "1":
+        return None
+    target = _preferred_venv_python()
+    if target is None:
+        return None
+    try:
+        if Path(sys.executable).resolve() == target.resolve():
+            return None
+    except OSError:
+        return None
+    print(f"  note: re-exec with {target} (--no-reexec to stay on {sys.executable})")
+    child_env = os.environ.copy()
+    child_env["CHECK_PYTEST_NO_REEXEC"] = "1"
+    args = sys.argv[1:] if argv is None else list(argv)
+    return subprocess.run([str(target), str(Path(__file__).resolve()), *args], env=child_env, check=False).returncode
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Gate every test suite against a failure quarantine.")
     parser.add_argument(
@@ -201,7 +225,13 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--env", default="auto", choices=["auto", "workstation", "clone"])
     parser.add_argument("--record", action="store_true", help="rewrite quarantines from this run")
     parser.add_argument("--allow-stale", action="store_true", help="do not fail on entries that now pass")
+    parser.add_argument("--no-reexec", action="store_true", help="stay on the current Python interpreter")
     args = parser.parse_args(argv)
+
+    env = detect_env(args.env)
+    reexec_rc = _maybe_reexec_venv(argv, env, args.no_reexec)
+    if reexec_rc is not None:
+        return reexec_rc
 
     if not SUITES:
         print(
@@ -212,7 +242,6 @@ def main(argv: list[str] | None = None) -> int:
         print("PASSED — 0 suite(s) configured in runtime hub")
         return 0
 
-    env = detect_env(args.env)
     suites = args.suite or list(SUITES)
 
     print(f"pytest gate — {len(suites)} suite(s), {env} quarantine set")

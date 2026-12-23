@@ -63,6 +63,9 @@ desire, lifestyle, lived, and MBTI.
 | `scripts/rly_identity_lock.py` | Identity-lock census and emit. |
 | `scripts/rly_prompt_alignment.py` | Prompt-alignment census, emit, and validate. |
 | `scripts/hub_tests/test_rly_character_profile.py` | Hermetic profile tests. |
+| `scripts/rly_bust_render_kernel.py` | Shared still convert / patch / render / manifest kernel. ADR 0041–0043. |
+| `scripts/rly_identity_eval.py` | Cached ArcFace identity evaluator. ADR 0043. |
+| `scripts/rly_xy_matrix.py` | Schema-driven XY matrix HTML builder. ADR 0043. |
 
 ## Cookbook
 
@@ -278,6 +281,25 @@ The user accepted these as ordinary population patterns.
 | Christine | look differs | Author look is Northern European. Working voice is Seoul English with learned Korean. |
 | Trinity, Taliya, Marisol | look differs | Bio and accent follow the lived origin. Coarse card labels such as `latin american` stay on the frozen card and are noted. |
 
+## 2026-12-23 still-recipe diagnosis
+
+Measured 2026-12-23. ADR [`0043`](../adr/0043-rly-still-recipe-knobs-identity-eval-and-xy-matrix.md) records the kernel knobs. Host selection and recipe default stay **Proposed**.
+
+Same-woman leakage on the production stills had four compounding causes:
+
+1. Four active cards (`Chelsea`, `Cora`, `Raegan`, `Steph`) had no `author/01.jpg`. The old plate resolver skipped them (`plate_abstained=True`, `loras=[]`), so those stills rendered un-LoRA'd base weights.
+2. Live RLY LoRAs carry **64** `txtfusion` tensors. Production graphs left `include_text_layers=False`, so those 64 tensors were dropped (416/512 loaded).
+3. Zone defaults stayed at arm A: `Z1=0` and `Z5=0.2` (`(0.0, 0.8, 1.0, 1.0, 0.2)`).
+4. Every bust lane reused the fixed seed `104100`.
+
+Thirty-six `RLY_Thot/*/author/*.jpg` files were misnamed `ftyp` MP4 clips. They were renamed to `.mp4` on 2026-12-23. The reverse map is the session-scratch undo manifest `rly_mp4_rename_2026-12-23/rename_manifest_undo.json`.
+
+`.110` ADR `0027` now exposes the still-graph inputs the kernel must pin: `include_text_layers`, `z1_framing`..`z5_finish`, and telemetry `requested_plate` vs resolved `plate`. Plate fallback is `author/` readable stills → `*.preview.jpg` → root `*.jpeg`/`*.jpg`/`*.png`/`*.webp`. `Chromatic_RLYCharacter` defaults stay at the old arm-A values until a matched-base audit signs off.
+
+**Caveat:** the 3-checkpoint Phoenix A/B (`Lomo v50 FP8` / `Lustify v10 FP8` / `CyberRealistic V4 INT8`) is preliminary evidence only. Lomo's `0_no_lora_base` cell used a `Chelsea R1` still rather than a true `strength=0.0` Phoenix render. Host switch and `E` vs `D` lock stay **Proposed** pending a matched-base rerun and iPad eye sign-off. Do not change `MODEL_HOSTS.md` defaults from that A/B.
+
+Promoted hub tools from ADR 0043: `scripts/rly_identity_eval.py` (cached ArcFace eval) and `scripts/rly_xy_matrix.py` (reusable XY matrix HTML). `scripts/rly_bust_render_kernel.py` `patch_rly_still()` now accepts optional `include_text_layers`, `zones`, and `unet_name`.
+
 ## How to use a profile
 
 Read `docs/rly/profiles/{slug}_profile.json`.
@@ -361,7 +383,7 @@ Keep these when the next person extends the roster.
 - No controlled prompt pass has locked the Veil body target. Host wording is in [`host_bust_prompting.md`](host_bust_prompting.md). The adult sandbox for that pass is [`bust_shelf_lab.md`](bust_shelf_lab.md). The shared-prompt adult slice is complete in [`bust_baseline.md`](bust_baseline.md): all 78 active cards rendered large on the same Aspen lab prompt (identity 37 yes / 19 partial / 22 no; `.80_DBs/rly_bust_baseline/rly_bust_baseline.db` synced). Eye reads stay unreviewed. Visual baselines from Atlas band/cup references are in [`atlas_bust_references.md`](atlas_bust_references.md). Four candidate Moss hang files are still in Downloads and unscored.
 - First-run identity prompts are pinned in `prompt_alignments.json` for all 78 active adult cards. The baseline stills are a bust slice, not a locked identity pass.
 - Four cards stay trigger-only on the 78-card adult roster: Chelsea, Cora, Raegan, Steph. Round 2 identity recovery includes 3 of those 4 (`chelsea`, `cora`, `raegan`); `steph` is outside the 41 drifted cards.
-- ADR 0034 and ADR 0035 stay **Proposed** until human HITL. Round 2 is 41/41 identity recovery and 30/30 side-pole sweep. The 57/57 pure-side series is interim portrait `832x1216`. ADR 0041 and ADR 0042 are **Accepted**.
+- ADR 0034 and ADR 0035 stay **Proposed** until human HITL. Round 2 is 41/41 identity recovery and 30/30 side-pole sweep. The 57/57 pure-side series is interim portrait `832x1216`. ADR 0041 and ADR 0042 are **Accepted**. ADR 0043 kernel knobs are in; checkpoint host selection and recipe default (`E` vs `D`) stay **Proposed** pending a matched-base Phoenix rerun and iPad eye sign-off.
 - Annika's trained trigger is `rllyannika`. The filename says `rlyannika`.
 - 31 cards remain identity-lock blocked.
 

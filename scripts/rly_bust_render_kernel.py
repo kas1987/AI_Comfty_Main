@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import math
 import os
 import subprocess
 import tempfile
@@ -10,7 +11,7 @@ import time
 import urllib.error
 import urllib.request
 import warnings
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from copy import deepcopy
 from dataclasses import dataclass
 from glob import escape
@@ -53,6 +54,25 @@ _REQUIRED_STILL_NODES = (
     "SaveImage",
 )
 _PRESERVED_ON_REUSE = ("prompt_id", "elapsed_s", "subject_prompt", "review_status", "lora_strength")
+_IMAGE_SUFFIXES = {".jpg", ".jpeg", ".png", ".webp"}
+_ZONE_INPUTS = ("z1_framing", "z2_pose", "z3_identity", "z4_volume", "z5_finish")
+_FTYP_VIDEO_BRANDS = frozenset(
+    {
+        b"isom",
+        b"iso2",
+        b"mp41",
+        b"mp42",
+        b"qt  ",
+        b"M4V ",
+        b"avc1",
+        b"mp71",
+        b"f4v ",
+        b"3gp4",
+        b"3gp5",
+        b"3g2a",
+        b"3gp6",
+    }
+)
 
 
 @dataclass(frozen=True)
@@ -150,6 +170,93 @@ def convert_rly_still_workflow(
     return converter.convert_path(workflow_path, object_info)
 
 
+def _recipe_knob(recipe: dict[str, Any], key: str, override: Any) -> Any:
+    """Prefer an explicit kwarg; otherwise take a non-None recipe field."""
+    if override is not None:
+        return override
+    value = recipe.get(key)
+    return None if value is None else value
+
+
+def _finite_zone(value: Any, label: str) -> float:
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise RuntimeError(
+            f"RLY zone {label} must be a finite float in [0.0, 2.0], got {value!r}"
+        )
+    number = float(value)
+    if not math.isfinite(number) or number < 0.0 or number > 2.0:
+        raise RuntimeError(
+            f"RLY zone {label} must be a finite float in [0.0, 2.0], got {value!r}"
+        )
+    return number
+
+
+_ZONE_MAPPING_KEYS = frozenset(
+    {f"Z{index}" for index in range(1, 6)} | {f"z{index}" for index in range(1, 6)}
+)
+
+
+def _normalize_zones(
+    zones: Sequence[float] | Mapping[str, float],
+) -> tuple[float, float, float, float, float]:
+    if isinstance(zones, Mapping):
+        extra = [key for key in zones if key not in _ZONE_MAPPING_KEYS]
+        if extra:
+            raise RuntimeError(
+                "RLY zones mapping has unknown keys: "
+                + ", ".join(repr(key) for key in extra)
+            )
+        values: list[float] = []
+        for index in range(1, 6):
+            upper = f"Z{index}"
+            lower = f"z{index}"
+            has_upper = upper in zones
+            has_lower = lower in zones
+            if not has_upper and not has_lower:
+                raise RuntimeError(f"RLY zones mapping is missing {upper}/{lower}")
+            if has_upper and has_lower and zones[upper] != zones[lower]:
+                raise RuntimeError(
+                    f"RLY zones mapping has conflicting {upper} and {lower} values"
+                )
+            raw = zones[upper] if has_upper else zones[lower]
+            values.append(_finite_zone(raw, upper))
+        return (values[0], values[1], values[2], values[3], values[4])
+    if isinstance(zones, (str, bytes)) or not isinstance(zones, Sequence):
+        raise RuntimeError("RLY zones must be a 5-element sequence or a Z1..Z5 mapping")
+    if len(zones) != 5:
+        raise RuntimeError(f"RLY zones sequence must have length 5, got {len(zones)}")
+    normalized = tuple(
+        _finite_zone(value, f"Z{index}") for index, value in enumerate(zones, start=1)
+    )
+    return (normalized[0], normalized[1], normalized[2], normalized[3], normalized[4])
+
+
+def _looks_like_model_path(value: Any) -> bool:
+    if not isinstance(value, str) or not value:
+        return False
+    lowered = value.lower()
+    return ".safetensors" in lowered or ".gguf" in lowered
+
+
+def _normalize_unet_name(unet_name: Any) -> str:
+    if not isinstance(unet_name, str) or not unet_name:
+        raise RuntimeError("unet_name must be a non-empty string")
+    if unet_name != unet_name.strip():
+        raise RuntimeError("unet_name must not have leading or trailing whitespace")
+    if "\\" * 2 in unet_name:
+        raise RuntimeError("unet_name must use single backslashes")
+    if unet_name.startswith("/") or unet_name.startswith("\\"):
+        raise RuntimeError("unet_name must be a relative path")
+    if len(unet_name) >= 2 and unet_name[1] == ":" and unet_name[0].isalpha():
+        raise RuntimeError("unet_name must be a relative path")
+    if Path(unet_name).is_absolute():
+        raise RuntimeError("unet_name must be a relative path")
+    segments = [part for part in unet_name.replace("\\", "/").split("/") if part]
+    if any(part == ".." for part in segments):
+        raise RuntimeError("unet_name must not contain '..' path segments")
+    return unet_name
+
+
 def patch_rly_still(
     prompt: dict[str, Any],
     *,
@@ -158,15 +265,38 @@ def patch_rly_still(
     action: str,
     filename_prefix: str,
     recipe: dict[str, Any],
+    include_text_layers: bool | None = None,
+    zones: Sequence[float] | Mapping[str, float] | None = None,
+    unet_name: str | None = None,
 ) -> dict[str, Any]:
     """Return a patched RLY still graph.
 
-    An optional recipe plate overrides the default. `host`, `clip`, `vae`, and
-    `tools` inputs come from the workflow template and are left untouched.
-    Raises RuntimeError if any required node type or prompt slot is missing.
+    An optional recipe plate overrides the default. Optional `include_text_layers`,
+    `zones`, and `unet_name` may be passed as keyword arguments or supplied on
+    `recipe`. Missing / `None` values leave template and node defaults untouched.
+    `host`, `clip`, `vae`, and `tools` inputs come from the workflow template
+    unless `unet_name` is set. Raises RuntimeError if any required node type or
+    prompt slot is missing, if optional knobs fail validation, or if `unet_name`
+    is set and the graph does not contain exactly one `UNETLoader`.
     """
+    resolved_text_layers = _recipe_knob(recipe, "include_text_layers", include_text_layers)
+    if resolved_text_layers is not None and not isinstance(resolved_text_layers, bool):
+        raise RuntimeError(
+            f"include_text_layers must be a bool, got {resolved_text_layers!r}"
+        )
+    resolved_zones = _recipe_knob(recipe, "zones", zones)
+    normalized_zones = None if resolved_zones is None else _normalize_zones(resolved_zones)
+    resolved_unet = _recipe_knob(recipe, "unet_name", unet_name)
+    if resolved_unet is None:
+        host = recipe.get("host")
+        if _looks_like_model_path(host):
+            resolved_unet = host
+    if resolved_unet is not None:
+        resolved_unet = _normalize_unet_name(resolved_unet)
+
     patched = deepcopy(prompt)
     matched: set[str] = set()
+    unet_nodes: list[dict[str, Any]] = []
     for node in patched.values():
         inputs = node.setdefault("inputs", {})
         class_type = node.get("class_type")
@@ -176,6 +306,11 @@ def patch_rly_still(
                 strength=recipe["lora_strength"],
                 plate=recipe.get("plate", "01.jpg"),
             )
+            if resolved_text_layers is not None:
+                inputs["include_text_layers"] = resolved_text_layers
+            if normalized_zones is not None:
+                for input_name, value in zip(_ZONE_INPUTS, normalized_zones, strict=True):
+                    inputs[input_name] = value
             matched.add("Chromatic_RLYCharacter")
         elif class_type == "Chromatic_PromptSlot":
             slot = inputs.get("slot")
@@ -200,27 +335,119 @@ def patch_rly_still(
         elif class_type == "SaveImage":
             inputs["filename_prefix"] = filename_prefix
             matched.add("SaveImage")
+        elif class_type == "UNETLoader":
+            unet_nodes.append(node)
     missing = [label for label in _REQUIRED_STILL_NODES if label not in matched]
     if missing:
         raise RuntimeError(
             "RLY still graph is missing required node/slot(s): " + ", ".join(missing)
         )
+    if resolved_unet is not None:
+        if len(unet_nodes) != 1:
+            if not unet_nodes:
+                raise RuntimeError("RLY still graph is missing required node: UNETLoader")
+            raise RuntimeError(
+                f"RLY still graph has {len(unet_nodes)} UNETLoader nodes; expected 1"
+            )
+        unet_nodes[0].setdefault("inputs", {})["unet_name"] = resolved_unet
     return patched
 
 
+def _is_ftyp_video(path: Path) -> bool:
+    try:
+        with path.open("rb") as handle:
+            header = handle.read(12)
+    except OSError:
+        return False
+    return len(header) >= 12 and header[4:8] == b"ftyp" and header[8:12] in _FTYP_VIDEO_BRANDS
+
+
+def _is_readable_still(path: Path) -> bool:
+    if not path.is_file() or _is_ftyp_video(path):
+        return False
+    try:
+        with Image.open(path) as image:
+            image.verify()
+        return True
+    except _INVALID_IMAGE:
+        return False
+
+
+def _safe_character_name(name: Any) -> str:
+    if not isinstance(name, str) or not name:
+        raise RuntimeError("character name must be a non-empty string")
+    if "\x00" in name or ".." in name or "/" in name or "\\" in name:
+        raise RuntimeError(f"unsafe character name: {name!r}")
+    if Path(name).name != name:
+        raise RuntimeError(f"unsafe character name: {name!r}")
+    return name
+
+
+def _resolved_under(path: Path, root: Path) -> Path | None:
+    try:
+        resolved = path.resolve()
+        root_resolved = root.resolve()
+    except OSError:
+        return None
+    if not resolved.is_relative_to(root_resolved):
+        return None
+    return resolved
+
+
+def _contained_files(paths: Sequence[Path], root: Path) -> list[Path]:
+    contained: list[Path] = []
+    for path in paths:
+        resolved = _resolved_under(path, root)
+        if resolved is None or not resolved.is_file():
+            continue
+        contained.append(resolved)
+    return contained
+
+
+def _first_readable_name(paths: Sequence[Path], *, root: Path) -> str | None:
+    for path in _contained_files(paths, root):
+        if path.suffix.lower() in _IMAGE_SUFFIXES and _is_readable_still(path):
+            return path.name
+    return None
+
+
 def _first_valid_plate(name: str) -> str:
-    author_dir = _AUTHOR_SHELF / name / "author"
-    if author_dir.is_dir():
-        for path in sorted(author_dir.iterdir()):
-            if path.suffix.lower() in {".jpg", ".jpeg", ".png", ".webp"}:
-                try:
-                    with Image.open(path) as image:
-                        image.verify()
-                    return path.name
-                except _INVALID_IMAGE:
-                    continue
+    safe_name = _safe_character_name(name)
+    char_dir = _AUTHOR_SHELF / safe_name
+    if _resolved_under(char_dir, _AUTHOR_SHELF) is None and char_dir.exists():
+        raise RuntimeError(
+            f"character directory for {safe_name!r} resolves outside the author shelf"
+        )
+    author_dir = char_dir / "author"
+    if author_dir.is_dir() and _resolved_under(author_dir, char_dir) is not None:
+        author_hit = _first_readable_name(sorted(author_dir.iterdir()), root=char_dir)
+        if author_hit is not None:
+            return author_hit
+    if char_dir.is_dir() and _resolved_under(char_dir, _AUTHOR_SHELF) is not None:
+        preview_hit = _first_readable_name(
+            sorted(
+                path
+                for path in char_dir.glob("*.preview.jpg")
+                if path.is_file() and not path.name.endswith(".poster.jpg")
+            ),
+            root=char_dir,
+        )
+        if preview_hit is not None:
+            return preview_hit
+        root_hit = _first_readable_name(
+            sorted(
+                path
+                for path in char_dir.iterdir()
+                if path.is_file()
+                and not path.name.endswith(".preview.jpg")
+                and not path.name.endswith(".poster.jpg")
+            ),
+            root=char_dir,
+        )
+        if root_hit is not None:
+            return root_hit
     warnings.warn(
-        f"No valid author plate found for {name!r} in {author_dir}; falling back to '01.jpg'",
+        f"No valid author plate found for {safe_name!r} in {author_dir}; falling back to '01.jpg'",
         RuntimeWarning,
         stacklevel=2,
     )

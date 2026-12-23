@@ -697,6 +697,231 @@ def test_merge_reused_row_does_not_stamp_overridden_lora_strength() -> None:
     assert mismatched["lora_strength"] == 1.0
 
 
+def _patch_kwargs(render_args):
+    return {key: render_args[key] for key in ("name", "subject", "action", "filename_prefix", "recipe")}
+
+
+def test_patch_omitted_knobs_leave_character_strength_plate_triple(render_args):
+    patched = kernel.patch_rly_still(render_args["base_prompt"], **_patch_kwargs(render_args))
+    assert patched["1"]["inputs"] == {"character": "Ada", "strength": 0.85, "plate": "03.png"}
+    assert "include_text_layers" not in patched["1"]["inputs"]
+    assert "z1_framing" not in patched["1"]["inputs"]
+
+
+def test_patch_include_text_layers_true(render_args):
+    patched = kernel.patch_rly_still(
+        render_args["base_prompt"],
+        **_patch_kwargs(render_args),
+        include_text_layers=True,
+    )
+    assert patched["1"]["inputs"]["include_text_layers"] is True
+    assert patched["1"]["inputs"]["character"] == "Ada"
+    assert patched["1"]["inputs"]["strength"] == 0.85
+    assert patched["1"]["inputs"]["plate"] == "03.png"
+
+
+@pytest.mark.parametrize(
+    "zones,expected",
+    [
+        ((0.75, 0.8, 1.0, 1.0, 0.6), (0.75, 0.8, 1.0, 1.0, 0.6)),
+        (
+            {"Z1": 0.75, "Z2": 0.8, "Z3": 1.0, "Z4": 1.0, "Z5": 0.6},
+            (0.75, 0.8, 1.0, 1.0, 0.6),
+        ),
+        (
+            {"z1": 1.0, "z2": 1.0, "z3": 1.0, "z4": 1.0, "z5": 1.0},
+            (1.0, 1.0, 1.0, 1.0, 1.0),
+        ),
+    ],
+)
+def test_patch_zones_tuple_and_mapping(render_args, zones, expected):
+    patched = kernel.patch_rly_still(
+        render_args["base_prompt"],
+        **_patch_kwargs(render_args),
+        zones=zones,
+    )
+    inputs = patched["1"]["inputs"]
+    assert (
+        inputs["z1_framing"],
+        inputs["z2_pose"],
+        inputs["z3_identity"],
+        inputs["z4_volume"],
+        inputs["z5_finish"],
+    ) == expected
+
+
+@pytest.mark.parametrize(
+    "zones,match",
+    [
+        ((True, 0.8, 1.0, 1.0, 0.2), "finite float"),
+        ((float("nan"), 0.8, 1.0, 1.0, 0.2), "finite float"),
+        ((2.1, 0.8, 1.0, 1.0, 0.2), "finite float"),
+        ((0.0, 0.8, 1.0, 1.0), "length 5"),
+        ({"Z1": True, "Z2": 0.8, "Z3": 1.0, "Z4": 1.0, "Z5": 0.2}, "finite float"),
+        (
+            {"Z1": 0.75, "Z2": 0.8, "Z3": 1.0, "Z4": 1.0, "Z5": 0.6, "Z6": 0.1},
+            "unknown keys",
+        ),
+    ],
+)
+def test_patch_rejects_invalid_zones(render_args, zones, match):
+    with pytest.raises(RuntimeError, match=match):
+        kernel.patch_rly_still(
+            render_args["base_prompt"],
+            **_patch_kwargs(render_args),
+            zones=zones,
+        )
+
+
+def test_patch_unet_name_override_and_rejects_double_backslash(render_args):
+    graph = deepcopy(render_args["base_prompt"])
+    graph["8"] = {
+        "class_type": "UNETLoader",
+        "inputs": {"unet_name": "keep.safetensors", "weight_dtype": "default"},
+    }
+    override = r"Krea-2\NSFW\FP8 (native 4070)\lustify-v10-krea-turbo-fp8.safetensors"
+    patched = kernel.patch_rly_still(
+        graph,
+        **_patch_kwargs(render_args),
+        unet_name=override,
+    )
+    assert patched["8"]["inputs"]["unet_name"] == override
+    assert patched["8"]["inputs"]["weight_dtype"] == "default"
+    with pytest.raises(RuntimeError, match="single backslashes"):
+        kernel.patch_rly_still(
+            graph,
+            **_patch_kwargs(render_args),
+            unet_name=r"Krea-2\\NSFW\\model.safetensors",
+        )
+
+
+def test_patch_missing_unet_loader_fails_loud(render_args):
+    with pytest.raises(RuntimeError, match="UNETLoader"):
+        kernel.patch_rly_still(
+            render_args["base_prompt"],
+            **_patch_kwargs(render_args),
+            unet_name="Krea-2\\host.safetensors",
+        )
+
+
+@pytest.mark.parametrize(
+    "unet_name,match",
+    [
+        (r"..\secret.safetensors", r"\.\."),
+        (r"Krea-2\..\other.safetensors", r"\.\."),
+        (r"C:\Windows\model.safetensors", "relative path"),
+        ("/abs/model.safetensors", "relative path"),
+        (r"\abs\model.safetensors", "relative path"),
+    ],
+)
+def test_patch_rejects_unet_name_traversal(render_args, unet_name, match):
+    graph = deepcopy(render_args["base_prompt"])
+    graph["8"] = {
+        "class_type": "UNETLoader",
+        "inputs": {"unet_name": "keep.safetensors", "weight_dtype": "default"},
+    }
+    with pytest.raises(RuntimeError, match=match):
+        kernel.patch_rly_still(
+            graph,
+            **_patch_kwargs(render_args),
+            unet_name=unet_name,
+        )
+
+
+def test_patch_falls_back_to_recipe_host_only_when_it_is_a_model_path(render_args):
+    graph = deepcopy(render_args["base_prompt"])
+    graph["8"] = {
+        "class_type": "UNETLoader",
+        "inputs": {"unet_name": "keep.safetensors", "weight_dtype": "default"},
+    }
+    live_host = r"Krea-2\NSFW\FP8 (native 4070)\gonzaLomoKrea2_v50_fp8.safetensors"
+    recipe = dict(render_args["recipe"])
+    recipe["host"] = live_host
+    patched = kernel.patch_rly_still(
+        graph,
+        name=render_args["name"],
+        subject=render_args["subject"],
+        action=render_args["action"],
+        filename_prefix=render_args["filename_prefix"],
+        recipe=recipe,
+    )
+    assert patched["8"]["inputs"]["unet_name"] == live_host
+
+    recipe["host"] = "krea2"
+    patched_label = kernel.patch_rly_still(
+        graph,
+        name=render_args["name"],
+        subject=render_args["subject"],
+        action=render_args["action"],
+        filename_prefix=render_args["filename_prefix"],
+        recipe=recipe,
+    )
+    assert patched_label["8"]["inputs"]["unet_name"] == "keep.safetensors"
+
+
+@pytest.mark.parametrize("name", ["..", "../Ada", r"Ada\..\Bea", "Ada/Bea", "Ada\x00"])
+def test_first_valid_plate_rejects_unsafe_character_name(name):
+    with pytest.raises(RuntimeError, match="unsafe character name"):
+        kernel._first_valid_plate(name)
+
+
+def test_first_valid_plate_rejects_symlink_escape(tmp_path, monkeypatch):
+    shelf = tmp_path / "shelf"
+    outside = tmp_path / "outside"
+    outside.mkdir()
+    Image.new("RGB", (4, 4), color="red").save(outside / "leak.jpg", format="JPEG")
+    shelf.mkdir()
+    link = shelf / "Ada"
+    try:
+        link.symlink_to(outside, target_is_directory=True)
+    except OSError:
+        pytest.skip("directory symlinks are not available")
+    monkeypatch.setattr(kernel, "_AUTHOR_SHELF", shelf)
+    with pytest.raises(RuntimeError, match="outside the author shelf"):
+        kernel._first_valid_plate("Ada")
+
+
+def test_first_valid_plate_skips_author_file_symlink_escape(tmp_path, monkeypatch):
+    shelf = tmp_path / "shelf"
+    author = shelf / "Ada" / "author"
+    author.mkdir(parents=True)
+    outside = tmp_path / "outside.jpg"
+    Image.new("RGB", (4, 4), color="red").save(outside, format="JPEG")
+    link = author / "01.jpg"
+    try:
+        link.symlink_to(outside)
+    except OSError:
+        pytest.skip("file symlinks are not available")
+    Image.new("RGB", (4, 4), color="navy").save(author / "02.jpg", format="JPEG")
+    monkeypatch.setattr(kernel, "_AUTHOR_SHELF", shelf)
+    assert kernel._first_valid_plate("Ada") == "02.jpg"
+
+
+@pytest.mark.parametrize("brand", [b"3g2a", b"3gp6"])
+def test_first_valid_plate_skips_extra_video_brands(tmp_path, monkeypatch, brand):
+    shelf = tmp_path / "shelf"
+    folder = shelf / "Chelsea"
+    author = folder / "author"
+    author.mkdir(parents=True)
+    (author / "01.jpg").write_bytes(b"\x00\x00\x00\x18ftyp" + brand + b"\x00" * 32)
+    root_still = folder / "fallback.jpeg"
+    Image.new("RGB", (4, 4), color="navy").save(root_still, format="JPEG")
+    monkeypatch.setattr(kernel, "_AUTHOR_SHELF", shelf)
+    assert kernel._first_valid_plate("Chelsea") == root_still.name
+
+
+def test_first_valid_plate_skips_ftypisom_mp4_and_falls_back_to_root_jpeg(tmp_path, monkeypatch):
+    shelf = tmp_path / "shelf"
+    folder = shelf / "Chelsea"
+    author = folder / "author"
+    author.mkdir(parents=True)
+    (author / "01.jpg").write_bytes(b"\x00\x00\x00\x18ftypisom" + b"\x00" * 32)
+    root_still = folder / "RLY-thot_shot-KREA2-chelsea-v1-trigger-rlychelsea.jpeg"
+    Image.new("RGB", (4, 4), color="navy").save(root_still, format="JPEG")
+    monkeypatch.setattr(kernel, "_AUTHOR_SHELF", shelf)
+    assert kernel._first_valid_plate("Chelsea") == root_still.name
+
+
 def test_real_converter_path_converts_minimal_ui_graph(tmp_path):
     assert kernel._CONVERTER_PATH.is_file()
     assert kernel._CONVERTER_PATH.name == "workflow_ui_to_api.py"
@@ -731,3 +956,14 @@ def test_real_converter_path_converts_minimal_ui_graph(tmp_path):
     prompt = kernel.convert_rly_still_workflow(workflow, object_info=object_info)
     assert prompt["1"]["class_type"] == "SaveImage"
     assert prompt["1"]["inputs"]["filename_prefix"] == "smoke"
+
+
+def test_contained_files_returns_resolved_canonical_paths(tmp_path):
+    root = tmp_path / "shelf"
+    sub = root / "sub"
+    sub.mkdir(parents=True)
+    real = root / "01.jpg"
+    real.write_bytes(b"ok")
+    traversal = sub / ".." / "01.jpg"
+    contained = kernel._contained_files([traversal], root)
+    assert contained == [real.resolve()]
