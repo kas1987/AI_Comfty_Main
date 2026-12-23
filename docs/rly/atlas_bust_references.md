@@ -14,12 +14,14 @@ full C or D. Measurement math stays on Atlas.
 |---|---|---|
 | Declared band, cup, natural tissue | Yes | Atlas `CHARACTER_PROFILE.v2.json` |
 | Visual comparison plates | Starter set only | catalog `starter_plates` |
-| CBA shortlist and overlays | `lolly_gartner` only | Atlas derived CBA files |
+| CBA shortlist | Yes, all 6 primaries | `metadata/derived/cba_anchor_shortlist_v1.csv` (verified 2026-12-23) |
 | Body locks | No | `CHARACTER_LOCKS.json` absent on the C/D primaries |
 | Stage 1 mathematical baseline | No | no Stage 1 verdict on disk |
 
 `lane_review/Ptosis` is an ungraded pool. Do not open that folder and treat
-the first file as a C or D lock.
+the first file as a C or D lock. `eufrat` now has `lane_review/` (`Act`,
+`Face`, `Ptosis` with 128 files as of 2026-12-23); that folder is still
+ungraded.
 
 ## Commands
 
@@ -53,7 +55,7 @@ Use natural C and D only.
 | 32C | `rahyndee_james` | smaller band, full C (`eliza_ibarra` excluded from primary and new training sets) |
 | 32D | `whitney_westgate` | smaller band, full D |
 | 34C | `gloria_sol` | mid band, full C; Gate 0 `single_era_natural` |
-| 34D | `lolly_gartner` | mid band, full D; CBA corpus already on disk |
+| 34D | `lolly_gartner` | mid band, full D; CBA shortlist on disk with the other five primaries |
 | 36C | `eufrat` | larger band, full C |
 | 36D | `marry_queen` | larger band, full D |
 

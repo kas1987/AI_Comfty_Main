@@ -20,7 +20,7 @@ Hypothesis: restoring the **sanitized author-card `appearance_clause`** (hair, e
 | `soleil` | blonde / green eyes | `no` (14% R1 green-eye hold rate) | **Recovered** — blonde hair, green eyes, natural heavy hang |
 | `melanie` | blonde / green eyes | `no` | **Recovered** — blonde hair, green eyes, natural heavy hang |
 
-**Remaining unverified in morning queue:** full 41-card human eye pass (especially the 3 trigger-only cards `chelsea`, `cora`, `raegan` marked `is_trigger_only: true` with no fabricated descriptors).
+**Remaining unverified in morning queue:** full 41-card human eye pass (especially the **3 of 4 roster trigger-only cards** `chelsea`, `cora`, `raegan` marked `is_trigger_only: true` with no fabricated descriptors). `steph` is the fourth trigger-only card on the 78-card adult roster and is **not** in this drifted 41.
 
 ## 2. Lean-Side Anchor Sweep (`30/30` rendered — ADR 0035 test)
 

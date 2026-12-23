@@ -24,6 +24,8 @@ Measured 2026-12-22 on this workstation:
   Other checked C/D primaries had zero keepers.
 - Stage 1 verdict files were absent. Human labels held one `lolly_gartner` reject.
 
+> **Roster note (2026-12-23):** commit `d3789ca` promoted `rahyndee_james` to 32C primary and excluded `eliza_ibarra` from primary and new training sets. The 2026-12-22 census above is the historical snapshot from the original decision date.
+
 ADR 0004 keeps measurement math on `.101`. This hub may name declared band
 and cup, stage plates, and render a comparison sheet. It may not compute a
 bust metric or copy a sibling threshold.

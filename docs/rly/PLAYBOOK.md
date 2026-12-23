@@ -55,6 +55,8 @@ desire, lifestyle, lived, and MBTI.
 | `docs/rly/prompt_alignments.json` | First-run identity prompts for all 78 active adult LoRAs. |
 | `docs/rly/bust_shelf_lab.md` | Sandbox process for C / D cup, hang, pole, and IMF prompting. |
 | `docs/rly/bust_baseline.md` | Shared-prompt adult bust baseline ledger and eye reads. |
+| `docs/rly/bust_round2/` | Round 2 identity-recovery and side-pole sweep manifests and summary. |
+| `docs/rly/bust_side_series/` | Matched pure-side 3-posture series manifests and summary. |
 | `docs/rly/population_alignment.md` | Holistic 78-card body-hypothesis, look-drift, and psychometric alignment report. |
 | `docs/rly/atlas_bust_references.md` | Atlas band/cup visual baselines for adult RLY bust comparison. |
 | `scripts/rly_character_profile.py` | Validate, emit, author. |
@@ -248,7 +250,20 @@ Measured 2026-12-21 after ADR 0022.
 | Review | 78 active still `unreviewed` |
 | Identity locks | 47 ready, 31 blocked (4 under-21 archived) |
 | Bust baseline (Round 1) | 78/78 rendered & eye-read: 78 large (56 larger, 18 held, 4 null); identity 37 yes / 19 partial / 22 no |
+| Bust Round 2 | 41/41 identity recovery, 30/30 side-pole sweep; all `review_status: unreviewed` |
+| Pure-side series | 57/57 interim portrait `832x1216` stills; runner now targets `1216x832` for `lean_side` / `all_fours_side` |
+| Atlas 32C primary | `rahyndee_james` (`d3789ca`); `eliza_ibarra` excluded from primary and new training sets |
 | Veil body target | intended natural, large, heavy teardrop; holistic per-character review queued before locking |
+
+## Bust lanes after Round 1
+
+Measured 2026-12-23 on this workstation. Round 1 stays the 78/78 shared-prompt baseline in [`bust_baseline.md`](bust_baseline.md).
+
+- **Round 2** ([`bust_round2/SUMMARY.md`](bust_round2/SUMMARY.md), ADR [`0034`](../adr/0034-rly-bust-baseline-round2-identity-clause-pin.md) / [`0035`](../adr/0035-rly-lean-side-pole-imf-gate-before-body-lock.md), both **Proposed**): `python scripts/rly_bust_round2.py status` reports `identity_recovery 41/41` and `side_pole_sweep 30/30`. Human HITL is still open.
+- **Pure-side series** ([`bust_side_series/SUMMARY.md`](bust_side_series/SUMMARY.md)): `python scripts/rly_bust_side_series.py status` reports `19/19` on `stand_side`, `lean_side`, and `all_fours_side` (`57/57`). Every on-disk PNG is interim portrait `832x1216`. The ADR [`0042`](../adr/0042-rly-bust-kernel-manifest-hardening-and-side-framing.md) runner targets landscape `1216x832` for `lean_side` and `all_fours_side`; `stand_side` stays `832x1216`. Those landscape stills have not been rendered.
+- **Atlas roster** ([`atlas_bust_references.md`](atlas_bust_references.md), commit `d3789ca`): `rahyndee_james` is the 32C primary. `eliza_ibarra` is excluded from primary and new training sets.
+- **Shared kernel:** ADR [`0041`](../adr/0041-rly-shared-bust-render-kernel.md) and ADR [`0042`](../adr/0042-rly-bust-kernel-manifest-hardening-and-side-framing.md) are **Accepted**. ADR 0042 hardens manifest reuse, still-graph patching, and side framing. It does not close 0034 or 0035.
+- **Trigger-only cards:** the 78-card adult roster has **4** trigger-only cards (`Chelsea`, `Cora`, `Raegan`, `Steph`). Round 2 identity recovery covers the 41 drifted cards and therefore only **3 of 4** roster trigger-only cards (`chelsea`, `cora`, `raegan`). `steph` is not in that 41.
 
 ### Allowed visual exceptions
 
@@ -345,7 +360,8 @@ Keep these when the next person extends the roster.
 - No TTS WAVs have been generated from the voice roster.
 - No controlled prompt pass has locked the Veil body target. Host wording is in [`host_bust_prompting.md`](host_bust_prompting.md). The adult sandbox for that pass is [`bust_shelf_lab.md`](bust_shelf_lab.md). The shared-prompt adult slice is complete in [`bust_baseline.md`](bust_baseline.md): all 78 active cards rendered large on the same Aspen lab prompt (identity 37 yes / 19 partial / 22 no; `.80_DBs/rly_bust_baseline/rly_bust_baseline.db` synced). Eye reads stay unreviewed. Visual baselines from Atlas band/cup references are in [`atlas_bust_references.md`](atlas_bust_references.md). Four candidate Moss hang files are still in Downloads and unscored.
 - First-run identity prompts are pinned in `prompt_alignments.json` for all 78 active adult cards. The baseline stills are a bust slice, not a locked identity pass.
-- Four cards stay trigger-only: Chelsea, Cora, Raegan, Steph.
+- Four cards stay trigger-only on the 78-card adult roster: Chelsea, Cora, Raegan, Steph. Round 2 identity recovery includes 3 of those 4 (`chelsea`, `cora`, `raegan`); `steph` is outside the 41 drifted cards.
+- ADR 0034 and ADR 0035 stay **Proposed** until human HITL. Round 2 is 41/41 identity recovery and 30/30 side-pole sweep. The 57/57 pure-side series is interim portrait `832x1216`. ADR 0041 and ADR 0042 are **Accepted**.
 - Annika's trained trigger is `rllyannika`. The filename says `rlyannika`.
 - 31 cards remain identity-lock blocked.
 

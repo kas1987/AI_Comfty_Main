@@ -10,6 +10,8 @@
   - `.101` ADR-0030 `bust_gravity_compliance.py` (`bust_gravity_policy_v1.0`, worktree `t3-cbd6a395-563d3047f494c99b`)
 - **Status:** **`review_status: unreviewed`** pending human sign-off. Zero canon/profile/author-card mutations.
 
+> **2026-12-23 note:** The 57 interim PNGs on disk are all portrait `832x1216`, including `lean_side` and `all_fours_side`. ADR [`0042`](../../adr/0042-rly-bust-kernel-manifest-hardening-and-side-framing.md) updated `scripts/rly_bust_side_series.py` so the next render targets landscape `1216x832` for `lean_side` and `all_fours_side`; `stand_side` stays `832x1216`. Live `lean_side.json` still records nominal `pitch_deg: 30.0` while the rendered action text said “about 40 degrees” and this summary’s eye read observed `~60–75°`. `target_pitch_deg` / `pitch_measured` are absent on the unreviewed manifests. Do not treat the portrait series as the landscape ADR 0042 evidence lane.
+
 ## 1. Per-Posture Pixel Metrics (`n = 19` each, `view = "side"`)
 
 | Metric | `stand_side` (`0°`) | `lean_side` (`30°` decl.) | `all_fours_side` (`90°` decl.) | `bust_gravity_policy_v1.0` Target |
