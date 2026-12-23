@@ -3,14 +3,15 @@
 
 Pure stdlib, read-only. Mirrors the sibling audit in
 ``D:\\.101_Persona_Metadata_Atlas\\scripts\\audit_adrs.py`` so a reader of one
-repository can read the other's table. Checks five invariants across
+repository can read the other's table. Checks six invariants across
 ``docs/adr/[0-9][0-9][0-9][0-9]-*.md``:
 
 1. ``missing_status``: explicit Status header present before the first ``##``.
 2. ``missing_readme_row``: the filename is listed in ``docs/adr/README.md``.
-3. ``missing_artifact``: a backticked ``scripts/`` or ``docs/`` path exists.
+3. ``missing_artifact``: a backticked ``scripts/`` or ``docs/`` path exists (including ``.sql``).
 4. ``asymmetric_supersedes``: a Supersedes target exists and is Superseded.
 5. ``proposed_unsettled``: flag records still in Proposed status (warning).
+6. ``readme_status_drift``: README table row status matches the ADR ``Status:`` header.
 
 Usage:
     python scripts/audit_adrs.py
@@ -33,9 +34,11 @@ HEADER_RE = re.compile(
     r"^\s*(?:[-*]\s*)?(?:\*\*)?([A-Za-z][A-Za-z _-]{1,24}?)(?:\*\*)?\s*:\s*(?:\*\*)?\s*(.+?)\s*$"
 )
 ARTIFACT_RE = re.compile(
-    r"`((?:scripts|docs)/[A-Za-z0-9_./-]+\.(?:py|json|md|ps1|yml))`"
+    r"`((?:scripts|docs)/[A-Za-z0-9_./-]+\.(?:py|json|md|ps1|yml|sql))`"
 )
 ADR_NUM_RE = re.compile(r"\b(?:ADR[ -]?)?(\d{4})\b")
+TABLE_SEP_RE = re.compile(r"^:?-{1,}:?$")
+README_ADR_FILE_RE = re.compile(r"(\d{4}-[A-Za-z0-9._-]+\.md)")
 
 
 def _extract_headers(lines: list[str]) -> dict[str, str]:
@@ -69,8 +72,64 @@ def _extract_artifacts(text: str) -> list[str]:
 def _normalize_status(raw: str | None) -> str | None:
     if not raw:
         return None
-    first = re.split(r"[\s,;—–(]", raw.strip(), maxsplit=1)[0].lower()
+    cleaned = raw.strip().lstrip("(*_`")
+    first = re.split(r"[\s,;—–(:)]", cleaned, maxsplit=1)[0].strip("*_`()").lower()
     return first or None
+
+
+def _extract_readme_rows(readme_text: str) -> tuple[dict[str, str], list[str]]:
+    """Map ADR filename -> status cell text using ONLY the first column of table rows."""
+    rows: dict[str, str] = {}
+    duplicates: list[str] = []
+    lines = readme_text.splitlines()
+    status_col: int | None = None
+    in_table = False
+
+    for i, line in enumerate(lines):
+        stripped = line.strip()
+        if not stripped.startswith("|"):
+            status_col = None
+            in_table = False
+            continue
+
+        cells = [c.strip() for c in stripped.strip("|").split("|")]
+        if all(TABLE_SEP_RE.fullmatch(c) or not c for c in cells):
+            continue
+
+        if not in_table and i + 1 < len(lines):
+            next_stripped = lines[i + 1].strip()
+            if next_stripped.startswith("|"):
+                next_cells = [c.strip() for c in next_stripped.strip("|").split("|")]
+                if next_cells and all(
+                    TABLE_SEP_RE.fullmatch(c) or not c for c in next_cells
+                ):
+                    in_table = True
+                    status_col = next(
+                        (idx for idx, cell in enumerate(cells) if "status" in cell.lower()),
+                        None,
+                    )
+                    continue
+
+        in_table = True
+        if len(cells) < 2:
+            continue
+
+        col_idx = (
+            status_col
+            if status_col is not None and status_col < len(cells)
+            else len(cells) - 1
+        )
+        status_cell = cells[col_idx]
+        # Match ONLY the first (ADR link/file) column so cross-references in summary
+        # cells cannot hijack another ADR's status row.
+        for match in README_ADR_FILE_RE.finditer(cells[0]):
+            fname = match.group(1)
+            if fname in rows:
+                duplicates.append(fname)
+            else:
+                rows[fname] = status_cell
+
+    return rows, sorted(set(duplicates))
 
 
 def parse_adr(path: Path, repo_root: Path) -> dict[str, Any]:
@@ -110,19 +169,40 @@ def audit_adrs(adr_dir: Path, repo_root: Path) -> dict[str, Any]:
     readme_text = (
         readme.read_text(encoding="utf-8", errors="replace") if readme.is_file() else ""
     )
+    readme_rows, duplicate_readme_rows = _extract_readme_rows(readme_text)
     paths = sorted(p for p in adr_dir.glob("[0-9][0-9][0-9][0-9]-*.md") if p.is_file())
     adrs = [parse_adr(p, repo_root) for p in paths]
     by_number = {a["number"]: a for a in adrs}
 
     findings: list[dict[str, str]] = []
+    for dup in duplicate_readme_rows:
+        findings.append({
+            "severity": "error",
+            "adr": dup,
+            "code": "duplicate_readme_row",
+            "message": "file appears in multiple table rows in docs/adr/README.md",
+        })
     for a in adrs:
-        a["in_readme"] = a["file"] in readme_text
+        a["in_readme"] = a["file"] in readme_rows
         if not a["status"]:
             findings.append({"severity": "error", "adr": a["file"], "code": "missing_status",
                              "message": "no explicit Status header before the first ## section"})
         if not a["in_readme"]:
             findings.append({"severity": "error", "adr": a["file"], "code": "missing_readme_row",
                              "message": "file is not listed in docs/adr/README.md"})
+        elif a["status"] and a["file"] in readme_rows:
+            row_status_cell = readme_rows[a["file"]]
+            row_status = _normalize_status(row_status_cell)
+            if row_status != a["status"]:
+                findings.append({
+                    "severity": "error",
+                    "adr": a["file"],
+                    "code": "readme_status_drift",
+                    "message": (
+                        f"Status header is {a['status']!r}, but README row status cell "
+                        f"is {row_status!r} ({row_status_cell!r})"
+                    ),
+                })
         for rel in a["missing_artifacts"]:
             findings.append({"severity": "error", "adr": a["file"], "code": "missing_artifact",
                              "message": f"referenced path does not exist: {rel}"})
