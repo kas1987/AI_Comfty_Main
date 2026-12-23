@@ -1,6 +1,9 @@
 {
   "schema": "rly.atlas_bust_references.v1",
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
+  "excluded": [
+    "eliza_ibarra"
+  ],
   "purpose": "CUI-owned visual comparison roster for adult RLY C/D bust alignment. Atlas owns measurements, CBA, and Stage 1. This file names declared band and cup, not a metric.",
   "atlas_root": "D:/.101_Persona_Metadata_Atlas",
   "gate0_report": "metadata/gate0-verification-report-2026-12-20.json",

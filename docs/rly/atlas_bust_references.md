@@ -1,6 +1,6 @@
 # Atlas bust references for RLY
 
-CUI runbook, 2026-12-22. The roster lives in
+CUI runbook, 2026-12-23. The roster lives in
 [`atlas_bust_references.json`](atlas_bust_references.json). Decision:
 [`docs/adr/0031-rly-atlas-bust-reference-compare.md`](../adr/0031-rly-atlas-bust-reference-compare.md).
 
