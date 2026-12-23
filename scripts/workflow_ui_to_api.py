@@ -215,12 +215,6 @@ class Flattener:
 
             real_target_key = f"{prefix}{target_id}"
             target_node = local_nodes.get(target_id)
-            if target_node and target_node.get("type") in self.subgraphs:
-                # Record as an input into the subgraph instance; nested ingest
-                # already consumed outer_inputs. Keep a link onto the instance
-                # so later conversion can ignore the subgraph node itself.
-                pass
-
             if real_target_key not in self.nodes and target_node and target_node.get("type") in self.subgraphs:
                 # Target is a subgraph instance; inner ingest already wired
                 # outer inputs. Skip emitting a link to the virtual node.
@@ -253,9 +247,6 @@ class Flattener:
         inherited: dict[int, tuple[str, int] | None] | None,
     ) -> dict[int, tuple[str, int] | None]:
         mapping: dict[int, tuple[str, int] | None] = {}
-        parent_by_target = {
-            (lnk["target_id"], lnk["target_slot"]): lnk for lnk in parent_links
-        }
         for slot, inp in enumerate(node.get("inputs") or []):
             link_id = inp.get("link")
             src = None
@@ -271,8 +262,6 @@ class Flattener:
                             src = self._outputs.get((origin_key, origin_slot), (origin_key, origin_slot))
                         break
             mapping[slot] = src
-            # Also key by slot even if unused.
-            _ = parent_by_target
         return mapping
 
 

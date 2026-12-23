@@ -183,12 +183,108 @@ def test_main_render_forwards_overrides(
     assert captured[0]["recipe"]["width"] == 1024
     assert captured[0]["recipe"]["height"] == 768
     assert captured[0]["recipe"]["lora_strength"] == 0.75
+    assert captured[0]["reuse_stem"] == "amelia_lora0p75"
+    assert captured[0]["filename_prefix"] == "rly_bust_side_series/all_fours_side/amelia_lora0p75"
     assert not (tmp_path / "plan.json").exists()
     manifest = json.loads((tmp_path / "all_fours_side.json").read_text(encoding="utf-8"))
     assert manifest["stills"][0]["prompt_id"] == "p-override"
     assert manifest["stills"][0]["width"] == 1024
     assert manifest["stills"][0]["height"] == 768
     assert manifest["stills"][0]["lora_strength"] == 0.75
+
+
+def _png(path: Path, size: tuple[int, int]) -> Path:
+    from PIL import Image
+
+    path.parent.mkdir(parents=True, exist_ok=True)
+    Image.new("RGB", size, color="green").save(path, format="PNG")
+    return path
+
+
+def test_lora_strength_override_does_not_reuse_or_mislabel_default_png(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    media_dir = tmp_path / "media" / "lean_side"
+    default_png = _png(media_dir / "amelia_00001_.png", (1216, 832))
+    out_file = tmp_path / "lean_side.json"
+    out_file.write_text(
+        json.dumps(
+            {
+                "schema": "rly.bust_side_series.run.v1",
+                "posture_id": "lean_side",
+                "view": "side",
+                "cohort": "priority19",
+                "guard": {"router_holder": "idle"},
+                "count": 1,
+                "stills": [
+                    {
+                        "slug": "amelia",
+                        "prompt_id": "ss-1",
+                        "elapsed_s": 15.0,
+                        "review_status": "approved",
+                        "still_path": str(default_png),
+                    }
+                ],
+            }
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(mod, "OUT_DIR", tmp_path)
+    monkeypatch.setattr(mod, "MEDIA_ROOT", tmp_path / "media")
+    monkeypatch.setattr(
+        kernel,
+        "check_comfy_idle",
+        lambda: (_ for _ in ()).throw(RuntimeError("fresh render required")),
+    )
+
+    with pytest.raises(RuntimeError, match="fresh render required"):
+        mod.run_posture("lean_side", only_slug="amelia", lora_strength=0.75)
+
+    reused = kernel._merge_reused_row(
+        {
+            "slug": "amelia",
+            "still_path": str(default_png),
+            "lora_strength": 0.75,
+            "reused": True,
+        },
+        {
+            "slug": "amelia",
+            "prompt_id": "ss-1",
+            "elapsed_s": 15.0,
+            "review_status": "approved",
+            "still_path": str(default_png),
+        },
+    )
+    assert "lora_strength" not in reused
+    assert reused["prompt_id"] == "ss-1"
+    disk = json.loads(out_file.read_text(encoding="utf-8"))
+    assert disk["stills"][0]["prompt_id"] == "ss-1"
+    assert "lora_strength" not in disk["stills"][0]
+
+
+@pytest.mark.parametrize(
+    "kwargs",
+    [
+        {"lora_strength": True, "width": None, "height": None},
+        {"lora_strength": float("nan"), "width": None, "height": None},
+        {"lora_strength": float("inf"), "width": None, "height": None},
+        {"lora_strength": -0.1, "width": None, "height": None},
+        {"lora_strength": 2.1, "width": None, "height": None},
+        {"lora_strength": None, "width": 0, "height": None},
+        {"lora_strength": None, "width": 7, "height": None},
+        {"lora_strength": None, "width": None, "height": -8},
+        {"lora_strength": None, "width": 1024, "height": 1},
+    ],
+)
+def test_validate_overrides_rejects_invalid(kwargs: dict) -> None:
+    with pytest.raises(ValueError):
+        mod._validate_overrides(**kwargs)
+
+
+def test_run_posture_rejects_negative_limit() -> None:
+    with pytest.raises(ValueError, match="limit must be >= 0"):
+        mod.run_posture("stand_side", limit=-1)
 
 
 def test_main_plan_and_show_status(

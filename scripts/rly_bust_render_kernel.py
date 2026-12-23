@@ -443,6 +443,15 @@ def _merge_reused_row(
         for field in _PRESERVED_ON_REUSE:
             if field in existing and (existing[field] is not None or field not in merged):
                 merged[field] = existing[field]
+        # A reused PNG that never recorded lora_strength must not inherit a
+        # newly overridden strength from the current run.
+        if "lora_strength" not in existing:
+            merged.pop("lora_strength", None)
+        elif (
+            "lora_strength" in row
+            and existing.get("lora_strength") != row.get("lora_strength")
+        ):
+            merged["lora_strength"] = existing["lora_strength"]
     if not merged.get("review_status"):
         merged["review_status"] = "unreviewed"
     return merged
@@ -464,9 +473,11 @@ def run_manifest_lane(
 
     Loads any existing JSON array or `{rows_key: [...]}` object from `out_path`
     keyed by `row_key`, calls `render_item(item, existing_row)` for each item,
-    preserves existing `prompt_id`, `elapsed_s`, `subject_prompt`, and
-    `review_status` when `result.reused` is True (defaulting missing
-    `review_status` to `"unreviewed"`), retains untouched existing rows on
+    preserves existing `prompt_id`, `elapsed_s`, `subject_prompt`,
+    `review_status`, and recorded `lora_strength` when `result.reused` is True
+    (defaulting missing `review_status` to `"unreviewed"`; never stamping a
+    new overridden `lora_strength` onto a reused row that lacks one), retains
+    untouched existing rows on
     subset runs (`--slug` / `--limit`), and atomically checkpoints `out_path`
     on new renders or metadata changes. Skips any pre-loop `check_comfy_idle()`
     so pure-reuse runs work offline; per-miss preflight remains inside

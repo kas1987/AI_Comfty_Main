@@ -276,3 +276,56 @@ def test_unreadable_profile_returns_structured_finding(
     assert len(unreadable) == 2
     assert any("slug_32c" in item["message"] for item in unreadable)
     assert any("slug_32d" in item["message"] for item in unreadable)
+
+
+def test_backup_none_is_allowed_non_string_is_rejected() -> None:
+    catalog = _mini_catalog()
+    catalog["cells"][0]["backup"] = None
+    assert not any(
+        item["code"] == "cell_field" and "backup" in item["message"]
+        for item in validate_catalog(catalog, workstation=False)
+    )
+    catalog["cells"][0]["backup"] = 12
+    findings = validate_catalog(catalog, workstation=False)
+    assert any(
+        item["code"] == "cell_field" and "backup must be a string or null" in item["message"]
+        for item in findings
+    )
+
+
+@pytest.mark.parametrize("key,value", [("id", 7), ("slug", ["slug_34d"]), ("cell", 34)])
+def test_starter_plate_id_slug_cell_must_be_strings(key: str, value: object) -> None:
+    catalog = _mini_catalog()
+    catalog["starter_plates"][0][key] = value
+    findings = validate_catalog(catalog, workstation=False)
+    assert any(
+        item["code"] == "plate_field" and f"starter plate {key} must be a string" in item["message"]
+        for item in findings
+    )
+
+
+def test_rly_still_staged_name_collision_is_rejected(tmp_path: Path) -> None:
+    catalog = _mini_catalog()
+    catalog["rly_still"] = {
+        "source": str(tmp_path / "still.png"),
+        "staged_name": "slug_34d_side.jpg",
+    }
+    findings = validate_catalog(catalog, workstation=False)
+    assert any(item["code"] == "duplicate_staged_name" for item in findings)
+
+    src = tmp_path / ".01_Active_Atlas_Profiles" / "slug_34d" / "media" / "images" / "sources" / "pornpics"
+    src.mkdir(parents=True)
+    (src / "side.jpg").write_bytes(b"plate")
+    (tmp_path / "still.png").write_bytes(b"still")
+    with pytest.raises(ValueError, match="duplicate staged_name"):
+        stage(catalog, atlas_root=tmp_path, input_dir=tmp_path / "input")
+
+
+def test_workstation_plate_lookup_skips_non_bare_slug(tmp_path: Path) -> None:
+    catalog = _mini_catalog()
+    catalog["starter_plates"][0]["slug"] = "../escape"
+    for entry in catalog["cells"]:
+        _write_profile(tmp_path, entry["primary"], entry["bra_band"], entry["cup_letter"])
+    findings = validate_catalog(catalog, atlas_root=tmp_path, workstation=True)
+    assert any(item["code"] == "invalid_slug" for item in findings)
+    assert not any(item["code"] == "missing_plate" for item in findings)

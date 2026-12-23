@@ -149,6 +149,17 @@ def build_plan(cohort: str = "priority19") -> dict[str, Any]:
     return plan
 
 
+def _lora_strength_tag(strength: float) -> str:
+    text = format(float(strength), "f").rstrip("0").rstrip(".")
+    return text.replace("-", "m").replace(".", "p")
+
+
+def _reuse_stem_for(slug: str, lora_strength: float, default: float = 1.0) -> str:
+    if float(lora_strength) == float(default):
+        return slug
+    return f"{slug}_lora{_lora_strength_tag(lora_strength)}"
+
+
 def _validate_overrides(
     *,
     lora_strength: float | None,
@@ -193,6 +204,8 @@ def run_posture(
     height: int | None = None,
 ) -> dict[str, Any]:
     _validate_overrides(lora_strength=lora_strength, width=width, height=height)
+    if limit is not None and limit < 0:
+        raise ValueError(f"limit must be >= 0: {limit!r}")
     recipe = load_json(BASE_DIR / "recipe.json")
     plan = build_plan(cohort=cohort)
     is_subset = only_slug is not None or limit is not None
@@ -254,14 +267,15 @@ def run_posture(
         out_dir = MEDIA_ROOT / posture_id
         subject = f"A candid natural-light photograph of {item['appearance_clause_used']}, {item['subject_pose']}"
         action = f"{item['action']} {item['style']}"
+        reuse_stem = _reuse_stem_for(slug, float(eff_lora), float(recipe["lora_strength"]))
         result = render_kernel.render_still(
             name=item["name"],
             subject=subject,
             action=action,
-            filename_prefix=f"rly_bust_side_series/{posture_id}/{slug}",
+            filename_prefix=f"rly_bust_side_series/{posture_id}/{reuse_stem}",
             recipe=item_recipe,
             reuse_dir=out_dir,
-            reuse_stem=slug,
+            reuse_stem=reuse_stem,
             client_id="rly-bust-side-series",
             expected_size=(eff_width, eff_height),
             preflight=_preflight,

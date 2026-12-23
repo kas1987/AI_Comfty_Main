@@ -155,6 +155,8 @@ def run_angle(
     only_slug: str | None = None,
     limit: int | None = None,
 ) -> dict[str, Any]:
+    if limit is not None and limit < 0:
+        raise ValueError(f"limit must be >= 0: {limit!r}")
     recipe = load_json(BASE_DIR / "recipe.json")
     plan = build_plan(cohort=cohort)
     is_subset = only_slug is not None or limit is not None
@@ -163,6 +165,15 @@ def run_angle(
         items = [x for x in items if x["slug"] == only_slug]
     if limit is not None:
         items = items[:limit]
+    if not items:
+        return {
+            "schema": "rly.bust_angles.run.v1",
+            "angle_id": angle_id,
+            "cohort": cohort,
+            "guard": None,
+            "count": 0,
+            "stills": [],
+        }
 
     spec = ANGLE_SPECS[angle_id]
     eff_width = int(spec["width"])

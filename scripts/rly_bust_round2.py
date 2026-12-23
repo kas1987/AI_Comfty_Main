@@ -219,6 +219,8 @@ def _existing_guard(out_path: Path) -> Any:
 
 
 def run_identity_recovery(*, limit: int | None = None, only_slug: str | None = None) -> dict[str, Any]:
+    if limit is not None and limit < 0:
+        raise ValueError(f"limit must be >= 0: {limit!r}")
     recipe = load_json(BASE_DIR / "recipe.json")
     plan = build_plan()
     is_subset = only_slug is not None or limit is not None
@@ -227,6 +229,14 @@ def run_identity_recovery(*, limit: int | None = None, only_slug: str | None = N
         items = [x for x in items if x["slug"] == only_slug]
     if limit is not None:
         items = items[:limit]
+    if not items:
+        return {
+            "schema": "rly.bust_round2.identity_recovery.v1",
+            "recipe_id": RECIPE_V2_ID,
+            "guard": None,
+            "count": 0,
+            "stills": [],
+        }
 
     out_path = ROUND2_DIR / "identity_recovery.json"
     guard_state: dict[str, Any] = {"value": _existing_guard(out_path)}
@@ -268,6 +278,7 @@ def run_identity_recovery(*, limit: int | None = None, only_slug: str | None = N
             reuse_dir=out_dir,
             reuse_stem=slug,
             client_id="rly-bust-round2",
+            expected_size=(int(recipe["width"]), int(recipe["height"])),
             preflight=_preflight,
         )
         if result.reused:
@@ -275,6 +286,7 @@ def run_identity_recovery(*, limit: int | None = None, only_slug: str | None = N
             return {
                 **item,
                 "still_path": str(result.path),
+                "subject_prompt": subject,
                 "reused": True,
             }, result
 
@@ -305,6 +317,8 @@ def run_identity_recovery(*, limit: int | None = None, only_slug: str | None = N
 
 
 def run_side_pole_sweep(*, limit: int | None = None, only_slug: str | None = None) -> dict[str, Any]:
+    if limit is not None and limit < 0:
+        raise ValueError(f"limit must be >= 0: {limit!r}")
     recipe = load_json(BASE_DIR / "recipe.json")
     plan = build_plan()
     is_subset = only_slug is not None or limit is not None
@@ -313,6 +327,14 @@ def run_side_pole_sweep(*, limit: int | None = None, only_slug: str | None = Non
         items = [x for x in items if x["slug"] == only_slug]
     if limit is not None:
         items = items[:limit]
+    if not items:
+        return {
+            "schema": "rly.bust_round2.side_pole_sweep.v1",
+            "recipe_id": SIDE_RECIPE_ID,
+            "guard": None,
+            "count": 0,
+            "stills": [],
+        }
 
     out_path = ROUND2_DIR / "side_pole_sweep.json"
     guard_state: dict[str, Any] = {"value": _existing_guard(out_path)}
@@ -356,6 +378,7 @@ def run_side_pole_sweep(*, limit: int | None = None, only_slug: str | None = Non
             reuse_dir=out_dir,
             reuse_stem=style_id,
             client_id="rly-bust-round2",
+            expected_size=(int(recipe["width"]), int(recipe["height"])),
             preflight=_preflight,
         )
         if result.reused:
@@ -363,6 +386,7 @@ def run_side_pole_sweep(*, limit: int | None = None, only_slug: str | None = Non
             return {
                 **item,
                 "still_path": str(result.path),
+                "subject_prompt": subject,
                 "reused": True,
             }, result
 

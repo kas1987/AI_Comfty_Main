@@ -191,7 +191,9 @@ def validate_catalog(
                     _finding("excluded_slug_referenced", f"{cell!r} primary {primary!r} is excluded")
                 )
         backup = entry.get("backup")
-        if isinstance(backup, str):
+        if backup is not None and not isinstance(backup, str):
+            findings.append(_finding("cell_field", f"{cell!r} backup must be a string or null"))
+        elif isinstance(backup, str):
             if not _is_bare_filename(backup):
                 findings.append(
                     _finding("invalid_slug", f"{cell!r} backup must be a bare slug: {backup!r}")
@@ -240,6 +242,12 @@ def validate_catalog(
         for key in ("id", "slug", "cell", "rel_path", "staged_name"):
             if not plate.get(key):
                 findings.append(_finding("plate_field", f"starter plate missing {key}"))
+        for key in ("id", "slug", "cell"):
+            value = plate.get(key)
+            if value is not None and value != "" and not isinstance(value, str):
+                findings.append(
+                    _finding("plate_field", f"starter plate {key} must be a string: {value!r}")
+                )
         plate_id = plate.get("id")
         if isinstance(plate_id, str) and plate_id:
             if plate_id in seen_ids:
@@ -334,6 +342,15 @@ def validate_catalog(
                         f"rly_still staged_name must be a bare filename: {raw_staged!r}",
                     )
                 )
+            elif raw_staged in seen_staged:
+                findings.append(
+                    _finding(
+                        "duplicate_staged_name",
+                        f"duplicate staged_name {raw_staged!r}",
+                    )
+                )
+            else:
+                seen_staged.add(raw_staged)
 
     if not workstation:
         return findings
@@ -400,7 +417,7 @@ def validate_catalog(
             continue
         slug = plate.get("slug")
         rel_path = plate.get("rel_path")
-        if not isinstance(slug, str) or not slug or not _is_safe_rel_path(rel_path):
+        if not _is_bare_filename(slug) or not _is_safe_rel_path(rel_path):
             continue
         slug_dir = (root / ".01_Active_Atlas_Profiles" / slug).resolve()
         path = plate_path(root, slug, str(rel_path))
@@ -470,6 +487,7 @@ def stage(
     }
     input_dir.mkdir(parents=True, exist_ok=True)
     written: list[Path] = []
+    seen_staged: set[str] = set()
     for plate in catalog.get("starter_plates") or []:
         slug = plate.get("slug")
         rel_path = plate.get("rel_path")
@@ -482,6 +500,9 @@ def stage(
             raise ValueError(f"starter plate rel_path escapes slug directory: {rel_path!r}")
         if not _is_bare_filename(staged_name):
             raise ValueError(f"starter plate staged_name must be a bare filename: {staged_name!r}")
+        if staged_name in seen_staged:
+            raise ValueError(f"duplicate staged_name {staged_name!r}")
+        seen_staged.add(staged_name)
         slug_dir = (root / ".01_Active_Atlas_Profiles" / slug).resolve()
         src = plate_path(root, slug, rel_path)
         src.resolve().relative_to(slug_dir)
@@ -498,6 +519,9 @@ def stage(
             raise ValueError("rly_still.source must be a non-empty string")
         if not _is_bare_filename(staged_name):
             raise ValueError(f"rly_still.staged_name must be a bare filename: {staged_name!r}")
+        if staged_name in seen_staged:
+            raise ValueError(f"duplicate staged_name {staged_name!r}")
+        seen_staged.add(str(staged_name))
         source = Path(source_str)
         if not source.is_file():
             raise FileNotFoundError(source)

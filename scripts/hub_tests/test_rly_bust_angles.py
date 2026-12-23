@@ -110,3 +110,23 @@ def test_run_angle_uses_manifest_lane_and_expected_size(
     assert res["stills"][0]["elapsed_s"] == 11.2
     assert res["stills"][0]["review_status"] == "approved"
     assert json.loads(plan_file.read_text(encoding="utf-8")) == {"sentinel": True}
+
+
+def test_run_angle_bails_early_when_no_items(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(mod, "ANGLES_DIR", tmp_path)
+    monkeypatch.setattr(
+        kernel,
+        "render_still",
+        lambda **kwargs: (_ for _ in ()).throw(AssertionError("render_still should not be called")),
+    )
+    res = mod.run_angle("standing_3q", only_slug="nonexistent-slug")
+    assert res["count"] == 0
+    assert res["stills"] == []
+    assert not list(tmp_path.iterdir())
+
+
+def test_run_angle_rejects_negative_limit() -> None:
+    with pytest.raises(ValueError, match="limit must be >= 0"):
+        mod.run_angle("standing_3q", limit=-1)

@@ -7,6 +7,8 @@
 - **Integrity:** `38/38` rendered (`19/19` `all_fours_side3q`, `19/19` `standing_3q`), **`38/38` valid PNGs** (`PIL.Image.verify()`).
 - **Status:** **all `review_status: unreviewed`** pending morning human sign-off. Zero canon/profile/author-card mutations. Does not edit the `2026-12-21T2311` still-pass analysis.
 
+> **2026-12-23 portrait-interim note:** The 19 existing `all_fours_side3q` PNGs on disk are portrait `832x1216`. ADR [`0042`](../../adr/0042-rly-bust-kernel-manifest-hardening-and-side-framing.md) updated `scripts/rly_bust_angles.py` so the next render targets landscape `expected_size=(1216, 832)` for `all_fours_side3q`; `standing_3q` stays `832x1216`. The new runner skips those 19 portrait stills until a Phase 2 landscape re-render. Treat the portrait `all_fours_side3q` series as interim evidence, separate from the landscape ADR 0042 lane.
+
 ## 3-Angle Gravity Correlation Matrix
 
 Combined with Round 1/2 `lean:front`, every card in this cohort now has a **3-point gravity series** on the same host and seed:

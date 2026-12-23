@@ -674,3 +674,60 @@ def test_run_manifest_lane_midway_failure_preserves_prior_checkpoint(tmp_path):
     assert json.loads(out_path.read_text(encoding="utf-8")) == [
         {"name": "Ada", "prompt_id": "p-1", "elapsed_s": 3.0, "review_status": "unreviewed"}
     ]
+
+
+def test_merge_reused_row_does_not_stamp_overridden_lora_strength() -> None:
+    unlabeled = kernel._merge_reused_row(
+        {"slug": "ada", "lora_strength": 0.75, "reused": True},
+        {"slug": "ada", "prompt_id": "p-1", "elapsed_s": 4.0, "review_status": "approved"},
+    )
+    assert "lora_strength" not in unlabeled
+    assert unlabeled["prompt_id"] == "p-1"
+
+    mismatched = kernel._merge_reused_row(
+        {"slug": "ada", "lora_strength": 0.75, "reused": True},
+        {
+            "slug": "ada",
+            "prompt_id": "p-1",
+            "elapsed_s": 4.0,
+            "review_status": "approved",
+            "lora_strength": 1.0,
+        },
+    )
+    assert mismatched["lora_strength"] == 1.0
+
+
+def test_real_converter_path_converts_minimal_ui_graph(tmp_path):
+    assert kernel._CONVERTER_PATH.is_file()
+    assert kernel._CONVERTER_PATH.name == "workflow_ui_to_api.py"
+    workflow = tmp_path / "minimal_ui.json"
+    workflow.write_text(
+        json.dumps(
+            {
+                "nodes": [
+                    {
+                        "id": 1,
+                        "type": "SaveImage",
+                        "inputs": [{"name": "images", "type": "IMAGE", "link": None}],
+                        "outputs": [],
+                        "widgets_values": ["smoke"],
+                    }
+                ],
+                "links": [],
+            }
+        ),
+        encoding="utf-8",
+    )
+    object_info = {
+        "SaveImage": {
+            "input": {
+                "required": {
+                    "images": ["IMAGE"],
+                    "filename_prefix": ["STRING", {"default": "ComfyUI"}],
+                }
+            }
+        }
+    }
+    prompt = kernel.convert_rly_still_workflow(workflow, object_info=object_info)
+    assert prompt["1"]["class_type"] == "SaveImage"
+    assert prompt["1"]["inputs"]["filename_prefix"] == "smoke"

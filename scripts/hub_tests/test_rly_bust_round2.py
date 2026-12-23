@@ -210,20 +210,24 @@ def test_run_identity_recovery_uses_manifest_lane_and_guards_plan(
         "check_comfy_idle",
         lambda: (_ for _ in ()).throw(AssertionError("check_comfy_idle should not run on pure reuse")),
     )
-    monkeypatch.setattr(
-        kernel,
-        "render_still",
-        lambda **kwargs: kernel.StillResult(
+    calls: list[dict] = []
+
+    def fake_render_still(**kwargs):
+        calls.append(kwargs)
+        return kernel.StillResult(
             kwargs["name"],
             tmp_path / "media" / f"{kwargs['reuse_stem']}_00001_.png",
             None,
             reused=True,
             elapsed_s=0.0,
             verified=True,
-        ),
-    )
+        )
+
+    monkeypatch.setattr(kernel, "render_still", fake_render_still)
 
     res = round2.run_identity_recovery(only_slug="amara")
+    assert len(calls) == 1
+    assert calls[0]["expected_size"] == (832, 1216)
     assert res["guard"] == {"router_holder": "idle"}
     assert res["count"] == 2
     by_slug = {row["slug"]: row for row in res["stills"]}
@@ -285,20 +289,24 @@ def test_run_side_pole_sweep_preserves_metadata_on_reuse(
         "check_comfy_idle",
         lambda: (_ for _ in ()).throw(AssertionError("check_comfy_idle should not run on pure reuse")),
     )
-    monkeypatch.setattr(
-        kernel,
-        "render_still",
-        lambda **kwargs: kernel.StillResult(
+    calls: list[dict] = []
+
+    def fake_render_still(**kwargs):
+        calls.append(kwargs)
+        return kernel.StillResult(
             kwargs["name"],
             tmp_path / "media" / "house_00001_.png",
             None,
             reused=True,
             elapsed_s=0.0,
             verified=True,
-        ),
-    )
+        )
+
+    monkeypatch.setattr(kernel, "render_still", fake_render_still)
 
     res = round2.run_side_pole_sweep(limit=1)
+    assert len(calls) == 1
+    assert calls[0]["expected_size"] == (832, 1216)
     assert res["guard"] == {"router_holder": "comfy"}
     assert res["stills"][0]["prompt_id"] == "sp-1"
     assert res["stills"][0]["elapsed_s"] == 8.0
@@ -328,3 +336,60 @@ def test_status_preserves_plan(
         assert plan_path.stat().st_mtime_ns == original_mtime
     else:
         assert not list(tmp_path.iterdir())
+
+
+def test_round2_bails_early_when_no_items(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(round2, "ROUND2_DIR", tmp_path)
+    monkeypatch.setattr(
+        kernel,
+        "render_still",
+        lambda **kwargs: (_ for _ in ()).throw(AssertionError("render_still should not be called")),
+    )
+    ir = round2.run_identity_recovery(only_slug="nonexistent-slug")
+    sp = round2.run_side_pole_sweep(only_slug="nonexistent-slug")
+    assert ir["count"] == 0 and ir["stills"] == []
+    assert sp["count"] == 0 and sp["stills"] == []
+    assert not list(tmp_path.iterdir())
+
+
+def test_round2_rejects_negative_limit() -> None:
+    with pytest.raises(ValueError, match="limit must be >= 0"):
+        round2.run_identity_recovery(limit=-1)
+    with pytest.raises(ValueError, match="limit must be >= 0"):
+        round2.run_side_pole_sweep(limit=-1)
+
+
+def test_reused_row_includes_subject_prompt_when_existing_lacks_it(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    fake_plan = {
+        "schema": "rly.bust_round2.plan.v1",
+        "identity_recovery": [
+            {
+                "slug": "amara",
+                "name": "Amara",
+                "trigger": "rlyamara",
+                "appearance_clause_used": "glasses, classic oval face",
+            }
+        ],
+        "side_pole_sweep": [],
+    }
+    monkeypatch.setattr(round2, "ROUND2_DIR", tmp_path)
+    monkeypatch.setattr(round2, "MEDIA_ROOT", tmp_path / "media")
+    monkeypatch.setattr(round2, "build_plan", lambda: fake_plan)
+    monkeypatch.setattr(
+        kernel,
+        "render_still",
+        lambda **kwargs: kernel.StillResult(
+            kwargs["name"],
+            tmp_path / "media" / "amara_00001_.png",
+            None,
+            reused=True,
+            elapsed_s=0.0,
+            verified=True,
+        ),
+    )
+    res = round2.run_identity_recovery(only_slug="amara")
+    assert "glasses, classic oval face" in res["stills"][0]["subject_prompt"]
