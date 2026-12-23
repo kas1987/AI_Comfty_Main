@@ -347,15 +347,84 @@ def mae_rgb(path_a: Path, path_b: Path, *, size: tuple[int, int] = MAE_SIZE) -> 
     return _finite_or_none(value)
 
 
-def _embed_path(embed_fn: EmbedFn, path: Path) -> np.ndarray | None:
+def _empty_embed_diag() -> dict[str, Any]:
+    return {
+        "face_count": None,
+        "det_score": None,
+        "fail_reason": None,
+        "error": False,
+    }
+
+
+def _embed_path_detailed(
+    embed_fn: EmbedFn, path: Path
+) -> tuple[np.ndarray | None, dict[str, Any]]:
+    """Embed ``path`` and keep the failure reason instead of swallowing it."""
+    diag = _empty_embed_diag()
     try:
         raw = embed_fn(Path(path))
-    except Exception:
-        return None
+    except Exception as exc:
+        diag["error"] = True
+        message = str(exc).splitlines()[0] if str(exc) else type(exc).__name__
+        diag["fail_reason"] = f"{type(exc).__name__}: {message}"[:400]
+        return None, diag
+    extra = getattr(embed_fn, "last_diag", None)
+    if isinstance(extra, Mapping):
+        if extra.get("face_count") is not None:
+            try:
+                diag["face_count"] = int(extra["face_count"])
+            except (TypeError, ValueError):
+                diag["face_count"] = None
+        diag["det_score"] = _finite_or_none(extra.get("det_score"))
+        if extra.get("fail_reason"):
+            diag["fail_reason"] = str(extra["fail_reason"])[:400]
+        if extra.get("error"):
+            diag["error"] = True
     vector = _as_vector(raw)
-    if vector is None or not np.all(np.isfinite(vector)):
-        return None
+    if vector is None:
+        if not diag["fail_reason"]:
+            diag["fail_reason"] = "no_face"
+        return None, diag
+    if not np.all(np.isfinite(vector)):
+        diag["error"] = True
+        diag["fail_reason"] = "non_finite_embedding"
+        return None, diag
+    diag["fail_reason"] = None
+    diag["error"] = False
+    return vector, diag
+
+
+def _embed_path(embed_fn: EmbedFn, path: Path) -> np.ndarray | None:
+    vector, _diag = _embed_path_detailed(embed_fn, path)
     return vector
+
+
+def _candidate_identity_fields(
+    embedding: np.ndarray | None,
+    cosine: float | None,
+    diag: Mapping[str, Any],
+) -> dict[str, Any]:
+    if embedding is not None and cosine is not None:
+        status = "scored"
+        fail_reason = None
+    elif diag.get("error"):
+        status = "unscored_error"
+        fail_reason = diag.get("fail_reason") or "embed_error"
+    else:
+        status = "unscored_no_face"
+        fail_reason = diag.get("fail_reason") or "no_face"
+    face_count = diag.get("face_count")
+    if face_count is not None:
+        try:
+            face_count = int(face_count)
+        except (TypeError, ValueError):
+            face_count = None
+    return {
+        "identity_status": status,
+        "face_count": face_count,
+        "det_score": _finite_or_none(diag.get("det_score")),
+        "fail_reason": fail_reason,
+    }
 
 
 def _unit_centroid_ok(centroid: np.ndarray) -> bool:
@@ -496,6 +565,14 @@ def compute_or_load_centroid_record(
                 str(name): _as_vector(vec)
                 for name, vec in dict(cached.get("embeddings") or {}).items()
             }
+            embedded_names = {name for name, vec in embeddings.items() if vec is not None}
+            skipped = cached.get("skipped_author_plates")
+            if not isinstance(skipped, list):
+                skipped = [
+                    {"name": record["name"], "reason": "embed_failed"}
+                    for record in sources
+                    if record["name"] not in embedded_names
+                ]
             meta = {
                 "cache_hit": True,
                 "cache_key": cache_key,
@@ -503,14 +580,22 @@ def compute_or_load_centroid_record(
                 "sources": sources,
                 "embeddings": {name: vec for name, vec in embeddings.items() if vec is not None},
                 "n_embedded": int(cached.get("n_embedded") or len(embeddings)),
+                "skipped_author_plates": skipped,
             }
             return centroid.astype(np.float64), meta
 
     embeddings_map: dict[str, np.ndarray] = {}
     vectors: list[np.ndarray] = []
+    skipped_author_plates: list[dict[str, str]] = []
     for path in iter_author_images(root):
-        vector = _embed_path(embed_fn, path)
+        vector, diag = _embed_path_detailed(embed_fn, path)
         if vector is None:
+            skipped_author_plates.append(
+                {
+                    "name": path.name,
+                    "reason": str(diag.get("fail_reason") or "embed_failed"),
+                }
+            )
             continue
         embeddings_map[path.name] = vector
         vectors.append(vector)
@@ -528,6 +613,7 @@ def compute_or_load_centroid_record(
         "n_embedded": len(vectors),
         "centroid": centroid.tolist(),
         "embeddings": {name: vec.tolist() for name, vec in embeddings_map.items()},
+        "skipped_author_plates": skipped_author_plates,
     }
     if cache_path is not None:
         atomic_write_json(cache_path, record)
@@ -538,12 +624,24 @@ def compute_or_load_centroid_record(
         "sources": sources,
         "embeddings": embeddings_map,
         "n_embedded": len(vectors),
+        "skipped_author_plates": skipped_author_plates,
     }
     return centroid, meta
 
 
 _SLUG_SEP_RE = re.compile(r"[\s_-]+")
-_RESERVED_SCORE_KEYS = frozenset({"cos_auth", "cos_auth_max", "cos_base", "mae_base"})
+_RESERVED_SCORE_KEYS = frozenset(
+    {
+        "cos_auth",
+        "cos_auth_max",
+        "cos_base",
+        "mae_base",
+        "identity_status",
+        "face_count",
+        "det_score",
+        "fail_reason",
+    }
+)
 _PATH_KEYS = ("path", "still_path", "image", "file")
 
 
@@ -701,24 +799,61 @@ def make_insightface_embedder(
     app.prepare(ctx_id=ctx_id, det_size=det_size)
 
     def embed(path: Path) -> np.ndarray | None:
+        embed.last_diag = _empty_embed_diag()
         image_path = Path(path)
         if is_ftyp_video(image_path):
+            embed.last_diag = {
+                "face_count": None,
+                "det_score": None,
+                "fail_reason": "ftyp_video",
+                "error": True,
+            }
             return None
         try:
             with Image.open(image_path) as image:
                 rgb = np.asarray(image.convert("RGB"), dtype=np.uint8)
         except Exception:
+            embed.last_diag = {
+                "face_count": None,
+                "det_score": None,
+                "fail_reason": "unreadable_image",
+                "error": True,
+            }
             return None
         bgr = cv2.cvtColor(rgb, cv2.COLOR_RGB2BGR)
         faces = app.get(bgr)
+        face_count = 0 if not faces else len(faces)
         if not faces:
+            embed.last_diag = {
+                "face_count": 0,
+                "det_score": None,
+                "fail_reason": "no_face",
+                "error": False,
+            }
             return None
         face = max(faces, key=lambda item: (item.bbox[2] - item.bbox[0]) * (item.bbox[3] - item.bbox[1]))
         embedding = getattr(face, "normed_embedding", None)
         if embedding is None:
             embedding = getattr(face, "embedding", None)
-        return _as_vector(embedding)
+        vector = _as_vector(embedding)
+        det_score = _finite_or_none(getattr(face, "det_score", None))
+        if vector is None:
+            embed.last_diag = {
+                "face_count": face_count,
+                "det_score": det_score,
+                "fail_reason": "missing_embedding",
+                "error": True,
+            }
+            return None
+        embed.last_diag = {
+            "face_count": face_count,
+            "det_score": det_score,
+            "fail_reason": None,
+            "error": False,
+        }
+        return vector
 
+    embed.last_diag = _empty_embed_diag()
     return embed
 
 
@@ -768,11 +903,20 @@ def evaluate_images(
 
     rows: list[dict[str, Any]] = []
     for item, path, original in entries:
-        embedding = None if is_ftyp_video(path) else _embed_path(embed_fn, path)
+        if is_ftyp_video(path):
+            embedding, diag = None, {
+                "face_count": None,
+                "det_score": None,
+                "fail_reason": "ftyp_video",
+                "error": True,
+            }
+        else:
+            embedding, diag = _embed_path_detailed(embed_fn, path)
+        cos_auth = cosine_similarity(embedding, centroid)
         row: dict[str, Any] = {
             "id": _item_id(item, path),
             "path": original,
-            "cos_auth": cosine_similarity(embedding, centroid),
+            "cos_auth": cos_auth,
         }
         if author_vectors:
             sims = [
@@ -792,9 +936,15 @@ def evaluate_images(
                     and key not in _RESERVED_SCORE_KEYS
                 ):
                     row[key] = value
+        row.update(_candidate_identity_fields(embedding, cos_auth, diag))
         rows.append(row)
 
-    return {
+    skipped = meta.get("skipped_author_plates")
+    if not isinstance(skipped, list):
+        skipped = []
+    n_author_embedded = int(meta.get("n_embedded") or 0)
+    sources = meta.get("sources") or []
+    report: dict[str, Any] = {
         "schema": "rly.identity_eval.v1",
         "author_dir": str(root),
         "character_key": character_key,
@@ -802,11 +952,14 @@ def evaluate_images(
         "providers": providers,
         "cache_hit": bool(meta.get("cache_hit")),
         "cache_key": meta.get("cache_key"),
-        "n_author_embedded": int(meta.get("n_embedded") or 0),
+        "n_author_embedded": n_author_embedded,
         "centroid_norm": float(np.linalg.norm(centroid)),
         "base_image": str(base_path) if base_path is not None else None,
         "rows": rows,
     }
+    if n_author_embedded < len(sources) or skipped:
+        report["skipped_author_plates"] = skipped
+    return report
 
 
 def _load_items(items_json: Path | None, images: Iterable[str]) -> list[Any]:

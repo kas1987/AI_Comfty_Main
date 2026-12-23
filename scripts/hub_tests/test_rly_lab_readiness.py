@@ -274,6 +274,173 @@ def test_missing_headroom_fails():
     assert relaxed["ok"] is True
 
 
+@pytest.mark.parametrize(
+    "token",
+    ["wet", "wet-slick", "wet look", "glistening", "oiled", "slick", "WET", "Glistening"],
+)
+def test_moisture_tokens_fail_by_default(token):
+    text = f"{CLEAN}, {token} skin"
+    result = rlr.check_prompt_arm_text(text, trained_words=TRAINED)
+    assert result["ok"] is False, result
+    assert any(issue.startswith("forbid:") for issue in result["issues"]), result
+
+
+def test_between_does_not_match_wet():
+    text = f"{CLEAN}, standing between two chairs"
+    result = rlr.check_prompt_arm_text(text, trained_words=TRAINED)
+    assert result["ok"] is True, result
+    assert not any("wet" in issue for issue in result["issues"])
+
+
+def test_wet_look_declared_allows_moisture_tokens():
+    text = f"{CLEAN}, wet look glistening skin"
+    blocked = rlr.check_prompt_arm_text(text, trained_words=TRAINED)
+    assert blocked["ok"] is False
+    allowed = rlr.check_prompt_arm_text(
+        text, trained_words=TRAINED, scene_class="wet_look_declared"
+    )
+    assert allowed["ok"] is True, allowed
+    explicit = rlr.check_prompt_arm_text(
+        f"{CLEAN}, wet hair", trained_words=TRAINED, allow_tokens=["wet"]
+    )
+    assert explicit["ok"] is True, explicit
+
+
+@pytest.mark.parametrize("token", ["windblown", "flyaway", "Windblown"])
+def test_hair_motion_tokens_fail_by_default(token):
+    text = f"{CLEAN}, {token} strands"
+    result = rlr.check_prompt_arm_text(text, trained_words=TRAINED)
+    assert result["ok"] is False, result
+    assert f"forbid:{token.lower()}" in result["issues"]
+
+
+def test_hair_motion_declared_allows_windblown():
+    text = f"{CLEAN}, windblown flyaway strands"
+    blocked = rlr.check_prompt_arm_text(text, trained_words=TRAINED)
+    assert blocked["ok"] is False
+    allowed = rlr.check_prompt_arm_text(
+        text, trained_words=TRAINED, scene_class="hair_motion_declared"
+    )
+    assert allowed["ok"] is True, allowed
+
+
+@pytest.mark.parametrize(
+    "scene_class",
+    [
+        None,
+        "editorial_clothed_studio",
+        "editorial_clothed_white_wall",
+        "glam_chrome_neon",
+        "hang_sheet_bare",
+        "side_profile",
+        "krea2_bust_lab",
+        "krea2_author_lab",
+    ],
+)
+def test_teardrop_forbidden_on_krea2_bust_lab(scene_class):
+    text = f"{CLEAN}, natural teardrop drape"
+    kwargs = {"trained_words": TRAINED}
+    if scene_class is not None:
+        kwargs["scene_class"] = scene_class
+    result = rlr.check_prompt_arm_text(text, **kwargs)
+    assert result["ok"] is False, result
+    assert "forbid:teardrop" in result["issues"]
+
+
+def test_teardrop_allowed_when_explicit_token():
+    text = f"{CLEAN}, natural teardrop drape"
+    result = rlr.check_prompt_arm_text(
+        text, trained_words=TRAINED, allow_tokens=["teardrop"]
+    )
+    assert result["ok"] is True, result
+
+
+def test_hadow_still_fails_with_contamination_lints():
+    text = "phoenix woman soft curls studio portrait headroom, a hadow falls"
+    result = rlr.check_prompt_arm_text(text, trained_words=())
+    assert result["ok"] is False
+    assert "hadow_typo" in result["artifact_flags"]
+
+
+@pytest.mark.parametrize(
+    "token,canonical",
+    [
+        ("wind-blown", "windblown"),
+        ("wind_blown", "windblown"),
+        ("wind blown", "windblown"),
+        ("fly-away", "flyaway"),
+        ("fly_away", "flyaway"),
+        ("tear-drop", "teardrop"),
+        ("tear_drop", "teardrop"),
+        ("slicked", "slick"),
+        ("slicking", "slick"),
+        ("slicks", "slick"),
+        ("glisten", "glistening"),
+        ("glistens", "glistening"),
+        ("glistened", "glistening"),
+        ("wet_look", "wet look"),
+        ("wet-look", "wet look"),
+        ("wet_slick", "wet-slick"),
+        ("wet slick", "wet-slick"),
+    ],
+)
+def test_forbid_separator_and_inflection_variants(token, canonical):
+    text = f"{CLEAN}, {token} skin"
+    result = rlr.check_prompt_arm_text(text, trained_words=TRAINED)
+    assert result["ok"] is False, result
+    assert f"forbid:{canonical}" in result["issues"], result
+
+
+@pytest.mark.parametrize(
+    "token",
+    [
+        "we\u200bt",
+        "we\ufefft",
+        "ｗｅｔ",
+        "w\u0435t",  # Cyrillic e
+    ],
+)
+def test_forbid_unicode_lookalikes_match_wet(token):
+    text = f"{CLEAN}, {token} skin"
+    result = rlr.check_prompt_arm_text(text, trained_words=TRAINED)
+    assert result["ok"] is False, result
+    assert "forbid:wet" in result["issues"], result
+
+
+@pytest.mark.parametrize("token", ["between", "sweet", "slicker"])
+def test_forbid_false_friends_still_pass(token):
+    text = f"{CLEAN}, standing {token} two chairs"
+    result = rlr.check_prompt_arm_text(text, trained_words=TRAINED)
+    assert result["ok"] is True, result
+    assert not any(issue.startswith("forbid:") for issue in result["issues"]), result
+
+
+def test_teardrop_forbidden_on_undeclared_scene_class():
+    text = f"{CLEAN}, natural teardrop drape"
+    result = rlr.check_prompt_arm_text(
+        text, trained_words=TRAINED, scene_class="studio_dry"
+    )
+    assert result["ok"] is False, result
+    assert "forbid:teardrop" in result["issues"]
+
+
+@pytest.mark.parametrize("scene_class", ["non_krea2_legacy", "allow_teardrop"])
+def test_teardrop_allowed_on_explicit_escape_scene(scene_class):
+    text = f"{CLEAN}, natural teardrop drape"
+    result = rlr.check_prompt_arm_text(
+        text, trained_words=TRAINED, scene_class=scene_class
+    )
+    assert result["ok"] is True, result
+
+
+def test_forbid_scan_copy_does_not_mutate_prompt_features():
+    text = f"{CLEAN}, we\u200bt skin"
+    result = rlr.check_prompt_arm_text(text, trained_words=TRAINED)
+    assert result["ok"] is False
+    assert result["word_count"] >= 1
+    assert "forbid:wet" in result["issues"]
+
+
 # ---------------------------------------------------------------------------
 # Import guard + CLI
 # ---------------------------------------------------------------------------
@@ -313,6 +480,16 @@ def test_cli_check_prompt_exit_codes(capsys):
     assert rlr.main(ok_args) == 0
     json.loads(capsys.readouterr().out)
     assert rlr.main(["check-prompt", "--text", "Workflow attached."]) == 2
+    json.loads(capsys.readouterr().out)
+    wet = ["check-prompt", "--text", f"{CLEAN}, wet skin"]
+    for word in TRAINED:
+        wet += ["--trained-word", word]
+    assert rlr.main(wet) == 2
+    wet_ok = json.loads(capsys.readouterr().out)
+    assert wet_ok["ok"] is False
+    assert rlr.main(wet + ["--scene-class", "wet_look_declared"]) == 0
+    json.loads(capsys.readouterr().out)
+    assert rlr.main(wet + ["--allow-token", "wet"]) == 0
     json.loads(capsys.readouterr().out)
 
 

@@ -667,6 +667,8 @@ def test_row_path_preserves_original_string(tmp_path: Path) -> None:
         device="cpu",
     )
     assert report["rows"][0]["path"] == weird
+    assert report["rows"][0]["identity_status"] == "scored"
+    assert report["rows"][0]["fail_reason"] is None
 
 
 def test_strict_path_types_rejected() -> None:
@@ -727,3 +729,102 @@ def test_backslash_forward_slash_paths_agree() -> None:
     assert ident._item_path({"path": "S/A.png", "still_path": "s/a.png"}) == Path("S/A.png")
     with pytest.raises(ValueError, match="conflicting image paths"):
         ident._item_path({"path": "s/a.png", "still_path": "s/b.png"})
+
+
+def test_none_embed_records_unscored_no_face(tmp_path: Path) -> None:
+    author = _author_dir(tmp_path)
+    still = tmp_path / "still.png"
+    _write_rgb(still, (9, 9, 9))
+    embed = CountingEmbedder(
+        {
+            "01.jpg": np.array([1.0, 0.0, 0.0]),
+            "02.jpg": np.array([0.0, 1.0, 0.0]),
+            "still.png": None,
+        }
+    )
+    report = ident.evaluate_images(
+        author, [still], embed_fn=embed, device="cpu", character_key="phoenix"
+    )
+    row = report["rows"][0]
+    assert row["cos_auth"] is None
+    assert row["identity_status"] == "unscored_no_face"
+    assert row["fail_reason"] == "no_face"
+    ident.dumps_strict(report)
+
+
+def test_embed_exception_records_unscored_error(tmp_path: Path) -> None:
+    author = _author_dir(tmp_path)
+    still = tmp_path / "still.png"
+    _write_rgb(still, (9, 9, 9))
+
+    class Boom:
+        def __call__(self, path: Path):
+            name = Path(path).name
+            if name == "still.png":
+                raise RuntimeError("detector exploded")
+            if name == "01.jpg":
+                return np.array([1.0, 0.0, 0.0])
+            if name == "02.jpg":
+                return np.array([0.0, 1.0, 0.0])
+            return None
+
+    report = ident.evaluate_images(
+        author, [still], embed_fn=Boom(), device="cpu", character_key="phoenix"
+    )
+    row = report["rows"][0]
+    assert row["cos_auth"] is None
+    assert row["identity_status"] == "unscored_error"
+    assert "detector exploded" in (row["fail_reason"] or "")
+
+
+def test_skipped_author_plates_are_listed(tmp_path: Path) -> None:
+    author = _author_dir(tmp_path)
+    still = tmp_path / "still.png"
+    _write_rgb(still, (9, 9, 9))
+    embed = CountingEmbedder(
+        {
+            "01.jpg": np.array([1.0, 0.0, 0.0]),
+            "02.jpg": None,
+            "still.png": np.array([1.0, 0.0, 0.0]),
+        }
+    )
+    report = ident.evaluate_images(
+        author, [still], embed_fn=embed, device="cpu", character_key="phoenix"
+    )
+    assert report["n_author_embedded"] == 1
+    skipped = report["skipped_author_plates"]
+    assert skipped == [{"name": "02.jpg", "reason": "no_face"}]
+    assert report["rows"][0]["identity_status"] == "scored"
+
+
+def test_cli_null_candidate_still_exits_0(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    author = _author_dir(tmp_path)
+    still = tmp_path / "still.png"
+    _write_rgb(still, (9, 9, 9))
+    out = tmp_path / "eval.json"
+    embed = CountingEmbedder(
+        {
+            "01.jpg": np.array([1.0, 0.0, 0.0]),
+            "02.jpg": np.array([0.0, 1.0, 0.0]),
+            "still.png": None,
+        }
+    )
+    monkeypatch.setattr(ident, "make_insightface_embedder", lambda **_kwargs: embed)
+    rc = ident.main(
+        [
+            "--author-dir",
+            str(author),
+            "--image",
+            str(still),
+            "--device",
+            "cpu",
+            "--output-json",
+            str(out),
+        ]
+    )
+    assert rc == 0
+    payload = json.loads(out.read_text(encoding="utf-8"))
+    assert payload["rows"][0]["cos_auth"] is None
+    assert payload["rows"][0]["identity_status"] == "unscored_no_face"

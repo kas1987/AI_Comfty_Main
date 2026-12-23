@@ -22,6 +22,7 @@ import math
 from pathlib import Path
 import re
 import sys
+import unicodedata
 from typing import Any, Sequence
 from urllib.parse import unquote
 
@@ -87,6 +88,98 @@ IDENTITY_FIELD_RANGES = {
     "cos_base": (-_COS_LIMIT, _COS_LIMIT),
     "mae_base": (0, 255),
 }
+# Word-boundary contamination lints (P1). Longest moisture phrases first so
+# ``wet-slick`` / ``wet look`` occupy their span before bare ``wet`` / ``slick``.
+# Separators ``-``, ``_``, and space are interchangeable; inflections fold to
+# the canonical issue name (``slicked`` → ``slick``, ``glisten`` → ``glistening``).
+_SEP = r"[-_ ]?"
+_MOISTURE_TOKEN_RES = (
+    ("wet-slick", re.compile(rf"(?<!\w)wet{_SEP}slick(?!\w)", re.IGNORECASE)),
+    ("wet look", re.compile(rf"(?<!\w)wet{_SEP}look(?!\w)", re.IGNORECASE)),
+    ("wet", re.compile(r"(?<!\w)wet(?!\w)", re.IGNORECASE)),
+    ("glistening", re.compile(r"(?<!\w)glisten(?:ing|s|ed)?(?!\w)", re.IGNORECASE)),
+    ("oiled", re.compile(r"(?<!\w)oiled(?!\w)", re.IGNORECASE)),
+    ("slick", re.compile(r"(?<!\w)slick(?:ed|ing|s)?(?!\w)", re.IGNORECASE)),
+)
+_HAIR_MOTION_TOKEN_RES = (
+    ("windblown", re.compile(rf"(?<!\w)wind{_SEP}blown(?!\w)", re.IGNORECASE)),
+    ("flyaway", re.compile(rf"(?<!\w)fly{_SEP}away(?!\w)", re.IGNORECASE)),
+)
+_TEARDROP_RE = re.compile(rf"(?<!\w)tear{_SEP}drop(?!\w)", re.IGNORECASE)
+KREA2_TEARDROP_SCENE_CLASSES = frozenset(
+    {
+        "editorial_clothed_studio",
+        "editorial_clothed_white_wall",
+        "glam_chrome_neon",
+        "hang_sheet_bare",
+        "side_profile",
+        "krea2_bust_lab",
+        "krea2_author_lab",
+    }
+)
+# Explicit scene escapes only. Undeclared strings such as ``studio_dry`` stay forbidden.
+TEARDROP_ALLOW_SCENE_CLASSES = frozenset({"non_krea2_legacy", "allow_teardrop"})
+# Common Cyrillic/Greek Latin lookalikes. Applied only to the forbid-scan copy.
+_CONFUSABLES = str.maketrans(
+    {
+        "А": "A",
+        "В": "B",
+        "Е": "E",
+        "К": "K",
+        "М": "M",
+        "Н": "H",
+        "О": "O",
+        "Р": "P",
+        "С": "C",
+        "Т": "T",
+        "У": "Y",
+        "Х": "X",
+        "а": "a",
+        "е": "e",
+        "о": "o",
+        "р": "p",
+        "с": "c",
+        "у": "y",
+        "х": "x",
+        "і": "i",
+        "І": "I",
+        "ѕ": "s",
+        "Ѕ": "S",
+        "ј": "j",
+        "Ј": "J",
+        "һ": "h",
+        "ԁ": "d",
+        "ԛ": "q",
+        "ԝ": "w",
+        "Α": "A",
+        "Β": "B",
+        "Ε": "E",
+        "Ζ": "Z",
+        "Η": "H",
+        "Ι": "I",
+        "Κ": "K",
+        "Μ": "M",
+        "Ν": "N",
+        "Ο": "O",
+        "Ρ": "P",
+        "Τ": "T",
+        "Υ": "Y",
+        "Χ": "X",
+        "α": "a",
+        "ε": "e",
+        "ι": "i",
+        "κ": "k",
+        "ν": "v",
+        "ο": "o",
+        "ρ": "p",
+        "τ": "t",
+        "υ": "u",
+        "χ": "x",
+    }
+)
+SPEC_CLIP_ADVISORY_SCENE_CLASSES = frozenset(
+    {"editorial_clothed_white_wall", "glam_chrome_neon"}
+)
 
 
 def _strict_bool(value: Any, expected: bool) -> bool:
@@ -469,18 +562,78 @@ def measure_image_metrics_1024(
     return result
 
 
+def _strip_format_chars(text: str) -> str:
+    return "".join(ch for ch in text if unicodedata.category(ch) != "Cf")
+
+
+def _forbid_scan_copy(text: str) -> str:
+    """Normalize a scan-only copy for forbid-list matching.
+
+    The original prompt string is left unchanged for display and other checks.
+    """
+    folded = unicodedata.normalize("NFKC", _strip_format_chars(text))
+    return _strip_format_chars(folded).translate(_CONFUSABLES)
+
+
+def _normalize_allow_tokens(allow_tokens: Sequence[str] | None) -> set[str]:
+    if allow_tokens is None:
+        return set()
+    if isinstance(allow_tokens, (str, bytes)):
+        raise TypeError("allow_tokens must be a sequence of strings, not a bare string/bytes")
+    allowed: set[str] = set()
+    for token in allow_tokens:
+        if isinstance(token, str) and token.strip():
+            allowed.add(re.sub(r"\s+", " ", token.strip().lower()))
+    return allowed
+
+
+def _token_allowed(token: str, allowed: set[str]) -> bool:
+    return re.sub(r"\s+", " ", token.strip().lower()) in allowed
+
+
+def _matched_forbid_tokens(
+    text: str, patterns: Sequence[tuple[str, re.Pattern[str]]]
+) -> list[str]:
+    occupied: list[tuple[int, int]] = []
+    found: list[str] = []
+    for token, cre in patterns:
+        hit = False
+        for match in cre.finditer(text):
+            span = match.span()
+            if any(not (span[1] <= start or span[0] >= end) for start, end in occupied):
+                continue
+            occupied.append(span)
+            hit = True
+        if hit:
+            found.append(token)
+    return found
+
+
+def _teardrop_forbidden(scene_class: str | None) -> bool:
+    """Forbid ``teardrop`` on every scene unless an explicit escape is declared."""
+    if scene_class is None or not str(scene_class).strip():
+        return True
+    return str(scene_class).strip() not in TEARDROP_ALLOW_SCENE_CLASSES
+
+
 def check_prompt_arm_text(
     text: str,
     *,
     trained_words: Sequence[str] = (),
     require_headroom: bool = True,
     forbid_artifacts: bool = True,
+    scene_class: str | None = None,
+    allow_tokens: Sequence[str] = (),
 ) -> dict[str, Any]:
     if not isinstance(text, str):
         raise TypeError("text must be a string")
     if isinstance(trained_words, (str, bytes)):
         raise TypeError("trained_words must be a sequence of strings, not a bare string/bytes")
+    if scene_class is not None and not isinstance(scene_class, str):
+        raise TypeError("scene_class must be a string or None")
     words = [w.strip() for w in trained_words if isinstance(w, str) and w.strip()]
+    allowed = _normalize_allow_tokens(allow_tokens)
+    scene = scene_class.strip() if isinstance(scene_class, str) and scene_class.strip() else None
     primary = words[0] if words else None
     features = _compute_prompt_features(text, primary, list(words))
     artifact_flags = _safe_json_loads(features.get("artifact_flags_json") or "[]")
@@ -509,6 +662,22 @@ def check_prompt_arm_text(
     if require_headroom and not has_headroom:
         issues.append("missing_headroom")
 
+    moisture_ok = scene == "wet_look_declared"
+    hair_ok = scene == "hair_motion_declared"
+    scan = _forbid_scan_copy(text)
+    for token in _matched_forbid_tokens(scan, _MOISTURE_TOKEN_RES):
+        if moisture_ok or _token_allowed(token, allowed):
+            continue
+        issues.append(f"forbid:{token}")
+    for token in _matched_forbid_tokens(scan, _HAIR_MOTION_TOKEN_RES):
+        if hair_ok or _token_allowed(token, allowed):
+            continue
+        issues.append(f"forbid:{token}")
+    if _TEARDROP_RE.search(scan) and _teardrop_forbidden(scene) and not _token_allowed(
+        "teardrop", allowed
+    ):
+        issues.append("forbid:teardrop")
+
     return {
         "ok": not issues,
         "issues": issues,
@@ -517,6 +686,7 @@ def check_prompt_arm_text(
         "has_headroom": has_headroom,
         "word_count": int(features.get("word_count", 0)),
         "has_hex_color": has_hex,
+        "scene_class": scene,
     }
 
 
@@ -781,6 +951,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     p_chk.add_argument("--text", required=True)
     p_chk.add_argument("--trained-word", action="append", default=[])
     p_chk.add_argument("--no-headroom", action="store_true")
+    p_chk.add_argument("--scene-class", default=None)
+    p_chk.add_argument("--allow-token", action="append", default=[])
 
     p_exp = sub.add_parser("export-eval")
     p_exp.add_argument("--stills-manifest", required=True)
@@ -814,6 +986,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             args.text,
             trained_words=list(args.trained_word),
             require_headroom=not args.no_headroom,
+            scene_class=args.scene_class,
+            allow_tokens=list(args.allow_token),
         )
         _emit(report)
         return 0 if report["ok"] else 2
