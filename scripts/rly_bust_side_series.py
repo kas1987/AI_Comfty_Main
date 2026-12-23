@@ -1,18 +1,21 @@
 #!/usr/bin/env python3
-"""Matched pure-side 3-posture bust-gravity series (ADR-0030 test bed).
+"""Matched pure-side 3-posture bust-gravity series (.101 ADR-0030 test bed).
 
-Renders all three ADR-0030 postures inside ONE strict camera view family
+Renders all three .101 ADR-0030 postures inside ONE strict camera view family
 (``view = "side"``, pure lateral profile facing right, unobstructed anterior
 contour):
 
-- ``stand_side``     (pitch  0 deg) — upright neutral baseline
-- ``lean_side``      (pitch 30 deg) — hinged forward at hips, flat straight back
-- ``all_fours_side`` (pitch 90 deg) — horizontal torso, perpendicular gravity load
+- ``stand_side``     (pitch  0 deg, 832x1216) — upright neutral baseline
+- ``lean_side``      (pitch 30 deg, 1216x832) — hinged forward at hips, flat straight back
+- ``all_fours_side`` (pitch 90 deg, 1216x832) — horizontal torso, perpendicular gravity load
 
 Uses the exact same host (``gonzaLomoKrea2_v50_fp8``), seed (``104100``),
-sampler, steps, CFG, ``832x1216``, tools ``0.0``, sanitized author
-``appearance_clause``, and house bust sentence for clean parity with Round 2
-and ``rly_bust_angles.py``.
+sampler, steps, CFG, per-posture aspect (``832x1216`` for ``stand_side``,
+``1216x832`` for ``lean_side`` and ``all_fours_side``), no slider/hang LoRA
+nodes in graph; enhancer ``0.0``, sanitized author ``appearance_clause``, and
+house bust sentence for clean parity with Round 2 and ``rly_bust_angles.py``.
+(Note: ``.101 ADR-0030`` lives in ``D:\\.101_Persona_Metadata_Atlas\\docs\\adr\\``,
+distinct from this repo's ``docs/adr/0030-rly-prompt-alignments.md``.)
 
 Boundary (ADR 0004): Renders sandbox stills and writes manifests under
 ``docs/rly/bust_side_series/`` only. Does not compute bust metrics in this
@@ -53,39 +56,44 @@ POSTURE_SPECS: dict[str, dict[str, Any]] = {
     "stand_side": {
         "posture": "stand",
         "pitch_deg": 0.0,
+        "width": 832,
+        "height": 1216,
         "subject_pose": "pure right-facing side profile, relaxed neutral expression looking straight ahead, natural skin texture with visible pores, 50mm lens.",
         "action": (
             "Full pure lateral side profile facing right, standing straight and upright with neutral posture "
-            "and no back arch, both arms resting straight behind her back so the entire anterior chest contour, "
-            "upper slope, nipple line, lower curve, and inframammary crease are completely unobstructed against "
-            "a clean flat neutral background, chest uncovered, camera strictly perpendicular to her side at chest height, "
-            "head fully in frame, top of head to hip, even daylight."
+            "and spine straight and neutral, both arms resting straight behind her back so the entire anterior "
+            "chest contour, upper slope, nipple line, lower curve, and inframammary crease remain completely "
+            "unobstructed against a clean flat neutral background, chest uncovered, camera strictly perpendicular "
+            "to her side at chest height, head fully in frame, top of head to hip, even daylight."
         ),
     },
     "lean_side": {
         "posture": "lean",
         "pitch_deg": 30.0,
+        "width": 1216,
+        "height": 832,
         "subject_pose": "pure right-facing side profile, relaxed expression looking down toward the floor, natural skin texture with visible pores, 50mm lens.",
         "action": (
-            "Wide full lateral side profile facing right, standing and bending forward sharply at the waist so her straight "
-            "torso angles diagonally forward and downward at about 40 degrees, chest facing downward toward the floor, "
-            "hips pushed back, both arms extended straight downward below her shoulders reaching toward her knees well "
-            "behind or clear of the hanging chest profile, entire anterior chest contour, upper slope, nipple, lower curve, "
-            "and inframammary crease hanging freely and completely unobstructed against a clean flat neutral background, "
-            "chest uncovered, head to knees in frame, even daylight."
+            "Wide full lateral side profile facing right, standing and hinging forward cleanly at the hips so her "
+            "straight torso angles forward at 30 degrees from vertical, hips shifted back, hands braced lightly on "
+            "her upper thighs behind the chest line so her shoulders stay open and her entire anterior chest contour, "
+            "upper slope, nipple, lower curve, and inframammary crease hang freely and completely unobstructed against "
+            "a clean flat neutral background, chest uncovered, head to knees in frame, even daylight."
         ),
     },
     "all_fours_side": {
         "posture": "all-fours",
         "pitch_deg": 90.0,
+        "width": 1216,
+        "height": 832,
         "subject_pose": "pure right-facing side profile, relaxed expression looking forward toward her hands, natural skin texture with visible pores, 50mm lens.",
         "action": (
-            "Wide pure lateral side profile facing right, on her hands and knees on the bed in a deep chest-to-bed stretch, "
-            "torso horizontal parallel to the mattress, both arms stretched far forward in front of her head resting flat "
-            "on the mattress so her shoulders and armpits open forward and there is NO arm anywhere beside or covering her "
-            "breasts, breasts hanging straight down vertically in mid-air completely unobstructed in crisp side silhouette "
-            "showing upper slope, nipple, lower curve, and crease against a clean flat neutral background, chest uncovered, "
-            "camera strictly perpendicular to her side, head to thighs in frame, even daylight."
+            "Wide pure lateral side profile facing right, on her hands and knees on the bed with a straight horizontal "
+            "back parallel to the mattress, hands planted well forward on the mattress ahead of her shoulders so her "
+            "upper arms angle forward ahead of her chest line, leaving her breasts hanging straight down vertically in "
+            "mid-air completely unobstructed in crisp side silhouette showing upper slope, nipple, lower curve, and "
+            "crease against a clean flat neutral background, chest uncovered, camera strictly perpendicular to her side, "
+            "head to thighs in frame, even daylight."
         ),
     },
 }
@@ -113,6 +121,11 @@ def build_plan(cohort: str = "priority19") -> dict[str, Any]:
                     "posture": spec["posture"],
                     "view": "side",
                     "pitch_deg": spec["pitch_deg"],
+                    "target_pitch_deg": spec["pitch_deg"],
+                    "pitch_measured": None,
+                    "pitch_source": "declared_prompt_target_unmeasured",
+                    "width": spec["width"],
+                    "height": spec["height"],
                     "is_priority_15": slug in PRIORITY_15,
                     "is_anchor": slug in ANCHOR_SLUGS,
                     "appearance_clause_used": clean_app,
@@ -136,30 +149,107 @@ def build_plan(cohort: str = "priority19") -> dict[str, Any]:
     return plan
 
 
+def _validate_overrides(
+    *,
+    lora_strength: float | None,
+    width: int | None,
+    height: int | None,
+) -> None:
+    import math
+    if lora_strength is not None:
+        if isinstance(lora_strength, bool) or not isinstance(lora_strength, (int, float)):
+            raise ValueError(f"lora_strength must be a finite number: {lora_strength!r}")
+        if not math.isfinite(float(lora_strength)) or not (0.0 <= float(lora_strength) <= 2.0):
+            raise ValueError(f"lora_strength must be finite and in [0.0, 2.0]: {lora_strength!r}")
+    for label, val in (("width", width), ("height", height)):
+        if val is not None:
+            if isinstance(val, bool) or not isinstance(val, int) or val <= 0 or val % 8 != 0:
+                raise ValueError(f"{label} must be a positive multiple of 8: {val!r}")
+
+
+def _existing_guard(out_path: Path) -> Any:
+    if not out_path.is_file():
+        return None
+    data = load_json(out_path)
+    return data.get("guard") if isinstance(data, dict) else None
+
+
+def _existing_cohort(out_path: Path, fallback: str) -> str:
+    if not out_path.is_file():
+        return fallback
+    data = load_json(out_path)
+    val = data.get("cohort") if isinstance(data, dict) else None
+    return val if isinstance(val, str) and val.strip() else fallback
+
+
 def run_posture(
     posture_id: str,
     *,
     cohort: str = "priority19",
     only_slug: str | None = None,
     limit: int | None = None,
+    lora_strength: float | None = None,
+    width: int | None = None,
+    height: int | None = None,
 ) -> dict[str, Any]:
-    guard = render_kernel.check_comfy_idle()
+    _validate_overrides(lora_strength=lora_strength, width=width, height=height)
     recipe = load_json(BASE_DIR / "recipe.json")
     plan = build_plan(cohort=cohort)
-    write_json(OUT_DIR / "plan.json", plan)
+    is_subset = only_slug is not None or limit is not None
     items = [x for x in plan["items"] if x["posture_id"] == posture_id]
     if only_slug:
         items = [x for x in items if x["slug"] == only_slug]
     if limit is not None:
         items = items[:limit]
+    if not items:
+        return {
+            "schema": "rly.bust_side_series.run.v1",
+            "posture_id": posture_id,
+            "view": "side",
+            "cohort": cohort,
+            "guard": None,
+            "count": 0,
+            "stills": [],
+        }
+
+    spec = POSTURE_SPECS[posture_id]
+    eff_width = width if width is not None else int(spec["width"])
+    eff_height = height if height is not None else int(spec["height"])
+    eff_lora = lora_strength if lora_strength is not None else recipe["lora_strength"]
+    item_recipe = {
+        **recipe,
+        "width": eff_width,
+        "height": eff_height,
+        "lora_strength": eff_lora,
+    }
 
     out_path = OUT_DIR / f"{posture_id}.json"
-    existing_rows: dict[str, dict[str, Any]] = {}
-    if out_path.is_file():
-        for row in load_json(out_path).get("stills") or []:
-            existing_rows[row["slug"]] = row
+    guard_state: dict[str, Any] = {"value": _existing_guard(out_path)}
+    effective_cohort = _existing_cohort(out_path, cohort) if is_subset else cohort
 
-    for i, item in enumerate(items, 1):
+    def _preflight() -> Any:
+        guard = render_kernel.check_comfy_idle()
+        guard_state["value"] = guard
+        return guard
+
+    def _envelope(rows: list[dict[str, Any]]) -> dict[str, Any]:
+        return {
+            "schema": "rly.bust_side_series.run.v1",
+            "posture_id": posture_id,
+            "view": "side",
+            "cohort": effective_cohort,
+            "guard": guard_state["value"],
+            "count": len(rows),
+            "stills": rows,
+        }
+
+    index = 0
+
+    def _render_item(
+        item: dict[str, Any], _existing: dict[str, Any] | None
+    ) -> tuple[dict[str, Any], render_kernel.StillResult]:
+        nonlocal index
+        index += 1
         slug = item["slug"]
         out_dir = MEDIA_ROOT / posture_id
         subject = f"A candid natural-light photograph of {item['appearance_clause_used']}, {item['subject_pose']}"
@@ -169,57 +259,51 @@ def run_posture(
             subject=subject,
             action=action,
             filename_prefix=f"rly_bust_side_series/{posture_id}/{slug}",
-            recipe=recipe,
+            recipe=item_recipe,
             reuse_dir=out_dir,
             reuse_stem=slug,
             client_id="rly-bust-side-series",
+            expected_size=(eff_width, eff_height),
+            preflight=_preflight,
         )
+        row_dims = {
+            "width": eff_width,
+            "height": eff_height,
+            "lora_strength": eff_lora,
+        }
         if result.reused:
-            existing_rows[slug] = {
+            print(f"[{index}/{len(items)}] reuse {posture_id}/{slug} -> {result.path}", flush=True)
+            return {
                 **item,
+                **row_dims,
                 "still_path": str(result.path),
                 "reused": True,
-                "review_status": "unreviewed",
-            }
-            print(f"[{i}/{len(items)}] reuse {posture_id}/{slug} -> {result.path}", flush=True)
-            continue
+            }, result
 
-        existing_rows[slug] = {
+        print(
+            f"[{index}/{len(items)}] rendered {posture_id}/{slug} ({result.elapsed_s}s) -> {result.path}",
+            flush=True,
+        )
+        return {
             **item,
+            **row_dims,
             "prompt_id": result.prompt_id,
             "still_path": str(result.path),
             "elapsed_s": result.elapsed_s,
             "reused": False,
             "review_status": "unreviewed",
-        }
-        print(
-            f"[{i}/{len(items)}] rendered {posture_id}/{slug} ({result.elapsed_s}s) -> {result.path}",
-            flush=True,
-        )
-        write_json(
-            out_path,
-            {
-                "schema": "rly.bust_side_series.run.v1",
-                "posture_id": posture_id,
-                "view": "side",
-                "cohort": cohort,
-                "guard": guard,
-                "count": len(existing_rows),
-                "stills": [existing_rows[k] for k in sorted(existing_rows)],
-            },
-        )
+        }, result
 
-    payload = {
-        "schema": "rly.bust_side_series.run.v1",
-        "posture_id": posture_id,
-        "view": "side",
-        "cohort": cohort,
-        "guard": guard,
-        "count": len(existing_rows),
-        "stills": [existing_rows[k] for k in sorted(existing_rows)],
-    }
-    write_json(out_path, payload)
-    return payload
+    rows = render_kernel.run_manifest_lane(
+        items,
+        out_path,
+        row_key=lambda row: row["slug"],
+        render_item=_render_item,
+        envelope_builder=_envelope,
+    )
+    if not is_subset:
+        write_json(OUT_DIR / "plan.json", plan)
+    return _envelope(rows)
 
 
 def show_status(cohort: str = "priority19") -> None:
@@ -237,6 +321,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--cohort", choices=("priority19", "all78"), default="priority19")
     parser.add_argument("--slug", default=None)
     parser.add_argument("--limit", type=int, default=None)
+    parser.add_argument("--lora-strength", type=float, default=None)
+    parser.add_argument("--width", type=int, default=None)
+    parser.add_argument("--height", type=int, default=None)
     args = parser.parse_args(argv)
     if args.command == "plan":
         p = build_plan(cohort=args.cohort)
@@ -248,7 +335,15 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     postures = list(POSTURE_SPECS.keys()) if args.posture == "all" else [args.posture]
     for pid in postures:
-        res = run_posture(pid, cohort=args.cohort, only_slug=args.slug, limit=args.limit)
+        res = run_posture(
+            pid,
+            cohort=args.cohort,
+            only_slug=args.slug,
+            limit=args.limit,
+            lora_strength=args.lora_strength,
+            width=args.width,
+            height=args.height,
+        )
         print(f"done {pid}: {res['count']}")
     return 0
 

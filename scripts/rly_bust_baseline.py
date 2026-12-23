@@ -38,17 +38,6 @@ DB_PATH = REPO_ROOT / ".80_DBs" / "rly_bust_baseline" / "rly_bust_baseline.db"
 ALIGN_PATH = RLY_DIR / "prompt_alignments.json"
 PROFILE_DIR = RLY_DIR / "profiles"
 SHELF = REPO_ROOT / "Models" / "loras" / "Krea2" / "characters" / "RLY_Thot"
-WORKFLOW = (
-    REPO_ROOT
-    / "ComfyUI-Art"
-    / "user"
-    / "default"
-    / "workflows"
-    / "Bench"
-    / "RLY"
-    / "RLY_Character_Still.json"
-)
-ART = "http://127.0.0.1:8188"
 MEDIA_ROOT = REPO_ROOT.parent / ".121_Studio_Media" / ".01_StudioShoot" / "rly_bust_baseline"
 import rly_bust_render_kernel as render_kernel  # noqa: E402
 from rly_active_roster import ARCHIVED_UNDER_21  # noqa: E402
@@ -138,44 +127,6 @@ def emit_roster() -> dict[str, Any]:
     }
     write_json(ROSTER_PATH, roster)
     return roster
-
-
-def fetch_info() -> dict[str, Any]:
-    return render_kernel._get_json("object_info", timeout=30)
-
-
-def convert_workflow() -> dict[str, Any]:
-    return render_kernel.convert_rly_still_workflow(WORKFLOW, object_info=fetch_info())
-
-
-def post_prompt(prompt: dict[str, Any]) -> dict[str, Any]:
-    return render_kernel._post_prompt(prompt, client_id="rly-bust-baseline")
-
-
-def wait_prompt(prompt_id: str, timeout: float = 900.0) -> dict[str, Any]:
-    return render_kernel._wait_prompt(prompt_id, timeout=timeout)
-
-
-output_paths = render_kernel._output_paths
-first_valid_plate = render_kernel._first_valid_plate
-
-
-def patch_baseline_prompt(
-    prompt: dict[str, Any],
-    character: dict[str, Any],
-    recipe: dict[str, Any],
-    batch_id: str,
-) -> dict[str, Any]:
-    patched = render_kernel.patch_rly_still(
-        prompt,
-        name=character["name"],
-        subject=recipe["subject_template"].format(trigger=character["trigger"]),
-        action=f"{recipe['action']} {recipe['style']}",
-        filename_prefix=f"rly_bust_baseline/{batch_id}/{character['slug']}",
-        recipe={**recipe, "plate": first_valid_plate(character["name"])},
-    )
-    prompt.update(patched)
-    return prompt
 
 
 def render_batch(batch_id: str) -> dict[str, Any]:

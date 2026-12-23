@@ -31,3 +31,20 @@ def test_batch_ids_group_adults_by_ten() -> None:
     assert batch_id_for(0, 10) == "batch_01"
     assert batch_id_for(9, 10) == "batch_01"
     assert batch_id_for(10, 10) == "batch_02"
+
+
+def test_dead_constants_and_private_seam_wrappers_removed() -> None:
+    import rly_bust_baseline as baseline
+
+    for name in (
+        "WORKFLOW",
+        "ART",
+        "fetch_info",
+        "convert_workflow",
+        "post_prompt",
+        "wait_prompt",
+        "output_paths",
+        "first_valid_plate",
+        "patch_baseline_prompt",
+    ):
+        assert not hasattr(baseline, name), f"dead symbol {name!r} should be removed"

@@ -24,6 +24,7 @@ It does not compute bust metrics, modify author cards, or overwrite profiles.
 from __future__ import annotations
 
 import argparse
+import re
 import sys
 from pathlib import Path
 from typing import Any
@@ -51,6 +52,7 @@ SIDE_RECIPE_ID = "lean_side_pole_imf_sweep_v1"
 
 ANCHOR_SLUGS = ["aspen", "alessia", "amelia", "esme", "fiona", "sienna"]
 
+# Frozen for Round 2 reproducibility; superseded by rly_bust_side_series.py.
 SIDE_ACTION = (
     "Side profile leaning forward, anterior torso contour clearly visible against "
     "a clean background behind her, head fully in frame, top of head to navel, "
@@ -67,36 +69,50 @@ SIDE_RECIPES: dict[str, str] = {
 
 WITHHELD = set(ARCHIVED_UNDER_21)
 
+_BANNED_APPEARANCE_TOKENS = (
+    "bust",
+    "breast",
+    "cleavage",
+    "cup",
+    "boob",
+    "chest",
+    "nipple",
+    "hourglass",
+    "curvy",
+    "wide hips",
+    "narrow hips",
+    "slim build",
+    "petite",
+    "voluptuous",
+    "curvaceous",
+    "thick",
+    "butt",
+    "glute",
+    "ass",
+    "hip",
+    "waist",
+    "thigh",
+    "flat-chested",
+    "slim-waisted",
+    "wide-hipped",
+    "large-breasted",
+    "full-busted",
+    "big-boobed",
+)
+_BANNED_APPEARANCE_RE = re.compile(
+    r"\b(?:"
+    + "|".join(re.escape(tok) for tok in sorted(_BANNED_APPEARANCE_TOKENS, key=len, reverse=True))
+    + r")(?:s|es|ed|y|ing|ier|ness)?\b",
+    re.IGNORECASE,
+)
+
 
 def sanitize_appearance_clause(clause: str | None, trigger: str) -> str:
     """Keep face/hair/eye/skin/ethnicity identity cues; strip bust/body terms."""
     if not clause:
         return f"a young woman ({trigger})"
     parts = [p.strip() for p in clause.split(",") if p.strip()]
-    banned_tokens = (
-        "bust",
-        "breast",
-        "cleavage",
-        "cup",
-        "boob",
-        "chest",
-        "nipple",
-        "hourglass",
-        "curvy",
-        "wide hips",
-        "narrow hips",
-        "slim build",
-        "petite",
-        "voluptuous",
-        "thick",
-        "butt",
-        "glute",
-        "ass",
-        "hip",
-        "waist",
-        "thigh",
-    )
-    kept = [p for p in parts if not any(tok in p.lower() for tok in banned_tokens)]
+    kept = [p for p in parts if not _BANNED_APPEARANCE_RE.search(p)]
     if not kept:
         return f"a young woman ({trigger})"
     return ", ".join(kept)
@@ -114,7 +130,7 @@ def is_trigger_only_clause(
     text = clause.strip()
     if not text:
         return True
-    return text in {f"trigger {slug}", f"trigger {trigger}"}
+    return text.lower() in {f"trigger {slug}".lower(), f"trigger {trigger}".lower()}
 
 
 def load_round1_index() -> dict[str, dict[str, Any]]:
@@ -195,11 +211,17 @@ def build_plan() -> dict[str, Any]:
     return plan
 
 
+def _existing_guard(out_path: Path) -> Any:
+    if not out_path.is_file():
+        return None
+    data = load_json(out_path)
+    return data.get("guard") if isinstance(data, dict) else None
+
+
 def run_identity_recovery(*, limit: int | None = None, only_slug: str | None = None) -> dict[str, Any]:
-    guard = render_kernel.check_comfy_idle()
     recipe = load_json(BASE_DIR / "recipe.json")
     plan = build_plan()
-    write_json(ROUND2_DIR / "plan.json", plan)
+    is_subset = only_slug is not None or limit is not None
     items = plan["identity_recovery"]
     if only_slug:
         items = [x for x in items if x["slug"] == only_slug]
@@ -207,12 +229,29 @@ def run_identity_recovery(*, limit: int | None = None, only_slug: str | None = N
         items = items[:limit]
 
     out_path = ROUND2_DIR / "identity_recovery.json"
-    existing_rows: dict[str, dict[str, Any]] = {}
-    if out_path.is_file():
-        for row in load_json(out_path).get("stills") or []:
-            existing_rows[row["slug"]] = row
+    guard_state: dict[str, Any] = {"value": _existing_guard(out_path)}
 
-    for i, item in enumerate(items, 1):
+    def _preflight() -> Any:
+        guard = render_kernel.check_comfy_idle()
+        guard_state["value"] = guard
+        return guard
+
+    def _envelope(rows: list[dict[str, Any]]) -> dict[str, Any]:
+        return {
+            "schema": "rly.bust_round2.identity_recovery.v1",
+            "recipe_id": RECIPE_V2_ID,
+            "guard": guard_state["value"],
+            "count": len(rows),
+            "stills": rows,
+        }
+
+    index = 0
+
+    def _render_item(
+        item: dict[str, Any], _existing: dict[str, Any] | None
+    ) -> tuple[dict[str, Any], render_kernel.StillResult]:
+        nonlocal index
+        index += 1
         slug = item["slug"]
         out_dir = MEDIA_ROOT / "identity_recovery"
         subject = (
@@ -229,18 +268,21 @@ def run_identity_recovery(*, limit: int | None = None, only_slug: str | None = N
             reuse_dir=out_dir,
             reuse_stem=slug,
             client_id="rly-bust-round2",
+            preflight=_preflight,
         )
         if result.reused:
-            existing_rows[slug] = {
+            print(f"[{index}/{len(items)}] reuse {slug} -> {result.path}", flush=True)
+            return {
                 **item,
                 "still_path": str(result.path),
                 "reused": True,
-                "review_status": "unreviewed",
-            }
-            print(f"[{i}/{len(items)}] reuse {slug} -> {result.path}", flush=True)
-            continue
+            }, result
 
-        existing_rows[slug] = {
+        print(
+            f"[{index}/{len(items)}] rendered {slug} ({result.elapsed_s}s) -> {result.path}",
+            flush=True,
+        )
+        return {
             **item,
             "prompt_id": result.prompt_id,
             "still_path": str(result.path),
@@ -248,38 +290,24 @@ def run_identity_recovery(*, limit: int | None = None, only_slug: str | None = N
             "subject_prompt": subject,
             "reused": False,
             "review_status": "unreviewed",
-        }
-        print(
-            f"[{i}/{len(items)}] rendered {slug} ({result.elapsed_s}s) -> {result.path}",
-            flush=True,
-        )
-        write_json(
-            out_path,
-            {
-                "schema": "rly.bust_round2.identity_recovery.v1",
-                "recipe_id": RECIPE_V2_ID,
-                "guard": guard,
-                "count": len(existing_rows),
-                "stills": [existing_rows[k] for k in sorted(existing_rows)],
-            },
-        )
+        }, result
 
-    payload = {
-        "schema": "rly.bust_round2.identity_recovery.v1",
-        "recipe_id": RECIPE_V2_ID,
-        "guard": guard,
-        "count": len(existing_rows),
-        "stills": [existing_rows[k] for k in sorted(existing_rows)],
-    }
-    write_json(out_path, payload)
-    return payload
+    rows = render_kernel.run_manifest_lane(
+        items,
+        out_path,
+        row_key=lambda row: row["slug"],
+        render_item=_render_item,
+        envelope_builder=_envelope,
+    )
+    if not is_subset:
+        write_json(ROUND2_DIR / "plan.json", plan)
+    return _envelope(rows)
 
 
 def run_side_pole_sweep(*, limit: int | None = None, only_slug: str | None = None) -> dict[str, Any]:
-    guard = render_kernel.check_comfy_idle()
     recipe = load_json(BASE_DIR / "recipe.json")
     plan = build_plan()
-    write_json(ROUND2_DIR / "plan.json", plan)
+    is_subset = only_slug is not None or limit is not None
     items = plan["side_pole_sweep"]
     if only_slug:
         items = [x for x in items if x["slug"] == only_slug]
@@ -287,13 +315,29 @@ def run_side_pole_sweep(*, limit: int | None = None, only_slug: str | None = Non
         items = items[:limit]
 
     out_path = ROUND2_DIR / "side_pole_sweep.json"
-    existing_rows: dict[str, dict[str, Any]] = {}
-    if out_path.is_file():
-        for row in load_json(out_path).get("stills") or []:
-            key = f"{row['slug']}__{row['style_id']}"
-            existing_rows[key] = row
+    guard_state: dict[str, Any] = {"value": _existing_guard(out_path)}
 
-    for i, item in enumerate(items, 1):
+    def _preflight() -> Any:
+        guard = render_kernel.check_comfy_idle()
+        guard_state["value"] = guard
+        return guard
+
+    def _envelope(rows: list[dict[str, Any]]) -> dict[str, Any]:
+        return {
+            "schema": "rly.bust_round2.side_pole_sweep.v1",
+            "recipe_id": SIDE_RECIPE_ID,
+            "guard": guard_state["value"],
+            "count": len(rows),
+            "stills": rows,
+        }
+
+    index = 0
+
+    def _render_item(
+        item: dict[str, Any], _existing: dict[str, Any] | None
+    ) -> tuple[dict[str, Any], render_kernel.StillResult]:
+        nonlocal index
+        index += 1
         slug = item["slug"]
         style_id = item["style_id"]
         key = f"{slug}__{style_id}"
@@ -312,18 +356,21 @@ def run_side_pole_sweep(*, limit: int | None = None, only_slug: str | None = Non
             reuse_dir=out_dir,
             reuse_stem=style_id,
             client_id="rly-bust-round2",
+            preflight=_preflight,
         )
         if result.reused:
-            existing_rows[key] = {
+            print(f"[{index}/{len(items)}] reuse {key} -> {result.path}", flush=True)
+            return {
                 **item,
                 "still_path": str(result.path),
                 "reused": True,
-                "review_status": "unreviewed",
-            }
-            print(f"[{i}/{len(items)}] reuse {key} -> {result.path}", flush=True)
-            continue
+            }, result
 
-        existing_rows[key] = {
+        print(
+            f"[{index}/{len(items)}] rendered {key} ({result.elapsed_s}s) -> {result.path}",
+            flush=True,
+        )
+        return {
             **item,
             "prompt_id": result.prompt_id,
             "still_path": str(result.path),
@@ -331,31 +378,18 @@ def run_side_pole_sweep(*, limit: int | None = None, only_slug: str | None = Non
             "subject_prompt": subject,
             "reused": False,
             "review_status": "unreviewed",
-        }
-        print(
-            f"[{i}/{len(items)}] rendered {key} ({result.elapsed_s}s) -> {result.path}",
-            flush=True,
-        )
-        write_json(
-            out_path,
-            {
-                "schema": "rly.bust_round2.side_pole_sweep.v1",
-                "recipe_id": SIDE_RECIPE_ID,
-                "guard": guard,
-                "count": len(existing_rows),
-                "stills": [existing_rows[k] for k in sorted(existing_rows)],
-            },
-        )
+        }, result
 
-    payload = {
-        "schema": "rly.bust_round2.side_pole_sweep.v1",
-        "recipe_id": SIDE_RECIPE_ID,
-        "guard": guard,
-        "count": len(existing_rows),
-        "stills": [existing_rows[k] for k in sorted(existing_rows)],
-    }
-    write_json(out_path, payload)
-    return payload
+    rows = render_kernel.run_manifest_lane(
+        items,
+        out_path,
+        row_key=lambda row: f"{row['slug']}__{row['style_id']}",
+        render_item=_render_item,
+        envelope_builder=_envelope,
+    )
+    if not is_subset:
+        write_json(ROUND2_DIR / "plan.json", plan)
+    return _envelope(rows)
 
 
 def show_status() -> None:
