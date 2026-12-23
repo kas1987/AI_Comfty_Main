@@ -59,6 +59,7 @@ desire, lifestyle, lived, and MBTI.
 | `docs/rly/bust_side_series/` | Matched pure-side 3-posture series manifests and summary. |
 | `docs/rly/population_alignment.md` | Holistic 78-card body-hypothesis, look-drift, and psychometric alignment report. |
 | `docs/rly/atlas_bust_references.md` | Atlas band/cup visual baselines for adult RLY bust comparison. |
+| `docs/rly/BENCH_METHODOLOGY.md` | Canonical Krea-2 lab bench methodology, 5-step pipeline, and 2026-12-23 Phase 0–3a results. |
 | `scripts/rly_character_profile.py` | Validate, emit, author. |
 | `scripts/rly_identity_lock.py` | Identity-lock census and emit. |
 | `scripts/rly_prompt_alignment.py` | Prompt-alignment census, emit, and validate. |
@@ -300,6 +301,10 @@ Thirty-six `RLY_Thot/*/author/*.jpg` files were misnamed `ftyp` MP4 clips. They 
 
 Promoted hub tools from ADR 0043: `scripts/rly_identity_eval.py` (cached ArcFace eval) and `scripts/rly_xy_matrix.py` (reusable XY matrix HTML). `scripts/rly_bust_render_kernel.py` `patch_rly_still()` now accepts optional `include_text_layers`, `zones`, and `unet_name`.
 
+## Lab bench methodology
+
+Canonical lab procedure, copy-pasteable pipeline, and the 2026-12-23 Phase 0–3a measurements live in [`BENCH_METHODOLOGY.md`](BENCH_METHODOLOGY.md). Keep `MODEL_HOSTS.md` defaults unchanged until that page's eye-read gate and a matched-base rerun sign off.
+
 ## How to use a profile
 
 Read `docs/rly/profiles/{slug}_profile.json`.
@@ -383,7 +388,7 @@ Keep these when the next person extends the roster.
 - No controlled prompt pass has locked the Veil body target. Host wording is in [`host_bust_prompting.md`](host_bust_prompting.md). The adult sandbox for that pass is [`bust_shelf_lab.md`](bust_shelf_lab.md). The shared-prompt adult slice is complete in [`bust_baseline.md`](bust_baseline.md): all 78 active cards rendered large on the same Aspen lab prompt (identity 37 yes / 19 partial / 22 no; `.80_DBs/rly_bust_baseline/rly_bust_baseline.db` synced). Eye reads stay unreviewed. Visual baselines from Atlas band/cup references are in [`atlas_bust_references.md`](atlas_bust_references.md). Four candidate Moss hang files are still in Downloads and unscored.
 - First-run identity prompts are pinned in `prompt_alignments.json` for all 78 active adult cards. The baseline stills are a bust slice, not a locked identity pass.
 - Four cards stay trigger-only on the 78-card adult roster: Chelsea, Cora, Raegan, Steph. Round 2 identity recovery includes 3 of those 4 (`chelsea`, `cora`, `raegan`); `steph` is outside the 41 drifted cards.
-- ADR 0034 and ADR 0035 stay **Proposed** until human HITL. Round 2 is 41/41 identity recovery and 30/30 side-pole sweep. The 57/57 pure-side series is interim portrait `832x1216`. ADR 0041 and ADR 0042 are **Accepted**. ADR 0043 kernel knobs are in; checkpoint host selection and recipe default (`E` vs `D`) stay **Proposed** pending a matched-base Phoenix rerun and iPad eye sign-off.
+- ADR 0034 and ADR 0035 stay **Proposed** until human HITL. Round 2 is 41/41 identity recovery and 30/30 side-pole sweep. The 57/57 pure-side series is interim portrait `832x1216`. ADR 0041 and ADR 0042 are **Accepted**. ADR 0043 kernel knobs are in; checkpoint host selection and recipe default (`E` vs `D`) stay **Proposed** pending a matched-base Phoenix rerun and iPad eye sign-off. Lab bench procedure and Phase 0–3a numbers: [`BENCH_METHODOLOGY.md`](BENCH_METHODOLOGY.md). Phase 3b is still pending.
 - Annika's trained trigger is `rllyannika`. The filename says `rlyannika`.
 - 31 cards remain identity-lock blocked.
 
