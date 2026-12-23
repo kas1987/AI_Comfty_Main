@@ -3,7 +3,7 @@
 - **Status:** Accepted
 - **Date:** 2026-12-23
 - **Decision owners:** User + Agent
-- **Implementation:** Measured Phases 0–5 on RTX 4070 Ada (`60` `rly.lab_eval.v1` rows); `scripts/rly_lab_bench.py` landed; production `MODEL_HOSTS.md` defaults unchanged pending eye read; hardening wave P1–P7 + Stage 6 fixes landed
+- **Implementation:** Measured Phases 0–5 on RTX 4070 Ada (`60` `rly.lab_eval.v1` rows); `scripts/rly_lab_bench.py` landed; hardening wave P1–P7 + Stage 6 fixes landed; `MODEL_HOSTS.md` 2026-12-23 RLY host role lock recorded (`CyberReal_V4` fast INT8, `Lomo_ReDef` glam FP8, `Lustify_v1` stylized/white-wall reserve); UI workflow `RLY_Character_Still.json` migration pending separate parity pass
 - **Builds on:** `docs/adr/0043-rly-still-recipe-knobs-identity-eval-and-xy-matrix.md`, `docs/adr/0045-rly-lab-prompt-density-secondary-triggers-and-headroom.md`, `docs/adr/0046-rly-lab-resolution-tiled-vae-and-highlight-rolloff.md`, `docs/adr/0047-rly-lab-two-stage-krea2-sampler-and-shift-sweep.md`, `docs/adr/0048-rly-lab-quarantined-challenger-weights-and-conditioning-rebalance.md`, `docs/adr/0049-rly-lab-readiness-evaluator-and-xy-hardening.md`, `docs/adr/0050-rly-lab-beta57-multi-lora-and-xy-glue.md`
 
 ## Context

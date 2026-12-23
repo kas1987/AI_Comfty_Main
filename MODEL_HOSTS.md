@@ -50,17 +50,23 @@ for shelf tools.
 | GB | Path under `Models\diffusion_models\` | Selected by a live graph |
 |---:|---|---|
 | 12.24 | `Krea-2\NSFW\FP8 (native 4070)\gonzaLomoKrea2_v50_fp8.safetensors` | yes — 15 graphs (#1 `krea2_xy` quality) |
-| 12.84 | `Krea-2\NSFW\FP8 (native 4070)\GonzalomoRedefinedFp8.safetensors` | no (added 2026-12-18; GonzaLomo + FinePorn v7 merge) |
+| 12.84 | `Krea-2\NSFW\FP8 (native 4070)\GonzalomoRedefinedFp8.safetensors` | no (**locked 2026-12-23 RLY flagship/glam FP8** per ADR 0051 eye read; `#1` P3b `0.8117`) |
 | 12.24 | `Krea-2\NSFW\FP8 (native 4070)\Krea2-SAT-DirtyUncut-fp8.safetensors` | no |
 | 12.24 | `Krea-2\NSFW\FP8 (native 4070)\Krea2-Ronin-V1-fp8.safetensors` | no |
-| 11.94 | `Krea-2\NSFW\FP8 (native 4070)\lustify-v10-krea-turbo-fp8.safetensors` | yes — 21 graphs |
+| 11.94 | `Krea-2\NSFW\FP8 (native 4070)\lustify-v10-krea-turbo-fp8.safetensors` | yes — 21 graphs (**stylized/creative & white-wall reserve** per ADR 0051 eye read) |
 | 7.74 | `Krea-2\NSFW\GGUF\lustifyNSFWCheckpoint_v10Krea2_3002352.gguf` | no |
-| 12.57 | `Krea-2\NSFW\INT\CyberRealistic_Krea2_V4.0_int8_convrot.safetensors` | no (#1 `krea2_xy` speed/quality) |
+| 12.57 | `Krea-2\NSFW\INT\CyberRealistic_Krea2_V4.0_int8_convrot.safetensors` | no (**locked 2026-12-23 RLY fast daily INT8** per ADR 0051 eye read; ~`25s`, Phoenix peak `0.8358`) |
 | 13.16 | `Krea-2\NSFW\INT\finepornV6TurboNSFW_v6INT8.safetensors` | no (added 2026-12-18; 36–39% faster than V7 NVFP4) |
 | 12.25 | `Krea-2\NSFW\INT\krea2EditSNOFSMerge_v16-int8_convrot.safetensors` | yes — 5 Edit graphs (retained 2026-12-23) |
 | 7.75 | `Krea-2\NSFW\NVFP\FinePorn_V7_NVFP4.safetensors` | no |
 
 **Archived 2026-12-23 (`31.63 GB`, reversible):** `krea2EditSNOFSMerge_v15-nvfp4.safetensors` (`7.15 GB`), `krea2_coloss_turbo_nsfw_fp8_scaled.safetensors` (`12.24 GB`), and `Krea2-Serendipity-V3-fp8.safetensors` (`12.24 GB`) moved to `Models\_archive\2026-12-23_retired_krea2\` (`0` live workflows; undo manifest inside).
+
+**RLY Lab Eye-Read Role Lock (2026-12-23, 60 RTX 4070 renders, [`docs/adr/0051-empirical-bench-results-and-continuous-evidence-loop.md`](docs/adr/0051-empirical-bench-results-and-continuous-evidence-loop.md)):**
+- **Fast daily / iteration (INT8):** `CyberRealistic_Krea2_V4.0_int8_convrot.safetensors` (~`25s`, Phoenix peak `0.8358`, steady `0.8251–0.8317` on `A04_dry`, `P3b` Aspen `0.8158`).
+- **Glam / flagship (FP8):** `GonzalomoRedefinedFp8.safetensors` (~`32–45s`, `#1` `P3b` 2-anchor average `0.8117`; watch specular highlights on mirror-chrome/neon).
+- **Stylized / creative & clean white-wall reserve (FP8):** `lustify-v10-krea-turbo-fp8.safetensors` (~`39s`, lowest highlight clip on bright/chrome scenes).
+- **Recommended RLY lab core recipe:** `832×1216` (`R0`) + core `BetaSamplingScheduler(0.5, 0.7)` + `SplitSigmas(step=3)` (`shift 5.0`, `S2`) + `Realism Engine v3.1 @ 0.6` (`P1–P7` prompt lints: no `wet`/`windblown`/`flyaway`/`teardrop`). Live UI workflow migration (`RLY_Character_Still.json`) remains a separate parity-checked follow-up.
 
 The same host appears at several quantisations because VRAM headroom, not preference, picks between
 them. The "no" rows are kept seats, not dead weight: three UNET targets cover every live graph, but a

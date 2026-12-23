@@ -68,7 +68,7 @@ Sibling homes that outrank this repo on their own subjects:
 | `docs/adr/0048-rly-lab-quarantined-challenger-weights-and-conditioning-rebalance.md` | Confined RLY lab lane: quarantined challenger weights and conditioning rebalance | Accepted 2026-12-23; User + Agent; Done for weight staging (4/4 SHA-256 verified; conditioning Security GO / Conditional GO; MODEL_HOSTS unchanged) |
 | `docs/adr/0049-rly-lab-readiness-evaluator-and-xy-hardening.md` | RLY lab CPU readiness evaluator, XY matrix hardening, and seam hygiene | Accepted 2026-12-23; User (auto-accept recommended) + Agent; Done (Waves 1A–1B + Stage 6 Muse Ember 10/10 fixes verified on CPU; zero GPU renders, zero commits) |
 | `docs/adr/0050-rly-lab-beta57-multi-lora-and-xy-glue.md` | Core `beta57` scheduler, multi-LoRA lab graphs, `still_path` E2E glue, and XY payload adapter | Accepted 2026-12-23; User (auto-accept recommended) + Agent; Done (Waves 1A–1D + Stage 6 cross-family fixes verified; `.000_CUI` 437 passed, `.102` 66 passed; zero GPU renders, zero commits) |
-| `docs/adr/0051-empirical-bench-results-and-continuous-evidence-loop.md` | Empirical RLY lab bench results and continuous evidence loop | Accepted 2026-12-23; User + Agent; 60 `rly.lab_eval.v1` rows (Phases 0–5 complete; `scripts/rly_lab_bench.py` landed; P1–P7 CPU hardening + Stage 6 fixes verified; `MODEL_HOSTS.md` defaults unchanged pending eye read) |
+| `docs/adr/0051-empirical-bench-results-and-continuous-evidence-loop.md` | Empirical RLY lab bench results and continuous evidence loop | Accepted 2026-12-23; User + Agent; 60 `rly.lab_eval.v1` rows (Phases 0–5 complete; `scripts/rly_lab_bench.py` landed; P1–P7 + Stage 6 fixes verified; `MODEL_HOSTS.md` RLY host roles locked 2026-12-23) |
 
 ## Template
 
