@@ -16,7 +16,7 @@ Agent-facing map for face **weights**, **CPU grading**, and **Comfy/Atlas workfl
 | `facerestore_models/` | GPEN, RestoreFormer_PP, CodeFormer, GFPGAN |
 | `geometry_estimation/` | Depth Anything v2 + DA3 mono |
 | `face_landmarker.task` | MediaPipe 478-pt (also symlinked from `face_analysis/weights/`) |
-| `face_analysis/` | Dedicated `.venv`, clones, `compare_face_lock.py`, local [`STACK.md`](../Models/face_analysis/STACK.md) |
+| `face_analysis/` | Dedicated `.venv`, clones, `compare_face_lock.py`, local [`STACK.md`](../Models/face_analysis/STACK.md). Promoted specialist SHA-256s: [`FACE_SPECIALISTS.md`](FACE_SPECIALISTS.md) |
 
 Comfy sees these via `ComfyUI-Art/extra_model_paths.yaml`. **Do not** duplicate full face hosts into `HuggingFace/`.
 
@@ -76,6 +76,8 @@ $py = 'D:\.000_CUI\Models\face_analysis\.venv\Scripts\python.exe'
 ```
 
 Expect five buffalo_l models loaded. For antelopev2 smoke, use `name='antelopev2'` (pack must exist under `models/antelopev2/`).
+
+Promoted ONNX specialists and their full SHA-256s are recorded in [`FACE_SPECIALISTS.md`](FACE_SPECIALISTS.md). The `.onnx` files stay under git-ignored `Models/face_analysis/`.
 
 ## Ingested reference
 
