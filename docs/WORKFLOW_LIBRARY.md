@@ -1,6 +1,6 @@
 # Workflow library — audit and repair queue
 
-Live audit snapshot **2026-12-21** against Art (`:8188`): `python scripts/audit_workflows.py`
+Live audit snapshot **2026-12-23** against Art (`:8188`): `python scripts/audit_workflows.py`
 ([reports → `scripts/artifacts/`](../scripts/artifacts/workflow_audit_after.json)).
 Governance: [`docs/adr/0005-workflow-library-lanes-and-museum-placement.md`](adr/0005-workflow-library-lanes-and-museum-placement.md).
 
@@ -18,10 +18,10 @@ separates them because "broken workflow" is usually misread as "missing download
 `BROKEN` from a missing `LoadImage` plate is often “pick a plate on open,” not a missing weight
 ([ADR 0005](adr/0005-workflow-library-lanes-and-museum-placement.md) verdict semantics).
 
-## Where the graphs live (2026-12-21)
+## Where the graphs live (2026-12-23)
 
-Lanes under `ComfyUI-Art/user/default/workflows/`. Disk count at this refresh: **94 files, 87 JSON**.
-The live snapshot audited **86** graphs (`OK 81 / BROKEN 3 / SKIP 2`). `.index.json` is not a graph.
+Lanes under `ComfyUI-Art/user/default/workflows/`. Disk count at this refresh: **91 files**.
+The live snapshot is **81** UI graphs and **0** broken after the three `MISSING_INPUT` Bench graphs moved to `workflows_archive_2026-12-23/`. `.index.json` is not a graph.
 Default audit includes `Studio/Templates/` and skips in-tree museum markers. `--templates` audits
 that lane only.
 
@@ -35,22 +35,23 @@ that lane only.
 | `Bench/` | `Krea2_CharacterLoRA_Lab/`, `Krea2_Extras/`, `Pixaroma_Krea2/`, `RLY/`, `Sliders/` |
 | `Reference/` | one-off graphs + `retired-catalogs/` (SDXL-era provenance, not runnable) |
 
-Museum trees (sidebar off): sibling `workflows_archive_2026-12-09/` (cut pile) and
-`workflows_archive_2026-12-21/dead_pile/` (relocated in-tree `_archive/`). Nothing deleted.
+Museum trees (sidebar off): sibling `workflows_archive_2026-12-09/` (cut pile),
+`workflows_archive_2026-12-21/dead_pile/` (relocated in-tree `_archive/`), and
+`workflows_archive_2026-12-23/` (three `MISSING_INPUT` Bench graphs). Nothing deleted.
 `audit_workflows.py` no longer scans `workflows_cut` by default.
 
 The 2026-12-09 consolidation archived `workflows_cut/` (574 files, 387 graphs), `Pixaroma_zips/`,
 `Pixaroma_Showcase/`, `_legacy_studioshoot_archive/`, and empty `MatrixSeeding/` into
 `user/default/workflows_archive_2026-12-09/`. See that folder's `MANIFEST.md`.
 
-## Current state (live 2026-12-21)
+## Current state (live 2026-12-23)
 
 ```
 python scripts/audit_workflows.py
 # snapshot: scripts/artifacts/workflow_audit_after.json
 # provenance: live http://127.0.0.1:8188/object_info
 
-audited 86 graphs    OK 81    BROKEN 3    SKIP 2
+audited 81 UI graphs    OK 81    BROKEN 0
 ```
 
 Use `python scripts/audit_workflows.py --production --only-broken` before treating red sidebar
@@ -58,16 +59,16 @@ folders as hub failure. Terminology: [`docs/comfyui/GLOSSARY.md`](comfyui/GLOSSA
 
 `python scripts/audit_workflows.py --templates` audited **10** template graphs, all `OK`.
 
-### Live `BROKEN` graphs (all 3 are missing bench demo plates)
+### Live `BROKEN` graphs
 
-Keep all 3. None of these failed on a missing node class or missing weight. They are one-off
-bench graphs, so this pass left the missing plates alone.
+None. The three 2026-12-21 `MISSING_INPUT` Bench graphs were archived to
+`workflows_archive_2026-12-23/` (plates were demo-only; no missing node class or weight):
 
 | Graph | Lane | Missing plate | Disk fact | Class |
 |---|---|---|---|---|
-| `Bench/Krea2_Extras/Cyberpunk_Hair_PastelSplit_Krea2Edit.json` | bench | `kendra_g1578_010_src.jpg` | not in `ComfyUI-Art/input` | missing demo plate |
-| `Bench/Krea2_Extras/Lusty Keep Latent.json` | bench | `pigeon_src.png` | not in `ComfyUI-Art/input` | missing demo plate |
-| `Bench/Pixaroma_Krea2/Many Prompts in One Run/4. One Image, Many Edits.json` | bench | `Bunny.jpg` | only copy found: `workflows_archive_2026-12-09/dead_pile/workflows_cut/Pixaroma_Ep38/Media Inputs/Bunny.jpg` | museum-only demo plate |
+| `Bench/Krea2_Extras/Cyberpunk_Hair_PastelSplit_Krea2Edit.json` | bench | `kendra_g1578_010_src.jpg` | archived 2026-12-23 | missing demo plate |
+| `Bench/Krea2_Extras/Lusty Keep Latent.json` | bench | `pigeon_src.png` | archived 2026-12-23 | missing demo plate |
+| `Bench/Pixaroma_Krea2/Many Prompts in One Run/4. One Image, Many Edits.json` | bench | `Bunny.jpg` | archived 2026-12-23 | museum-only demo plate |
 
 Cleanup graphs now load root copies `g_0507_019.jpg` and `g_0507_019_mask.png`. Nested originals
 stay under `input/watermark_lolly_gartner/`.
@@ -339,5 +340,5 @@ modes. It mirrors the tree; copy a file back over to revert one graph.
   `Models\loras` reshuffle, before the next shoot.
 - Before retargeting a deleted weight, check the Civitai `modelVersionId` on both sidecars. Same
   version + different `fileId` is a precision swap (safe). Different version is a different model.
-- A live `BROKEN` count of 3 on 2026-12-21 evening is missing bench demo plates. Re-audit after
-  Art's `LoadImage` combo or `input/` layout changes.
+- A live `BROKEN` count of 0 on 2026-12-23 follows archive of the three missing-plate Bench graphs.
+  Re-audit after Art's `LoadImage` combo or `input/` layout changes.

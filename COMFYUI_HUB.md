@@ -8,7 +8,7 @@ Landing page for the `D:\.000_CUI` runtime hub. Read this first; rules for worki
 
 > **NSFW Pipeline status (2026-12-01):** The metadata lab (`.70_NSFW_Pipeline/`, `.75_Manual_Analysis/`, `.01_Taxonomy/`, `.74_Voice_Vault/`) now lives at `D:\.102_Chromatic_Tele`. `miga.db`, `run_index.db`, `seed_library.db`, and `gen_intelligence.db` were retired; surviving pipeline DBs live under `D:\.102_Chromatic_Tele\.80_DBs\pipeline\README.md`.
 
-Start Comfy yourself. Nothing starts it at sign-in.
+Windowed Art starts from the BAT below. The installed logon task `000_CUI_ArtHeadlessDaemon` also starts Art headless at sign-in (`Start_ComfyUI_Art_Headless.bat` / `Install_ComfyUI_Art_BootDaemon.ps1`).
 
 ```text
 .00_Starter_BATs\Start_ComfyUI_Art.bat
@@ -19,7 +19,7 @@ Gallery/profile review uses **Atlas Viewer** (`:8000`). Former Matrix Seeding Hu
 | Service | URL | Start alone | Role |
 |---|---|---|---|
 | **ComfyUI-Art** | `.00_Starter_BATs\Start_ComfyUI_Art.bat` → `:8188` | Canonical ComfyUI checkout used by production; Studio is an isolated profile of this same install |
-| **LoRA Manager** | Plugin on Art `:8188` when Art is up. No standalone headless starter. |
+| **LoRA Manager** | Studio profile `:8190` and standalone `.00_Starter_BATs\Start_LoraManager_Standalone.bat` → `:8192`. Art `:8188` does not load this pack. |
 | **Atlas Viewer** | http://127.0.0.1:8000 | `D:\.101_Persona_Metadata_Atlas\viewer\api` — uvicorn | Profile + image review (tailnet: `Start_Remote_Review_Stack.ps1`) |
 | **Atlas Calibration Review** | http://127.0.0.1:8765 | `D:\.101_Persona_Metadata_Atlas\.venv\Scripts\python.exe scripts\calibration_review_daemon.py start --slug lolly_gartner` | HITL plate / field-challenge / VLM queue. Loopback only. Stop with `calibration_review_daemon.py stop`. |
 | **Kohya_ss** (char LoRA train) | http://127.0.0.1:7860 | `.00_Starter_BATs\Start_Kohya.bat` | Character LoRA training; datasets → `D:\.003_LoRA_Lab\data\training\`; weights → `Models/loras/Krea2/characters/` — ops: [LoRA Lab training guide](file:///D:/.003_LoRA_Lab/docs/training/README.md) |
@@ -34,7 +34,7 @@ Typical order: start **Comfy** with `Start_ComfyUI_Art.bat`, then pipeline scrip
 
 GameArt lane session: just `.00_Starter_BATs\Start_ComfyUI_Art.bat`.
 
-Phone or laptop on the same Tailscale account uses the tailnet URL, currently `https://kspc.tail88a74b.ts.net/` (**not** `http://<tailnet-ip>:8188` — Art stays on loopback). The gallery opens from that page (Touch Tools → Image Browser). The LoRA library is `/loras`. Checkpoints are `/checkpoints`. Tailnet publishing is separate from starting Art: start Art first, then `Start_Remote_Review_Stack.ps1` publishes it and Atlas Viewer, or run `Start_ComfyUI_Tailscale.ps1` after Art is listening. Optional: `Install_ComfyUI_Tailscale_OnLogon.ps1` republishes Serve after desktop logon. Laptop health check: `Check_Remote_Comfy_Access.ps1` (details: [`REMOTE_WORKSTATION_ACCESS.md`](REMOTE_WORKSTATION_ACCESS.md)). `tailscale serve --bg` maintains the publish through the Tailscale service; stopping a profile does not reset that publishing configuration. Funnel stays off.
+Phone or laptop on the same Tailscale account uses the tailnet URL, currently `https://kspc.tail88a74b.ts.net/` (**not** `http://<tailnet-ip>:8188` — Art stays on loopback). The gallery opens from that page (Touch Tools → Image Browser). The LoRA library is on Studio `:8190` or standalone `:8192`, not Art `/loras`. Checkpoints are `/checkpoints`. Tailnet publishing is separate from starting Art: start Art first, then `Start_Remote_Review_Stack.ps1` publishes it and Atlas Viewer, or run `Start_ComfyUI_Tailscale.ps1` after Art is listening. Optional: `Install_ComfyUI_Tailscale_OnLogon.ps1` republishes Serve after desktop logon. Laptop health check: `Check_Remote_Comfy_Access.ps1` (details: [`REMOTE_WORKSTATION_ACCESS.md`](REMOTE_WORKSTATION_ACCESS.md)). `tailscale serve --bg` maintains the publish through the Tailscale service; stopping a profile does not reset that publishing configuration. Funnel stays off.
 
 `Start_ComfyUI_Art.bat` opens the UI in a browser. The shared lifecycle checks readiness and port availability and serializes local starts. Art, Audio, and Studio launchers set `CHROMATIC_ROUTER_DISABLED=1`, so a stopped Router on `:8795` does not block them. A responding incomplete server or an occupied port is left alone with status 2. A startup timeout or uncertain listener ownership leaves the Router hold in place for recovery.
 
@@ -103,9 +103,9 @@ Generated files, every type, stay under `D:\.121_Studio_Media`. `D:\.117_Studio_
 
 ## Curation Studio
 
-Scaffold entrypoint: D:\.117_Studio_Lib\README.md.
+Scaffold entrypoint: D:\.122_Studio_Lib\README.md.
 
-Use D:\.117_Studio_Lib for isolated captures, review, curated media, seed matrices, and integration cataloging. Start its profile with `.00_Starter_BATs\Start_ComfyUI_Studio.bat`, which calls `D:\.117_Studio_Lib\launchers\Start_ComfyUI_Studio.bat` (port 8190; output `media\.02_StudioOutbox`). Its current pack list is in the runtime profile. The Studio shares model weights and the ComfyUI-Art code checkout. Do not create a second ComfyUI checkout. See D:\.117_Studio_Lib\docs\OPERATING_MODEL.md.
+Use D:\.122_Studio_Lib for isolated captures, review, curated media, seed matrices, and integration cataloging. Start its profile with `.00_Starter_BATs\Start_ComfyUI_Studio.bat`, which calls `D:\.122_Studio_Lib\launchers\Start_ComfyUI_Studio.bat` (port 8190; output `media\.02_StudioOutbox`). Its current pack list is in the runtime profile. The Studio shares model weights and the ComfyUI-Art code checkout. Do not create a second ComfyUI checkout. See D:\.122_Studio_Lib\docs\OPERATING_MODEL.md.
 
 Production generation remains on ComfyUI-Art at port 8188. Images go to `D:\.121_Studio_Media\.01_StudioShoot`.
 
