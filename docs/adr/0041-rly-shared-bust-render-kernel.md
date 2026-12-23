@@ -55,7 +55,7 @@ extract:
 
 ## Consequences
 
-- Eliminates four copies of the GPU queue/wait/reuse/manifest loop.
+- Eliminates four copies of the GPU queue/wait/reuse loop. Deepened in `docs/adr/0042-rly-bust-kernel-manifest-hardening-and-side-framing.md` to also own the checkpointed manifest loop (`run_manifest_lane()`), strict node/slot patching, `expected_size` reuse validation, and deletion of residual dead private-seam wrappers in `scripts/rly_bust_baseline.py`.
 - Keeps ADR 0004 generation boundary clean and ADR 0039 fail-closed preflight
   enforced across Round 1 as well as later lanes.
 

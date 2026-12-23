@@ -28,7 +28,7 @@ Sibling homes that outrank this repo on their own subjects:
 | `docs/adr/0008-rly-aspen-identity-lock.md` | Tracked RLY Aspen identity lock; author plates win; host and strength stay unlocked until graded | Accepted 2026-12-21; User (auto-accept recommended) + Agent; validator landed |
 | `docs/adr/0009-rly-roster-identity-locks.md` | Lock-ready RLY roster identity locks; blocked cards stay unlocked | Accepted 2026-12-21; User + Agent; 51 locks landed |
 | `docs/adr/0010-rly-character-profiles-and-prompt-body.md` | RLY character profiles for background, personality, and prompt body | Accepted 2026-12-21; User + Agent; 82 profiles landed |
-| `docs/adr/0011-rly-profile-vitals-and-measurement-ranges.md` | Sourced RLY vitals; birthday, sign, and numeric measurements stay unlocked until evidenced | Accepted 2026-12-21; User + Agent; profile schema v2 landed |
+| `docs/adr/0011-rly-profile-vitals-and-measurement-ranges.md` | Sourced RLY vitals; birthday, sign, and numeric measurements stay unlocked until evidenced | Superseded by ADR 0012; 2026-12-21; User + Agent; profile schema v2 landed |
 | `docs/adr/0012-rly-veil-canon-profiles-stay-off-author-cards.md` | Authored Veil canon lives on hub profiles; author cards stay sidecars | Accepted 2026-12-21; User + Agent; first ten profiles authored |
 | `docs/adr/0013-rly-roster-veil-sister-alignment.md` | Each RLY Veil character is tied to one Veil sister | Accepted 2026-12-21; User + Agent; 82 profiles authored and sister-tied |
 | `docs/adr/0014-rly-sister-personality-coin.md` | RLY primary and tertiary personality follow the sister coin | Accepted 2026-12-21; User + Agent; 82 personality layers landed |
@@ -58,7 +58,8 @@ Sibling homes that outrank this repo on their own subjects:
 | `docs/adr/0038-weekly-hub-maintenance-read-only-audit-hooks.md` | Weekly hub maintenance adds read-only ADR, workflow, and allowlist audits | Accepted 2026-12-21; User (auto-accept recommended) + Agent; weekly hooks landed |
 | `docs/adr/0039-chromatic-router-venv-and-overnight-gpu-contract.md` | Canonical Chromatic Router venv and overnight GPU coexistence contract | Accepted 2026-12-21; User (auto-accept recommended) + Agent; fail-closed parse landed |
 | `docs/adr/0040-rly-analysis-findings-as-historical-metadata.md` | RLY analysis findings persist as historical per-character metadata | Accepted 2026-12-21; User (auto-accept recommended) + Agent; history module and viewer read path landed |
-| `docs/adr/0041-rly-shared-bust-render-kernel.md` | Adult RLY bust lanes share one render kernel | Accepted 2026-12-22; User (auto-accept recommended) + Agent; four runners migrated and verified with CPU fixtures |
+| `docs/adr/0041-rly-shared-bust-render-kernel.md` | Adult RLY bust lanes share one render kernel | Accepted 2026-12-22; User (auto-accept recommended) + Agent; four runners migrated, deepened by ADR 0042 |
+| `docs/adr/0042-rly-bust-kernel-manifest-hardening-and-side-framing.md` | RLY bust kernel manifest hardening, side-framing hygiene, and catalog/ADR gate tightening | Accepted 2026-12-23; User (auto-accept recommended) + Agent; Waves 1–2 + Stage 6 fixes verified on CPU |
 
 ## Template
 
