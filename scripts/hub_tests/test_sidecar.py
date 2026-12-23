@@ -6,6 +6,8 @@ import json
 from pathlib import Path
 from types import SimpleNamespace
 
+import pytest
+
 from scripts.sidecar import (
     HUB_ROOT,
     CivitaiProvider,
@@ -176,7 +178,7 @@ def test_civitai_provider_download_api_and_normalization(tmp_path: Path) -> None
                 "name": "Lustify",
                 "type": "Checkpoint",
                 "nsfw": True,
-                "tags": [{"name": "photorealistic"}],
+                "tags": [{"name": "photorealistic"}, "direct", {}, None],
                 "creator": {"username": "tester"},
             }
         return {
@@ -191,7 +193,7 @@ def test_civitai_provider_download_api_and_normalization(tmp_path: Path) -> None
                     "name": "lustify_v10.safetensors",
                     "sizeKB": 100,
                     "metadata": {"fp": "fp8"},
-                    "hashes": {"SHA256": "ABCD1234"},
+                    "hashes": {"SHA256": "ABCD1234" * 8},
                 }
             ],
             "images": [{"url": "https://image.civitai.com/sample.jpeg"}],
@@ -206,8 +208,78 @@ def test_civitai_provider_download_api_and_normalization(tmp_path: Path) -> None
     meta = json.loads(paths["metadata"].read_text(encoding="utf-8"))
     assert meta["modelDescription"] == "Real description line"
     assert meta["preview_url"] == "https://image.civitai.com/sample.jpeg"
-    assert meta["sha256"] == "ABCD1234"
+    assert meta["sha256"] == "ABCD1234" * 8
+    assert meta["tags"] == ["photorealistic", "direct"]
     assert meta["quantization"] == "FP8"
+
+
+def test_null_preview_metadata_and_bad_hash(tmp_path):
+    def get(url):
+        return {"images": [{"meta": None}], "files": [None, {"id": 3, "hashes": {"SHA256": "bad"}}]}
+
+    provider = CivitaiProvider(1, 2, 3, getter=get)
+    assert provider.fetch("model").preview_url == ""
+    with pytest.raises(ValueError, match="SHA-256"):
+        write_checkpoint_sidecar(provider, "model", tmp_path, mirror_dir=None)
+    assert not list(tmp_path.iterdir())
+
+
+def test_civitai_numeric_string_size_and_empty_local_weight(tmp_path):
+    def get(url):
+        return {"files": [{"id": 3, "sizeKB": "1.5"}]}
+
+    (tmp_path / "model.safetensors").touch()
+    paths = write_checkpoint_sidecar(CivitaiProvider(1, 2, 3, getter=get), "model", tmp_path, mirror_dir=None)
+    meta = json.loads(paths["metadata"].read_text(encoding="utf-8"))
+    assert meta["size_expected_bytes"] == 1536
+    assert meta["size"] == 0
+
+
+@pytest.mark.parametrize("invalid", [True, -1, float("inf")])
+def test_civitai_invalid_size(invalid):
+    def get(url):
+        return {"files": [{"id": 3, "sizeKB": invalid}]}
+
+    with pytest.raises(ValueError, match="sizeKB"):
+        CivitaiProvider(1, 2, 3, getter=get).fetch("model")
+
+
+@pytest.mark.parametrize("field", ["stem", "archive", "image"])
+def test_sidecar_paths_must_be_filenames(field, tmp_path):
+    info = UpstreamModelInfo("test", "model", "", "", "", "", "", "", None, "")
+    stem = "model"
+    if field == "stem":
+        stem = "../escape"
+    elif field == "archive":
+        info.raw_archive_filename = "../escape.json"
+    else:
+        info.readme_images = [(r"..\escape.png", b"x")]
+    with pytest.raises(ValueError, match="unsafe sidecar"):
+        write_checkpoint_sidecar(FakeProvider(info), stem, tmp_path / "dest", mirror_dir=None)
+    assert not list(tmp_path.iterdir())
+
+
+def test_hf_missing_target_stops_before_readme(monkeypatch):
+    info = SimpleNamespace(sha="abc", card_data=None, siblings=[SimpleNamespace(rfilename="README.md")])
+    monkeypatch.setattr("huggingface_hub.model_info", lambda repo_id: info)
+    monkeypatch.setattr("huggingface_hub.hf_hub_download", lambda *a, **kw: pytest.fail("download"))
+    with pytest.raises(FileNotFoundError, match="missing.safetensors"):
+        HuggingFaceProvider("org/repo", "missing.safetensors").fetch("model")
+
+
+@pytest.mark.parametrize("header", ["", "---\nlicense: test\n---\n"])
+def test_hf_description_with_or_without_front_matter(monkeypatch, tmp_path, header):
+    readme = tmp_path / "README.md"
+    readme.write_text(header + "# Title\nFirst line\n---\nSecond section", encoding="utf-8")
+    info = SimpleNamespace(
+        sha="abc", card_data=None, tags=[], created_at=None, last_modified=None, pipeline_tag=None,
+        siblings=[SimpleNamespace(rfilename=name) for name in ("README.md", "model.safetensors")],
+    )
+    monkeypatch.setattr("huggingface_hub.model_info", lambda repo_id: info)
+    monkeypatch.setattr("huggingface_hub.hf_hub_download", lambda *a, **kw: readme)
+    monkeypatch.setattr("huggingface_hub.hf_hub_url", lambda *a, **kw: "fixture")
+    result = HuggingFaceProvider("org/repo", "model.safetensors").fetch("model")
+    assert result.first_non_markdown_line == "First line"
 
 
 def test_hf_provider_checks_siblings_before_readme_and_preview(monkeypatch, tmp_path: Path) -> None:

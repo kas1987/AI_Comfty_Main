@@ -5,6 +5,8 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
+import pytest
+
 SCRIPTS_DIR = Path(__file__).resolve().parent.parent
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
@@ -248,3 +250,42 @@ def test_filter_targets_by_stem_or_filename() -> None:
         "Krea2-Ronin-V1-fp8.safetensors",
         "lustify-v10-krea-turbo-fp8.safetensors",
     ]
+
+
+@pytest.mark.parametrize(("local", "remote"), [
+    ("../keep", "x"), ("..\\keep", "x"), ("C:keep", "x"), ("x:stream", "x"),
+    ("x", "../keep"), ("x", "nested/../../keep"), ("x", "/absolute"), ("x", ""),
+])
+def test_unsafe_names_rejected_before_transport(tmp_path, local, remote):
+    keep = tmp_path / "keep"
+    keep.write_bytes(b"preserve")
+    transport = FakeTransport()
+    target = WeightTarget("hf", local, remote_name=remote)
+    result, = fetch_weights([target], tmp_path / "dest", transport=transport)
+    assert result.status == "failed"
+    assert not transport.hf_calls
+    assert keep.read_bytes() == b"preserve"
+
+
+def test_hf_transport_cannot_move_external_file(tmp_path, monkeypatch):
+    keep = tmp_path / "keep"
+    keep.write_bytes(b"preserve")
+    transport = FakeTransport()
+    monkeypatch.setattr(transport, "download_hf", lambda *args: keep)
+    target = WeightTarget("hf", "x", remote_name="x", min_gb=0)
+    result, = fetch_weights([target], tmp_path / "dest", transport=transport)
+    assert result.status == "failed"
+    assert keep.read_bytes() == b"preserve"
+    assert not (tmp_path / "dest" / "x").exists()
+
+
+@pytest.mark.parametrize("kind", ["hf", "civitai"])
+def test_failed_replacement_preserves_old_weight(tmp_path, kind):
+    weight = tmp_path / "model"
+    weight.write_bytes(b"old")
+    target = WeightTarget(kind, "model", remote_name="model")
+    result, = fetch_weights([target], tmp_path, transport=FakeTransport(),
+                            token_resolver=lambda _: "fake")
+    assert result.status == "failed"
+    assert weight.read_bytes() == b"old"
+    assert list(tmp_path.iterdir()) == [weight]

@@ -7,6 +7,8 @@ import json
 import sys
 from pathlib import Path
 
+import pytest
+
 SCRIPTS_DIR = Path(__file__).resolve().parent.parent
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
@@ -24,6 +26,11 @@ CELL_KEYS = [
     "sit:front",
 ]
 PITCH_MAP = {"stand": 0.0, "lean": 30.0, "all-fours": 90.0}
+
+
+@pytest.fixture(autouse=True)
+def isolate_contract(monkeypatch, tmp_path):
+    monkeypatch.setattr("calibration_run_spec.REPO_ROOT", tmp_path / "hub")
 
 
 def _valid_spec(**overrides):
@@ -173,3 +180,76 @@ def test_cli_validate_round_trip(tmp_path: Path) -> None:
     path = tmp_path / "spec.json"
     path.write_text(json.dumps(_valid_spec()), encoding="utf-8")
     assert main(["validate", str(path)]) == 0
+
+
+@pytest.mark.parametrize("key", ["steps", "width", "height", "cfg"])
+@pytest.mark.parametrize("value", [True, False, float("nan"), float("inf"), -float("inf")])
+def test_invalid_numeric_pins(key, value):
+    report = validate_run_spec(_valid_spec(**{key: value}))
+    assert "bad_numeric_pin" in {item["code"] for item in report["findings"]}
+
+
+@pytest.mark.parametrize(("key", "value", "code"), [
+    ("pitch_deg", "junk", "bad_numeric_pin"),
+    ("declared_pose_pitch_deg", {"lean": float("nan")}, "bad_pitch_map"),
+    ("min_seeds", True, "bad_min_seeds"),
+    ("min_seeds", 0, "bad_min_seeds"),
+    ("seeds", [], "missing_seeds"),
+    ("seeds", "1234", "missing_seeds"),
+    ("seeds", [1, 2, 3, True], "bad_seeds"),
+    ("seeds", [1, 2, 3, 4.0], "bad_seeds"),
+    ("seeds", [1, 2, 3, -1], "bad_seeds"),
+    ("seeds", [1, 2, 3, 2**64], "bad_seeds"),
+    ("seeds", [1, 2, 3, 3], "duplicate_seeds"),
+    ("seeds", [1, 2, 3], "seed_count_below_policy"),
+    ("contract_versions", [], "missing_contract_version"),
+    ("lora_stack", {}, "bad_lora_stack"),
+    ("lora_stack", [None], "bad_lora_stack"),
+    ("lora_stack", [" "], "bad_lora_stack"),
+    ("lora_stack", [{}], "bad_lora_stack"),
+    ("lora_stack", [{"name": 3}], "bad_lora_stack"),
+    ("lora_stack", [{"name": "x", "strength": True}], "bad_lora_stack"),
+    ("lora_stack", [{"name": "x", "weight": float("inf")}], "bad_lora_stack"),
+    ("lora_stack", [{"name": "x", "weight_model": True}], "bad_lora_stack"),
+    ("lora_stack", [{"name": "x", "weight_clip": "0.5"}], "bad_lora_stack"),
+    ("checkpoint_sha256", "a" * 64 + "\n", "bad_checkpoint_sha"),
+    ("workflow_hash", "abcdef12\n", "bad_workflow_hash"),
+])
+def test_reject_malformed_pins(key, value, code):
+    report = validate_run_spec(_valid_spec(**{key: value}))
+    assert not report["ok"]
+    assert code in {item["code"] for item in report["findings"]}
+
+
+@pytest.mark.parametrize("version", [True, 1, {}, "  "])
+def test_contract_version_values_must_be_nonblank_strings(version):
+    spec = _valid_spec()
+    spec["contract_versions"]["gravity_policy"] = version
+    assert not validate_run_spec(spec)["ok"]
+
+
+def test_valid_pin_boundaries():
+    spec = _valid_spec(seeds=[0, 1, 2, 2**64 - 1], cfg=0,
+                       lora_stack=["example", {"name": "other", "weight_model": 0.5, "weight_clip": 0}])
+    assert validate_run_spec(spec)["ok"]
+
+
+def test_replay_validates_checkpoint_and_receipt(tmp_path):
+    still = tmp_path / "still.png"
+    still.write_bytes(b"sample")
+    checkpoint = tmp_path / "host"
+    checkpoint.write_bytes(b"original")
+    digest = hashlib.sha256(b"sample").hexdigest().upper()
+    spec = _valid_spec(still_ids=[digest], checkpoint_sha256=hashlib.sha256(b"original").hexdigest())
+    assert replay_check(spec, [still], checkpoint_path=checkpoint)["ok"]
+    checkpoint.write_bytes(b"changed")
+    report = replay_check(spec, [still], checkpoint_path=checkpoint)
+    assert report["findings"][0]["code"] == "checkpoint_hash_mismatch"
+    for invalid in ([], "", [digest, None]):
+        assert not replay_check(_valid_spec(still_ids=invalid), [still])["ok"]
+
+
+def test_replay_missing_media(tmp_path):
+    for files in ([], [tmp_path / "missing.png"]):
+        report = replay_check(_valid_spec(still_id="a" * 64), files)
+        assert report["findings"][0]["code"] == "replay_media_absent"

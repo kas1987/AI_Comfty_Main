@@ -17,6 +17,7 @@ import argparse
 import hashlib
 import importlib.util
 import json
+import math
 import re
 import sys
 from pathlib import Path
@@ -111,6 +112,22 @@ def _as_mapping(value: Any) -> dict[str, Any] | None:
     return value if isinstance(value, dict) else None
 
 
+def _finite_number(value: Any) -> bool:
+    return type(value) is int or (isinstance(value, float) and math.isfinite(value))
+
+
+def _valid_lora(entry: Any) -> bool:
+    if isinstance(entry, str):
+        return bool(entry.strip())
+    if not isinstance(entry, dict):
+        return False
+    names = ("name", "lora_name", "path", "filename")
+    strengths = ("strength", "weight", "strength_model", "strength_clip", "weight_model", "weight_clip")
+    return any(isinstance(entry.get(k), str) and entry[k].strip() for k in names) and all(
+        _finite_number(entry[k]) for k in strengths if k in entry
+    )
+
+
 def validate_run_spec(
     spec: dict[str, Any],
     *,
@@ -135,7 +152,10 @@ def validate_run_spec(
     if pose_pitch_deg is None:
         declared_pitch = spec.get("declared_pose_pitch_deg")
         if isinstance(declared_pitch, dict) and declared_pitch:
-            pose_pitch_deg = {str(k): float(v) for k, v in declared_pitch.items()}
+            if not all(_finite_number(v) for v in declared_pitch.values()):
+                findings.append(_finding("bad_pitch_map", "declared pitches must be finite numbers"))
+            else:
+                pose_pitch_deg = declared_pitch
         elif policy and policy.get("pose_pitch_deg"):
             pose_pitch_deg = {
                 str(k): float(v) for k, v in policy["pose_pitch_deg"].items()
@@ -150,7 +170,9 @@ def validate_run_spec(
             excluded_postures = ["sit"]
     if min_seeds is None:
         declared_min = spec.get("min_seeds")
-        if isinstance(declared_min, int):
+        if "min_seeds" in spec and (type(declared_min) is not int or declared_min <= 0):
+            findings.append(_finding("bad_min_seeds", "min_seeds must be a positive integer"))
+        elif declared_min is not None:
             min_seeds = declared_min
         elif policy and isinstance(policy.get("min_reliable_n_default"), int):
             min_seeds = policy["min_reliable_n_default"]
@@ -215,10 +237,12 @@ def validate_run_spec(
         findings.append(
             _finding("missing_pitch", f"pitched cell {cell!r} has no declared pitch degrees")
         )
+    elif spec.get("pitch_deg") is not None and not _finite_number(spec["pitch_deg"]):
+        findings.append(_finding("bad_numeric_pin", "pitch_deg must be a finite number"))
     elif pitched and pose_pitch_deg is not None and isinstance(posture, str):
         expected = pose_pitch_deg.get(posture)
         declared = spec.get("pitch_deg")
-        if expected is not None and declared is not None and float(declared) != float(expected):
+        if expected is not None and declared != expected:
             findings.append(
                 _finding(
                     "pitch_mismatch",
@@ -227,15 +251,17 @@ def validate_run_spec(
             )
 
     sha = spec.get("checkpoint_sha256")
-    if sha not in (None, "") and not (isinstance(sha, str) and SHA256_RE.match(sha)):
+    if sha not in (None, "") and not (isinstance(sha, str) and SHA256_RE.fullmatch(sha)):
         findings.append(_finding("bad_checkpoint_sha", "checkpoint_sha256 must be 64 hex characters"))
 
     seeds = spec.get("seeds")
     if "seeds" in spec:
         if not isinstance(seeds, list) or not seeds:
             findings.append(_finding("missing_seeds", "seed list must be a non-empty list"))
-        elif any(not isinstance(seed, int) for seed in seeds):
-            findings.append(_finding("bad_seeds", "every seed must be an integer"))
+        elif any(type(seed) is not int or not 0 <= seed < 2**64 for seed in seeds):
+            findings.append(_finding("bad_seeds", "every seed must be an unsigned 64-bit integer"))
+        elif len(set(seeds)) != len(seeds):
+            findings.append(_finding("duplicate_seeds", "seed list must contain distinct seeds"))
         elif min_seeds is not None and len(seeds) < min_seeds:
             findings.append(
                 _finding(
@@ -257,21 +283,25 @@ def validate_run_spec(
 
     workflow_hash = spec.get("workflow_hash")
     if workflow_hash not in (None, "") and not (
-        isinstance(workflow_hash, str) and WORKFLOW_HASH_RE.match(workflow_hash)
+        isinstance(workflow_hash, str) and WORKFLOW_HASH_RE.fullmatch(workflow_hash)
     ):
         findings.append(_finding("bad_workflow_hash", "workflow_hash must be 8-64 hex characters"))
 
     lora_stack = spec.get("lora_stack")
     if "lora_stack" in spec and not isinstance(lora_stack, list):
         findings.append(_finding("bad_lora_stack", "lora_stack must be a list"))
+    elif isinstance(lora_stack, list):
+        for index, entry in enumerate(lora_stack):
+            if not _valid_lora(entry):
+                findings.append(_finding("bad_lora_stack", f"invalid lora_stack[{index}]"))
 
     for numeric in ("steps", "width", "height"):
         value = spec.get(numeric)
-        if numeric in spec and not (isinstance(value, int) and value > 0):
+        if numeric in spec and not (type(value) is int and value > 0):
             findings.append(_finding("bad_numeric_pin", f"{numeric} must be a positive integer"))
     cfg = spec.get("cfg")
-    if "cfg" in spec and not isinstance(cfg, (int, float)):
-        findings.append(_finding("bad_numeric_pin", "cfg must be a number"))
+    if "cfg" in spec and not _finite_number(cfg):
+        findings.append(_finding("bad_numeric_pin", "cfg must be a finite number"))
 
     return {
         "ok": not findings,
@@ -299,14 +329,15 @@ def replay_check(
     """Compare stored still hashes. Does not render."""
     findings: list[dict[str, str]] = []
     expected = spec.get("still_ids") or spec.get("still_id")
-    expected_ids: list[str]
-    if isinstance(expected, str):
-        expected_ids = [expected]
-    elif isinstance(expected, list):
-        expected_ids = [str(item) for item in expected]
-    else:
+    expected_ids = [expected] if isinstance(expected, str) else expected
+    if not isinstance(expected_ids, list) or not expected_ids:
         expected_ids = []
         findings.append(_finding("missing_still_id", "run spec has no still_id or still_ids receipt"))
+    elif any(not isinstance(item, str) or not SHA256_RE.fullmatch(item) for item in expected_ids):
+        expected_ids = []
+        findings.append(_finding("bad_still_id", "each still receipt must be a SHA-256 digest"))
+    else:
+        expected_ids = [item.lower() for item in expected_ids]
 
     if checkpoint_path is not None and not checkpoint_path.is_file():
         findings.append(
@@ -315,6 +346,12 @@ def replay_check(
                 f"pinned checkpoint is absent: {checkpoint_path}",
             )
         )
+    elif checkpoint_path is not None:
+        pinned = spec.get("checkpoint_sha256")
+        if not isinstance(pinned, str) or not SHA256_RE.fullmatch(pinned):
+            findings.append(_finding("bad_checkpoint_sha", "checkpoint SHA-256 pin is invalid"))
+        elif file_sha256(checkpoint_path) != pinned.lower():
+            findings.append(_finding("checkpoint_hash_mismatch", "checkpoint differs from its SHA-256 pin"))
 
     observed: list[str] = []
     for still in stills:

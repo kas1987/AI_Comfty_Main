@@ -3,11 +3,13 @@
 from __future__ import annotations
 
 import json
+import math
+import re
 import shutil
 import time
 import urllib.request
 from dataclasses import dataclass, field
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 from typing import Any, Callable, Protocol
 
 HUB_ROOT = Path(__file__).resolve().parent.parent
@@ -84,11 +86,20 @@ class CivitaiProvider:
         model = self._getter(f"https://civitai.com/api/v1/models/{self.model_id}")
         version = self._getter(f"https://civitai.com/api/v1/model-versions/{self.version_id}")
 
-        file_row = next((f for f in version.get("files") or [] if f.get("id") == self.file_id), None)
+        file_row = next((f for f in version.get("files") or []
+                         if isinstance(f, dict) and f.get("id") == self.file_id), None)
         if not file_row:
             raise SystemExit(f"file id {self.file_id} not in version {self.version_id}")
 
-        size_bytes = int((file_row.get("sizeKB") or 0) * 1024)
+        size_kb = file_row.get("sizeKB")
+        size_bytes = None
+        if size_kb is not None:
+            if type(size_kb) not in (int, float, str):
+                raise ValueError("invalid Civitai sizeKB")
+            size = float(size_kb) * 1024
+            if not math.isfinite(size) or size < 0:
+                raise ValueError("invalid Civitai sizeKB")
+            size_bytes = int(size)
         remote_name = self.remote_filename or file_row.get("name") or "checkpoint.safetensors"
 
         civ_json = {
@@ -127,13 +138,19 @@ class CivitaiProvider:
 
         preview_url = ""
         images = version.get("images") or []
-        if images:
-            meta = images[0].get("url") or images[0].get("meta", {}).get("image", "")
+        if images and isinstance(images[0], dict):
+            meta = images[0].get("url") or (images[0].get("meta") or {}).get("image", "")
             if isinstance(meta, str):
                 preview_url = meta
 
+        tags = []
+        for tag in model.get("tags") or []:
+            name = tag.get("name") if isinstance(tag, dict) else tag
+            if isinstance(name, str) and name.strip():
+                tags.append(name.strip())
+
         fp = (file_row.get("metadata") or {}).get("fp") or ""
-        sha256 = (file_row.get("hashes") or {}).get("SHA256", "")
+        sha256 = (file_row.get("hashes") or {}).get("SHA256") or ""
 
         return UpstreamModelInfo(
             source="civitai",
@@ -146,7 +163,7 @@ class CivitaiProvider:
             sha256=sha256,
             size_expected_bytes=size_bytes,
             quantization=fp.upper() if fp else "FP8",
-            tags=[t.get("name") for t in (model.get("tags") or []) if isinstance(t, dict)][:32],
+            tags=tags[:32],
             extra_metadata={
                 "civitai": {
                     "modelId": self.model_id,
@@ -215,7 +232,9 @@ class HuggingFaceProvider:
         card = _card_dict(info)
 
         file_meta = next((s for s in info.siblings or [] if s.rfilename == self.remote_file), None)
-        hub_size = getattr(file_meta, "size", None) if file_meta else None
+        if file_meta is None:
+            raise FileNotFoundError(f"{self.remote_file} absent from {self.repo_id} at {info.sha}")
+        hub_size = getattr(file_meta, "size", None)
         sibling_names = {s.rfilename for s in info.siblings or []}
 
         readme_text: str | None = None
@@ -251,8 +270,8 @@ class HuggingFaceProvider:
             base_model_str = str(base_model) if base_model else "krea/Krea-2-Turbo"
 
         description_line = ""
-        if readme_text is not None and "---" in readme_text:
-            body = readme_text.split("---", 2)[-1].strip()
+        if readme_text is not None:
+            body = re.sub(r"\A---\r?\n.*?\n---(?:\r?\n|$)", "", readme_text, count=1, flags=re.S)
             for line in body.splitlines():
                 line = line.strip()
                 if line and not line.startswith(("#", "!", "<", "|", "[")):
@@ -304,6 +323,11 @@ class HuggingFaceProvider:
         )
 
 
+def _check_filename(name: str) -> None:
+    if not name.strip() or name.endswith((" ", ".")) or ":" in name or PureWindowsPath(name).name != name:
+        raise ValueError(f"unsafe sidecar filename: {name!r}")
+
+
 def write_checkpoint_sidecar(
     provider: MetadataProvider,
     local_stem: str,
@@ -313,8 +337,14 @@ def write_checkpoint_sidecar(
     sub_type: str = "checkpoint",
 ) -> dict[str, Path]:
     """Fetch metadata via ``provider`` and write LoRA-Manager + raw sidecar files."""
-    dest_dir.mkdir(parents=True, exist_ok=True)
+    _check_filename(local_stem)
     info = provider.fetch(local_stem)
+    raw_filename = info.raw_archive_filename or f"{local_stem}.{info.source}.json"
+    _check_filename(raw_filename)
+    for name, _ in info.readme_images:
+        _check_filename(name)
+    if not isinstance(info.sha256, str) or (info.sha256 and not re.fullmatch(r"[0-9a-fA-F]{64}", info.sha256)):
+        raise ValueError("invalid SHA-256 in sidecar metadata")
 
     weight_path = dest_dir / f"{local_stem}.safetensors"
     meta_dir, docs_dir = quant_sidecar_dirs(dest_dir, local_stem)
@@ -325,7 +355,6 @@ def write_checkpoint_sidecar(
 
     paths: dict[str, Path] = {}
 
-    raw_filename = info.raw_archive_filename or f"{local_stem}.{info.source}.json"
     raw_path = docs_dir / raw_filename
     raw_path.write_text(json.dumps(info.raw_archive_payload, indent=2, ensure_ascii=False), encoding="utf-8")
     if raw_filename.endswith(".civitai.json"):
@@ -369,7 +398,7 @@ def write_checkpoint_sidecar(
         "file_name": local_stem,
         "model_name": local_stem,
         "file_path": str(weight_path).replace("\\", "/"),
-        "size": on_disk_size or info.size_expected_bytes or 0,
+        "size": on_disk_size if on_disk_size is not None else info.size_expected_bytes or 0,
         "size_expected_bytes": info.size_expected_bytes,
         "modified": modified,
         "sha256": info.sha256,

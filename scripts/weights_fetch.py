@@ -5,13 +5,13 @@ from __future__ import annotations
 import argparse
 import importlib.util
 import os
-import shutil
 import subprocess
 import sys
+import tempfile
 import time
 import urllib.request
 from dataclasses import dataclass
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 from typing import Callable, Literal, Protocol, Sequence
 
 HUB_ROOT = Path(__file__).resolve().parent.parent
@@ -192,16 +192,16 @@ def _in_size_band(path: Path, target: WeightTarget) -> bool:
     return target.min_gb <= gb <= target.max_gb
 
 
-def _cleanup_empty_parent_chain(leaf_parent: Path, dest: Path) -> None:
-    """Remove empty directories from `leaf_parent` up to (not including) `dest`."""
-    dest_resolved = dest.resolve()
-    cur = leaf_parent.resolve()
-    while cur != dest_resolved and dest_resolved in cur.parents:
-        if cur.is_dir() and not any(cur.iterdir()):
-            cur.rmdir()
-            cur = cur.parent
-        else:
-            break
+def _safe_name(name: str, *, nested: bool = False) -> bool:
+    # Reject Windows drive-relative paths and alternate streams even on POSIX.
+    path = PureWindowsPath(name)
+    return (
+        bool(path.parts)
+        and not path.anchor
+        and ":" not in name
+        and (nested or name == path.name)
+        and all(part.strip() and not part.endswith((" ", ".")) for part in path.parts)
+    )
 
 
 def _locate_hf_output(dest: Path, target: WeightTarget, returned: Path | None) -> Path | None:
@@ -343,7 +343,17 @@ def fetch_weights(
     results: list[FetchResult] = []
 
     for idx, target in enumerate(queue):
+        if (
+            target.kind not in ("hf", "civitai")
+            or not _safe_name(target.local_name)
+            or (target.kind == "hf" and not _safe_name(target.remote_name, nested=True))
+        ):
+            results.append(FetchResult(target.local_name, "failed", dest, 0, "invalid target path or kind"))
+            continue
         out_path = dest / target.local_name
+        if out_path.is_symlink() or (out_path.exists() and not out_path.is_file()):
+            results.append(FetchResult(target.local_name, "failed", out_path, 0, "unsafe output path"))
+            continue
         if _in_size_band(out_path, target):
             results.append(
                 FetchResult(
@@ -355,9 +365,6 @@ def fetch_weights(
                 )
             )
             continue
-
-        if out_path.exists():
-            out_path.unlink()
 
         if target.kind == "civitai":
             result = _fetch_civitai_target(
@@ -396,7 +403,7 @@ def _fetch_civitai_target(
         )
 
     tmp_path = out_path.parent / f"{target.local_name}.partial"
-    if tmp_path.exists():
+    if tmp_path.is_symlink() or tmp_path.exists():
         tmp_path.unlink()
 
     try:
@@ -439,43 +446,27 @@ def _fetch_hf_target(
     workers: int,
     transport: Transport,
 ) -> FetchResult:
-    try:
-        returned = transport.download_hf(target, dest, workers)
-    except Exception as exc:
-        detail = target.gated_note or str(exc)
-        return FetchResult(
-            local_name=target.local_name,
-            status="failed",
-            path=out_path,
-            size_bytes=0,
-            detail=detail,
-        )
+    # A private staging directory keeps fallback searches away from existing
+    # weights, including when the remote and final filenames are identical.
+    with tempfile.TemporaryDirectory(dir=dest, prefix=".hf-") as staging:
+        stage = Path(staging)
+        try:
+            returned = transport.download_hf(target, stage, workers)
+        except Exception as exc:
+            detail = target.gated_note or str(exc)
+            return FetchResult(target.local_name, "failed", out_path, 0, detail)
 
-    dl_path = _locate_hf_output(dest, target, returned)
-    if dl_path is None:
-        return FetchResult(
-            local_name=target.local_name,
-            status="failed",
-            path=out_path,
-            size_bytes=0,
-            detail=f"downloaded file not found: {target.remote_name}",
-        )
-
-    if dl_path.resolve() != out_path.resolve():
-        dl_parent = dl_path.parent
-        shutil.move(str(dl_path), str(out_path))
-        _cleanup_empty_parent_chain(dl_parent, dest)
-
-    if not _in_size_band(out_path, target):
-        size = out_path.stat().st_size if out_path.is_file() else 0
-        out_path.unlink(missing_ok=True)
-        return FetchResult(
-            local_name=target.local_name,
-            status="failed",
-            path=out_path,
-            size_bytes=size,
-            detail=f"size out of band ({size} bytes)",
-        )
+        dl_path = _locate_hf_output(stage, target, returned)
+        if dl_path is None:
+            return FetchResult(target.local_name, "failed", out_path, 0,
+                               f"downloaded file not found: {target.remote_name}")
+        if dl_path.is_symlink() or stage.resolve() not in dl_path.resolve().parents:
+            return FetchResult(target.local_name, "failed", out_path, 0, "unsafe download path")
+        if not _in_size_band(dl_path, target):
+            size = dl_path.stat().st_size
+            return FetchResult(target.local_name, "failed", out_path, size,
+                               f"size out of band ({size} bytes)")
+        dl_path.replace(out_path)
 
     return FetchResult(
         local_name=target.local_name,
