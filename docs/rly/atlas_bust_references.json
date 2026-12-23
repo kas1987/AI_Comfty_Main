@@ -8,8 +8,8 @@
     {
       "cell": "32C",
       "tissue": "natural",
-      "primary": "eliza_ibarra",
-      "backup": "rahyndee_james",
+      "primary": "rahyndee_james",
+      "backup": null,
       "bra_band": 32,
       "cup_letter": "C"
     },
@@ -85,6 +85,7 @@
     "staged_name": "rly_aspen_bust_lab.png"
   },
   "notes": [
+    "eliza_ibarra is excluded from primary 32C and new training sets (audit-visible only); rahyndee_james is the 32C primary.",
     "lane_review/Ptosis is an ungraded pool. First plates can be clothed, rear, or held. Do not treat that folder as a lock.",
     "CHARACTER_LOCKS.json and body_lock folders were absent on the 2026-12-22 census.",
     "Stage 1 verdict was absent. Ledger keepers existed for lolly_gartner only among the C/D primaries checked.",

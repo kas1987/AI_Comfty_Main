@@ -50,7 +50,7 @@ Use natural C and D only.
 
 | Cell | Primary | Why it is on the roster |
 |---|---|---|
-| 32C | `eliza_ibarra` | smaller band, full C |
+| 32C | `rahyndee_james` | smaller band, full C (`eliza_ibarra` excluded from primary and new training sets) |
 | 32D | `whitney_westgate` | smaller band, full D |
 | 34C | `gloria_sol` | mid band, full C; Gate 0 `single_era_natural` |
 | 34D | `lolly_gartner` | mid band, full D; CBA corpus already on disk |
