@@ -202,8 +202,8 @@ def test_patch_applies_only_rly_still_inputs_and_copies_nested_links(render_args
     assert base == original
 
 
-def _png(path):
-    Image.new("RGB", (2, 2), color="green").save(path, format="PNG")
+def _png(path, size=(2, 2)):
+    Image.new("RGB", size, color="green").save(path, format="PNG")
     return path
 
 
@@ -287,14 +287,96 @@ def test_render_still_happy_path(render_args, client_id, corrupt_reuse):
     assert calls == ["preflight", ("post", client_id), ("wait", "p-1", 12.5), "find"]
 
 
+@pytest.mark.parametrize(
+    "drop_key,expected_label",
+    [
+        ("1", "Chromatic_RLYCharacter"),
+        ("2", r"Chromatic_PromptSlot\[subject\]"),
+        ("3", r"Chromatic_PromptSlot\[action\]"),
+        ("5", "KSampler"),
+        ("6", "EmptySD3LatentImage"),
+        ("7", "SaveImage"),
+    ],
+)
+def test_patch_rejects_missing_required_node_or_slot(render_args, drop_key, expected_label):
+    graph = deepcopy(render_args["base_prompt"])
+    del graph[drop_key]
+    with pytest.raises(RuntimeError, match=expected_label):
+        kernel.patch_rly_still(
+            graph,
+            **{key: render_args[key] for key in ("name", "subject", "action", "filename_prefix", "recipe")},
+        )
+
+
+def test_patch_reports_all_missing_required_nodes(render_args):
+    with pytest.raises(RuntimeError) as exc_info:
+        kernel.patch_rly_still(
+            {},
+            **{key: render_args[key] for key in ("name", "subject", "action", "filename_prefix", "recipe")},
+        )
+    message = str(exc_info.value)
+    for label in (
+        "Chromatic_RLYCharacter",
+        "Chromatic_PromptSlot[subject]",
+        "Chromatic_PromptSlot[action]",
+        "KSampler",
+        "EmptySD3LatentImage",
+        "SaveImage",
+    ):
+        assert label in message
+
+
+def test_first_valid_plate_warns_when_falling_back(tmp_path, monkeypatch):
+    monkeypatch.setattr(kernel, "_AUTHOR_SHELF", tmp_path)
+    with pytest.warns(RuntimeWarning, match="falling back to '01.jpg'"):
+        assert kernel._first_valid_plate("Missing") == "01.jpg"
+
+
+def test_reuse_expected_size_skips_stale_and_reuses_match(render_args, monkeypatch):
+    directory = render_args["reuse_dir"]
+    matching = _png(directory / "ada_00001_.png", size=(8, 12))
+    _png(directory / "ada_00002_.png", size=(2, 2))
+    monkeypatch.setattr(kernel, "convert_rly_still_workflow", _unexpected)
+    render_args["base_prompt"] = None
+
+    result = kernel.render_still(
+        **render_args,
+        expected_size=(8, 12),
+        preflight=_unexpected,
+        poster=_unexpected,
+        waiter=_unexpected,
+        output_finder=_unexpected,
+    )
+    assert result == kernel.StillResult("Ada", matching, None, True, 0.0, True)
+
+
+def test_reuse_expected_size_triggers_render_when_all_mismatch(render_args):
+    directory = render_args["reuse_dir"]
+    _png(directory / "ada_00001_.png", size=(2, 2))
+    output = _png(directory / "rendered.png", size=(8, 12))
+    calls = []
+
+    result = kernel.render_still(
+        **render_args,
+        expected_size=(8, 12),
+        preflight=lambda: calls.append("preflight"),
+        poster=lambda *_args, **_kwargs: {"prompt_id": "p-9"},
+        waiter=lambda *_args, **_kwargs: {},
+        output_finder=lambda _: [output],
+    )
+    assert result.reused is False
+    assert result.path == output
+    assert calls == ["preflight"]
+
+
 def test_render_default_http_poster_sends_client_id(render_args, monkeypatch):
     entry = {"outputs": {"7": {"images": [{"filename": "still.png", "subfolder": "lane"}]}}}
     media = render_args["reuse_dir"] / "lane"
     media.mkdir()
     output = _png(media / "still.png")
     monkeypatch.setattr(kernel, "_MEDIA_ROOT", media.parent)
+    graph = render_args["base_prompt"]
     render_args["base_prompt"] = None
-    graph = {"7": {"class_type": "SaveImage", "inputs": {}}}
     monkeypatch.setattr(kernel, "convert_rly_still_workflow", lambda: graph)
 
     def urlopen(request, *, timeout):
@@ -303,23 +385,27 @@ def test_render_default_http_poster_sends_client_id(render_args, monkeypatch):
             return io.BytesIO(json.dumps({"p-2": entry}).encode())
         assert request.full_url.endswith("/prompt")
         assert request.get_method() == "POST"
-        assert json.loads(request.data) == {
-            "client_id": "lane",
-            "prompt": {"7": {"class_type": "SaveImage", "inputs": {"filename_prefix": "lane/ada"}}},
-        }
+        body = json.loads(request.data)
+        assert body["client_id"] == "lane"
+        assert body["prompt"]["7"]["inputs"]["filename_prefix"] == "lane/ada"
+        assert body["prompt"]["1"]["inputs"]["character"] == "Ada"
         return io.BytesIO(b'{"prompt_id": "p-2"}')
 
     monkeypatch.setattr(kernel.urllib.request, "urlopen", urlopen)
     assert kernel.render_still(**render_args, preflight=lambda: None).path == output
 
 
-def test_render_resolves_first_valid_author_plate(render_args, tmp_path, monkeypatch):
+@pytest.mark.parametrize("plate_value", ["__missing__", None, ""])
+def test_render_resolves_first_valid_author_plate(render_args, tmp_path, monkeypatch, plate_value):
     shelf = tmp_path / "shelf"
     author = shelf / "Ada" / "author"
     author.mkdir(parents=True)
     (author / "01.jpg").write_bytes(b"corrupt")
     _png(author / "02.png")
-    render_args["recipe"].pop("plate")
+    if plate_value == "__missing__":
+        render_args["recipe"].pop("plate")
+    else:
+        render_args["recipe"]["plate"] = plate_value
     monkeypatch.setattr(kernel, "_AUTHOR_SHELF", shelf)
     output = _png(tmp_path / "rendered.png")
 
@@ -332,7 +418,10 @@ def test_render_resolves_first_valid_author_plate(render_args, tmp_path, monkeyp
         waiter=lambda *_args, **_kwargs: {}, output_finder=lambda _: [output],
     )
     assert result.path == output
-    assert "plate" not in render_args["recipe"]
+    if plate_value == "__missing__":
+        assert "plate" not in render_args["recipe"]
+    else:
+        assert render_args["recipe"]["plate"] == plate_value
 
 
 def test_preflight_failure_blocks_render(render_args, monkeypatch):
@@ -355,16 +444,233 @@ def test_post_rejection_blocks_wait(render_args, queued):
         )
 
 
-@pytest.mark.parametrize("state", ["no output", "missing", "corrupt"])
+@pytest.mark.parametrize("state", ["no output", "multi output", "missing", "corrupt"])
 def test_render_rejects_bad_new_output(render_args, state):
     path = render_args["reuse_dir"] / "rendered.png"
+    other = render_args["reuse_dir"] / "other.png"
     if state == "corrupt":
         path.write_bytes(b"corrupt")
-    with pytest.raises(RuntimeError, match="returned no still output|Cannot verify PNG"):
+    elif state == "multi output":
+        _png(path)
+        _png(other)
+    with pytest.raises(
+        RuntimeError,
+        match="returned no still output|returned 2 outputs|Cannot verify PNG",
+    ):
         kernel.render_still(
             **render_args,
             preflight=lambda: None,
             poster=lambda *_args, **_kwargs: {"prompt_id": "p-1"},
             waiter=lambda *_args, **_kwargs: {},
-            output_finder=lambda _: [] if state == "no output" else [path],
+            output_finder=lambda _: (
+                [] if state == "no output" else ([path, other] if state == "multi output" else [path])
+            ),
         )
+
+
+def test_wait_prompt_raises_on_error_status(monkeypatch):
+    payload = {"p-err": {"status": {"status_str": "error", "messages": ["boom"]}}}
+    monkeypatch.setattr(kernel, "_get_json", lambda *_args, **_kwargs: payload)
+    with pytest.raises(RuntimeError, match="boom"):
+        kernel._wait_prompt("p-err", timeout=5.0)
+
+
+def test_wait_prompt_raises_timeout(monkeypatch):
+    clock = iter([0.0, 0.5, 1.5, 2.5])
+    monkeypatch.setattr(kernel.time, "monotonic", lambda: next(clock))
+    monkeypatch.setattr(kernel.time, "sleep", lambda _s: None)
+    monkeypatch.setattr(kernel, "_get_json", lambda *_args, **_kwargs: {})
+    with pytest.raises(TimeoutError, match="did not complete within 2.0s"):
+        kernel._wait_prompt("p-slow", timeout=2.0)
+
+
+def test_output_paths_prefers_media_falls_back_to_comfy_and_errors_on_missing(tmp_path, monkeypatch):
+    media_root = tmp_path / "media"
+    comfy_root = tmp_path / "comfy"
+    comfy_out = comfy_root / "output"
+    monkeypatch.setattr(kernel, "_MEDIA_ROOT", media_root)
+    monkeypatch.setattr(kernel, "_COMFY_ROOT", comfy_root)
+
+    entry = {"outputs": {"7": {"images": [{"subfolder": "lane", "filename": "a.png"}]}}}
+    with pytest.raises(RuntimeError) as exc_info:
+        kernel._output_paths(entry)
+    assert str(media_root) in str(exc_info.value)
+    assert str(comfy_out) in str(exc_info.value)
+
+    comfy_file = comfy_out / "lane" / "a.png"
+    comfy_file.parent.mkdir(parents=True)
+    _png(comfy_file)
+    assert kernel._output_paths(entry) == [comfy_file]
+
+    media_file = media_root / "lane" / "a.png"
+    media_file.parent.mkdir(parents=True)
+    _png(media_file)
+    assert kernel._output_paths(entry) == [media_file]
+
+
+def test_run_manifest_lane_preserves_reused_metadata_and_checkpoints(tmp_path, monkeypatch):
+    out_path = tmp_path / "manifest.json"
+    existing = [
+        {
+            "name": "Ada",
+            "path": str(tmp_path / "ada.png"),
+            "prompt_id": "p-orig",
+            "elapsed_s": 42.5,
+            "subject_prompt": "original subject",
+            "review_status": "reviewed",
+        }
+    ]
+    out_path.write_text(json.dumps(existing), encoding="utf-8")
+    monkeypatch.setattr(kernel, "check_comfy_idle", _unexpected)
+
+    writes = []
+    real_write = kernel._write_manifest
+
+    def spy_write(path, rows, **kwargs):
+        writes.append(deepcopy(rows))
+        real_write(path, rows, **kwargs)
+
+    monkeypatch.setattr(kernel, "_write_manifest", spy_write)
+
+    def render_item(item, prior):
+        if item["name"] == "Ada":
+            assert prior is not None and prior["review_status"] == "reviewed"
+            return (
+                {
+                    "name": "Ada",
+                    "path": str(tmp_path / "ada.png"),
+                    "prompt_id": None,
+                    "elapsed_s": 0.0,
+                    "subject_prompt": "new subject",
+                    "review_status": "unreviewed",
+                },
+                kernel.StillResult("Ada", tmp_path / "ada.png", None, True, 0.0, True),
+            )
+        return (
+            {
+                "name": "Bea",
+                "path": str(tmp_path / "bea.png"),
+                "prompt_id": "p-bea",
+                "elapsed_s": 10.2,
+                "subject_prompt": "bea subject",
+            },
+            kernel.StillResult("Bea", tmp_path / "bea.png", "p-bea", False, 10.2, True),
+        )
+
+    rows = kernel.run_manifest_lane(
+        [{"name": "Ada"}, {"name": "Bea"}],
+        out_path,
+        row_key=lambda row: row["name"],
+        render_item=render_item,
+    )
+    assert len(rows) == 2
+    assert rows[0] == existing[0]
+    assert rows[1]["review_status"] == "unreviewed"
+    assert rows[1]["prompt_id"] == "p-bea"
+    # Ada matched existing identically after preserving metadata, so only Bea wrote.
+    assert len(writes) == 1
+    assert json.loads(out_path.read_text(encoding="utf-8")) == rows
+
+
+def test_run_manifest_lane_checkpoints_reused_metadata_change_and_rejects_bad_manifest(
+    tmp_path, monkeypatch
+):
+    out_path = tmp_path / "manifest.json"
+    out_path.write_text(json.dumps({"not": "a list"}), encoding="utf-8")
+    with pytest.raises(RuntimeError, match="must be a JSON array"):
+        kernel.run_manifest_lane(
+            [{"name": "Ada"}],
+            out_path,
+            row_key=lambda row: row["name"],
+            render_item=_unexpected,
+        )
+
+    out_path.write_text(
+        json.dumps([{"name": "Ada", "prompt_id": "p-1", "elapsed_s": 5.0}]),
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(kernel, "check_comfy_idle", _unexpected)
+    writes = []
+    real_write = kernel._write_manifest
+    monkeypatch.setattr(kernel, "_write_manifest", lambda p, r, **kw: (writes.append(deepcopy(r)), real_write(p, r, **kw)))
+
+    rows = kernel.run_manifest_lane(
+        [{"name": "Ada"}],
+        out_path,
+        row_key=lambda row: row["name"],
+        render_item=lambda item, prior: (
+            {"name": "Ada", "prompt_id": None, "elapsed_s": 0.0, "extra": True},
+            kernel.StillResult("Ada", tmp_path / "ada.png", None, True, 0.0, True),
+        ),
+    )
+    assert rows == [
+        {
+            "name": "Ada",
+            "prompt_id": "p-1",
+            "elapsed_s": 5.0,
+            "extra": True,
+            "review_status": "unreviewed",
+        }
+    ]
+    assert len(writes) == 1
+
+
+def test_run_manifest_lane_envelope_and_subset_preservation(tmp_path):
+    out_path = tmp_path / "env.json"
+    out_path.write_text(
+        json.dumps(
+            {
+                "schema": "test.v1",
+                "count": 2,
+                "stills": [
+                    {"slug": "ada", "prompt_id": "p-ada", "elapsed_s": 1.0, "review_status": "reviewed"},
+                    {"slug": "bea", "prompt_id": "p-bea", "elapsed_s": 2.0, "review_status": "unreviewed"},
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    def build_env(rows):
+        return {"schema": "test.v1", "count": len(rows), "stills": rows}
+
+    # Subset run only touches 'bea'; 'ada' must remain untouched.
+    rows = kernel.run_manifest_lane(
+        [{"slug": "bea"}],
+        out_path,
+        row_key=lambda row: row["slug"],
+        render_item=lambda item, prior: (
+            {"slug": "bea", "prompt_id": "p-bea-2", "elapsed_s": 3.0},
+            kernel.StillResult("Bea", tmp_path / "bea.png", "p-bea-2", False, 3.0, True),
+        ),
+        rows_key="stills",
+        envelope_builder=build_env,
+    )
+    assert [r["slug"] for r in rows] == ["ada", "bea"]
+    assert rows[0]["review_status"] == "reviewed"
+    assert rows[1]["prompt_id"] == "p-bea-2"
+    disk = json.loads(out_path.read_text(encoding="utf-8"))
+    assert disk["schema"] == "test.v1" and disk["count"] == 2 and disk["stills"] == rows
+
+
+def test_run_manifest_lane_midway_failure_preserves_prior_checkpoint(tmp_path):
+    out_path = tmp_path / "manifest.json"
+
+    def render_item(item, _prior):
+        if item["name"] == "Bea":
+            raise RuntimeError("boom")
+        return (
+            {"name": "Ada", "prompt_id": "p-1", "elapsed_s": 3.0},
+            kernel.StillResult("Ada", tmp_path / "ada.png", "p-1", False, 3.0, True),
+        )
+
+    with pytest.raises(RuntimeError, match="boom"):
+        kernel.run_manifest_lane(
+            [{"name": "Ada"}, {"name": "Bea"}],
+            out_path,
+            row_key=lambda row: row["name"],
+            render_item=render_item,
+        )
+    assert json.loads(out_path.read_text(encoding="utf-8")) == [
+        {"name": "Ada", "prompt_id": "p-1", "elapsed_s": 3.0, "review_status": "unreviewed"}
+    ]

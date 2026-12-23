@@ -5,9 +5,11 @@ from __future__ import annotations
 import json
 import os
 import subprocess
+import tempfile
 import time
 import urllib.error
 import urllib.request
+import warnings
 from collections.abc import Callable, Sequence
 from copy import deepcopy
 from dataclasses import dataclass
@@ -25,6 +27,7 @@ __all__ = [
     "convert_rly_still_workflow",
     "patch_rly_still",
     "render_still",
+    "run_manifest_lane",
     "verify_png",
 ]
 
@@ -41,6 +44,15 @@ _AUTHOR_SHELF = _REPO_ROOT / "Models" / "loras" / "Krea2" / "characters" / "RLY_
 _ROUTER_PYTHON = Path(r"E:\.000_Repos\Chromatic_Router\.venv\Scripts\python.exe")
 _INVALID_IMAGE = (OSError, SyntaxError, ValueError, Image.DecompressionBombError)
 _PNG_END = bytes.fromhex("00000000 49454e44 ae426082")
+_REQUIRED_STILL_NODES = (
+    "Chromatic_RLYCharacter",
+    "Chromatic_PromptSlot[subject]",
+    "Chromatic_PromptSlot[action]",
+    "KSampler",
+    "EmptySD3LatentImage",
+    "SaveImage",
+)
+_PRESERVED_ON_REUSE = ("prompt_id", "elapsed_s", "subject_prompt", "review_status", "lora_strength")
 
 
 @dataclass(frozen=True)
@@ -147,8 +159,14 @@ def patch_rly_still(
     filename_prefix: str,
     recipe: dict[str, Any],
 ) -> dict[str, Any]:
-    """Return a patched graph. An optional recipe plate overrides the default."""
+    """Return a patched RLY still graph.
+
+    An optional recipe plate overrides the default. `host`, `clip`, `vae`, and
+    `tools` inputs come from the workflow template and are left untouched.
+    Raises RuntimeError if any required node type or prompt slot is missing.
+    """
     patched = deepcopy(prompt)
+    matched: set[str] = set()
     for node in patched.values():
         inputs = node.setdefault("inputs", {})
         class_type = node.get("class_type")
@@ -158,12 +176,15 @@ def patch_rly_still(
                 strength=recipe["lora_strength"],
                 plate=recipe.get("plate", "01.jpg"),
             )
+            matched.add("Chromatic_RLYCharacter")
         elif class_type == "Chromatic_PromptSlot":
             slot = inputs.get("slot")
             if slot == "subject":
                 inputs["text"] = subject
+                matched.add("Chromatic_PromptSlot[subject]")
             elif slot == "action":
                 inputs["text"] = action
+                matched.add("Chromatic_PromptSlot[action]")
         elif class_type == "KSampler":
             inputs.update(
                 seed=recipe["seed"],
@@ -172,10 +193,18 @@ def patch_rly_still(
                 sampler_name=recipe["sampler"],
                 scheduler=recipe["scheduler"],
             )
+            matched.add("KSampler")
         elif class_type == "EmptySD3LatentImage":
             inputs.update(width=recipe["width"], height=recipe["height"])
+            matched.add("EmptySD3LatentImage")
         elif class_type == "SaveImage":
             inputs["filename_prefix"] = filename_prefix
+            matched.add("SaveImage")
+    missing = [label for label in _REQUIRED_STILL_NODES if label not in matched]
+    if missing:
+        raise RuntimeError(
+            "RLY still graph is missing required node/slot(s): " + ", ".join(missing)
+        )
     return patched
 
 
@@ -190,6 +219,11 @@ def _first_valid_plate(name: str) -> str:
                     return path.name
                 except _INVALID_IMAGE:
                     continue
+    warnings.warn(
+        f"No valid author plate found for {name!r} in {author_dir}; falling back to '01.jpg'",
+        RuntimeWarning,
+        stacklevel=2,
+    )
     return "01.jpg"
 
 
@@ -239,16 +273,34 @@ def _wait_prompt(prompt_id: str, *, timeout: float) -> dict[str, Any]:
 
 def _output_paths(entry: dict[str, Any]) -> list[Path]:
     paths = []
+    comfy_output_root = _COMFY_ROOT / "output"
     for node_out in (entry.get("outputs") or {}).values():
         for item in node_out.get("images") or []:
             relative = Path(item.get("subfolder") or "") / item["filename"]
             media_path = _MEDIA_ROOT / relative
-            comfy_path = _COMFY_ROOT / "output" / relative
-            if not media_path.is_file() and comfy_path.is_file():
+            comfy_path = comfy_output_root / relative
+            if media_path.is_file():
+                paths.append(media_path)
+            elif comfy_path.is_file():
                 paths.append(comfy_path)
             else:
-                paths.append(media_path)
+                raise RuntimeError(
+                    f"ComfyUI-Art output {relative} was not found under "
+                    f"{_MEDIA_ROOT} or {comfy_output_root}"
+                )
     return paths
+
+
+def _check_png_size(path: Path, expected_size: tuple[int, int]) -> None:
+    try:
+        with Image.open(path) as image:
+            actual_size = image.size
+    except _INVALID_IMAGE as exc:
+        raise RuntimeError(f"Cannot read PNG dimensions for {path}: {exc}") from exc
+    if actual_size != expected_size:
+        raise RuntimeError(
+            f"PNG {path} has size {actual_size}, expected {expected_size}"
+        )
 
 
 def render_still(
@@ -262,6 +314,7 @@ def render_still(
     reuse_stem: str,
     client_id: str,
     base_prompt: dict[str, Any] | None = None,
+    expected_size: tuple[int, int] | None = None,
     timeout: float = 900.0,
     preflight: Callable[[], object] | None = None,
     poster: Callable[..., dict[str, Any]] | None = None,
@@ -273,6 +326,8 @@ def render_still(
 
     The poster receives `client_id` by keyword, and the waiter receives `timeout`
     by keyword. A verifier can reject a candidate by raising RuntimeError.
+    When `expected_size` is provided, reuse candidates whose decoded
+    `(width, height)` does not match are skipped.
     """
     verify = verifier if verifier is not None else verify_png
     for path in sorted(reuse_dir.glob(f"{escape(reuse_stem)}_*.png"), reverse=True):
@@ -280,6 +335,8 @@ def render_still(
             continue
         try:
             verify(path)
+            if expected_size is not None:
+                _check_png_size(path, expected_size)
         except (RuntimeError, OSError, SyntaxError, ValueError):
             continue
         return StillResult(name, path, None, reused=True, elapsed_s=0.0, verified=True)
@@ -287,7 +344,7 @@ def render_still(
     (preflight if preflight is not None else check_comfy_idle)()
     if base_prompt is None:
         base_prompt = convert_rly_still_workflow()
-    if "plate" not in recipe:
+    if not recipe.get("plate"):
         recipe = {**recipe, "plate": _first_valid_plate(name)}
     prompt = patch_rly_still(
         base_prompt,
@@ -314,8 +371,15 @@ def render_still(
     paths = find(wait(prompt_id, timeout=timeout))
     if not paths:
         raise RuntimeError(f"ComfyUI-Art prompt {prompt_id} returned no still output")
+    if len(paths) > 1:
+        raise RuntimeError(
+            f"ComfyUI-Art prompt {prompt_id} returned {len(paths)} outputs; expected 1: "
+            + ", ".join(str(p) for p in paths)
+        )
     path = paths[0]
     verify(path)
+    if expected_size is not None:
+        _check_png_size(path, expected_size)
     return StillResult(
         name,
         path,
@@ -324,3 +388,111 @@ def render_still(
         elapsed_s=round(time.monotonic() - started, 1),
         verified=True,
     )
+
+
+def _load_existing_rows(
+    out_path: Path,
+    row_key: Callable[[dict[str, Any]], Any],
+    *,
+    rows_key: str = "stills",
+) -> dict[Any, dict[str, Any]]:
+    if not out_path.is_file():
+        return {}
+    payload = json.loads(out_path.read_text(encoding="utf-8"))
+    if isinstance(payload, list):
+        items = payload
+    elif isinstance(payload, dict) and isinstance(payload.get(rows_key), list):
+        items = payload[rows_key]
+    else:
+        raise RuntimeError(
+            f"Manifest at {out_path} must be a JSON array or an object with a {rows_key!r} array"
+        )
+    rows: dict[Any, dict[str, Any]] = {}
+    for row in items:
+        if isinstance(row, dict):
+            rows[row_key(row)] = row
+    return rows
+
+
+def _write_manifest(
+    out_path: Path,
+    rows: list[dict[str, Any]],
+    *,
+    envelope_builder: Callable[[list[dict[str, Any]]], dict[str, Any]] | None = None,
+) -> None:
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    payload: Any = envelope_builder(rows) if envelope_builder is not None else rows
+    data = json.dumps(payload, indent=2, allow_nan=False) + "\n"
+    fd, tmp_name = tempfile.mkstemp(dir=out_path.parent, prefix=f".{out_path.name}.", suffix=".tmp")
+    tmp_path = Path(tmp_name)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as fh:
+            fh.write(data)
+        tmp_path.replace(out_path)
+    except BaseException:
+        tmp_path.unlink(missing_ok=True)
+        raise
+
+
+def _merge_reused_row(
+    row: dict[str, Any],
+    existing: dict[str, Any] | None,
+) -> dict[str, Any]:
+    merged = dict(row)
+    if existing is not None:
+        for field in _PRESERVED_ON_REUSE:
+            if field in existing and (existing[field] is not None or field not in merged):
+                merged[field] = existing[field]
+    if not merged.get("review_status"):
+        merged["review_status"] = "unreviewed"
+    return merged
+
+
+def run_manifest_lane(
+    items: Sequence[dict[str, Any]],
+    out_path: Path,
+    *,
+    row_key: Callable[[dict[str, Any]], Any],
+    render_item: Callable[
+        [dict[str, Any], dict[str, Any] | None], tuple[dict[str, Any], StillResult]
+    ],
+    rows_key: str = "stills",
+    envelope_builder: Callable[[list[dict[str, Any]]], dict[str, Any]] | None = None,
+    sort_rows: bool = True,
+) -> list[dict[str, Any]]:
+    """Run a checkpointed RLY manifest loop without clobbering reused metadata.
+
+    Loads any existing JSON array or `{rows_key: [...]}` object from `out_path`
+    keyed by `row_key`, calls `render_item(item, existing_row)` for each item,
+    preserves existing `prompt_id`, `elapsed_s`, `subject_prompt`, and
+    `review_status` when `result.reused` is True (defaulting missing
+    `review_status` to `"unreviewed"`), retains untouched existing rows on
+    subset runs (`--slug` / `--limit`), and atomically checkpoints `out_path`
+    on new renders or metadata changes. Skips any pre-loop `check_comfy_idle()`
+    so pure-reuse runs work offline; per-miss preflight remains inside
+    `render_still()`.
+    """
+    existing_by_key = _load_existing_rows(out_path, row_key, rows_key=rows_key)
+
+    def _ordered_rows() -> list[dict[str, Any]]:
+        if sort_rows:
+            return [existing_by_key[k] for k in sorted(existing_by_key)]
+        return list(existing_by_key.values())
+
+    for item in items:
+        existing = existing_by_key.get(row_key(item))
+        row, result = render_item(item, existing)
+        if result.reused:
+            final_row = _merge_reused_row(row, existing)
+            changed = existing is None or final_row != existing
+        else:
+            final_row = dict(row)
+            final_row.setdefault("review_status", "unreviewed")
+            changed = True
+        existing_by_key[row_key(final_row)] = final_row
+        if changed:
+            _write_manifest(out_path, _ordered_rows(), envelope_builder=envelope_builder)
+    ordered = _ordered_rows()
+    if not out_path.is_file():
+        _write_manifest(out_path, ordered, envelope_builder=envelope_builder)
+    return ordered
