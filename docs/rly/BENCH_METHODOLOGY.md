@@ -8,7 +8,7 @@ matched-base pass and a human eye read sign off.
 Read this when you need to rebuild a lab matrix, score stills, or explain
 why a default did not flip. Decision records stay in
 [`docs/adr/`](../adr/README.md). The roster cookbook stays in
-[`PLAYBOOK.md`](PLAYBOOK.md). The live lab contract is
+the Veil playbook in `D:\.135_Veil_RLY`. The live lab contract is
 [`lab_krea2_author_ab/lab_manifest.json`](lab_krea2_author_ab/lab_manifest.json)
 plus [`lab_krea2_author_ab/prompts_v1.json`](lab_krea2_author_ab/prompts_v1.json).
 
@@ -167,7 +167,7 @@ Keep the 13-key contract: `schema`, `slug`, `still_path`, `sha256`,
 in `stills_manifest.json`.
 
 ```powershell
-& $PyArt D:\.102_Chromatic_Tele\.70_NSFW_Pipeline\scripts\review_lane_cpu.py --source rly_manifest --manifest-json $LabOut\stills_manifest.json --rly-roster D:\.000_CUI\docs\rly\prompt_alignments.json --lab-eval-jsonl $LabOut\lab_eval.jsonl --output-dir $LabOut\review_out
+& $PyArt D:\.102_Chromatic_Tele\.70_NSFW_Pipeline\scripts\review_lane_cpu.py --source rly_manifest --manifest-json $LabOut\stills_manifest.json --rly-roster D:\.135_Veil_RLY\cast\registries\prompt_alignments.json --lab-eval-jsonl $LabOut\lab_eval.jsonl --output-dir $LabOut\review_out
 ```
 
 Done when `review_out\review_summary.json` exists. On 2026-12-23 the
@@ -505,7 +505,7 @@ Every future experiment runs this checklist in order:
    CPU challenge protocol (`rly.grok_cpu_audit.v1`) in
    `D:\.000_Studio_Brain\00-Inbox\2026-12-23-grok-review-and-cpu-challenge-protocol.md`.
    Hang on clothed / unparsed cells is advisory until P5/P7 land.
-8. Update the ADR, this file, and [`PLAYBOOK.md`](PLAYBOOK.md) with
+8. Update the ADR, this file, and the Veil playbook in `D:\.135_Veil_RLY` with
    measured numbers only. Then run `python scripts\check_knowledge.py`.
 
 ## 6. Multi-agent routing lessons

@@ -1,7 +1,7 @@
 # RLY bust shelf lab
 
 Sandbox notes, 2026-12-21. Not a graded lock. Host wording stays in
-[`host_bust_prompting.md`](host_bust_prompting.md). Identity lock and
+the host hang notes in `D:\.135_Veil_RLY`. Identity lock and
 first-run prompt stay where ADR 0030 put them.
 
 Open
@@ -76,7 +76,7 @@ that only works on Aspen is a note, not a lock.
 ## After the eye pass
 
 Compare the keeper still with a declared Atlas C or D plate in
-[`atlas_bust_references.md`](atlas_bust_references.md) and
+the Atlas band/cup notes in `D:\.135_Veil_RLY` and
 `Bench/RLY/RLY_Bust_Ref_Compare.json`. Then send keeper stills to Atlas
 for CBA / bust-gravity readings. The cell key must exist in the Atlas
 `CELL_REGISTRY`. Declare the cup tier on that run or leave it absent. Do

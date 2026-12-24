@@ -14,16 +14,39 @@ import pytest
 REPO_ROOT = Path(__file__).resolve().parents[2]
 SCRIPTS_DIR = REPO_ROOT / "scripts"
 LAB_REL = Path("docs") / "rly" / "lab_krea2_author_ab"
-TRACKED_INPUTS = (
+STAYING_LAB_INPUTS = (
     LAB_REL / "lab_manifest.json",
     LAB_REL / "prompts_v1.json",
-    Path("docs") / "rly" / "prompt_alignments.json",
-    Path("docs") / "rly" / "archive" / "under_21" / "roster.json",
 )
+ALIGNMENTS_REL = Path("docs") / "rly" / "prompt_alignments.json"
+ROSTER_REL = Path("docs") / "rly" / "archive" / "under_21" / "roster.json"
+FIXTURE_ALIGNMENTS = {
+    "characters": [
+        {
+            "slug": "phoenix",
+            "name": "Phoenix",
+            "trigger": "rlyphoenix",
+            "age_years": 23,
+            "age_gate": "adult",
+        },
+        {
+            "slug": "aspen",
+            "name": "Aspen",
+            "trigger": "rlyaspen",
+            "age_years": 24,
+            "age_gate": "adult",
+        },
+    ]
+}
+FIXTURE_ROSTER = {
+    "schema": "rly.archive.under_21.v1",
+    "slugs": ["georgia", "ione", "taliya", "winnie"],
+}
 
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
+import rly_cast_paths as cast_paths  # noqa: E402
 import rly_lab_bench as bench  # noqa: E402
 import rly_lab_workflow as workflow  # noqa: E402
 
@@ -51,11 +74,17 @@ def _touch(path: Path) -> None:
 
 @pytest.fixture
 def root(tmp_path) -> Path:
-    """A small repo root: live tracked JSON, stub weights, stub ComfyUI sources."""
+    """A small repo root: staying lab JSON, hermetic roster fixtures, stub weights."""
     base = tmp_path / "hub"
-    for relative in TRACKED_INPUTS:
+    for relative in STAYING_LAB_INPUTS:
         (base / relative).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(REPO_ROOT / relative, base / relative)
+    align_path = base / ALIGNMENTS_REL
+    align_path.parent.mkdir(parents=True, exist_ok=True)
+    align_path.write_text(json.dumps(FIXTURE_ALIGNMENTS), encoding="utf-8")
+    roster_path = base / ROSTER_REL
+    roster_path.parent.mkdir(parents=True, exist_ok=True)
+    roster_path.write_text(json.dumps(FIXTURE_ROSTER), encoding="utf-8")
     models = base / "Models"
     _touch(models / "text_encoders" / "qwen3vl_4b_fp8_scaled.safetensors")
     _touch(models / "vae" / "qwen_image_vae.safetensors")
@@ -122,8 +151,10 @@ CLEAN_CUSTOM = (
 
 
 @pytest.mark.skipif(
-    not (REPO_ROOT / "Models").is_dir() or not (REPO_ROOT / "ComfyUI-Art").is_dir(),
-    reason="needs the git-ignored weights and ComfyUI-Art trees",
+    not (REPO_ROOT / "Models").is_dir()
+    or not (REPO_ROOT / "ComfyUI-Art").is_dir()
+    or not cast_paths.prompt_alignments_path().is_file(),
+    reason="needs git-ignored weights, ComfyUI-Art, and a resolvable Veil roster",
 )
 def test_dry_run_against_the_live_repo(tmp_path, capsys):
     plan = _plan(
@@ -209,7 +240,7 @@ def test_slug_must_be_on_the_adult_roster(root, tmp_path):
 
 
 def test_missing_archive_roster_fails_closed(root, tmp_path):
-    (root / TRACKED_INPUTS[3]).unlink()
+    (root / ROSTER_REL).unlink()
     with pytest.raises(bench.LabBenchError, match="archive roster is missing"):
         bench.load_bench_plan(_plan(tmp_path, _cell()), repo_root=root)
 

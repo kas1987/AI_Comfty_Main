@@ -63,9 +63,9 @@ ComfyUI on this hub: one checkout, multiple **runtime profiles**, saved graphs o
 - **MBTI inspiration**: a studio personality type plus a famous-person flavor for one RLY character. It is shorthand, not a claim about the real person.
 - **Voice roster**: the RLY accent, language, XTTS code, and sample-line map used for TTS exploration. Accent still comes from the speaker reference clip.
 - **Visual accent alignment**: whether an RLY look and accent agree, follow a lived move, or differ on purpose.
-- **RLY playbook**: [`docs/rly/PLAYBOOK.md`](../rly/PLAYBOOK.md), the cookbook for rebuilding or extending the Veil roster.
-- **Veil RLY cast repo**: `D:\.135_Veil_RLY` holds the copy-first Veil cast canon, HITL viewer, and `pipeline/`. Isolated Cast PNGs live in `D:\.136_Veil_RLY_Media`. Dual-read of the playbook above stays open until Phase 4.
-- **Host bust prompting**: [`docs/rly/host_bust_prompting.md`](../rly/host_bust_prompting.md), the working Krea 2 and MOSS hang wording. A loaded shape LoRA or size slider carries the look. Loud size words stay off.
+- **RLY playbook**: the Veil roster cookbook lives in `D:\.135_Veil_RLY`. Staying render-lab notes on this hub are in [`docs/rly/README.md`](../rly/README.md).
+- **Veil RLY cast repo**: `D:\.135_Veil_RLY` holds the Veil cast canon, HITL viewer, and `pipeline/`. Isolated Cast PNGs live in `D:\.136_Veil_RLY_Media`.
+- **Host bust prompting**: the working Krea 2 and MOSS hang wording lives in `D:\.135_Veil_RLY`. A loaded shape LoRA or size slider carries the look. Loud size words stay off.
 - **RLY psychometrics**: deterministic studio scores derived from authored hub profiles. Micro is one character. Macro is the roster, a sister, a social style, or an age band.
 - **RLY health layer**: a sparse Veil canon block for mental illness, medical illness, or unevaluated funk. Most profiles stay `none`.
 - **RLY service layer**: a sparse Veil canon block for ordinary national or voluntary military service. Most profiles stay `none`.

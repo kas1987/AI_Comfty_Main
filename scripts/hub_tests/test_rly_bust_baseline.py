@@ -52,14 +52,17 @@ def test_dead_constants_and_private_seam_wrappers_removed() -> None:
         assert not hasattr(baseline, name), f"dead symbol {name!r} should be removed"
 
 
-def test_db_path_defaults_to_hub_projection(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_db_path_defaults_to_veil_projection(monkeypatch: pytest.MonkeyPatch) -> None:
     import rly_bust_baseline as baseline
+    import rly_cast_paths as cast_paths
 
     monkeypatch.delenv("VEIL_RLY_ROOT", raising=False)
-    expected = REPO_ROOT / ".80_DBs" / "rly_bust_baseline" / "rly_bust_baseline.db"
-    assert baseline.DB_PATH == expected
+    expected = cast_paths.veil_bust_baseline_db_path()
+    assert expected == (
+        REPO_ROOT.parent / ".135_Veil_RLY" / "dbs" / "rly_bust_baseline" / "rly_bust_baseline.db"
+    )
     assert baseline.resolve_db_path() == expected
-    assert baseline.veil_bust_baseline_db_path() is None
+    assert baseline.veil_bust_baseline_db_path() == expected
 
 
 def test_db_path_explicit_override(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -71,7 +74,7 @@ def test_db_path_explicit_override(tmp_path: Path, monkeypatch: pytest.MonkeyPat
     assert baseline.resolve_db_path(str(custom)) == custom
 
 
-def test_veil_root_does_not_redirect_default_db_writes(
+def test_veil_root_redirects_default_db_writes(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     import rly_bust_baseline as baseline
@@ -79,12 +82,10 @@ def test_veil_root_does_not_redirect_default_db_writes(
     veil = tmp_path / "veil_db_root"
     veil.mkdir()
     monkeypatch.setenv("VEIL_RLY_ROOT", str(veil))
-    expected_default = REPO_ROOT / ".80_DBs" / "rly_bust_baseline" / "rly_bust_baseline.db"
+    expected_default = veil / "dbs" / "rly_bust_baseline" / "rly_bust_baseline.db"
     assert baseline.resolve_db_path() == expected_default
-    assert baseline.veil_bust_baseline_db_path() == (
-        veil / "dbs" / "rly_bust_baseline" / "rly_bust_baseline.db"
-    )
-    custom = veil / "dbs" / "rly_bust_baseline" / "rly_bust_baseline.db"
+    assert baseline.veil_bust_baseline_db_path() == expected_default
+    custom = tmp_path / "override_baseline.db"
     assert baseline.resolve_db_path(custom) == custom
 
 
@@ -104,5 +105,6 @@ def test_cli_db_path_is_honored(
     assert baseline.main(["build-db", "--db-path", str(custom)]) == 0
     assert seen["path"] == custom
     capsys.readouterr()
+    monkeypatch.delenv("VEIL_RLY_ROOT", raising=False)
     assert baseline.main(["build-db"]) == 0
-    assert seen["path"] == baseline.DB_PATH
+    assert seen["path"] == baseline.veil_bust_baseline_db_path()

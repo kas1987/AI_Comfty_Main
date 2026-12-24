@@ -29,7 +29,7 @@ and IMF.
    `esme`, `fiona`, `sienna`) with tools at `0.0`.
 3. **Atlas plates remain visual baselines only.** Compare keeper stills
    against declared natural `32/34/36 x C/D` starter plates per
-   `docs/adr/0031-rly-atlas-bust-reference-compare.md`. Do not compute
+   the Veil cast ADR at D:\.135_Veil_RLY\docs\adr\0031-rly-atlas-bust-reference-compare.md. Do not compute
    bust metrics in this repository.
 4. **Holistic per-character sizing.** Allow individualized targets
    (`scale_larger`, `slightly_smaller`, `hold_adjust_shape`) informed by

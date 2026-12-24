@@ -2,9 +2,9 @@
 """Emit, render, and project the adult RLY bust baseline.
 
 JSON under ``docs/rly/bust_baseline/`` is the source of truth. The SQLite
-file at ``.80_DBs/rly_bust_baseline/rly_bust_baseline.db`` is a rebuildable
-projection. This script records author-card classes and eye reads. It does
-not compute a bust metric.
+file at ``<VEIL_RLY_ROOT>/dbs/rly_bust_baseline/rly_bust_baseline.db`` is a
+rebuildable projection. This script records author-card classes and eye
+reads. It does not compute a bust metric.
 
 Usage:
     python scripts/rly_bust_baseline.py emit-roster
@@ -70,25 +70,16 @@ def withheld_slugs() -> set[str]:
     return set(cast_paths.archived_under_21_slugs())
 
 
-def veil_bust_baseline_db_path() -> Path | None:
-    """Phase 4 Veil DB location, or None when ``VEIL_RLY_ROOT`` is unset.
-
-    Today's writer does not follow this path automatically. Callers that want
-    the split-root projection pass ``--db-path`` or this helper's result.
-    """
-    root = cast_paths.veil_rly_root()
-    if root is None:
-        return None
-    return root / "dbs" / "rly_bust_baseline" / "rly_bust_baseline.db"
+def veil_bust_baseline_db_path() -> Path:
+    """Veil DB location under the resolved sibling or explicit root."""
+    return cast_paths.veil_bust_baseline_db_path()
 
 
 def resolve_db_path(db_path: Path | str | None = None) -> Path:
     """Return the bust-baseline SQLite path.
 
-    An explicit ``db_path`` / ``--db-path`` wins. Otherwise the writer stays
-    on this hub's ``.80_DBs/rly_bust_baseline/rly_bust_baseline.db`` even when
-    ``VEIL_RLY_ROOT`` is set, so dual-read sessions cannot surprise-write the
-    Veil tree. Tests may patch ``DB_PATH``.
+    An explicit ``db_path`` / ``--db-path`` wins. Otherwise the writer uses
+    ``cast_paths.veil_bust_baseline_db_path()``. Tests may patch ``DB_PATH``.
     """
     if db_path is not None:
         text = str(db_path).strip()
@@ -96,7 +87,7 @@ def resolve_db_path(db_path: Path | str | None = None) -> Path:
             return Path(text)
     if DB_PATH is not _DB_PATH_AT_IMPORT:
         return Path(DB_PATH)
-    return _DB_PATH_AT_IMPORT
+    return veil_bust_baseline_db_path()
 
 
 def load_json(path: Path) -> Any:
@@ -393,9 +384,8 @@ def main(argv: list[str] | None = None) -> int:
         default=None,
         help=(
             "SQLite projection path. Defaults to "
-            ".80_DBs/rly_bust_baseline/rly_bust_baseline.db. "
-            "Phase 4 can point this at <VEIL_RLY_ROOT>/dbs/rly_bust_baseline/"
-            "rly_bust_baseline.db without changing today's writer."
+            "<VEIL_RLY_ROOT>/dbs/rly_bust_baseline/rly_bust_baseline.db "
+            "(sibling .135_Veil_RLY when VEIL_RLY_ROOT is unset)."
         ),
     )
     args = parser.parse_args(argv)

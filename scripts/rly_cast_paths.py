@@ -1,9 +1,9 @@
 """Resolve staying-lab cast paths across the Veil RLY split.
 
-Pure stdlib. When ``VEIL_RLY_ROOT`` is unset or blank, every helper stays
-under ``<REPO_ROOT>/docs/rly/`` so current ``.000_CUI`` callers keep working.
-When ``VEIL_RLY_ROOT`` is set, helpers resolve under ``<VEIL_RLY_ROOT>/cast/``
-and do not fall back to this repository.
+Pure stdlib. When ``VEIL_RLY_ROOT`` is unset or blank, every helper resolves
+under the sibling ``<REPO_ROOT.parent>/.135_Veil_RLY/cast/`` tree. An explicit
+``VEIL_RLY_ROOT`` still wins. Helpers never fall back to this repository's
+``docs/rly/`` mirror. Drive letters are never hardcoded.
 """
 
 from __future__ import annotations
@@ -16,7 +16,7 @@ from typing import Any
 from urllib.parse import quote
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-_DEFAULT_RLY_DIR = REPO_ROOT / "docs" / "rly"
+_DEFAULT_VEIL_DIRNAME = ".135_Veil_RLY"
 # Matches scripts/rly_active_roster.py ARCHIVED_UNDER_21: the live archive is
 # gitignored, so staying bust runners keep a static withheld set when the
 # default roster file is absent. A present-but-malformed roster still fails
@@ -71,54 +71,67 @@ def _validate_veil_rly_root(text: str) -> Path:
     return path
 
 
-def veil_rly_root() -> Path | None:
-    """Return the configured Veil root, or None when the env var is unset/blank."""
+def veil_rly_root_explicit() -> bool:
+    """True when ``VEIL_RLY_ROOT`` is set to a non-blank value."""
     raw = os.environ.get("VEIL_RLY_ROOT")
     if raw is None:
-        return None
+        return False
+    return bool(str(raw).strip())
+
+
+def default_veil_rly_root() -> Path:
+    """Sibling Veil checkout next to this repository root.
+
+    Uses ``REPO_ROOT.parent / ".135_Veil_RLY"`` so a main checkout at
+    ``D:\\.000_CUI`` resolves to ``D:\\.135_Veil_RLY``. A ``.wt`` worktree
+    parent is ``D:\\.wt\\.000_CUI``, so callers there should set
+    ``VEIL_RLY_ROOT`` to the live sibling.
+    """
+    sibling = REPO_ROOT.parent / _DEFAULT_VEIL_DIRNAME
+    return _validate_veil_rly_root(str(sibling))
+
+
+def veil_rly_root() -> Path:
+    """Return the configured Veil root, or the sibling default when unset/blank."""
+    raw = os.environ.get("VEIL_RLY_ROOT")
+    if raw is None:
+        return default_veil_rly_root()
     text = str(raw).strip()
     if not text:
-        return None
+        return default_veil_rly_root()
     return _validate_veil_rly_root(text)
 
 
 def prompt_alignments_path() -> Path:
-    root = veil_rly_root()
-    if root is None:
-        return _DEFAULT_RLY_DIR / "prompt_alignments.json"
-    return root / "cast" / "registries" / "prompt_alignments.json"
+    return veil_rly_root() / "cast" / "registries" / "prompt_alignments.json"
 
 
 def profiles_dir() -> Path:
-    root = veil_rly_root()
-    if root is None:
-        return _DEFAULT_RLY_DIR / "profiles"
-    return root / "cast" / "profiles"
+    return veil_rly_root() / "cast" / "profiles"
 
 
 def under21_archive_dir() -> Path:
-    root = veil_rly_root()
-    if root is None:
-        return _DEFAULT_RLY_DIR / "archive" / "under_21"
-    return root / "cast" / "archive" / "under_21"
+    return veil_rly_root() / "cast" / "archive" / "under_21"
 
 
 def under21_roster_path() -> Path:
     return under21_archive_dir() / "roster.json"
 
 
-def excluded_under_21_path() -> Path | None:
-    """Clean-clone exclusion registry, or None when ``VEIL_RLY_ROOT`` is unset."""
-    root = veil_rly_root()
-    if root is None:
-        return None
-    return root / "cast" / "registries" / "excluded_under_21.json"
+def excluded_under_21_path() -> Path:
+    """Clean-clone exclusion registry under the resolved Veil root."""
+    return veil_rly_root() / "cast" / "registries" / "excluded_under_21.json"
+
+
+def veil_bust_baseline_db_path() -> Path:
+    """Rebuildable bust-baseline SQLite projection under the Veil root."""
+    return veil_rly_root() / "dbs" / "rly_bust_baseline" / "rly_bust_baseline.db"
 
 
 def under21_exclusion_path() -> Path:
     """Preferred under-21 source: excluded registry if present, else roster.json."""
     excluded = excluded_under_21_path()
-    if excluded is not None and excluded.is_file():
+    if excluded.is_file():
         return excluded
     return under21_roster_path()
 
@@ -198,24 +211,25 @@ def archived_under_21_slugs(roster_path: Path | None = None) -> frozenset[str]:
     """Return archived under-21 slugs from roster.json or the clean-clone registry.
 
     ``rly_active_roster.ARCHIVED_UNDER_21`` is a static frozenset and does not
-    read disk. When the default roster is missing and ``VEIL_RLY_ROOT`` is
-    unset, this helper returns that same static set so staying bust runners
-    keep working. An explicit path, a configured ``VEIL_RLY_ROOT``, or a
-    present-but-malformed roster fails closed. When ``VEIL_RLY_ROOT`` is set
-    and ``cast/registries/excluded_under_21.json`` exists, that registry is
-    read instead of ``archive/under_21/roster.json``. A valid source is
-    unioned with the static floor so a partial ``slugs`` list cannot drop a
-    withheld identity.
+    read disk. When the default sibling roster is missing and
+    ``VEIL_RLY_ROOT`` is unset, this helper returns that same static set so
+    staying bust runners keep importing in worktrees whose parent is not the
+    live drive root. An explicit path, an explicit ``VEIL_RLY_ROOT``, or a
+    present-but-malformed roster fails closed. When
+    ``cast/registries/excluded_under_21.json`` exists, that registry is read
+    instead of ``archive/under_21/roster.json``. A valid source is unioned
+    with the static floor so a partial ``slugs`` list cannot drop a withheld
+    identity.
     """
     explicit = roster_path is not None
-    configured = veil_rly_root() is not None
+    configured = veil_rly_root_explicit()
     if explicit:
         path = Path(roster_path)
         if not path.is_file():
             raise FileNotFoundError(f"under-21 roster not found: {path}")
         return frozenset(_STATIC_ARCHIVED_UNDER_21 | _slugs_from_roster(path))
     excluded = excluded_under_21_path()
-    if excluded is not None and excluded.is_file():
+    if excluded.is_file():
         return frozenset(_STATIC_ARCHIVED_UNDER_21 | _slugs_from_excluded_registry(excluded))
     path = under21_roster_path()
     if not path.is_file():

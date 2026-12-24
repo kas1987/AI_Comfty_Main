@@ -62,13 +62,25 @@ def _clear_veil_root(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.delenv("VEIL_RLY_ROOT", raising=False)
 
 
-def test_default_paths_stay_under_docs_rly() -> None:
-    assert cast_paths.prompt_alignments_path() == REPO_ROOT / "docs" / "rly" / "prompt_alignments.json"
-    assert cast_paths.profiles_dir() == REPO_ROOT / "docs" / "rly" / "profiles"
-    assert cast_paths.under21_archive_dir() == REPO_ROOT / "docs" / "rly" / "archive" / "under_21"
+def _sibling_veil_root() -> Path:
+    return REPO_ROOT.parent / ".135_Veil_RLY"
+
+
+def test_default_paths_use_sibling_veil_root() -> None:
+    sibling = _sibling_veil_root()
+    assert cast_paths.default_veil_rly_root() == sibling
+    assert cast_paths.veil_rly_root() == sibling
+    assert cast_paths.prompt_alignments_path() == sibling / "cast" / "registries" / "prompt_alignments.json"
+    assert cast_paths.profiles_dir() == sibling / "cast" / "profiles"
+    assert cast_paths.under21_archive_dir() == sibling / "cast" / "archive" / "under_21"
     assert cast_paths.under21_roster_path() == (
-        REPO_ROOT / "docs" / "rly" / "archive" / "under_21" / "roster.json"
+        sibling / "cast" / "archive" / "under_21" / "roster.json"
     )
+    assert cast_paths.veil_bust_baseline_db_path() == (
+        sibling / "dbs" / "rly_bust_baseline" / "rly_bust_baseline.db"
+    )
+    # Worktree parent is not the live drive root; math still uses REPO_ROOT.parent.
+    assert sibling == Path(cast_paths.REPO_ROOT).parent / ".135_Veil_RLY"
 
 
 def test_explicit_veil_root_uses_cast_layout(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -78,14 +90,15 @@ def test_explicit_veil_root_uses_cast_layout(tmp_path: Path, monkeypatch: pytest
     assert cast_paths.profiles_dir() == veil / "cast" / "profiles"
     assert cast_paths.under21_archive_dir() == veil / "cast" / "archive" / "under_21"
     assert cast_paths.under21_roster_path() == veil / "cast" / "archive" / "under_21" / "roster.json"
-    default_align = REPO_ROOT / "docs" / "rly" / "prompt_alignments.json"
+    default_align = _sibling_veil_root() / "cast" / "registries" / "prompt_alignments.json"
     assert cast_paths.prompt_alignments_path() != default_align
 
 
 def test_blank_veil_root_keeps_default_layout(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("VEIL_RLY_ROOT", "   ")
-    assert cast_paths.veil_rly_root() is None
-    assert cast_paths.prompt_alignments_path() == REPO_ROOT / "docs" / "rly" / "prompt_alignments.json"
+    sibling = _sibling_veil_root()
+    assert cast_paths.veil_rly_root() == sibling
+    assert cast_paths.prompt_alignments_path() == sibling / "cast" / "registries" / "prompt_alignments.json"
 
 
 def test_nul_veil_root_is_rejected(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -232,10 +245,12 @@ def test_excluded_registry_falls_back_to_archive_roster(
 
 
 def test_archived_slugs_match_golden_floor_on_live_schema(tmp_path: Path) -> None:
-    live = cast_paths.under21_roster_path()
+    live = cast_paths.under21_exclusion_path()
     if live.is_file():
         assert cast_paths.archived_under_21_slugs() == GOLDEN_ARCHIVED_UNDER_21
-        assert cast_paths.archived_under_21_slugs(live) == GOLDEN_ARCHIVED_UNDER_21
+        roster = cast_paths.under21_roster_path()
+        if roster.is_file():
+            assert cast_paths.archived_under_21_slugs(roster) == GOLDEN_ARCHIVED_UNDER_21
     else:
         fixture = tmp_path / "roster.json"
         fixture.write_text(json.dumps(LIVE_ROSTER), encoding="utf-8")
@@ -244,8 +259,8 @@ def test_archived_slugs_match_golden_floor_on_live_schema(tmp_path: Path) -> Non
 
 
 def test_missing_default_roster_falls_back_to_static_set() -> None:
-    if cast_paths.under21_roster_path().is_file():
-        pytest.skip("live gitignored roster is present")
+    if cast_paths.under21_exclusion_path().is_file() or cast_paths.under21_roster_path().is_file():
+        pytest.skip("live sibling under-21 source is present")
     assert cast_paths.archived_under_21_slugs() == GOLDEN_ARCHIVED_UNDER_21
 
 
