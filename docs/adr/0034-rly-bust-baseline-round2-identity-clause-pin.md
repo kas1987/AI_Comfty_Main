@@ -1,10 +1,10 @@
 # ADR 0034: RLY bust baseline Round 2 restores author appearance clause
 
-- **Status:** Proposed
-- **Implementation:** Rendered 41/41 identity-recovery stills, HITL open (`scripts/rly_bust_round2.py`, `docs/rly/bust_round2/plan.json`)
+- **Status:** Accepted
+- **Implementation:** Rendered 41/41 identity-recovery stills (`scripts/rly_bust_round2.py`, `docs/rly/bust_round2/plan.json`); individual card `review_status` remains `unreviewed` until card-level sign-off
 - **Verified by:** `python scripts/rly_bust_round2.py status`, `pytest scripts/hub_tests/test_rly_bust_round2.py`, `python scripts/audit_generation_boundary.py --strict`, `python scripts/audit_adrs.py --strict`
-- **Date:** 2026-12-21
-- **Decision owners:** Not recorded (proposed during overnight orchestration 2026-12-21/22)
+- **Date:** 2026-12-21 (accepted 2026-12-24)
+- **Decision owners:** User (HITL sign-off 2026-12-24); proposed during overnight orchestration 2026-12-21/22
 - **Supersedes:** None (extends `docs/adr/0032-rly-bust-baseline-ledger.md`)
 
 ## Context
