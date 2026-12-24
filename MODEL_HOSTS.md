@@ -66,7 +66,7 @@ for shelf tools.
 - **Fast daily / iteration (INT8):** `CyberRealistic_Krea2_V4.0_int8_convrot.safetensors` (~`25s`, Phoenix peak `0.8358`, steady `0.8251–0.8317` on `A04_dry`, `P3b` Aspen `0.8158`).
 - **Glam / flagship (FP8):** `GonzalomoRedefinedFp8.safetensors` (~`32–45s`, `#1` `P3b` 2-anchor average `0.8117`; watch specular highlights on mirror-chrome/neon).
 - **Stylized / creative & clean white-wall reserve (FP8):** `lustify-v10-krea-turbo-fp8.safetensors` (~`39s`, lowest highlight clip on bright/chrome scenes).
-- **Recommended RLY lab core recipe:** `832×1216` (`R0`) + core `BetaSamplingScheduler(0.5, 0.7)` + `SplitSigmas(step=3)` (`shift 5.0`, `S2`) + `Realism Engine v3.1 @ 0.6` (`P1–P7` prompt lints: no `wet`/`windblown`/`flyaway`/`teardrop`). Live UI workflow migration (`RLY_Character_Still.json`) remains a separate parity-checked follow-up.
+- **Recommended RLY lab core recipe:** `832×1216` (`R0`) + core `BetaSamplingScheduler(0.5, 0.7)` + `SplitSigmas(step=3)` (`shift 5.0`, `S2`) + `Realism Engine v3.1 @ 0.6` (`P1–P7` prompt lints: no `wet`/`windblown`/`flyaway`/`teardrop`). Live UI still `RLY_Character_Still.json` defaults to `CyberReal_V4` + `S2` + Realism `0.6`. Swap the UNET to `GonzalomoRedefinedFp8` for the glam preset.
 
 The same host appears at several quantisations because VRAM headroom, not preference, picks between
 them. The "no" rows are kept seats, not dead weight: three UNET targets cover every live graph, but a

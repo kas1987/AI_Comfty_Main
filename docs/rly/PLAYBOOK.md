@@ -60,6 +60,8 @@ desire, lifestyle, lived, and MBTI.
 | `docs/rly/population_alignment.md` | Holistic 78-card body-hypothesis, look-drift, and psychometric alignment report. |
 | `docs/rly/atlas_bust_references.md` | Atlas band/cup visual baselines for adult RLY bust comparison. |
 | `docs/rly/BENCH_METHODOLOGY.md` | Canonical Krea-2 lab bench methodology, 5-step pipeline, and 2026-12-23 Phase 0–3a results. |
+| `docs/rly/STUDIO_CATALOG.md` | Read-only join of Art workflows, adult character LoRAs, and Ref_Media prompt challenges. |
+| `scripts/rly_studio_catalog.py` | Census, challenge list, and lab-plan emit for that join. |
 | `scripts/rly_character_profile.py` | Validate, emit, author. |
 | `scripts/rly_identity_lock.py` | Identity-lock census and emit. |
 | `scripts/rly_prompt_alignment.py` | Prompt-alignment census, emit, and validate. |
@@ -284,7 +286,7 @@ The user accepted these as ordinary population patterns.
 
 ## 2026-12-23 still-recipe diagnosis
 
-Measured 2026-12-23. ADR [`0043`](../adr/0043-rly-still-recipe-knobs-identity-eval-and-xy-matrix.md) records the kernel knobs. Host selection and recipe default stay **Proposed**.
+Measured 2026-12-23. ADR [`0043`](../adr/0043-rly-still-recipe-knobs-identity-eval-and-xy-matrix.md) records the kernel knobs. [`MODEL_HOSTS.md`](../../MODEL_HOSTS.md) locked the 2026-12-23 RLY host roles: `CyberRealistic_Krea2_V4.0_int8_convrot` as fast daily INT8, `GonzalomoRedefinedFp8` as glam/flagship FP8, and `lustify-v10-krea-turbo-fp8` as stylized/white-wall reserve. Recommended RLY lab core recipe: `832×1216` (`R0`) + `S2` `BetaSamplingScheduler(0.5, 0.7)` + `SplitSigmas(step=3)` (`shift 5.0`) + Realism Engine v3.1 @ `0.6`.
 
 Same-woman leakage on the production stills had four compounding causes:
 

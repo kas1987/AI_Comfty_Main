@@ -140,8 +140,8 @@ Rebuilt from the live snapshot. These graphs audit `OK`:
 Chromatic production replacements now live in `Studio/Chromatic_Studio/`:
 `07_Krea2_Still_Studio.json`, `08_Bust_Hang_Studio.json`,
 `Chromatic_Krea2_Studio_Showcase.json`. RLY replacements live in `Bench/RLY/`:
-`RLY_Character_Still.json`, `RLY_Storyboard_Krea2.json`,
-`RLY_Bust_Shelf_XY_Lab.json`, `RLY_Bust_Ref_Compare.json`.
+`RLY_Character_Still.json` (CyberReal V4 INT8, S2 beta57, Realism Engine v3.1 at 0.6),
+`RLY_Storyboard_Krea2.json`, `RLY_Bust_Shelf_XY_Lab.json`, `RLY_Bust_Ref_Compare.json`.
 
 Named in the previous golden-path list, **absent from disk** at this refresh:
 
