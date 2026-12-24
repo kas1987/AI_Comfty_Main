@@ -60,6 +60,7 @@ try:
 except ImportError:  # imported from outside scripts/
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import rly_lab_readiness as readiness  # noqa: E402
+import rly_cast_paths as cast_paths  # noqa: E402
 import rly_lab_workflow as workflow  # noqa: E402
 import rly_xy_matrix as xy_matrix  # noqa: E402
 
@@ -139,17 +140,35 @@ def _reject_unknown_keys(row: Mapping[str, Any], allowed: frozenset[str], label:
         raise LabBenchError(f"{label} has unknown keys: {unknown}")
 
 
+def _is_live_root(root: Path) -> bool:
+    return Path(root).resolve() == REPO_ROOT.resolve()
+
+
+def _adult_roster_file(root: Path) -> Path:
+    if _is_live_root(root):
+        return cast_paths.prompt_alignments_path()
+    return Path(root) / ADULT_ROSTER_REL
+
+
 def _blocked_slugs(root: Path) -> set[str]:
-    archived = readiness._archived_slugs(root)
-    if archived is None:
-        raise LabBenchError("under-21 archive roster is missing or invalid; refusing to plan")
+    if _is_live_root(root) and cast_paths.veil_rly_root() is not None:
+        try:
+            archived = set(cast_paths.archived_under_21_slugs(cast_paths.under21_roster_path()))
+        except (OSError, ValueError) as exc:
+            raise LabBenchError(
+                "under-21 archive roster is missing or invalid; refusing to plan"
+            ) from exc
+    else:
+        archived = readiness._archived_slugs(root)
+        if archived is None:
+            raise LabBenchError("under-21 archive roster is missing or invalid; refusing to plan")
     return {
         readiness._norm_eval_slug(slug) for slug in readiness.EXCLUDED_SLUGS | archived
     }
 
 
 def _adult_slugs(root: Path) -> set[str]:
-    roster = readiness._load_strict_json_object(root / ADULT_ROSTER_REL, "adult roster")
+    roster = readiness._load_strict_json_object(_adult_roster_file(root), "adult roster")
     characters = roster.get("characters")
     if not isinstance(characters, list):
         raise LabBenchError("adult roster must have a 'characters' list")
@@ -1101,7 +1120,7 @@ def _run_review_lane(root: Path, stills_path: Path, lab_eval: Path, out_dir: Pat
             sys.executable, str(_review_lane_script(root)),
             "--source", "rly_manifest",
             "--manifest-json", str(stills_path),
-            "--rly-roster", str(root / ADULT_ROSTER_REL),
+            "--rly-roster", str(_adult_roster_file(root)),
             "--lab-eval-jsonl", str(lab_eval),
             "--output-dir", str(output),
         ],

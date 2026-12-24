@@ -35,7 +35,7 @@ if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
 import rly_bust_render_kernel as render_kernel  # noqa: E402
-from rly_active_roster import ARCHIVED_UNDER_21  # noqa: E402
+import rly_cast_paths as cast_paths  # noqa: E402
 from rly_bust_angles import COHORT_20, PRIORITY_15  # noqa: E402
 from rly_bust_baseline import (  # noqa: E402
     BASE_DIR,
@@ -50,7 +50,7 @@ from rly_bust_round2 import (  # noqa: E402
 
 OUT_DIR = REPO_ROOT / "docs" / "rly" / "bust_side_series"
 MEDIA_ROOT = REPO_ROOT.parent / ".121_Studio_Media" / ".01_StudioShoot" / "rly_bust_side_series"
-WITHHELD = set(ARCHIVED_UNDER_21)
+WITHHELD = set(cast_paths.archived_under_21_slugs())
 
 POSTURE_SPECS: dict[str, dict[str, Any]] = {
     "stand_side": {

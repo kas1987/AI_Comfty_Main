@@ -2,8 +2,8 @@
 """Read-only macro pipeline report and workflow diff for the RLY author corpus (ADR 0044).
 
 Pure stdlib. Opens the author corpus SQLite database strictly read-only via
-URL-encoded ``file:...?mode=ro`` (reusing ``rly_atlas_db._ro_uri``) plus
-``PRAGMA query_only = ON``. Joins ``docs/rly/prompt_alignments.json`` strictly
+URL-encoded ``file:...?mode=ro`` (reusing ``rly_cast_paths.ro_sqlite_uri``) plus
+``PRAGMA query_only = ON``. Joins ``prompt_alignments.json`` strictly
 read-only, diffs embedded ComfyUI graphs against ``RLY_Character_Still.json``
 on normalized node types and semantic widget defaults (ignoring ``pos``,
 ``size``, and node IDs), emits strict finite JSON (``allow_nan=False``),
@@ -36,7 +36,7 @@ SCRIPTS_DIR = Path(__file__).resolve().parent
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-from rly_atlas_db import _ro_uri  # noqa: E402
+from rly_cast_paths import prompt_alignments_path, ro_sqlite_uri  # noqa: E402
 from rly_xy_matrix import LINK_MODES, atomic_write_text, write_matrix_html  # noqa: E402
 
 DEFAULT_DB_PATH = REPO_ROOT / ".80_DBs" / "rly_author_corpus" / "rly_author_corpus.db"
@@ -50,7 +50,7 @@ DEFAULT_WORKFLOW_PATH = (
     / "RLY"
     / "RLY_Character_Still.json"
 )
-DEFAULT_ALIGNMENTS_PATH = REPO_ROOT / "docs" / "rly" / "prompt_alignments.json"
+DEFAULT_ALIGNMENTS_PATH = prompt_alignments_path()
 REPORT_SCHEMA_VERSION = "rly.author_macro_report.v1"
 MAX_JSON_FILE_BYTES = 16 * 1024 * 1024  # bounded workflow/alignments reads
 DEFAULT_CORPUS_ROOT = (
@@ -401,7 +401,7 @@ def open_corpus_readonly(db_path: Path) -> sqlite3.Connection:
     resolved = Path(db_path)
     if not resolved.is_file():
         raise FileNotFoundError(f"author corpus database not found: {resolved}")
-    conn = sqlite3.connect(_ro_uri(resolved), uri=True)
+    conn = sqlite3.connect(ro_sqlite_uri(resolved), uri=True)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA query_only = ON;")
     return conn

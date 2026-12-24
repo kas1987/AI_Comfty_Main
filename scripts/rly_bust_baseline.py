@@ -35,14 +35,14 @@ ROSTER_PATH = BASE_DIR / "roster.json"
 BATCH_DIR = BASE_DIR / "batches"
 DDL_PATH = RLY_DIR / "schema" / "rly_bust_baseline_v1.sql"
 DB_PATH = REPO_ROOT / ".80_DBs" / "rly_bust_baseline" / "rly_bust_baseline.db"
-ALIGN_PATH = RLY_DIR / "prompt_alignments.json"
-PROFILE_DIR = RLY_DIR / "profiles"
 SHELF = REPO_ROOT / "Models" / "loras" / "Krea2" / "characters" / "RLY_Thot"
 MEDIA_ROOT = REPO_ROOT.parent / ".121_Studio_Media" / ".01_StudioShoot" / "rly_bust_baseline"
 import rly_bust_render_kernel as render_kernel  # noqa: E402
-from rly_active_roster import ARCHIVED_UNDER_21  # noqa: E402
+import rly_cast_paths as cast_paths  # noqa: E402
 
-WITHHELD = set(ARCHIVED_UNDER_21)
+ALIGN_PATH = cast_paths.prompt_alignments_path()
+PROFILE_DIR = cast_paths.profiles_dir()
+WITHHELD = set(cast_paths.archived_under_21_slugs())
 
 
 def load_json(path: Path) -> Any:

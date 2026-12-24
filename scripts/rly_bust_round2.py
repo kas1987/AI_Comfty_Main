@@ -35,7 +35,7 @@ if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
 import rly_bust_render_kernel as render_kernel  # noqa: E402
-from rly_active_roster import ARCHIVED_UNDER_21  # noqa: E402
+import rly_cast_paths as cast_paths  # noqa: E402
 from rly_bust_baseline import (  # noqa: E402
     BASE_DIR,
     ROSTER_PATH,
@@ -67,7 +67,7 @@ SIDE_RECIPES: dict[str, str] = {
     "d_hang": "Her full D-cup breasts rest heavy, wider than they are tall, fuller along the lower curve, with a visible crease under each breast.",
 }
 
-WITHHELD = set(ARCHIVED_UNDER_21)
+WITHHELD = set(cast_paths.archived_under_21_slugs())
 
 _BANNED_APPEARANCE_TOKENS = (
     "bust",

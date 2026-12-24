@@ -29,6 +29,12 @@ from pathlib import Path
 from typing import Any, Iterable, Mapping, Sequence
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
+SCRIPTS_DIR = Path(__file__).resolve().parent
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
+
+import rly_cast_paths as cast_paths  # noqa: E402
+
 ALIGNMENTS_REL = Path("docs") / "rly" / "prompt_alignments.json"
 WORKFLOWS_REL = Path("ComfyUI-Art") / "user" / "default" / "workflows"
 SHELF_REL = Path("Models") / "loras" / "Krea2" / "characters" / "RLY_Thot"
@@ -63,8 +69,14 @@ def _load_json(path: Path) -> Any:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def _alignments_file(root: Path) -> Path:
+    if Path(root).resolve() == REPO_ROOT.resolve():
+        return cast_paths.prompt_alignments_path()
+    return Path(root) / ALIGNMENTS_REL
+
+
 def load_alignments(root: Path = REPO_ROOT) -> list[dict[str, Any]]:
-    payload = _load_json(root / ALIGNMENTS_REL)
+    payload = _load_json(_alignments_file(root))
     rows = payload.get("characters")
     if not isinstance(rows, list):
         raise CatalogError("prompt_alignments.json is missing a characters list")

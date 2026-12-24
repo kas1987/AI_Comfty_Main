@@ -1,0 +1,105 @@
+"""Resolve staying-lab cast paths across the Veil RLY split.
+
+Pure stdlib. When ``VEIL_RLY_ROOT`` is unset or blank, every helper stays
+under ``<REPO_ROOT>/docs/rly/`` so current ``.000_CUI`` callers keep working.
+When ``VEIL_RLY_ROOT`` is set, helpers resolve under ``<VEIL_RLY_ROOT>/cast/``
+and do not fall back to this repository.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+from pathlib import Path
+from urllib.parse import quote
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+_DEFAULT_RLY_DIR = REPO_ROOT / "docs" / "rly"
+# Matches scripts/rly_active_roster.py: the live archive is gitignored, so
+# staying bust runners keep a static withheld set when the default roster
+# file is absent. A present-but-malformed roster still fails closed.
+_STATIC_ARCHIVED_UNDER_21 = frozenset({"georgia", "ione", "taliya", "winnie"})
+
+
+class CastPathError(ValueError):
+    """Raised when VEIL_RLY_ROOT cannot be used as a cast root."""
+
+
+def veil_rly_root() -> Path | None:
+    """Return the configured Veil root, or None when the env var is unset/blank."""
+    raw = os.environ.get("VEIL_RLY_ROOT")
+    if raw is None:
+        return None
+    text = str(raw).strip()
+    if not text:
+        return None
+    if "\x00" in text:
+        raise CastPathError("VEIL_RLY_ROOT must not contain NUL")
+    if text.startswith("\\\\") or text.startswith("//"):
+        raise CastPathError("VEIL_RLY_ROOT must not be a UNC path")
+    return Path(text)
+
+
+def prompt_alignments_path() -> Path:
+    root = veil_rly_root()
+    if root is None:
+        return _DEFAULT_RLY_DIR / "prompt_alignments.json"
+    return root / "cast" / "registries" / "prompt_alignments.json"
+
+
+def profiles_dir() -> Path:
+    root = veil_rly_root()
+    if root is None:
+        return _DEFAULT_RLY_DIR / "profiles"
+    return root / "cast" / "profiles"
+
+
+def under21_archive_dir() -> Path:
+    root = veil_rly_root()
+    if root is None:
+        return _DEFAULT_RLY_DIR / "archive" / "under_21"
+    return root / "cast" / "archive" / "under_21"
+
+
+def under21_roster_path() -> Path:
+    return under21_archive_dir() / "roster.json"
+
+
+def archived_under_21_slugs(roster_path: Path | None = None) -> frozenset[str]:
+    """Return archived under-21 slugs from roster.json.
+
+    ``rly_active_roster.ARCHIVED_UNDER_21`` is a static frozenset and does not
+    read disk. When the default roster is missing and ``VEIL_RLY_ROOT`` is
+    unset, this helper returns that same static set so staying bust runners
+    keep working. An explicit path, a configured ``VEIL_RLY_ROOT``, or a
+    present-but-malformed roster fails closed.
+    """
+    explicit = roster_path is not None
+    path = Path(roster_path) if explicit else under21_roster_path()
+    configured = veil_rly_root() is not None
+    if not path.is_file():
+        if explicit or configured:
+            raise FileNotFoundError(f"under-21 roster not found: {path}")
+        return _STATIC_ARCHIVED_UNDER_21
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8-sig"))
+    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+        raise ValueError(f"under-21 roster is malformed: {path}") from exc
+    if not isinstance(payload, dict):
+        raise ValueError(f"under-21 roster must be a JSON object: {path}")
+    slugs = payload.get("slugs")
+    if not isinstance(slugs, list) or not slugs:
+        raise ValueError(f"under-21 roster is missing a slugs list: {path}")
+    out: set[str] = set()
+    for item in slugs:
+        if not isinstance(item, str) or not item.strip():
+            raise ValueError(f"under-21 roster has an invalid slug: {path}")
+        out.add(item.strip().lower())
+    return frozenset(out)
+
+
+def ro_sqlite_uri(path: Path) -> str:
+    """Read-only SQLite file URI. Matches ``rly_atlas_db._ro_uri``."""
+    resolved = Path(path).resolve().as_posix()
+    encoded = quote(resolved, safe="/:")
+    return f"file:{encoded}?mode=ro"
