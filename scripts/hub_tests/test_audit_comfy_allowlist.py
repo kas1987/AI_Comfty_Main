@@ -47,17 +47,18 @@ def test_known_list_is_allowlists_plus_withheld() -> None:
     assert "StudioShoot" in known
     assert "chromatic_guard" in known
     for pack in (
-        "cg-use-everywhere",
         "comfyui-easy-use",
         "comfyui-gguf-loader",
-        "comfyui-kjnodes",
         "comfyui-starnodes-modelconverter",
         "lds_krea_sampler",
-        "rgthree-comfy",
     ):
         assert pack in known
         assert pack in ART.withheld_packs
         assert pack not in ART.whitelist
+    for pack in ("cg-use-everywhere", "comfyui-kjnodes", "rgthree-comfy"):
+        assert pack in known
+        assert pack in ART.whitelist
+        assert pack not in ART.withheld_packs
 
 
 def test_classify_pack_covers_every_bucket() -> None:
@@ -67,7 +68,9 @@ def test_classify_pack_covers_every_bucket() -> None:
     assert classify_pack("ComfyUI-Pixaroma") == "multi_profile"
     assert classify_pack("ComfyUI-GGUF") == "multi_profile"
     assert classify_pack("chromatic_guard") == "withheld_known"
-    assert classify_pack("rgthree-comfy") == "withheld_known"
+    assert classify_pack("rgthree-comfy") == "art"
+    assert classify_pack("cg-use-everywhere") == "art"
+    assert classify_pack("comfyui-kjnodes") == "art"
     assert classify_pack("comfyui-gguf-loader") == "withheld_known"
     assert classify_pack("mystery-pack") == "unassigned"
 
