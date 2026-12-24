@@ -1,5 +1,7 @@
 # Architecture decision records — D:\.000_CUI
 
+> **Ownership split (Phase 3, copy-first):** The 28 cast ADRs `0008–0031`, `0033`, `0036–0037`, and `0040` are now mirrored in `D:\.135_Veil_RLY\docs\adr\`. This catalog keeps every existing row until Phase 4 de-dup. Render-lab ADRs `0032`, `0034`, `0035`, and `0041–0051` (including `0044` author corpus and `0051` empirical evidence loop) stay owned here, alongside `0001–0007` and `0038–0039`.
+
 `docs/adr/` records decisions this runtime hub owns: which host renders a lane, what a
 generation run pins, which RLY identity lock a character still must match, and where
 this repository's job stops and a sibling's starts.
