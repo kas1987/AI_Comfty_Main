@@ -246,11 +246,23 @@ def _archived_slugs(repo_root: Path) -> set[str] | None:
     callers that need to distinguish them should check roster existence.
     Any malformed content in an existing roster returns None (fail-closed)
     rather than an empty set.
+
+    A live checkout (no custom fixture ``repo_root``) reads through
+    ``cast_paths.archived_under_21_slugs()`` so the 4-slug static floor,
+    empty-list rejection, and strict slug checks apply identically to the
+    excluded registry and the archive roster. Fixture roots keep parsing
+    ``<repo_root>/docs/rly/archive/under_21/roster.json``.
     """
-    roster_path = _archive_roster_path(repo_root)
+    root = Path(repo_root)
+    if _is_live_checkout(root):
+        try:
+            return set(cast_paths.archived_under_21_slugs())
+        except (cast_paths.CastPathError, ValueError, OSError, json.JSONDecodeError):
+            return None
+    roster_path = _archive_roster_path(root)
     if not roster_path.is_file():
         return None
-    if not _is_contained(roster_path, _archive_containment_root(repo_root).resolve()):
+    if not _is_contained(roster_path, _archive_containment_root(root).resolve()):
         return None
     # Size/shape gate stays on the corpus reader so export-eval's
     # MAX_JSON_FIELD_BYTES monkeypatch still hits the stills manifest first.

@@ -27,7 +27,6 @@ _STATIC_ARCHIVED_UNDER_21 = frozenset({"georgia", "ione", "taliya", "winnie"})
 # or trailing underscore, no separators or control characters.
 _SLUG_CHARS = frozenset("abcdefghijklmnopqrstuvwxyz0123456789_")
 _DRIVE_ABS_RE = re.compile(r"^[A-Za-z]:[\\/]")
-_EXCLUDED_SLUG_RE = re.compile(r"^[a-z0-9_]+$")
 _SEPARATORS_RE = re.compile(r"[\\/]+")
 
 
@@ -189,7 +188,7 @@ def _slugs_from_excluded_registry(path: Path) -> set[str]:
         if not isinstance(item, str):
             raise ValueError(f"excluded under-21 registry has an invalid slug: {path}")
         slug = item.strip()
-        if not _EXCLUDED_SLUG_RE.fullmatch(slug):
+        if not _is_safe_slug(slug):
             raise ValueError(f"excluded under-21 registry has an invalid slug: {path}")
         out.add(slug)
     return out

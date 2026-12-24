@@ -1076,7 +1076,8 @@ def test_live_archive_uses_veil_root_when_no_fixture_root(tmp_path, monkeypatch)
     fixture_roster.write_text(json.dumps({"slugs": ["fixtureonly"]}), encoding="utf-8")
     monkeypatch.setenv("VEIL_RLY_ROOT", str(veil))
 
-    assert rlr._archived_slugs(rlr.REPO_ROOT) == {"veilonly"}
+    floor = {"georgia", "ione", "taliya", "winnie"}
+    assert rlr._archived_slugs(rlr.REPO_ROOT) == floor | {"veilonly"}
     assert rlr._archive_roster_path(rlr.REPO_ROOT) == roster
     assert rlr._archived_slugs(fixture) == {"fixtureonly"}
 
@@ -1109,8 +1110,22 @@ def test_live_archive_prefers_excluded_registry_over_roster(tmp_path, monkeypatc
     roster.parent.mkdir(parents=True)
     roster.write_text(json.dumps({"slugs": ["rosteronly"]}), encoding="utf-8")
     monkeypatch.setenv("VEIL_RLY_ROOT", str(veil))
-    assert rlr._archived_slugs(rlr.REPO_ROOT) == {"registryonly"}
+    floor = {"georgia", "ione", "taliya", "winnie"}
+    assert rlr._archived_slugs(rlr.REPO_ROOT) == floor | {"registryonly"}
     assert rlr._archive_roster_path(rlr.REPO_ROOT) == excluded
+
+    excluded.write_text(json.dumps({"slugs": []}), encoding="utf-8")
+    assert rlr._archived_slugs(rlr.REPO_ROOT) is None
+
+    excluded.write_text(json.dumps({"slugs": ["winnie"]}), encoding="utf-8")
+    archived = rlr._archived_slugs(rlr.REPO_ROOT)
+    assert archived is not None
+    assert floor <= archived
+    payload = _live_manifest()
+    payload["controls"]["anchor_slugs"] = ["georgia"]
+    report = rlr.validate_lab_manifest(_write_manifest(tmp_path, payload, "georgia.json"))
+    assert report["ok"] is False
+    assert any("archived under-21" in e for e in report["errors"]), report
 
 
 @pytest.mark.parametrize("field", ["st_ino", "st_ctime_ns"])

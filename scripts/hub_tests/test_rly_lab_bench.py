@@ -41,6 +41,7 @@ def _no_network(monkeypatch):
         raise AssertionError(f"unexpected network call: {url}")
 
     monkeypatch.setattr(bench, "_http_json", refuse)
+    monkeypatch.delenv("VEIL_RLY_ROOT", raising=False)
 
 
 def _touch(path: Path) -> None:
@@ -211,6 +212,25 @@ def test_missing_archive_roster_fails_closed(root, tmp_path):
     (root / TRACKED_INPUTS[3]).unlink()
     with pytest.raises(bench.LabBenchError, match="archive roster is missing"):
         bench.load_bench_plan(_plan(tmp_path, _cell()), repo_root=root)
+
+
+def test_live_blocked_slugs_honors_excluded_registry_without_roster(
+    tmp_path, monkeypatch
+):
+    veil = tmp_path / "clean_clone"
+    excluded = veil / "cast" / "registries" / "excluded_under_21.json"
+    excluded.parent.mkdir(parents=True)
+    excluded.write_text(json.dumps({"slugs": ["registryonly"]}), encoding="utf-8")
+    roster = veil / "cast" / "archive" / "under_21" / "roster.json"
+    assert not roster.exists()
+    monkeypatch.setenv("VEIL_RLY_ROOT", str(veil))
+    blocked = bench._blocked_slugs(bench.REPO_ROOT)
+    assert "registryonly" in blocked
+    assert {"georgia", "ione", "taliya", "winnie"} <= blocked
+
+    excluded.write_text(json.dumps({"slugs": []}), encoding="utf-8")
+    with pytest.raises(bench.LabBenchError, match="missing or invalid"):
+        bench._blocked_slugs(bench.REPO_ROOT)
 
 
 def test_archived_character_cannot_enter_by_lora_or_trigger(root, tmp_path):

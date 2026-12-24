@@ -153,7 +153,7 @@ def _adult_roster_file(root: Path) -> Path:
 def _blocked_slugs(root: Path) -> set[str]:
     if _is_live_root(root) and cast_paths.veil_rly_root() is not None:
         try:
-            archived = set(cast_paths.archived_under_21_slugs(cast_paths.under21_roster_path()))
+            archived = set(cast_paths.archived_under_21_slugs())
         except (OSError, ValueError) as exc:
             raise LabBenchError(
                 "under-21 archive roster is missing or invalid; refusing to plan"

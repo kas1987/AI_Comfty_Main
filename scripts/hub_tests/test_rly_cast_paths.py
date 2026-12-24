@@ -206,7 +206,10 @@ def test_excluded_registry_duplicate_keys_fail_closed(
         cast_paths.archived_under_21_slugs()
 
 
-@pytest.mark.parametrize("slug", ["georgia/../aspen", "Georgia", "winnie-x", ""])
+@pytest.mark.parametrize(
+    "slug",
+    ["georgia/../aspen", "Georgia", "winnie-x", "", "_winnie", "winnie_", "__"],
+)
 def test_excluded_registry_junk_slugs_fail_closed(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, slug: str
 ) -> None:
