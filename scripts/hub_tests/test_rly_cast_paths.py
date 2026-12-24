@@ -104,6 +104,130 @@ def test_unc_veil_root_is_rejected(monkeypatch: pytest.MonkeyPatch) -> None:
         cast_paths.prompt_alignments_path()
 
 
+@pytest.mark.parametrize(
+    "bad",
+    [
+        "relative/veil",
+        r".\veil",
+        "veil_rly",
+    ],
+)
+def test_relative_veil_root_is_rejected(
+    monkeypatch: pytest.MonkeyPatch, bad: str
+) -> None:
+    monkeypatch.setenv("VEIL_RLY_ROOT", bad)
+    with pytest.raises(cast_paths.CastPathError, match="absolute"):
+        cast_paths.veil_rly_root()
+
+
+def test_dotdot_veil_root_is_rejected(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    bad = str(tmp_path) + r"\veil\..\other"
+    monkeypatch.setenv("VEIL_RLY_ROOT", bad)
+    with pytest.raises(cast_paths.CastPathError, match=r"\.\."):
+        cast_paths.veil_rly_root()
+
+
+@pytest.mark.parametrize(
+    "bad",
+    [
+        r"\\server\share\veil",
+        "//server/share/veil",
+    ],
+)
+def test_unc_forward_and_back_slash_veil_root_rejected(
+    monkeypatch: pytest.MonkeyPatch, bad: str
+) -> None:
+    monkeypatch.setenv("VEIL_RLY_ROOT", bad)
+    with pytest.raises(cast_paths.CastPathError, match="UNC"):
+        cast_paths.veil_rly_root()
+
+
+@pytest.mark.parametrize(
+    "bad",
+    [
+        r"\\?\C:\veil",
+        r"\\.\C:\veil",
+        "//?/C:/veil",
+        "//./C:/veil",
+    ],
+)
+def test_extended_device_veil_root_is_rejected(
+    monkeypatch: pytest.MonkeyPatch, bad: str
+) -> None:
+    monkeypatch.setenv("VEIL_RLY_ROOT", bad)
+    with pytest.raises(cast_paths.CastPathError, match="extended|UNC|device"):
+        cast_paths.veil_rly_root()
+
+
+def _write_excluded_registry(veil: Path, payload: dict | str) -> Path:
+    path = veil / "cast" / "registries" / "excluded_under_21.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    text = payload if isinstance(payload, str) else json.dumps(payload)
+    path.write_text(text, encoding="utf-8")
+    (veil / "cast" / "profiles").mkdir(parents=True, exist_ok=True)
+    return path
+
+
+def test_excluded_registry_lookup_without_archive_roster(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    veil = tmp_path / "clean_clone"
+    _write_excluded_registry(veil, {"slugs": ["winnie"]})
+    roster = veil / "cast" / "archive" / "under_21" / "roster.json"
+    assert not roster.exists()
+    monkeypatch.setenv("VEIL_RLY_ROOT", str(veil))
+    assert cast_paths.excluded_under_21_path() == (
+        veil / "cast" / "registries" / "excluded_under_21.json"
+    )
+    assert cast_paths.under21_exclusion_path() == cast_paths.excluded_under_21_path()
+    assert cast_paths.archived_under_21_slugs() == GOLDEN_ARCHIVED_UNDER_21
+
+
+def test_excluded_registry_unions_extra_slug_with_static_floor(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    veil = tmp_path / "clean_clone_extra"
+    _write_excluded_registry(veil, {"slugs": ["extra_kid"]})
+    monkeypatch.setenv("VEIL_RLY_ROOT", str(veil))
+    assert cast_paths.archived_under_21_slugs() == (
+        GOLDEN_ARCHIVED_UNDER_21 | frozenset({"extra_kid"})
+    )
+
+
+def test_excluded_registry_duplicate_keys_fail_closed(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    veil = tmp_path / "clean_clone_dup"
+    _write_excluded_registry(veil, '{"slugs":["winnie"],"slugs":[]}')
+    monkeypatch.setenv("VEIL_RLY_ROOT", str(veil))
+    with pytest.raises(ValueError, match="duplicate JSON key"):
+        cast_paths.archived_under_21_slugs()
+
+
+@pytest.mark.parametrize("slug", ["georgia/../aspen", "Georgia", "winnie-x", ""])
+def test_excluded_registry_junk_slugs_fail_closed(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, slug: str
+) -> None:
+    veil = tmp_path / "clean_clone_junk"
+    _write_excluded_registry(veil, {"slugs": [slug] if slug else [""]})
+    monkeypatch.setenv("VEIL_RLY_ROOT", str(veil))
+    with pytest.raises(ValueError, match="invalid slug"):
+        cast_paths.archived_under_21_slugs()
+
+
+def test_excluded_registry_falls_back_to_archive_roster(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    veil = tmp_path / "veil_with_roster"
+    _write_veil_cast(veil)
+    monkeypatch.setenv("VEIL_RLY_ROOT", str(veil))
+    assert not (veil / "cast" / "registries" / "excluded_under_21.json").is_file()
+    assert cast_paths.under21_exclusion_path() == cast_paths.under21_roster_path()
+    assert cast_paths.archived_under_21_slugs() == GOLDEN_ARCHIVED_UNDER_21
+
+
 def test_archived_slugs_match_golden_floor_on_live_schema(tmp_path: Path) -> None:
     live = cast_paths.under21_roster_path()
     if live.is_file():

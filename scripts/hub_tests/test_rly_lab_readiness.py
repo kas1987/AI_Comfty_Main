@@ -25,6 +25,11 @@ if str(SCRIPTS_DIR) not in sys.path:
 import rly_lab_readiness as rlr  # noqa: E402
 
 
+@pytest.fixture(autouse=True)
+def _clear_veil_root(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv("VEIL_RLY_ROOT", raising=False)
+
+
 def _live_manifest() -> dict:
     return json.loads(LIVE_MANIFEST.read_text(encoding="utf-8"))
 
@@ -1058,6 +1063,54 @@ def test_s6_measure_eval_still_stable_file_succeeds(tmp_path):
     assert row["sha256"] == hashlib.sha256(path.read_bytes()).hexdigest()
     assert row["max_edge"] == 1024
     assert row["spec_threshold"] == 250
+
+
+def test_live_archive_uses_veil_root_when_no_fixture_root(tmp_path, monkeypatch):
+    veil = tmp_path / "veil_live"
+    roster = veil / "cast" / "archive" / "under_21" / "roster.json"
+    roster.parent.mkdir(parents=True)
+    roster.write_text(json.dumps({"slugs": ["veilonly"]}), encoding="utf-8")
+    fixture = tmp_path / "fixture_repo"
+    fixture_roster = fixture / "docs" / "rly" / "archive" / "under_21" / "roster.json"
+    fixture_roster.parent.mkdir(parents=True)
+    fixture_roster.write_text(json.dumps({"slugs": ["fixtureonly"]}), encoding="utf-8")
+    monkeypatch.setenv("VEIL_RLY_ROOT", str(veil))
+
+    assert rlr._archived_slugs(rlr.REPO_ROOT) == {"veilonly"}
+    assert rlr._archive_roster_path(rlr.REPO_ROOT) == roster
+    assert rlr._archived_slugs(fixture) == {"fixtureonly"}
+
+    payload = _live_manifest()
+    payload["controls"]["anchor_slugs"] = ["veilonly"]
+    live_report = rlr.validate_lab_manifest(_write_manifest(tmp_path, payload))
+    assert live_report["ok"] is False
+    assert any("archived under-21" in e for e in live_report["errors"]), live_report
+
+    payload["controls"]["anchor_slugs"] = ["fixtureonly"]
+    fixture_hit = rlr.validate_lab_manifest(
+        _write_manifest(tmp_path, payload, "fixture.json"), repo_root=fixture
+    )
+    assert fixture_hit["ok"] is False
+    assert any("archived under-21" in e for e in fixture_hit["errors"]), fixture_hit
+
+    payload["controls"]["anchor_slugs"] = ["phoenix"]
+    fixture_ok = rlr.validate_lab_manifest(
+        _write_manifest(tmp_path, payload, "fixture_ok.json"), repo_root=fixture
+    )
+    assert fixture_ok["ok"] is True, fixture_ok
+
+
+def test_live_archive_prefers_excluded_registry_over_roster(tmp_path, monkeypatch):
+    veil = tmp_path / "veil_excluded"
+    excluded = veil / "cast" / "registries" / "excluded_under_21.json"
+    excluded.parent.mkdir(parents=True)
+    excluded.write_text(json.dumps({"slugs": ["registryonly"]}), encoding="utf-8")
+    roster = veil / "cast" / "archive" / "under_21" / "roster.json"
+    roster.parent.mkdir(parents=True)
+    roster.write_text(json.dumps({"slugs": ["rosteronly"]}), encoding="utf-8")
+    monkeypatch.setenv("VEIL_RLY_ROOT", str(veil))
+    assert rlr._archived_slugs(rlr.REPO_ROOT) == {"registryonly"}
+    assert rlr._archive_roster_path(rlr.REPO_ROOT) == excluded
 
 
 @pytest.mark.parametrize("field", ["st_ino", "st_ctime_ns"])

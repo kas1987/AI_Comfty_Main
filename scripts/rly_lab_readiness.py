@@ -56,7 +56,14 @@ except ImportError:  # run as a script from outside scripts/
         _write_sidecar_atomic,
     )
 
+try:
+    import rly_cast_paths as cast_paths
+except ImportError:  # run as a script from outside scripts/
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import rly_cast_paths as cast_paths  # noqa: E402
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
+_LIVE_REPO_ROOT = Path(__file__).resolve().parent.parent
 EXPECTED_SCHEMA = "rly.lab_krea2_author_ab.v1"
 REQUIRED_KEYS = (
     "fences",
@@ -201,6 +208,37 @@ def _is_safe_slug(value: Any) -> bool:
     )
 
 
+def _is_live_checkout(repo_root: Path) -> bool:
+    try:
+        return Path(repo_root).resolve() == _LIVE_REPO_ROOT.resolve()
+    except (OSError, RuntimeError, ValueError):
+        return False
+
+
+def _archive_roster_path(repo_root: Path) -> Path:
+    """Resolve the under-21 source for a live checkout or a fixture root.
+
+    An explicitly supplied fixture ``repo_root`` always reads
+    ``<repo_root>/docs/rly/archive/under_21/roster.json``. The live checkout
+    routes through ``rly_cast_paths`` so a configured ``VEIL_RLY_ROOT`` can
+    use the clean-clone exclusion registry or the Veil archive roster.
+    """
+    root = Path(repo_root)
+    if _is_live_checkout(root):
+        return cast_paths.under21_exclusion_path()
+    return root / ARCHIVE_REL
+
+
+def _archive_containment_root(repo_root: Path) -> Path:
+    root = Path(repo_root)
+    if _is_live_checkout(root):
+        veil = cast_paths.veil_rly_root()
+        if veil is not None:
+            return veil
+        return _LIVE_REPO_ROOT
+    return root
+
+
 def _archived_slugs(repo_root: Path) -> set[str] | None:
     """Return archived slugs, or None when archive is missing/invalid.
 
@@ -209,10 +247,10 @@ def _archived_slugs(repo_root: Path) -> set[str] | None:
     Any malformed content in an existing roster returns None (fail-closed)
     rather than an empty set.
     """
-    roster_path = repo_root / ARCHIVE_REL
+    roster_path = _archive_roster_path(repo_root)
     if not roster_path.is_file():
         return None
-    if not _is_contained(roster_path, repo_root.resolve()):
+    if not _is_contained(roster_path, _archive_containment_root(repo_root).resolve()):
         return None
     # Size/shape gate stays on the corpus reader so export-eval's
     # MAX_JSON_FIELD_BYTES monkeypatch still hits the stills manifest first.
@@ -317,7 +355,7 @@ def validate_lab_manifest(
             if check_archive:
                 archived = _archived_slugs(root)
                 if archived is None:
-                    if (root / ARCHIVE_REL).is_file():
+                    if _archive_roster_path(root).is_file():
                         errors.append(
                             "under-21 archive roster is unreadable or invalid; archive check failed"
                         )

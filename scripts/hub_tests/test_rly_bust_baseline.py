@@ -6,6 +6,8 @@ import json
 import sys
 from pathlib import Path
 
+import pytest
+
 SCRIPTS_DIR = Path(__file__).resolve().parent.parent
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
@@ -48,3 +50,59 @@ def test_dead_constants_and_private_seam_wrappers_removed() -> None:
         "patch_baseline_prompt",
     ):
         assert not hasattr(baseline, name), f"dead symbol {name!r} should be removed"
+
+
+def test_db_path_defaults_to_hub_projection(monkeypatch: pytest.MonkeyPatch) -> None:
+    import rly_bust_baseline as baseline
+
+    monkeypatch.delenv("VEIL_RLY_ROOT", raising=False)
+    expected = REPO_ROOT / ".80_DBs" / "rly_bust_baseline" / "rly_bust_baseline.db"
+    assert baseline.DB_PATH == expected
+    assert baseline.resolve_db_path() == expected
+    assert baseline.veil_bust_baseline_db_path() is None
+
+
+def test_db_path_explicit_override(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    import rly_bust_baseline as baseline
+
+    monkeypatch.delenv("VEIL_RLY_ROOT", raising=False)
+    custom = tmp_path / "custom_baseline.db"
+    assert baseline.resolve_db_path(custom) == custom
+    assert baseline.resolve_db_path(str(custom)) == custom
+
+
+def test_veil_root_does_not_redirect_default_db_writes(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import rly_bust_baseline as baseline
+
+    veil = tmp_path / "veil_db_root"
+    veil.mkdir()
+    monkeypatch.setenv("VEIL_RLY_ROOT", str(veil))
+    expected_default = REPO_ROOT / ".80_DBs" / "rly_bust_baseline" / "rly_bust_baseline.db"
+    assert baseline.resolve_db_path() == expected_default
+    assert baseline.veil_bust_baseline_db_path() == (
+        veil / "dbs" / "rly_bust_baseline" / "rly_bust_baseline.db"
+    )
+    custom = veil / "dbs" / "rly_bust_baseline" / "rly_bust_baseline.db"
+    assert baseline.resolve_db_path(custom) == custom
+
+
+def test_cli_db_path_is_honored(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    import rly_bust_baseline as baseline
+
+    seen: dict[str, Path] = {}
+
+    def fake_build(db_path=None):
+        seen["path"] = baseline.resolve_db_path(db_path)
+        return seen["path"]
+
+    monkeypatch.setattr(baseline, "build_db", fake_build)
+    custom = tmp_path / "cli_baseline.db"
+    assert baseline.main(["build-db", "--db-path", str(custom)]) == 0
+    assert seen["path"] == custom
+    capsys.readouterr()
+    assert baseline.main(["build-db"]) == 0
+    assert seen["path"] == baseline.DB_PATH

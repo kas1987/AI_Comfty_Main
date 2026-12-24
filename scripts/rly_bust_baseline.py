@@ -35,6 +35,7 @@ ROSTER_PATH = BASE_DIR / "roster.json"
 BATCH_DIR = BASE_DIR / "batches"
 DDL_PATH = RLY_DIR / "schema" / "rly_bust_baseline_v1.sql"
 DB_PATH = REPO_ROOT / ".80_DBs" / "rly_bust_baseline" / "rly_bust_baseline.db"
+_DB_PATH_AT_IMPORT = DB_PATH
 SHELF = REPO_ROOT / "Models" / "loras" / "Krea2" / "characters" / "RLY_Thot"
 MEDIA_ROOT = REPO_ROOT.parent / ".121_Studio_Media" / ".01_StudioShoot" / "rly_bust_baseline"
 import rly_bust_render_kernel as render_kernel  # noqa: E402
@@ -67,6 +68,35 @@ def withheld_slugs() -> set[str]:
     if WITHHELD is not _WITHHELD_AT_IMPORT:
         return set(WITHHELD)
     return set(cast_paths.archived_under_21_slugs())
+
+
+def veil_bust_baseline_db_path() -> Path | None:
+    """Phase 4 Veil DB location, or None when ``VEIL_RLY_ROOT`` is unset.
+
+    Today's writer does not follow this path automatically. Callers that want
+    the split-root projection pass ``--db-path`` or this helper's result.
+    """
+    root = cast_paths.veil_rly_root()
+    if root is None:
+        return None
+    return root / "dbs" / "rly_bust_baseline" / "rly_bust_baseline.db"
+
+
+def resolve_db_path(db_path: Path | str | None = None) -> Path:
+    """Return the bust-baseline SQLite path.
+
+    An explicit ``db_path`` / ``--db-path`` wins. Otherwise the writer stays
+    on this hub's ``.80_DBs/rly_bust_baseline/rly_bust_baseline.db`` even when
+    ``VEIL_RLY_ROOT`` is set, so dual-read sessions cannot surprise-write the
+    Veil tree. Tests may patch ``DB_PATH``.
+    """
+    if db_path is not None:
+        text = str(db_path).strip()
+        if text:
+            return Path(text)
+    if DB_PATH is not _DB_PATH_AT_IMPORT:
+        return Path(DB_PATH)
+    return _DB_PATH_AT_IMPORT
 
 
 def load_json(path: Path) -> Any:
@@ -231,17 +261,18 @@ def load_batches() -> list[dict[str, Any]]:
     return [load_json(path) for path in sorted(BATCH_DIR.glob("batch_*.json"))]
 
 
-def build_db() -> Path:
+def build_db(db_path: Path | str | None = None) -> Path:
     recipe = load_json(RECIPE_PATH)
     roster = load_json(ROSTER_PATH)
     stills = {}
     for batch in load_batches():
         for still in batch.get("stills") or []:
             stills[still["slug"]] = still
-    DB_PATH.parent.mkdir(parents=True, exist_ok=True)
-    if DB_PATH.exists():
-        DB_PATH.unlink()
-    con = sqlite3.connect(DB_PATH)
+    target = resolve_db_path(db_path)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    if target.exists():
+        target.unlink()
+    con = sqlite3.connect(target)
     try:
         con.executescript(DDL_PATH.read_text(encoding="utf-8"))
         con.execute(
@@ -308,7 +339,7 @@ def build_db() -> Path:
         con.commit()
     finally:
         con.close()
-    return DB_PATH
+    return target
 
 
 def validate() -> list[str]:
@@ -357,6 +388,16 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("command", choices=("emit-roster", "render", "build-db", "validate", "show"))
     parser.add_argument("--batch", default="batch_01")
+    parser.add_argument(
+        "--db-path",
+        default=None,
+        help=(
+            "SQLite projection path. Defaults to "
+            ".80_DBs/rly_bust_baseline/rly_bust_baseline.db. "
+            "Phase 4 can point this at <VEIL_RLY_ROOT>/dbs/rly_bust_baseline/"
+            "rly_bust_baseline.db without changing today's writer."
+        ),
+    )
     args = parser.parse_args(argv)
     if args.command == "emit-roster":
         roster = emit_roster()
@@ -366,7 +407,7 @@ def main(argv: list[str] | None = None) -> int:
         render_batch(args.batch)
         return 0
     if args.command == "build-db":
-        print(build_db())
+        print(build_db(args.db_path))
         return 0
     if args.command == "show":
         show_batch(args.batch)
