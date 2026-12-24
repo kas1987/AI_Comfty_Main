@@ -50,7 +50,15 @@ from rly_bust_round2 import (  # noqa: E402
 
 OUT_DIR = REPO_ROOT / "docs" / "rly" / "bust_side_series"
 MEDIA_ROOT = REPO_ROOT.parent / ".121_Studio_Media" / ".01_StudioShoot" / "rly_bust_side_series"
-WITHHELD = set(cast_paths.archived_under_21_slugs())
+_WITHHELD_AT_IMPORT = set(cast_paths.archived_under_21_slugs())
+WITHHELD = _WITHHELD_AT_IMPORT
+
+
+def withheld_slugs() -> set[str]:
+    """Resolve withheld under-21 slugs at call time, honoring WITHHELD patches."""
+    if WITHHELD is not _WITHHELD_AT_IMPORT:
+        return set(WITHHELD)
+    return set(cast_paths.archived_under_21_slugs())
 
 POSTURE_SPECS: dict[str, dict[str, Any]] = {
     "stand_side": {
@@ -102,10 +110,11 @@ POSTURE_SPECS: dict[str, dict[str, Any]] = {
 def build_plan(cohort: str = "priority19") -> dict[str, Any]:
     recipe = load_json(BASE_DIR / "recipe.json")
     roster = {c["slug"]: c for c in load_json(ROSTER_PATH)["characters"]}
+    withheld = withheld_slugs()
     slugs = (
-        sorted(s for s in roster if s not in WITHHELD)
+        sorted(s for s in roster if s not in withheld)
         if cohort == "all78"
-        else [s for s in COHORT_20 if s not in WITHHELD and s in roster]
+        else [s for s in COHORT_20 if s not in withheld and s in roster]
     )
     items: list[dict[str, Any]] = []
     for posture_id, spec in POSTURE_SPECS.items():

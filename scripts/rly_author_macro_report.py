@@ -36,7 +36,7 @@ SCRIPTS_DIR = Path(__file__).resolve().parent
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-from rly_cast_paths import prompt_alignments_path, ro_sqlite_uri  # noqa: E402
+from rly_cast_paths import prompt_alignments_path as resolve_alignments_path, ro_sqlite_uri  # noqa: E402
 from rly_xy_matrix import LINK_MODES, atomic_write_text, write_matrix_html  # noqa: E402
 
 DEFAULT_DB_PATH = REPO_ROOT / ".80_DBs" / "rly_author_corpus" / "rly_author_corpus.db"
@@ -50,7 +50,21 @@ DEFAULT_WORKFLOW_PATH = (
     / "RLY"
     / "RLY_Character_Still.json"
 )
-DEFAULT_ALIGNMENTS_PATH = prompt_alignments_path()
+_DEFAULT_ALIGNMENTS_AT_IMPORT = resolve_alignments_path()
+DEFAULT_ALIGNMENTS_PATH = _DEFAULT_ALIGNMENTS_AT_IMPORT
+
+
+def default_alignments_path() -> Path:
+    """Resolve default prompt alignments at call time.
+
+    Honors a monkeypatched ``DEFAULT_ALIGNMENTS_PATH`` when a test replaces
+    the import-time snapshot.
+    """
+    if DEFAULT_ALIGNMENTS_PATH is not _DEFAULT_ALIGNMENTS_AT_IMPORT:
+        return Path(DEFAULT_ALIGNMENTS_PATH)
+    return resolve_alignments_path()
+
+
 REPORT_SCHEMA_VERSION = "rly.author_macro_report.v1"
 MAX_JSON_FILE_BYTES = 16 * 1024 * 1024  # bounded workflow/alignments reads
 DEFAULT_CORPUS_ROOT = (
@@ -1605,12 +1619,14 @@ def build_macro_report(
     *,
     db_path: Path = DEFAULT_DB_PATH,
     workflow_path: Path = DEFAULT_WORKFLOW_PATH,
-    prompt_alignments_path: Path = DEFAULT_ALIGNMENTS_PATH,
+    prompt_alignments_path: Path | None = None,
     link_mode: str = "relative",
     html_out: Path | None = None,
     corpus_root: Path | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     """Compute the macro report dict and companion dashboard payload read-only."""
+    if prompt_alignments_path is None:
+        prompt_alignments_path = default_alignments_path()
     conn = open_corpus_readonly(db_path)
     try:
         coverage = compute_coverage(conn)
@@ -1965,7 +1981,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--db", type=Path, default=DEFAULT_DB_PATH)
     parser.add_argument("--workflow", type=Path, default=DEFAULT_WORKFLOW_PATH)
-    parser.add_argument("--prompt-alignments", type=Path, default=DEFAULT_ALIGNMENTS_PATH)
+    parser.add_argument("--prompt-alignments", type=Path, default=None)
     parser.add_argument("--report-out", type=Path, default=None)
     parser.add_argument("--html-out", type=Path, default=None)
     parser.add_argument("--json-out", type=Path, default=None)
@@ -1976,10 +1992,15 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     try:
+        alignments = (
+            args.prompt_alignments
+            if args.prompt_alignments is not None
+            else default_alignments_path()
+        )
         report, dashboard_payload = build_macro_report(
             db_path=args.db,
             workflow_path=args.workflow,
-            prompt_alignments_path=args.prompt_alignments,
+            prompt_alignments_path=alignments,
             link_mode=args.link_mode,
             html_out=args.html_out,
         )

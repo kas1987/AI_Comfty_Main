@@ -40,9 +40,33 @@ MEDIA_ROOT = REPO_ROOT.parent / ".121_Studio_Media" / ".01_StudioShoot" / "rly_b
 import rly_bust_render_kernel as render_kernel  # noqa: E402
 import rly_cast_paths as cast_paths  # noqa: E402
 
-ALIGN_PATH = cast_paths.prompt_alignments_path()
-PROFILE_DIR = cast_paths.profiles_dir()
-WITHHELD = set(cast_paths.archived_under_21_slugs())
+_ALIGN_PATH_AT_IMPORT = cast_paths.prompt_alignments_path()
+_PROFILE_DIR_AT_IMPORT = cast_paths.profiles_dir()
+_WITHHELD_AT_IMPORT = set(cast_paths.archived_under_21_slugs())
+ALIGN_PATH = _ALIGN_PATH_AT_IMPORT
+PROFILE_DIR = _PROFILE_DIR_AT_IMPORT
+WITHHELD = _WITHHELD_AT_IMPORT
+
+
+def align_path() -> Path:
+    """Resolve prompt alignments at call time, honoring ALIGN_PATH patches."""
+    if ALIGN_PATH is not _ALIGN_PATH_AT_IMPORT:
+        return Path(ALIGN_PATH)
+    return cast_paths.prompt_alignments_path()
+
+
+def profile_dir() -> Path:
+    """Resolve the profiles directory at call time, honoring PROFILE_DIR patches."""
+    if PROFILE_DIR is not _PROFILE_DIR_AT_IMPORT:
+        return Path(PROFILE_DIR)
+    return cast_paths.profiles_dir()
+
+
+def withheld_slugs() -> set[str]:
+    """Resolve withheld under-21 slugs at call time, honoring WITHHELD patches."""
+    if WITHHELD is not _WITHHELD_AT_IMPORT:
+        return set(WITHHELD)
+    return set(cast_paths.archived_under_21_slugs())
 
 
 def load_json(path: Path) -> Any:
@@ -60,7 +84,7 @@ def author_card(name: str) -> dict[str, Any]:
 
 
 def profile_for(slug: str) -> dict[str, Any]:
-    return load_json(PROFILE_DIR / f"{slug}_profile.json")
+    return load_json(profile_dir() / f"{slug}_profile.json")
 
 
 def batch_id_for(index: int, batch_size: int) -> str:
@@ -69,7 +93,8 @@ def batch_id_for(index: int, batch_size: int) -> str:
 
 def emit_roster() -> dict[str, Any]:
     recipe = load_json(RECIPE_PATH)
-    align = load_json(ALIGN_PATH)
+    align = load_json(align_path())
+    withheld_set = withheld_slugs()
     batch_size = int(recipe["batch_size"])
     characters = []
     adult_index = 0
@@ -79,7 +104,7 @@ def emit_roster() -> dict[str, Any]:
         phys = ((card.get("physical") or {}).get("appearance") or {})
         profile = profile_for(slug)
         veil = ((profile.get("prompt_body") or {}).get("veil_target") or {})
-        withheld = slug in WITHHELD or row.get("age_gate") != "adult"
+        withheld = slug in withheld_set or row.get("age_gate") != "adult"
         batch_id = None
         if not withheld:
             batch_id = batch_id_for(adult_index, batch_size)
@@ -297,7 +322,7 @@ def validate() -> list[str]:
     roster = load_json(ROSTER_PATH)
     if roster.get("counts", {}).get("characters") != 78:
         errors.append("roster must cover the 78 active adult characters")
-    archived = [c["slug"] for c in roster["characters"] if c.get("slug") in WITHHELD]
+    archived = [c["slug"] for c in roster["characters"] if c.get("slug") in withheld_slugs()]
     if archived:
         errors.append(f"archived under-21 slugs leaked into the live roster: {archived}")
     cups = [c["slug"] for c in roster["characters"] if (c.get("author") or {}).get("cup")]

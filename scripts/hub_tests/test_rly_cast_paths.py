@@ -6,6 +6,7 @@ import ast
 import json
 import sys
 from pathlib import Path
+from urllib.parse import quote
 
 import pytest
 
@@ -14,8 +15,11 @@ REPO_ROOT = SCRIPTS_DIR.parent
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-import rly_active_roster as roster  # noqa: E402
-import rly_atlas_db as atlas  # noqa: E402
+import rly_author_macro_report as macro  # noqa: E402
+import rly_bust_angles as angles  # noqa: E402
+import rly_bust_baseline as baseline  # noqa: E402
+import rly_bust_round2 as round2  # noqa: E402
+import rly_bust_side_series as side_series  # noqa: E402
 import rly_cast_paths as cast_paths  # noqa: E402
 
 STAYING_SCRIPTS = (
@@ -28,10 +32,29 @@ STAYING_SCRIPTS = (
     "rly_studio_catalog.py",
 )
 FORBIDDEN_IMPORTS = frozenset({"rly_active_roster", "rly_atlas_db"})
+# Golden copy of the static under-21 floor. Phase 4 deletes rly_active_roster,
+# so these tests must not import that module.
+GOLDEN_ARCHIVED_UNDER_21 = frozenset({"georgia", "ione", "taliya", "winnie"})
 LIVE_ROSTER = {
     "schema": "rly.archive.under_21.v1",
     "slugs": ["georgia", "ione", "taliya", "winnie"],
 }
+
+
+def _expected_ro_uri(path: Path) -> str:
+    resolved = Path(path).resolve().as_posix()
+    encoded = quote(resolved, safe="/:")
+    return f"file:{encoded}?mode=ro"
+
+
+def _write_veil_cast(veil: Path, roster: dict | None = None) -> Path:
+    roster_path = veil / "cast" / "archive" / "under_21" / "roster.json"
+    roster_path.parent.mkdir(parents=True, exist_ok=True)
+    payload = LIVE_ROSTER if roster is None else roster
+    roster_path.write_text(json.dumps(payload), encoding="utf-8")
+    (veil / "cast" / "registries").mkdir(parents=True, exist_ok=True)
+    (veil / "cast" / "profiles").mkdir(parents=True, exist_ok=True)
+    return roster_path
 
 
 @pytest.fixture(autouse=True)
@@ -81,22 +104,22 @@ def test_unc_veil_root_is_rejected(monkeypatch: pytest.MonkeyPatch) -> None:
         cast_paths.prompt_alignments_path()
 
 
-def test_archived_slugs_match_active_roster_on_live_schema(tmp_path: Path) -> None:
+def test_archived_slugs_match_golden_floor_on_live_schema(tmp_path: Path) -> None:
     live = cast_paths.under21_roster_path()
     if live.is_file():
-        assert cast_paths.archived_under_21_slugs() == roster.ARCHIVED_UNDER_21
-        assert cast_paths.archived_under_21_slugs(live) == roster.ARCHIVED_UNDER_21
+        assert cast_paths.archived_under_21_slugs() == GOLDEN_ARCHIVED_UNDER_21
+        assert cast_paths.archived_under_21_slugs(live) == GOLDEN_ARCHIVED_UNDER_21
     else:
         fixture = tmp_path / "roster.json"
         fixture.write_text(json.dumps(LIVE_ROSTER), encoding="utf-8")
-        assert cast_paths.archived_under_21_slugs(fixture) == roster.ARCHIVED_UNDER_21
-        assert cast_paths.archived_under_21_slugs() == roster.ARCHIVED_UNDER_21
+        assert cast_paths.archived_under_21_slugs(fixture) == GOLDEN_ARCHIVED_UNDER_21
+        assert cast_paths.archived_under_21_slugs() == GOLDEN_ARCHIVED_UNDER_21
 
 
 def test_missing_default_roster_falls_back_to_static_set() -> None:
     if cast_paths.under21_roster_path().is_file():
         pytest.skip("live gitignored roster is present")
-    assert cast_paths.archived_under_21_slugs() == roster.ARCHIVED_UNDER_21
+    assert cast_paths.archived_under_21_slugs() == GOLDEN_ARCHIVED_UNDER_21
 
 
 def test_configured_root_does_not_fall_back_when_roster_missing(
@@ -120,7 +143,27 @@ def test_malformed_roster_fails_closed(tmp_path: Path) -> None:
         cast_paths.archived_under_21_slugs(bad)
 
 
-def test_ro_sqlite_uri_matches_atlas_helper(tmp_path: Path) -> None:
+def test_duplicate_slugs_key_fails_closed(tmp_path: Path) -> None:
+    bad = tmp_path / "roster.json"
+    bad.write_text('{"slugs":["winnie"],"slugs":[]}', encoding="utf-8")
+    with pytest.raises(ValueError, match="duplicate JSON key"):
+        cast_paths.archived_under_21_slugs(bad)
+
+
+def test_partial_roster_retains_static_under_21_floor(tmp_path: Path) -> None:
+    fixture = tmp_path / "roster.json"
+    fixture.write_text(json.dumps({"slugs": ["winnie"]}), encoding="utf-8")
+    assert cast_paths.archived_under_21_slugs(fixture) == GOLDEN_ARCHIVED_UNDER_21
+
+
+def test_separator_junk_slug_fails_closed(tmp_path: Path) -> None:
+    bad = tmp_path / "roster.json"
+    bad.write_text(json.dumps({"slugs": ["georgia/../aspen"]}), encoding="utf-8")
+    with pytest.raises(ValueError, match="invalid slug"):
+        cast_paths.archived_under_21_slugs(bad)
+
+
+def test_ro_sqlite_uri_matches_golden_encoding(tmp_path: Path) -> None:
     samples = (
         tmp_path / "plain.db",
         tmp_path / "dir with spaces" / "corpus.db",
@@ -130,10 +173,28 @@ def test_ro_sqlite_uri_matches_atlas_helper(tmp_path: Path) -> None:
     for path in samples:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(b"sqlite")
-        assert cast_paths.ro_sqlite_uri(path) == atlas._ro_uri(path)
+        assert cast_paths.ro_sqlite_uri(path) == _expected_ro_uri(path)
         uri = cast_paths.ro_sqlite_uri(path)
         assert uri.startswith("file:")
         assert uri.endswith("?mode=ro")
+
+
+def test_post_import_veil_root_changes_runtime_resolution(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    veil = tmp_path / "veil_after_import"
+    _write_veil_cast(veil)
+    monkeypatch.setenv("VEIL_RLY_ROOT", str(veil))
+
+    expected_align = veil / "cast" / "registries" / "prompt_alignments.json"
+    expected_profiles = veil / "cast" / "profiles"
+    assert baseline.align_path() == expected_align
+    assert baseline.profile_dir() == expected_profiles
+    assert baseline.withheld_slugs() == set(GOLDEN_ARCHIVED_UNDER_21)
+    assert macro.default_alignments_path() == expected_align
+    assert angles.withheld_slugs() == set(GOLDEN_ARCHIVED_UNDER_21)
+    assert round2.withheld_slugs() == set(GOLDEN_ARCHIVED_UNDER_21)
+    assert side_series.withheld_slugs() == set(GOLDEN_ARCHIVED_UNDER_21)
 
 
 def _imported_modules(path: Path) -> set[str]:
@@ -155,3 +216,9 @@ def test_staying_scripts_do_not_import_moving_modules() -> None:
         assert not banned, f"{name} still imports {sorted(banned)}"
         source = (SCRIPTS_DIR / name).read_text(encoding="utf-8")
         assert "rly_cast_paths" in source
+
+
+def test_cast_paths_tests_do_not_import_moving_modules() -> None:
+    imported = _imported_modules(Path(__file__))
+    banned = imported & FORBIDDEN_IMPORTS
+    assert not banned, f"test_rly_cast_paths.py still imports {sorted(banned)}"

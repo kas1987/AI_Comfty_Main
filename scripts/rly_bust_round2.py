@@ -67,7 +67,15 @@ SIDE_RECIPES: dict[str, str] = {
     "d_hang": "Her full D-cup breasts rest heavy, wider than they are tall, fuller along the lower curve, with a visible crease under each breast.",
 }
 
-WITHHELD = set(cast_paths.archived_under_21_slugs())
+_WITHHELD_AT_IMPORT = set(cast_paths.archived_under_21_slugs())
+WITHHELD = _WITHHELD_AT_IMPORT
+
+
+def withheld_slugs() -> set[str]:
+    """Resolve withheld under-21 slugs at call time, honoring WITHHELD patches."""
+    if WITHHELD is not _WITHHELD_AT_IMPORT:
+        return set(WITHHELD)
+    return set(cast_paths.archived_under_21_slugs())
 
 _BANNED_APPEARANCE_TOKENS = (
     "bust",
@@ -146,9 +154,10 @@ def build_plan() -> dict[str, Any]:
     roster = {c["slug"]: c for c in load_json(ROSTER_PATH)["characters"]}
     r1 = load_round1_index()
 
+    withheld = withheld_slugs()
     recovery_items: list[dict[str, Any]] = []
     for slug in sorted(roster):
-        if slug in WITHHELD:
+        if slug in withheld:
             continue
         r1_row = r1.get(slug) or {}
         r1_read = r1_row.get("baseline_read") or {}
@@ -176,7 +185,7 @@ def build_plan() -> dict[str, Any]:
 
     side_items: list[dict[str, Any]] = []
     for slug in ANCHOR_SLUGS:
-        if slug in WITHHELD or slug not in roster:
+        if slug in withheld or slug not in roster:
             continue
         char = roster[slug]
         clean_appearance = sanitize_appearance_clause(char.get("appearance_clause"), char["trigger"])

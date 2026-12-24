@@ -11,14 +11,20 @@ from __future__ import annotations
 import json
 import os
 from pathlib import Path
+from typing import Any
 from urllib.parse import quote
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 _DEFAULT_RLY_DIR = REPO_ROOT / "docs" / "rly"
-# Matches scripts/rly_active_roster.py: the live archive is gitignored, so
-# staying bust runners keep a static withheld set when the default roster
-# file is absent. A present-but-malformed roster still fails closed.
+# Matches scripts/rly_active_roster.py ARCHIVED_UNDER_21: the live archive is
+# gitignored, so staying bust runners keep a static withheld set when the
+# default roster file is absent. A present-but-malformed roster still fails
+# closed. Parsed slugs are always unioned with this floor so a partial
+# valid roster cannot silently drop a withheld identity.
 _STATIC_ARCHIVED_UNDER_21 = frozenset({"georgia", "ione", "taliya", "winnie"})
+# Matches rly_lab_readiness._is_safe_slug: lowercase [a-z0-9_], no leading
+# or trailing underscore, no separators or control characters.
+_SLUG_CHARS = frozenset("abcdefghijklmnopqrstuvwxyz0123456789_")
 
 
 class CastPathError(ValueError):
@@ -65,6 +71,26 @@ def under21_roster_path() -> Path:
     return under21_archive_dir() / "roster.json"
 
 
+def _reject_duplicate_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    """Fail closed on duplicate JSON keys. Matches lab-readiness parsing."""
+    out: dict[str, Any] = {}
+    for key, value in pairs:
+        if key in out:
+            raise ValueError(f"duplicate JSON key: {key!r}")
+        out[key] = value
+    return out
+
+
+def _is_safe_slug(value: str) -> bool:
+    return (
+        bool(value)
+        and value == value.lower()
+        and all(ch in _SLUG_CHARS for ch in value)
+        and not value.startswith("_")
+        and not value.endswith("_")
+    )
+
+
 def archived_under_21_slugs(roster_path: Path | None = None) -> frozenset[str]:
     """Return archived under-21 slugs from roster.json.
 
@@ -72,7 +98,9 @@ def archived_under_21_slugs(roster_path: Path | None = None) -> frozenset[str]:
     read disk. When the default roster is missing and ``VEIL_RLY_ROOT`` is
     unset, this helper returns that same static set so staying bust runners
     keep working. An explicit path, a configured ``VEIL_RLY_ROOT``, or a
-    present-but-malformed roster fails closed.
+    present-but-malformed roster fails closed. A valid roster is unioned
+    with the static floor so a partial ``slugs`` list cannot drop a withheld
+    identity.
     """
     explicit = roster_path is not None
     path = Path(roster_path) if explicit else under21_roster_path()
@@ -82,8 +110,17 @@ def archived_under_21_slugs(roster_path: Path | None = None) -> frozenset[str]:
             raise FileNotFoundError(f"under-21 roster not found: {path}")
         return _STATIC_ARCHIVED_UNDER_21
     try:
-        payload = json.loads(path.read_text(encoding="utf-8-sig"))
-    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+        payload = json.loads(
+            path.read_text(encoding="utf-8-sig"),
+            object_pairs_hook=_reject_duplicate_keys,
+        )
+    except json.JSONDecodeError as exc:
+        raise ValueError(f"under-21 roster is malformed: {path}") from exc
+    except ValueError as exc:
+        if "duplicate JSON key" in str(exc):
+            raise ValueError(f"under-21 roster has a duplicate JSON key: {path}") from exc
+        raise ValueError(f"under-21 roster is malformed: {path}") from exc
+    except (OSError, UnicodeError, RecursionError) as exc:
         raise ValueError(f"under-21 roster is malformed: {path}") from exc
     if not isinstance(payload, dict):
         raise ValueError(f"under-21 roster must be a JSON object: {path}")
@@ -94,8 +131,11 @@ def archived_under_21_slugs(roster_path: Path | None = None) -> frozenset[str]:
     for item in slugs:
         if not isinstance(item, str) or not item.strip():
             raise ValueError(f"under-21 roster has an invalid slug: {path}")
-        out.add(item.strip().lower())
-    return frozenset(out)
+        slug = item.strip().lower()
+        if not _is_safe_slug(slug):
+            raise ValueError(f"under-21 roster has an invalid slug: {path}")
+        out.add(slug)
+    return frozenset(_STATIC_ARCHIVED_UNDER_21 | out)
 
 
 def ro_sqlite_uri(path: Path) -> str:

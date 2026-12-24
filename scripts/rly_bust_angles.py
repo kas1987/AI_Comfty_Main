@@ -47,7 +47,15 @@ from rly_bust_round2 import (  # noqa: E402
 
 ANGLES_DIR = REPO_ROOT / "docs" / "rly" / "bust_angles"
 MEDIA_ROOT = REPO_ROOT.parent / ".121_Studio_Media" / ".01_StudioShoot" / "rly_bust_angles"
-WITHHELD = set(cast_paths.archived_under_21_slugs())
+_WITHHELD_AT_IMPORT = set(cast_paths.archived_under_21_slugs())
+WITHHELD = _WITHHELD_AT_IMPORT
+
+
+def withheld_slugs() -> set[str]:
+    """Resolve withheld under-21 slugs at call time, honoring WITHHELD patches."""
+    if WITHHELD is not _WITHHELD_AT_IMPORT:
+        return set(WITHHELD)
+    return set(cast_paths.archived_under_21_slugs())
 
 # 15 priority cross-team disagreement cards (population scale_larger vs still-pass stay_og)
 PRIORITY_15 = [
@@ -101,10 +109,11 @@ ANGLE_SPECS: dict[str, dict[str, Any]] = {
 def build_plan(cohort: str = "priority20") -> dict[str, Any]:
     recipe = load_json(BASE_DIR / "recipe.json")
     roster = {c["slug"]: c for c in load_json(ROSTER_PATH)["characters"]}
+    withheld = withheld_slugs()
     if cohort == "all78":
-        slugs = sorted(s for s in roster if s not in WITHHELD)
+        slugs = sorted(s for s in roster if s not in withheld)
     else:
-        slugs = [s for s in COHORT_20 if s not in WITHHELD and s in roster]
+        slugs = [s for s in COHORT_20 if s not in withheld and s in roster]
 
     items: list[dict[str, Any]] = []
     for angle_id, spec in ANGLE_SPECS.items():
