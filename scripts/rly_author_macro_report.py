@@ -104,6 +104,8 @@ POSITIONAL_WIDGET_SCHEMAS: dict[str, tuple[str, ...]] = {
         "return_with_leftover_noise",
     ),
     "BasicScheduler": ("scheduler", "steps", "denoise"),
+    "BetaSamplingScheduler": ("steps", "alpha", "beta"),
+    "CFGGuider": ("cfg",),
     "KSamplerSelect": ("sampler_name",),
     "EmptySD3LatentImage": ("width", "height", "batch_size"),
     "EmptyLatentImage": ("width", "height", "batch_size"),
@@ -113,7 +115,17 @@ POSITIONAL_WIDGET_SCHEMAS: dict[str, tuple[str, ...]] = {
     "ModelSamplingDiscreteFlow": ("shift", "multiplier"),
     "LoraLoader": ("lora_name", "strength_model", "strength_clip"),
     "LoraLoaderModelOnly": ("lora_name", "strength_model"),
-    "Chromatic_RLYCharacter": ("character", "strength", "plate"),
+    "Chromatic_RLYCharacter": (
+        "character",
+        "plate",
+        "strength",
+        "include_text_layers",
+        "z1_framing",
+        "z2_pose",
+        "z3_identity",
+        "z4_volume",
+        "z5_finish",
+    ),
     "Chromatic_Compiler": ("krea2_enhancer_strength",),
 }
 

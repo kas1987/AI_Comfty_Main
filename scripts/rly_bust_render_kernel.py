@@ -49,13 +49,18 @@ _REQUIRED_STILL_NODES = (
     "Chromatic_RLYCharacter",
     "Chromatic_PromptSlot[subject]",
     "Chromatic_PromptSlot[action]",
-    "KSampler",
+    "sampler",
     "EmptySD3LatentImage",
     "SaveImage",
 )
 _PRESERVED_ON_REUSE = ("prompt_id", "elapsed_s", "subject_prompt", "review_status", "lora_strength")
 _IMAGE_SUFFIXES = {".jpg", ".jpeg", ".png", ".webp"}
 _ZONE_INPUTS = ("z1_framing", "z2_pose", "z3_identity", "z4_volume", "z5_finish")
+_CORE_PROMPT_SLOTS = frozenset({"subject", "action"})
+_LEGACY_S0_SAMPLER = "euler"
+_LEGACY_S0_SCHEDULER = "simple"
+_S2_SCHEDULERS = frozenset({"beta", "beta57", "beta_57"})
+_S0_TOTAL_STEPS = 12
 _FTYP_VIDEO_BRANDS = frozenset(
     {
         b"isom",
@@ -238,6 +243,125 @@ def _looks_like_model_path(value: Any) -> bool:
     return ".safetensors" in lowered or ".gguf" in lowered
 
 
+def _token(value: Any) -> str:
+    return str(value).strip().lower() if value is not None else ""
+
+
+def _prompt_slot_override(recipe: Mapping[str, Any], slot: Any) -> Any:
+    if not isinstance(slot, str) or not slot:
+        return None
+    slots = recipe.get("prompt_slots")
+    if isinstance(slots, Mapping) and slot in slots:
+        return slots[slot]
+    return None
+
+
+def _legacy_s0_recipe(recipe: Mapping[str, Any]) -> bool:
+    return (
+        _token(recipe.get("sampler")) == _LEGACY_S0_SAMPLER
+        and _token(recipe.get("scheduler")) == _LEGACY_S0_SCHEDULER
+    )
+
+
+def _patch_custom_sampler_knobs(patched: dict[str, Any], recipe: Mapping[str, Any]) -> None:
+    """Apply recipe sampling knobs onto a SamplerCustomAdvanced graph.
+
+    S2 contract:
+    - Always write ``recipe["cfg"]`` onto every ``CFGGuider``.
+    - Write ``recipe["sampler"]`` onto every ``KSamplerSelect`` when the recipe
+      is S2-compatible.
+    - Write ``recipe["scheduler"]`` / ``recipe["steps"]`` onto ``BasicScheduler``
+      nodes when present and the recipe is S2-compatible.
+    - On ``BetaSamplingScheduler`` (S2 beta57), map ``s2_pass1_steps`` /
+      ``s2_pass2_steps`` when set; otherwise map ``recipe["steps"]`` onto pass 1
+      only when it is not the legacy S0 total ``12``.
+    - Live bust recipes still carry ``euler`` / ``simple`` / ``12``. Those S0
+      knobs are incompatible with the locked S2 graph, so the graph defaults
+      stay in place unless ``recipe["s2_strict"]`` is true, which raises
+      ``ValueError``. Mixed pairs such as ``dpmpp_sde`` + ``simple`` always
+      raise ``ValueError``.
+    """
+    has_custom = any(
+        node.get("class_type") == "SamplerCustomAdvanced" for node in patched.values()
+    )
+    if not has_custom:
+        return
+
+    sampler = recipe.get("sampler")
+    scheduler = recipe.get("scheduler")
+    steps = recipe.get("steps")
+    cfg = recipe.get("cfg")
+    sampler_tok = _token(sampler)
+    scheduler_tok = _token(scheduler)
+    legacy = _legacy_s0_recipe(recipe)
+    strict = recipe.get("s2_strict") is True
+
+    if legacy:
+        if strict:
+            raise ValueError(
+                "S2 SamplerCustomAdvanced graph received legacy euler/simple; "
+                "pass an S2-compatible sampler/scheduler, or leave recipe['s2_strict'] "
+                "unset so live bust recipes keep the graph defaults"
+            )
+        apply_sampler = False
+        apply_scheduler = False
+        apply_steps = False
+    else:
+        if sampler_tok == _LEGACY_S0_SAMPLER or scheduler_tok == _LEGACY_S0_SCHEDULER:
+            raise ValueError(
+                "S2 SamplerCustomAdvanced graph received incompatible "
+                f"sampler/scheduler: sampler={sampler!r}, scheduler={scheduler!r}"
+            )
+        if scheduler_tok and scheduler_tok not in _S2_SCHEDULERS:
+            has_basic = any(
+                node.get("class_type") == "BasicScheduler" for node in patched.values()
+            )
+            if not has_basic:
+                raise ValueError(
+                    "S2 SamplerCustomAdvanced graph received incompatible "
+                    f"scheduler {scheduler!r}; expected beta57/beta or a BasicScheduler node"
+                )
+        apply_sampler = bool(sampler_tok)
+        apply_scheduler = bool(scheduler_tok)
+        apply_steps = steps is not None
+
+    beta_nodes: list[dict[str, Any]] = []
+    for node in patched.values():
+        class_type = node.get("class_type")
+        inputs = node.setdefault("inputs", {})
+        if class_type == "CFGGuider" and cfg is not None:
+            inputs["cfg"] = cfg
+        elif class_type == "KSamplerSelect" and apply_sampler:
+            inputs["sampler_name"] = sampler
+        elif class_type == "BasicScheduler":
+            if apply_scheduler:
+                inputs["scheduler"] = scheduler
+            if apply_steps:
+                inputs["steps"] = steps
+        elif class_type == "BetaSamplingScheduler":
+            beta_nodes.append(node)
+
+    if not beta_nodes or legacy:
+        return
+
+    pass1_steps = recipe.get("s2_pass1_steps")
+    pass2_steps = recipe.get("s2_pass2_steps")
+    if pass1_steps is None and apply_steps and steps != _S0_TOTAL_STEPS:
+        pass1_steps = steps
+    ordered = sorted(
+        beta_nodes,
+        key=lambda node: (
+            node.get("inputs", {}).get("steps")
+            if isinstance(node.get("inputs", {}).get("steps"), (int, float))
+            else 0
+        ),
+    )
+    if pass1_steps is not None and ordered:
+        ordered[0].setdefault("inputs", {})["steps"] = pass1_steps
+    if pass2_steps is not None and len(ordered) > 1:
+        ordered[-1].setdefault("inputs", {})["steps"] = pass2_steps
+
+
 def _normalize_unet_name(unet_name: Any) -> str:
     if not isinstance(unet_name, str) or not unet_name:
         raise RuntimeError("unet_name must be a non-empty string")
@@ -275,9 +399,17 @@ def patch_rly_still(
     `zones`, and `unet_name` may be passed as keyword arguments or supplied on
     `recipe`. Missing / `None` values leave template and node defaults untouched.
     `host`, `clip`, `vae`, and `tools` inputs come from the workflow template
-    unless `unet_name` is set. Raises RuntimeError if any required node type or
-    prompt slot is missing, if optional knobs fail validation, or if `unet_name`
-    is set and the graph does not contain exactly one `UNETLoader`.
+    unless `unet_name` is set. Extra `Chromatic_PromptSlot` nodes (`lighting`,
+    `style`, and titled wardrobe/anatomy/framing slots) are cleared to `""`
+    unless `recipe["prompt_slots"]` supplies that slot. On a
+    `SamplerCustomAdvanced` graph, `CFGGuider.cfg` always comes from the recipe;
+    S2-compatible `sampler` / `scheduler` / `steps` are patched onto
+    `KSamplerSelect` and the scheduler nodes. Legacy bust recipes that still
+    carry `euler` / `simple` keep the S2 graph defaults so live callers keep
+    working; set `recipe["s2_strict"]` to raise `ValueError` instead. Raises
+    RuntimeError if any required node type or prompt slot is missing, if
+    optional knobs fail validation, or if `unet_name` is set and the graph does
+    not contain exactly one `UNETLoader`.
     """
     resolved_text_layers = _recipe_knob(recipe, "include_text_layers", include_text_layers)
     if resolved_text_layers is not None and not isinstance(resolved_text_layers, bool):
@@ -320,6 +452,9 @@ def patch_rly_still(
             elif slot == "action":
                 inputs["text"] = action
                 matched.add("Chromatic_PromptSlot[action]")
+            else:
+                override = _prompt_slot_override(recipe, slot)
+                inputs["text"] = "" if override is None else override
         elif class_type == "KSampler":
             inputs.update(
                 seed=recipe["seed"],
@@ -328,7 +463,12 @@ def patch_rly_still(
                 sampler_name=recipe["sampler"],
                 scheduler=recipe["scheduler"],
             )
-            matched.add("KSampler")
+            matched.add("sampler")
+        elif class_type == "RandomNoise":
+            inputs["noise_seed"] = recipe["seed"]
+            matched.add("sampler")
+        elif class_type == "SamplerCustomAdvanced":
+            matched.add("sampler")
         elif class_type == "EmptySD3LatentImage":
             inputs.update(width=recipe["width"], height=recipe["height"])
             matched.add("EmptySD3LatentImage")
@@ -350,6 +490,7 @@ def patch_rly_still(
                 f"RLY still graph has {len(unet_nodes)} UNETLoader nodes; expected 1"
             )
         unet_nodes[0].setdefault("inputs", {})["unet_name"] = resolved_unet
+    _patch_custom_sampler_knobs(patched, recipe)
     return patched
 
 

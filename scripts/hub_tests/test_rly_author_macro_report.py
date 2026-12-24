@@ -544,6 +544,28 @@ def test_readonly_open_missing_and_no_sidecar_mutation(tmp_path: Path) -> None:
     assert not Path(str(db_path) + "-journal").exists()
 
 
+def test_rly_character_positional_widgets_are_character_plate_strength() -> None:
+    mapped = macro._parse_widgets_dict(
+        "Chromatic_RLYCharacter",
+        ["Phoenix", "01.jpg", 1.0, False, 0.0, 0.8, 1.0, 1.0, 0.2],
+    )
+    assert mapped["character"] == "Phoenix"
+    assert mapped["plate"] == "01.jpg"
+    assert mapped["strength"] == 1.0
+    parsed = macro.parse_workflow_json(
+        {
+            "nodes": [
+                {
+                    "id": 2,
+                    "type": "Chromatic_RLYCharacter",
+                    "widgets_values": ["Phoenix", "01.jpg", 1.0],
+                }
+            ]
+        }
+    )
+    assert parsed["semantic_defaults"]["lora_strength"]["distribution"][0]["value"] == "1"
+
+
 def test_workflow_parser_ignores_pos_size_and_node_ids() -> None:
     gui_a = {
         "nodes": [
@@ -676,14 +698,14 @@ def test_full_macro_report_markdown_json_and_html(tmp_path: Path) -> None:
     author_only = {row["node_type"] for row in wdiff["author_only_node_types"]}
     studio_only = {row["node_type"] for row in wdiff["studio_only_node_types"]}
     shared = {row["node_type"] for row in wdiff["shared_node_types"]}
-    assert "ModelSamplingAuraFlow" in author_only
+    assert "KSampler" in author_only
     assert "Power Lora Loader (rgthree)" in author_only
     assert "Chromatic_RLYCharacter" in studio_only
-    assert {"UNETLoader", "KSampler", "VAELoader"} <= shared
+    assert {"UNETLoader", "VAELoader", "ModelSamplingAuraFlow"} <= shared
     deltas = {row["parameter"]: row for row in wdiff["parameter_deltas"]}
-    assert deltas["steps"]["studio_value"] == "12"
+    assert deltas["steps"]["studio_value"] in {"5", "6"}
     assert deltas["steps"]["author_workflow_median"] == 6.0
-    assert deltas["sampler"]["studio_value"] == "euler"
+    assert deltas["sampler"]["studio_value"] == "dpmpp_sde"
     assert deltas["sampler"]["author_workflow_primary"] == "res_2s"
     assert deltas["sampler"]["differs"] is True
     assert deltas["lora_strength"]["author_workflow_median"] == 0.8

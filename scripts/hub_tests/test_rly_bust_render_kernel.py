@@ -192,7 +192,7 @@ def test_patch_applies_only_rly_still_inputs_and_copies_nested_links(render_args
         {"character": "Ada", "strength": 0.85, "plate": "03.png"},
         {"slot": "subject", "text": "Subject text"},
         {"slot": "action", "text": "Action text"},
-        {"slot": "look", "text": "kept"},
+        {"slot": "look", "text": ""},
         {"model": ["1", 0], "seed": 11, "steps": 8, "cfg": 1.0,
          "sampler_name": "euler", "scheduler": "simple"},
         {"batch_size": 1, "width": 512, "height": 768},
@@ -200,6 +200,145 @@ def test_patch_applies_only_rly_still_inputs_and_copies_nested_links(render_args
     ]
     patched["5"]["inputs"]["model"][0] = "changed"
     assert base == original
+
+
+def _s2_graph(render_args):
+    graph = deepcopy(render_args["base_prompt"])
+    del graph["5"]
+    graph["5"] = {"class_type": "RandomNoise", "inputs": {"noise_seed": 1}}
+    graph["8"] = {"class_type": "RandomNoise", "inputs": {"noise_seed": 1}}
+    graph["9"] = {"class_type": "SamplerCustomAdvanced", "inputs": {"noise": ["5", 0]}}
+    graph["10"] = {"class_type": "CFGGuider", "inputs": {"cfg": 7.0}}
+    graph["11"] = {"class_type": "CFGGuider", "inputs": {"cfg": 7.0}}
+    graph["12"] = {"class_type": "KSamplerSelect", "inputs": {"sampler_name": "dpmpp_sde"}}
+    graph["13"] = {"class_type": "KSamplerSelect", "inputs": {"sampler_name": "dpmpp_sde"}}
+    graph["14"] = {
+        "class_type": "BetaSamplingScheduler",
+        "inputs": {"steps": 5, "alpha": 0.5, "beta": 0.7},
+    }
+    graph["15"] = {
+        "class_type": "BetaSamplingScheduler",
+        "inputs": {"steps": 6, "alpha": 0.5, "beta": 0.7},
+    }
+    graph["16"] = {
+        "class_type": "Chromatic_PromptSlot",
+        "inputs": {
+            "slot": "lighting",
+            "text": "Dark studio bathed in a saturated hot-pink and magenta backdrop",
+        },
+    }
+    graph["17"] = {
+        "class_type": "Chromatic_PromptSlot",
+        "inputs": {"slot": "style", "text": "She is topless, bare shoulders and chest, no top."},
+        "_meta": {"title": "Wardrobe & Props"},
+    }
+    graph["18"] = {
+        "class_type": "Chromatic_PromptSlot",
+        "inputs": {"slot": "style", "text": "Her large natural breasts rest heavy"},
+        "_meta": {"title": "Anatomy & Skin"},
+    }
+    graph["19"] = {
+        "class_type": "Chromatic_PromptSlot",
+        "inputs": {"slot": "style", "text": "Shot from a slightly low angle on a 50mm lens"},
+        "_meta": {"title": "Framing & Camera"},
+    }
+    return graph
+
+
+def test_patch_s2_still_writes_recipe_seed_onto_random_noise(render_args):
+    graph = _s2_graph(render_args)
+    patched = kernel.patch_rly_still(
+        graph,
+        **{key: render_args[key] for key in ("name", "subject", "action", "filename_prefix", "recipe")},
+    )
+    assert patched["5"]["inputs"]["noise_seed"] == 11
+    assert patched["8"]["inputs"]["noise_seed"] == 11
+    assert patched["10"]["inputs"]["cfg"] == 1.0
+    assert patched["11"]["inputs"]["cfg"] == 1.0
+    # Live bust recipes still carry euler/simple/12; keep locked S2 defaults.
+    assert patched["12"]["inputs"]["sampler_name"] == "dpmpp_sde"
+    assert patched["13"]["inputs"]["sampler_name"] == "dpmpp_sde"
+    assert patched["14"]["inputs"]["steps"] == 5
+    assert patched["15"]["inputs"]["steps"] == 6
+
+
+def test_patch_s2_applies_compatible_recipe_sampler_cfg_and_steps(render_args):
+    graph = _s2_graph(render_args)
+    recipe = dict(render_args["recipe"])
+    recipe.update(sampler="dpmpp_sde", scheduler="beta57", steps=5, cfg=1.25)
+    patched = kernel.patch_rly_still(
+        graph,
+        name=render_args["name"],
+        subject=render_args["subject"],
+        action=render_args["action"],
+        filename_prefix=render_args["filename_prefix"],
+        recipe=recipe,
+    )
+    assert patched["10"]["inputs"]["cfg"] == 1.25
+    assert patched["12"]["inputs"]["sampler_name"] == "dpmpp_sde"
+    assert patched["14"]["inputs"]["steps"] == 5
+    assert patched["15"]["inputs"]["steps"] == 6
+
+
+def test_patch_s2_strict_rejects_legacy_euler_simple(render_args):
+    graph = _s2_graph(render_args)
+    recipe = dict(render_args["recipe"])
+    recipe["s2_strict"] = True
+    with pytest.raises(ValueError, match="legacy euler/simple"):
+        kernel.patch_rly_still(
+            graph,
+            name=render_args["name"],
+            subject=render_args["subject"],
+            action=render_args["action"],
+            filename_prefix=render_args["filename_prefix"],
+            recipe=recipe,
+        )
+
+
+def test_patch_s2_rejects_mixed_legacy_scheduler(render_args):
+    graph = _s2_graph(render_args)
+    recipe = dict(render_args["recipe"])
+    recipe.update(sampler="dpmpp_sde", scheduler="simple")
+    with pytest.raises(ValueError, match="incompatible sampler/scheduler"):
+        kernel.patch_rly_still(
+            graph,
+            name=render_args["name"],
+            subject=render_args["subject"],
+            action=render_args["action"],
+            filename_prefix=render_args["filename_prefix"],
+            recipe=recipe,
+        )
+
+
+def test_patch_clears_unspecified_extra_prompt_slots(render_args):
+    graph = _s2_graph(render_args)
+    patched = kernel.patch_rly_still(graph, **_patch_kwargs(render_args))
+    assert patched["4"]["inputs"]["text"] == ""
+    assert patched["16"]["inputs"]["text"] == ""
+    assert patched["17"]["inputs"]["text"] == ""
+    assert patched["18"]["inputs"]["text"] == ""
+    assert patched["19"]["inputs"]["text"] == ""
+    assert patched["2"]["inputs"]["text"] == "Subject text"
+    assert patched["3"]["inputs"]["text"] == "Action text"
+    assert "neon" not in patched["16"]["inputs"]["text"].lower()
+    assert "topless" not in patched["17"]["inputs"]["text"].lower()
+
+
+def test_patch_applies_explicit_prompt_slot_overrides(render_args):
+    graph = _s2_graph(render_args)
+    recipe = dict(render_args["recipe"])
+    recipe["prompt_slots"] = {"lighting": "soft window light", "style": "clean studio"}
+    patched = kernel.patch_rly_still(
+        graph,
+        name=render_args["name"],
+        subject=render_args["subject"],
+        action=render_args["action"],
+        filename_prefix=render_args["filename_prefix"],
+        recipe=recipe,
+    )
+    assert patched["16"]["inputs"]["text"] == "soft window light"
+    assert patched["17"]["inputs"]["text"] == "clean studio"
+    assert patched["18"]["inputs"]["text"] == "clean studio"
 
 
 def _png(path, size=(2, 2)):
@@ -293,7 +432,7 @@ def test_render_still_happy_path(render_args, client_id, corrupt_reuse):
         ("1", "Chromatic_RLYCharacter"),
         ("2", r"Chromatic_PromptSlot\[subject\]"),
         ("3", r"Chromatic_PromptSlot\[action\]"),
-        ("5", "KSampler"),
+        ("5", "sampler"),
         ("6", "EmptySD3LatentImage"),
         ("7", "SaveImage"),
     ],
@@ -319,7 +458,7 @@ def test_patch_reports_all_missing_required_nodes(render_args):
         "Chromatic_RLYCharacter",
         "Chromatic_PromptSlot[subject]",
         "Chromatic_PromptSlot[action]",
-        "KSampler",
+        "sampler",
         "EmptySD3LatentImage",
         "SaveImage",
     ):
