@@ -289,3 +289,56 @@ def test_failed_replacement_preserves_old_weight(tmp_path, kind):
     assert result.status == "failed"
     assert weight.read_bytes() == b"old"
     assert list(tmp_path.iterdir()) == [weight]
+
+
+def test_civitai_adapter_strips_authorization_on_redirect(tmp_path, monkeypatch):
+    import io
+    import urllib.request
+
+    from weights_fetch import CivitaiHttpAdapter
+
+    seen_requests: list[urllib.request.Request] = []
+
+    class FakeRedirectResp(io.BytesIO):
+        status = 307
+        code = 307
+        reason = "Temporary Redirect"
+        headers = {"Location": "https://r2.example.invalid/signed?sig=abc"}
+
+        def geturl(self):
+            return "https://civitai.com/api/download/models/1?fileId=2"
+
+    class FakeFinalResp(io.BytesIO):
+        status = 200
+        code = 200
+        reason = "OK"
+        headers = {}
+
+        def geturl(self):
+            return "https://r2.example.invalid/signed?sig=abc"
+
+    def fake_build_opener(*handlers):
+        class _Opener:
+            def open(self, req, timeout=120):
+                seen_requests.append(req)
+                redir_req = handlers[0].redirect_request(
+                    req,
+                    FakeRedirectResp(b""),
+                    307,
+                    "Temporary Redirect",
+                    {"Location": "https://r2.example.invalid/signed?sig=abc"},
+                    "https://r2.example.invalid/signed?sig=abc",
+                )
+                seen_requests.append(redir_req)
+                return FakeFinalResp(b"payload")
+
+        return _Opener()
+
+    monkeypatch.setattr(urllib.request, "build_opener", fake_build_opener)
+    out = tmp_path / "model.partial"
+    target = WeightTarget("civitai", "model.safetensors", version_id=1, file_id=2)
+    CivitaiHttpAdapter().download_civitai(target, out, "secret-token")
+    assert out.read_bytes() == b"payload"
+    assert seen_requests[0].get_header("Authorization") == "Bearer secret-token"
+    assert seen_requests[1].get_header("Authorization") is None
+    assert "Authorization" not in seen_requests[1].unredirected_hdrs

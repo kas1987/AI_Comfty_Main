@@ -121,8 +121,18 @@ class CivitaiHttpAdapter:
                 "User-Agent": "Mozilla/5.0",
             },
         )
+
+        class _NoAuthRedirect(urllib.request.HTTPRedirectHandler):
+            def redirect_request(self, req, fp, code, msg, headers, newurl):
+                redir = super().redirect_request(req, fp, code, msg, headers, newurl)
+                if redir is not None:
+                    redir.remove_header("Authorization")
+                    redir.unredirected_hdrs.pop("Authorization", None)
+                return redir
+
         tmp_path.parent.mkdir(parents=True, exist_ok=True)
-        with urllib.request.urlopen(req, timeout=self._timeout) as resp:
+        opener = urllib.request.build_opener(_NoAuthRedirect())
+        with opener.open(req, timeout=self._timeout) as resp:
             with tmp_path.open("wb") as fh:
                 while True:
                     chunk = resp.read(self._chunk_size)
