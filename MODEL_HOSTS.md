@@ -7,7 +7,7 @@ changed but nothing in git did, and `AGENTS.md` kept routing new sessions at the
 — a checkpoint gone for weeks (see `TECH_ASSETS.md` §10, items 1–4). A host table that is not in git
 cannot be reviewed.
 
-Measured **2026-12-19**. MOSS control pull remeasured **2026-12-20**. Re-measure with the commands at the bottom; do not edit the numbers by hand.
+Measured **2026-12-19**. MOSS control pull remeasured **2026-12-20**. Lane-root recurse remeasured **2026-12-24**. Re-measure with the commands at the bottom; do not edit the numbers by hand.
 
 ## Ownership — what answers which question
 
@@ -61,6 +61,14 @@ for shelf tools.
 | 7.75 | `Krea-2\NSFW\NVFP\FinePorn_V7_NVFP4.safetensors` | no |
 
 **Archived 2026-12-23 (`31.63 GB`, reversible):** `krea2EditSNOFSMerge_v15-nvfp4.safetensors` (`7.15 GB`), `krea2_coloss_turbo_nsfw_fp8_scaled.safetensors` (`12.24 GB`), and `Krea2-Serendipity-V3-fp8.safetensors` (`12.24 GB`) moved to `Models\_archive\2026-12-23_retired_krea2\` (`0` live workflows; undo manifest inside).
+
+**Lane-root disk vs live table (remeasured 2026-12-24):** `Get-ChildItem Models\diffusion_models\Krea-2 -Recurse` reports **13** `.safetensors`/`.gguf` files totaling **152.01 GB**. The live routing table above stays **10** weights / **114.96 GB**. The extra three files are ADR [`0048`](docs/adr/0048-rly-lab-quarantined-challenger-weights-and-conditioning-rebalance.md) quarantined challengers sitting at the same lane roots; they are not live defaults:
+
+| GB | Path under `Models\diffusion_models\` | Role |
+|---:|---|---|
+| 12.24 | `Krea-2\NSFW\FP8 (native 4070)\krea2_turbo_fp8_scaled.safetensors` | ADR 0048 lab challenger; not a live host |
+| 12.57 | `Krea-2\NSFW\INT\krea2_turbo_int8_convrot.safetensors` | ADR 0048 lab challenger; not a live host |
+| 12.25 | `Krea-2\NSFW\INT\SICK_OLLIE_Krea2-int8_convrot.safetensors` | ADR 0048 lab challenger; not a live host |
 
 **RLY Lab Eye-Read Role Lock (2026-12-23, 60 RTX 4070 renders, [`docs/adr/0051-empirical-bench-results-and-continuous-evidence-loop.md`](docs/adr/0051-empirical-bench-results-and-continuous-evidence-loop.md)):**
 - **Fast daily / iteration (INT8):** `CyberRealistic_Krea2_V4.0_int8_convrot.safetensors` (~`25s`, Phoenix peak `0.8358`, steady `0.8251–0.8317` on `A04_dry`, `P3b` Aspen `0.8158`).
