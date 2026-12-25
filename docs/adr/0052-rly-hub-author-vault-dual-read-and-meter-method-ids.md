@@ -1,7 +1,7 @@
 # ADR 0052: RLY hub author-vault dual-read hardening and cross-repo meter method IDs
 
 - **Status:** Accepted
-- **Implementation:** Done (Waves 1A–1D, 2A–2D + Stage 6 Grok adversarial review PASS + residual Medium/Low fixes verified on CPU; zero GPU renders, zero commits/pushes)
+- **Implementation:** Done (Waves 1A–1D, 2A–2D + Stage 6 Grok adversarial review PASS + residual Medium/Low fixes verified on CPU; zero GPU renders; landed `675fedc`, `044fb90`)
 - **Verified by:** `pytest scripts/hub_tests/test_rly_cast_paths.py scripts/hub_tests/test_rly_author_corpus.py scripts/hub_tests/test_rly_bust_render_kernel.py scripts/hub_tests/test_rly_lab_bench.py scripts/hub_tests/test_rly_studio_catalog.py`, `python scripts/audit_adrs.py --strict`, `python scripts/audit_generation_boundary.py --strict`
 - **Date:** 2026-12-24
 - **Decision owners:** User (auto-accept recommended) + Agent
