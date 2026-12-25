@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -65,6 +66,14 @@ def _no_network(monkeypatch):
 
     monkeypatch.setattr(bench, "_http_json", refuse)
     monkeypatch.delenv("VEIL_RLY_ROOT", raising=False)
+    monkeypatch.delenv("VEIL_RLY_MEDIA_ROOT", raising=False)
+
+
+@pytest.fixture(autouse=True)
+def _isolate_author_media(monkeypatch, tmp_path):
+    media = tmp_path / "_empty_media"
+    (media / "author").mkdir(parents=True)
+    monkeypatch.setenv("VEIL_RLY_MEDIA_ROOT", str(media))
 
 
 def _touch(path: Path) -> None:
@@ -847,3 +856,139 @@ def test_import_and_dry_run_stay_stdlib_only(root, tmp_path):
     )
     assert proc.returncode == 0, proc.stdout + proc.stderr
     assert proc.stdout.strip() == "[]"
+
+
+def test_author_dir_prefers_media_vault_over_shelf(root, tmp_path, monkeypatch):
+    media = tmp_path / "media_vault"
+    vault = media / "author" / "phoenix"
+    vault.mkdir(parents=True)
+    (vault / "vault.png").write_bytes(b"vault")
+    monkeypatch.setenv("VEIL_RLY_MEDIA_ROOT", str(media))
+    chosen = bench._author_dir(root, "phoenix")
+    assert chosen == vault.resolve()
+    assert not (chosen / "01.png").exists() or chosen != (
+        root / bench.SHELF_REL / "Phoenix" / "author"
+    ).resolve()
+
+
+def test_author_dir_falls_back_to_shelf_when_media_missing(root, tmp_path, monkeypatch, capsys):
+    media = tmp_path / "media_vault"
+    (media / "author").mkdir(parents=True)
+    monkeypatch.setenv("VEIL_RLY_MEDIA_ROOT", str(media))
+    chosen = bench._author_dir(root, "phoenix")
+    assert chosen == (root / bench.SHELF_REL / "Phoenix" / "author").resolve()
+    assert "falling back" in capsys.readouterr().err
+
+
+def test_author_dir_uses_media_when_shelf_folder_missing(tmp_path, monkeypatch):
+    hub = tmp_path / "hub_no_shelf"
+    media = tmp_path / "media_vault"
+    vault = media / "author" / "phoenix"
+    vault.mkdir(parents=True)
+    monkeypatch.setenv("VEIL_RLY_MEDIA_ROOT", str(media))
+    chosen = bench._author_dir(hub, "phoenix")
+    assert chosen == vault.resolve()
+
+
+def test_author_dir_rejects_escaping_media_symlink(root, tmp_path, monkeypatch):
+    media = tmp_path / "media_vault"
+    author_root = media / "author"
+    author_root.mkdir(parents=True)
+    outside = tmp_path / "outside"
+    outside.mkdir()
+    (outside / "leak.png").write_bytes(b"leak")
+    shelf_plate = root / bench.SHELF_REL / "Phoenix" / "author" / "01.png"
+    shelf_plate.write_bytes(b"shelf")
+    try:
+        (author_root / "phoenix").symlink_to(outside, target_is_directory=True)
+    except OSError:
+        pytest.skip("directory symlinks are not available")
+    monkeypatch.setenv("VEIL_RLY_MEDIA_ROOT", str(media))
+    with pytest.raises(cast_paths.CastPathError, match="escapes|containment"):
+        bench._author_dir(root, "phoenix")
+
+
+def test_empty_vault_slug_dir_does_not_fall_back_to_shelf(root, tmp_path, monkeypatch):
+    media = tmp_path / "media_vault"
+    vault = media / "author" / "phoenix"
+    vault.mkdir(parents=True)
+    shelf_plate = root / bench.SHELF_REL / "Phoenix" / "author" / "01.png"
+    shelf_plate.write_bytes(b"shelf")
+    monkeypatch.setenv("VEIL_RLY_MEDIA_ROOT", str(media))
+    chosen = bench._author_dir(root, "phoenix")
+    assert chosen == vault.resolve()
+    assert list(chosen.iterdir()) == []
+    assert not (chosen / "01.png").exists()
+
+
+def test_author_dir_missing_fails_closed(tmp_path, monkeypatch):
+    hub = tmp_path / "hub_empty"
+    media = tmp_path / "media_vault"
+    (media / "author").mkdir(parents=True)
+    monkeypatch.setenv("VEIL_RLY_MEDIA_ROOT", str(media))
+    with pytest.raises(bench.LabBenchError, match="no author plates"):
+        bench._author_dir(hub, "phoenix")
+
+
+def _cli_with_fixture_root(monkeypatch, root: Path):
+    original = bench.run_bench
+
+    def wrapped(plan_path, out_dir, **kwargs):
+        kwargs.setdefault("repo_root", root)
+        return original(plan_path, out_dir, **kwargs)
+
+    monkeypatch.setattr(bench, "run_bench", wrapped)
+
+
+def _assert_cli_cast_path_error(capsys, match: str) -> None:
+    captured = capsys.readouterr()
+    assert "Traceback" not in captured.out
+    assert "Traceback" not in captured.err
+    payload = json.loads(captured.out)
+    assert payload["ok"] is False
+    assert payload["errors"]
+    assert re.search(match, payload["errors"][0])
+
+
+@pytest.mark.parametrize("media_root", ["", "   "])
+def test_cli_blank_media_root_fails_closed_without_traceback(
+    root, tmp_path, monkeypatch, capsys, media_root
+):
+    _cli_with_fixture_root(monkeypatch, root)
+    monkeypatch.setenv("VEIL_RLY_MEDIA_ROOT", media_root)
+    plan = _plan(tmp_path, _cell())
+    rc = bench.main(["--plan", str(plan), "--out-dir", str(tmp_path / "out"), "--dry-run"])
+    assert rc != 0
+    _assert_cli_cast_path_error(capsys, r"VEIL_RLY_MEDIA_ROOT is set but empty")
+
+
+def test_cli_missing_media_root_fails_closed_without_traceback(
+    root, tmp_path, monkeypatch, capsys
+):
+    _cli_with_fixture_root(monkeypatch, root)
+    missing = tmp_path / "missing_media_vault"
+    monkeypatch.setenv("VEIL_RLY_MEDIA_ROOT", str(missing))
+    plan = _plan(tmp_path, _cell())
+    rc = bench.main(["--plan", str(plan), "--out-dir", str(tmp_path / "out"), "--dry-run"])
+    assert rc != 0
+    _assert_cli_cast_path_error(capsys, r"VEIL_RLY_MEDIA_ROOT is not a directory")
+
+
+def test_cli_rejected_vault_dir_fails_closed_without_traceback(
+    root, tmp_path, monkeypatch, capsys
+):
+    media = tmp_path / "media_vault"
+    author_root = media / "author"
+    author_root.mkdir(parents=True)
+    outside = tmp_path / "outside"
+    outside.mkdir()
+    try:
+        (author_root / "phoenix").symlink_to(outside, target_is_directory=True)
+    except OSError:
+        pytest.skip("directory symlinks are not available")
+    _cli_with_fixture_root(monkeypatch, root)
+    monkeypatch.setenv("VEIL_RLY_MEDIA_ROOT", str(media))
+    plan = _plan(tmp_path, _cell())
+    rc = bench.main(["--plan", str(plan), "--out-dir", str(tmp_path / "out"), "--dry-run"])
+    assert rc != 0
+    _assert_cli_cast_path_error(capsys, r"escapes|containment")

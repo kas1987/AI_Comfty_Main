@@ -12,6 +12,8 @@ from PIL import Image
 
 from scripts import rly_bust_render_kernel as kernel
 
+CastPathError = kernel._cast_paths.CastPathError
+
 
 def _idle_queue():
     return {"queue_running": [], "queue_pending": []}
@@ -26,9 +28,13 @@ def _unexpected(*args, **kwargs):
 
 
 @pytest.fixture(autouse=True)
-def block_live_adapters(monkeypatch):
+def block_live_adapters(monkeypatch, tmp_path):
     monkeypatch.setattr(kernel.urllib.request, "urlopen", _unexpected)
     monkeypatch.setattr(kernel.subprocess, "run", _unexpected)
+    media = tmp_path / "_empty_media"
+    (media / "author").mkdir(parents=True)
+    monkeypatch.setenv("VEIL_RLY_MEDIA_ROOT", str(media))
+    monkeypatch.delenv("VEIL_RLY_ROOT", raising=False)
 
 
 @pytest.mark.parametrize("holder", ["idle", "comfy"])
@@ -1106,3 +1112,140 @@ def test_contained_files_returns_resolved_canonical_paths(tmp_path):
     traversal = sub / ".." / "01.jpg"
     contained = kernel._contained_files([traversal], root)
     assert contained == [real.resolve()]
+
+
+def test_first_valid_plate_prefers_media_author_dir(tmp_path, monkeypatch):
+    shelf = tmp_path / "shelf"
+    author = shelf / "Ada" / "author"
+    author.mkdir(parents=True)
+    _png(author / "shelf.png")
+    media = tmp_path / "media_vault"
+    vault = media / "author" / "ada"
+    vault.mkdir(parents=True)
+    _png(vault / "vault.png")
+    monkeypatch.setattr(kernel, "_AUTHOR_SHELF", shelf)
+    monkeypatch.setenv("VEIL_RLY_MEDIA_ROOT", str(media))
+    assert kernel._first_valid_plate("Ada") == "vault.png"
+
+
+def test_first_valid_plate_falls_back_to_shelf_author(tmp_path, monkeypatch):
+    shelf = tmp_path / "shelf"
+    author = shelf / "Ada" / "author"
+    author.mkdir(parents=True)
+    _png(author / "shelf.png")
+    media = tmp_path / "media_vault"
+    (media / "author").mkdir(parents=True)
+    monkeypatch.setattr(kernel, "_AUTHOR_SHELF", shelf)
+    monkeypatch.setenv("VEIL_RLY_MEDIA_ROOT", str(media))
+    assert kernel._first_valid_plate("Ada") == "shelf.png"
+
+
+def test_first_valid_plate_rejects_escaping_media_author_symlink(tmp_path, monkeypatch):
+    shelf = tmp_path / "shelf"
+    folder = shelf / "Ada"
+    author = folder / "author"
+    author.mkdir(parents=True)
+    _png(author / "shelf.png")
+    media = tmp_path / "media_vault"
+    author_root = media / "author"
+    author_root.mkdir(parents=True)
+    outside = tmp_path / "outside"
+    outside.mkdir()
+    _png(outside / "leak.png")
+    try:
+        (author_root / "ada").symlink_to(outside, target_is_directory=True)
+    except OSError:
+        pytest.skip("directory symlinks are not available")
+    monkeypatch.setattr(kernel, "_AUTHOR_SHELF", shelf)
+    monkeypatch.setenv("VEIL_RLY_MEDIA_ROOT", str(media))
+    # Escaping vault folder is rejected; do not fall back to shelf or '01.jpg'.
+    with pytest.raises(CastPathError, match="escapes|containment"):
+        kernel._first_valid_plate("Ada")
+
+
+def test_first_valid_plate_escaping_vault_dir_never_returns_fake_plate(
+    tmp_path, monkeypatch
+):
+    shelf = tmp_path / "shelf"
+    folder = shelf / "Ada"
+    author = folder / "author"
+    author.mkdir(parents=True)
+    _png(author / "shelf.png")
+    media = tmp_path / "media_vault"
+    author_root = media / "author"
+    author_root.mkdir(parents=True)
+    outside = tmp_path / "outside"
+    outside.mkdir()
+    _png(outside / "leak.png")
+    try:
+        (author_root / "ada").symlink_to(outside, target_is_directory=True)
+    except OSError:
+        pytest.skip("directory symlinks are not available")
+    monkeypatch.setattr(kernel, "_AUTHOR_SHELF", shelf)
+    monkeypatch.setenv("VEIL_RLY_MEDIA_ROOT", str(media))
+    with pytest.raises(CastPathError, match="escapes|containment"):
+        kernel._first_valid_plate("Ada")
+
+
+def test_first_valid_plate_empty_vault_does_not_fall_back_to_shelf(
+    tmp_path, monkeypatch
+):
+    shelf = tmp_path / "shelf"
+    folder = shelf / "Ada"
+    author = folder / "author"
+    author.mkdir(parents=True)
+    _png(author / "shelf.png")
+    _png(folder / "root.png")
+    media = tmp_path / "media_vault"
+    vault = media / "author" / "ada"
+    vault.mkdir(parents=True)
+    monkeypatch.setattr(kernel, "_AUTHOR_SHELF", shelf)
+    monkeypatch.setenv("VEIL_RLY_MEDIA_ROOT", str(media))
+    with pytest.warns(RuntimeWarning, match="falling back to '01.jpg'"):
+        plate = kernel._first_valid_plate("Ada")
+    assert plate == "01.jpg"
+    assert plate != "shelf.png"
+    assert plate != "root.png"
+
+
+def test_character_slug_rejects_duplicate_json_keys(tmp_path, monkeypatch):
+    shelf = tmp_path / "shelf"
+    folder = shelf / "Ada"
+    folder.mkdir(parents=True)
+    (folder / "character.json").write_text(
+        '{"slug": "ada", "slug": "bea"}',
+        encoding="utf-8",
+    )
+    media = tmp_path / "media_vault"
+    (media / "author" / "ada").mkdir(parents=True)
+    _png(media / "author" / "ada" / "vault.png")
+    monkeypatch.setattr(kernel, "_AUTHOR_SHELF", shelf)
+    monkeypatch.setenv("VEIL_RLY_MEDIA_ROOT", str(media))
+    with pytest.raises(ValueError, match="duplicate JSON key"):
+        kernel._character_slug("Ada", folder)
+    with pytest.raises(ValueError, match="duplicate JSON key"):
+        kernel._first_valid_plate("Ada")
+
+
+@pytest.mark.parametrize("media_root", ["", "   "])
+def test_first_valid_plate_blank_media_root_raises(tmp_path, monkeypatch, media_root):
+    shelf = tmp_path / "shelf"
+    author = shelf / "Ada" / "author"
+    author.mkdir(parents=True)
+    _png(author / "shelf.png")
+    monkeypatch.setattr(kernel, "_AUTHOR_SHELF", shelf)
+    monkeypatch.setenv("VEIL_RLY_MEDIA_ROOT", media_root)
+    with pytest.raises(CastPathError, match="VEIL_RLY_MEDIA_ROOT"):
+        kernel._first_valid_plate("Ada")
+
+
+def test_first_valid_plate_missing_media_root_raises(tmp_path, monkeypatch):
+    shelf = tmp_path / "shelf"
+    author = shelf / "Ada" / "author"
+    author.mkdir(parents=True)
+    _png(author / "shelf.png")
+    missing = tmp_path / "missing_media_vault"
+    monkeypatch.setattr(kernel, "_AUTHOR_SHELF", shelf)
+    monkeypatch.setenv("VEIL_RLY_MEDIA_ROOT", str(missing))
+    with pytest.raises(CastPathError, match="VEIL_RLY_MEDIA_ROOT"):
+        kernel._first_valid_plate("Ada")

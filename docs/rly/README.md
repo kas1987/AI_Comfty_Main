@@ -16,4 +16,7 @@ This folder keeps the render-lab artifacts that `.000_CUI` still owns:
 
 Cast prompt alignments resolve through `scripts/rly_cast_paths.py` to
 `D:\.135_Veil_RLY\cast\registries\prompt_alignments.json` unless
-`VEIL_RLY_ROOT` overrides the sibling default.
+`VEIL_RLY_ROOT` overrides the sibling default. Author media dual-read resolves
+through `resolve_author_dir_result()` to `D:\.136_Veil_RLY_Media\author\{slug}\`
+(override `VEIL_RLY_MEDIA_ROOT`) with fail-closed containment and whole-folder
+precedence — see [`docs/adr/0052-rly-hub-author-vault-dual-read-and-meter-method-ids.md`](../adr/0052-rly-hub-author-vault-dual-read-and-meter-method-ids.md).

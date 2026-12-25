@@ -9,6 +9,7 @@ import os
 from pathlib import Path
 import sqlite3
 import struct
+import subprocess
 import sys
 import zlib
 
@@ -23,6 +24,15 @@ if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
 import rly_author_corpus as rac  # noqa: E402
+import rly_cast_paths as cast_paths  # noqa: E402
+
+
+@pytest.fixture(autouse=True)
+def _isolate_author_media(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    media = tmp_path / "_empty_media"
+    (media / "author").mkdir(parents=True)
+    monkeypatch.setenv("VEIL_RLY_MEDIA_ROOT", str(media))
+    monkeypatch.delenv("VEIL_RLY_ROOT", raising=False)
 
 
 # ---------------------------------------------------------------------------
@@ -745,3 +755,278 @@ def test_write_sidecar_atomic_fsync_and_no_overwrite_toctou(tmp_path: Path, monk
     fresh = tmp_path / "2.txt"
     rac._write_sidecar_atomic(fresh, "fresh caption", overwrite=False)
     assert fresh.read_text(encoding="utf-8").strip() == "fresh caption"
+
+
+def test_harvest_prefers_media_author_dir_without_merging_shelf(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    root = tmp_path / "RLY_Thot"
+    char_dir = root / "Bea"
+    shelf_author = char_dir / "author"
+    shelf_author.mkdir(parents=True)
+    _write_json(char_dir / "character.json", {"slug": "bea", "name": "Bea"})
+    _write_json(char_dir / "bea.metadata.json", _make_card_meta(["rlybea"], []))
+    _save_jpeg(shelf_author / "shelf.jpg")
+
+    media = tmp_path / "media_vault"
+    vault_author = media / "author" / "bea"
+    vault_author.mkdir(parents=True)
+    _save_jpeg(vault_author / "vault.jpg")
+    monkeypatch.setenv("VEIL_RLY_MEDIA_ROOT", str(media))
+
+    corpus = rac.harvest_corpus(root)
+    local = [row for row in corpus["images"] if row["source_kind"] == "local_still"]
+    assert [row["file_name"] for row in local] == ["vault.jpg"]
+    assert local[0]["rel_path"] == "vault:bea/vault.jpg"
+
+
+def test_harvest_falls_back_to_shelf_author_when_media_dir_missing(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    root = tmp_path / "RLY_Thot"
+    char_dir = root / "Bea"
+    shelf_author = char_dir / "author"
+    shelf_author.mkdir(parents=True)
+    _write_json(char_dir / "character.json", {"slug": "bea", "name": "Bea"})
+    _write_json(char_dir / "bea.metadata.json", _make_card_meta(["rlybea"], []))
+    _save_jpeg(shelf_author / "shelf.jpg")
+
+    media = tmp_path / "media_vault"
+    (media / "author").mkdir(parents=True)
+    monkeypatch.setenv("VEIL_RLY_MEDIA_ROOT", str(media))
+
+    corpus = rac.harvest_corpus(root)
+    local = [row for row in corpus["images"] if row["source_kind"] == "local_still"]
+    assert [row["file_name"] for row in local] == ["shelf.jpg"]
+    assert local[0]["rel_path"] == "Bea/author/shelf.jpg"
+    assert "falling back" in capsys.readouterr().err
+
+
+def test_backfill_txt_does_not_write_into_media_vault_without_opt_in(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    root = tmp_path / "RLY_Thot"
+    char_dir = root / "Bea"
+    char_dir.mkdir(parents=True)
+    _write_json(char_dir / "character.json", {"slug": "bea", "name": "Bea"})
+    _write_json(char_dir / "bea.metadata.json", _make_card_meta(["rlybea"], []))
+
+    media = tmp_path / "media_vault"
+    vault_author = media / "author" / "bea"
+    vault_author.mkdir(parents=True)
+    _save_disguised_png(
+        vault_author / "1.jpg",
+        size=(64, 96),
+        text_chunks={"parameters": "rlybea vault embedded caption\nSteps: 8"},
+    )
+    monkeypatch.setenv("VEIL_RLY_MEDIA_ROOT", str(media))
+
+    blocked = rac.harvest_corpus(root, backfill_txt=True, dry_run=False)
+    assert not (vault_author / "1.txt").exists()
+    assert blocked["summary"]["backfill"]["written"] == 0
+    assert blocked["summary"]["backfill"]["skipped_vault"] == 1
+    err = capsys.readouterr().err
+    assert "read-only on the media vault" in err
+    assert "--allow-vault-write" in err
+
+    allowed = rac.harvest_corpus(
+        root, backfill_txt=True, dry_run=False, allow_vault_write=True
+    )
+    assert (vault_author / "1.txt").read_text(encoding="utf-8").strip() == (
+        "rlybea vault embedded caption"
+    )
+    assert allowed["summary"]["backfill"]["written"] == 1
+    assert allowed["summary"]["backfill"]["skipped_vault"] == 0
+
+
+def test_harvest_skips_vault_symlink_escaping_media_author_root(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    root = tmp_path / "RLY_Thot"
+    char_dir = root / "Bea"
+    char_dir.mkdir(parents=True)
+    _write_json(char_dir / "character.json", {"slug": "bea", "name": "Bea"})
+    _write_json(char_dir / "bea.metadata.json", _make_card_meta(["rlybea"], []))
+
+    media = tmp_path / "media_vault"
+    vault_author = media / "author" / "bea"
+    vault_author.mkdir(parents=True)
+    outside = tmp_path / "outside.jpg"
+    _save_jpeg(outside)
+    try:
+        os.symlink(outside, vault_author / "1.jpg")
+    except OSError:
+        pytest.skip("os.symlink not permitted in this Windows environment")
+    monkeypatch.setenv("VEIL_RLY_MEDIA_ROOT", str(media))
+
+    corpus = rac.harvest_corpus(root)
+    assert corpus["summary"]["skipped_outside_root"] >= 1
+    assert [row for row in corpus["images"] if row["source_kind"] == "local_still"] == []
+
+
+def test_author_dir_is_media_vault_fails_closed_when_media_root_reread_raises(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    media = tmp_path / "media_vault"
+    vault_author = media / "author" / "bea"
+    vault_author.mkdir(parents=True)
+    monkeypatch.setenv("VEIL_RLY_MEDIA_ROOT", str(media))
+
+    def _boom() -> Path:
+        raise cast_paths.CastPathError("media_root re-read failed")
+
+    monkeypatch.setattr(cast_paths, "media_author_root", _boom)
+    monkeypatch.setattr(rac.cast_paths, "media_author_root", _boom)
+    with pytest.raises(cast_paths.CastPathError, match="media_root re-read failed"):
+        rac._author_dir_is_media_vault(vault_author)
+
+
+def test_backfill_txt_fails_closed_when_media_root_reread_raises(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    root = tmp_path / "RLY_Thot"
+    char_dir = root / "Bea"
+    char_dir.mkdir(parents=True)
+    _write_json(char_dir / "character.json", {"slug": "bea", "name": "Bea"})
+    _write_json(char_dir / "bea.metadata.json", _make_card_meta(["rlybea"], []))
+
+    media = tmp_path / "media_vault"
+    vault_author = media / "author" / "bea"
+    vault_author.mkdir(parents=True)
+    _save_disguised_png(
+        vault_author / "1.jpg",
+        size=(64, 96),
+        text_chunks={"parameters": "rlybea vault embedded caption\nSteps: 8"},
+    )
+    monkeypatch.setenv("VEIL_RLY_MEDIA_ROOT", str(media))
+
+    real_media_author_root = cast_paths.media_author_root
+    calls = {"n": 0}
+
+    def _reread() -> Path | None:
+        calls["n"] += 1
+        if calls["n"] > 2:
+            raise cast_paths.CastPathError("media_root re-read failed")
+        return real_media_author_root()
+
+    monkeypatch.setattr(cast_paths, "media_author_root", _reread)
+    monkeypatch.setattr(rac.cast_paths, "media_author_root", _reread)
+
+    with pytest.raises(cast_paths.CastPathError, match="media_root re-read failed"):
+        rac.harvest_corpus(root, backfill_txt=True, dry_run=False)
+    assert not (vault_author / "1.txt").exists()
+
+
+def test_harvest_rejected_vault_dir_fails_closed_without_empty_stills(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    root = tmp_path / "RLY_Thot"
+    char_dir = root / "Bea"
+    shelf_author = char_dir / "author"
+    shelf_author.mkdir(parents=True)
+    _write_json(char_dir / "character.json", {"slug": "bea", "name": "Bea"})
+    _write_json(char_dir / "bea.metadata.json", _make_card_meta(["rlybea"], []))
+    _save_jpeg(shelf_author / "shelf.jpg")
+
+    media = tmp_path / "media_vault"
+    author_root = media / "author"
+    author_root.mkdir(parents=True)
+    outside = tmp_path / "outside_vault"
+    outside.mkdir()
+    _save_jpeg(outside / "leak.jpg")
+    link = author_root / "bea"
+    try:
+        link.symlink_to(outside, target_is_directory=True)
+    except OSError:
+        link = author_root / "bea"
+    if not os.path.lexists(link) and os.name == "nt":
+        completed = subprocess.run(
+            ["cmd", "/c", "mklink", "/J", str(link), str(outside)],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if completed.returncode != 0 or not os.path.lexists(link):
+            pytest.skip("directory symlink and junction creation are unavailable")
+    elif not os.path.lexists(link):
+        pytest.skip("directory symlinks are not available")
+    monkeypatch.setenv("VEIL_RLY_MEDIA_ROOT", str(media))
+
+    with pytest.raises(cast_paths.CastPathError, match="escapes|containment|rejected"):
+        rac.harvest_corpus(root)
+
+
+def test_empty_vault_hit_does_not_merge_shelf_files(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    root = tmp_path / "RLY_Thot"
+    char_dir = root / "Bea"
+    shelf_author = char_dir / "author"
+    shelf_author.mkdir(parents=True)
+    _write_json(char_dir / "character.json", {"slug": "bea", "name": "Bea"})
+    _write_json(char_dir / "bea.metadata.json", _make_card_meta(["rlybea"], []))
+    _save_jpeg(shelf_author / "shelf.jpg")
+
+    media = tmp_path / "media_vault"
+    (media / "author" / "bea").mkdir(parents=True)
+    monkeypatch.setenv("VEIL_RLY_MEDIA_ROOT", str(media))
+
+    corpus = rac.harvest_corpus(root)
+    local = [row for row in corpus["images"] if row["source_kind"] == "local_still"]
+    assert local == []
+    assert corpus["cards"][0]["author_still_count"] == 0
+
+
+def test_cli_blank_media_root_fails_closed(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    root = tmp_path / "RLY_Thot"
+    char_dir = root / "Zoe"
+    _write_json(char_dir / "character.json", {"slug": "zoe", "name": "Zoe"})
+    _write_json(char_dir / "zoe.metadata.json", _make_card_meta(["rlyzoe"], []))
+    monkeypatch.setenv("VEIL_RLY_MEDIA_ROOT", "")
+
+    rc = rac.main(
+        [
+            "--root",
+            str(root),
+            "--schema",
+            str(SCHEMA_PATH),
+            "--db",
+            str(tmp_path / "should_not_exist.db"),
+            "--dry-run",
+        ]
+    )
+    captured = capsys.readouterr()
+    assert rc != 0
+    assert "VEIL_RLY_MEDIA_ROOT" in captured.err
+    assert "Traceback" not in captured.err
+    assert "Traceback" not in captured.out
+
+
+def test_cli_missing_media_root_dir_fails_closed(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    root = tmp_path / "RLY_Thot"
+    char_dir = root / "Zoe"
+    _write_json(char_dir / "character.json", {"slug": "zoe", "name": "Zoe"})
+    _write_json(char_dir / "zoe.metadata.json", _make_card_meta(["rlyzoe"], []))
+    missing = tmp_path / "missing_media_vault"
+    monkeypatch.setenv("VEIL_RLY_MEDIA_ROOT", str(missing))
+
+    rc = rac.main(
+        [
+            "--root",
+            str(root),
+            "--schema",
+            str(SCHEMA_PATH),
+            "--db",
+            str(tmp_path / "should_not_exist.db"),
+            "--dry-run",
+        ]
+    )
+    captured = capsys.readouterr()
+    assert rc != 0
+    assert "VEIL_RLY_MEDIA_ROOT" in captured.err
+    assert "Traceback" not in captured.err
+    assert "Traceback" not in captured.out

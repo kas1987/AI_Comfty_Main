@@ -83,6 +83,37 @@ def load_alignments(root: Path = REPO_ROOT) -> list[dict[str, Any]]:
     return [row for row in rows if isinstance(row, dict)]
 
 
+def _author_txt_count(slug: str, folder: Path) -> int:
+    result = cast_paths.resolve_author_dir_result(slug, folder, warn=False)
+    if result.status == "rejected":
+        raise cast_paths.CastPathError(
+            result.reason
+            or f"vault author directory for {slug!r} failed containment"
+        )
+    if result.status == "missing":
+        return 0
+    if result.author_dir is None or result.containment_root is None:
+        raise cast_paths.CastPathError(
+            f"author directory resolution for {slug!r} is incomplete"
+        )
+    # vault_hit (including an empty slug dir) never merges shelf files.
+    author_dir = result.author_dir
+    containment_root = result.containment_root
+    try:
+        containment = Path(containment_root).resolve()
+        entries = list(author_dir.glob("*.txt"))
+    except OSError:
+        return 0
+    count = 0
+    for path in entries:
+        try:
+            if path.is_file() and path.resolve().is_relative_to(containment):
+                count += 1
+        except OSError:
+            continue
+    return count
+
+
 def adult_characters(root: Path = REPO_ROOT) -> list[dict[str, Any]]:
     out: list[dict[str, Any]] = []
     shelf = root / SHELF_REL
@@ -109,9 +140,7 @@ def adult_characters(root: Path = REPO_ROOT) -> list[dict[str, Any]]:
                 "lock_status": row.get("lock_status"),
                 "run_status": row.get("run_status"),
                 "age_years": age,
-                "author_txt": len(list((folder / "author").glob("*.txt")))
-                if (folder / "author").is_dir()
-                else 0,
+                "author_txt": _author_txt_count(slug, folder),
             }
         )
     return out
@@ -433,7 +462,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         args.out.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         print(f"wrote {args.out} cells={len(payload['cells'])}")
         return 0
-    except CatalogError as exc:
+    except (CatalogError, cast_paths.CastPathError) as exc:
         print(f"REJECT: {exc}", file=sys.stderr)
         return 1
 

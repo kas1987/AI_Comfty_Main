@@ -1,6 +1,6 @@
 # Architecture decision records — D:\.000_CUI
 
-> **Ownership split (Phase 4):** The 28 cast ADRs `0008–0031`, `0033`, `0036–0037`, and `0040` live in `D:\.135_Veil_RLY\docs\adr\`. This catalog keeps the 23 records this hub still owns: `0001–0007`, `0032`, `0034`, `0035`, `0038`, `0039`, and `0041–0051`.
+> **Ownership split (Phase 4):** The 28 cast ADRs `0008–0031`, `0033`, `0036–0037`, and `0040` live in `D:\.135_Veil_RLY\docs\adr\`. This catalog keeps the 24 records this hub still owns: `0001–0007`, `0032`, `0034`, `0035`, `0038`, `0039`, and `0041–0052`.
 
 `docs/adr/` records decisions this runtime hub owns: which host renders a lane, what a
 generation run pins, and where this repository's job stops and a sibling's starts.
@@ -43,6 +43,7 @@ Sibling homes that outrank this repo on their own subjects:
 | `docs/adr/0049-rly-lab-readiness-evaluator-and-xy-hardening.md` | RLY lab CPU readiness evaluator, XY matrix hardening, and seam hygiene | Accepted 2026-12-23; User (auto-accept recommended) + Agent; Done (Waves 1A–1B + Stage 6 Muse Ember 10/10 fixes verified on CPU; zero GPU renders, zero commits) |
 | `docs/adr/0050-rly-lab-beta57-multi-lora-and-xy-glue.md` | Core `beta57` scheduler, multi-LoRA lab graphs, `still_path` E2E glue, and XY payload adapter | Accepted 2026-12-23; User (auto-accept recommended) + Agent; Done (Waves 1A–1D + Stage 6 cross-family fixes verified; `.000_CUI` 437 passed, `.102` 66 passed; zero GPU renders, zero commits) |
 | `docs/adr/0051-empirical-bench-results-and-continuous-evidence-loop.md` | Empirical RLY lab bench results and continuous evidence loop | Accepted 2026-12-23; User + Agent; 60 `rly.lab_eval.v1` rows (Phases 0–5 complete; `scripts/rly_lab_bench.py` landed; P1–P7 + Stage 6 fixes verified; `MODEL_HOSTS.md` RLY host roles locked 2026-12-23) |
+| `docs/adr/0052-rly-hub-author-vault-dual-read-and-meter-method-ids.md` | RLY hub author-vault dual-read hardening and cross-repo meter method IDs | Accepted 2026-12-24; User (auto-accept recommended) + Agent; Done (Waves 1–2 + Stage 6 adversarial PASS verified on CPU) |
 
 ## Template
 

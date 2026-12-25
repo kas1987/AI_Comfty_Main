@@ -912,3 +912,59 @@ def test_dashboard_rep_path_rebased_to_html_out(tmp_path: Path) -> None:
     assert macro._rebase_rep_path("Amara/author/01.jpg", html_out, Path("Z:\\corpus")) == "Amara/author/01.jpg"
     # No html_out -> unchanged (covered by existing payload tests).
     assert macro._rebase_rep_path("Amara/author/01.jpg", html_out) != ""
+
+
+def test_rebase_rep_path_resolves_vault_locator_under_media_author_root(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    media = tmp_path / "media_vault"
+    vault_file = media / "author" / "bea" / "01.jpg"
+    vault_file.parent.mkdir(parents=True)
+    vault_file.write_bytes(b"vault")
+    monkeypatch.setenv("VEIL_RLY_MEDIA_ROOT", str(media))
+    html_out = tmp_path / "out" / "dashboard.html"
+    html_out.parent.mkdir(parents=True)
+
+    vault_rebased = macro._rebase_rep_path("vault:bea/01.jpg", html_out)
+    expected_vault = Path(
+        os.path.relpath(str(vault_file.resolve()), str(html_out.parent))
+    ).as_posix()
+    assert vault_rebased == expected_vault
+    assert "RLY_Thot" not in vault_rebased
+    assert (html_out.parent / vault_rebased).resolve() == vault_file.resolve()
+
+    shelf_rebased = macro._rebase_rep_path("Bea/author/01.jpg", html_out)
+    try:
+        expected_shelf = Path(
+            os.path.relpath(
+                str(macro.DEFAULT_CORPUS_ROOT / "Bea/author/01.jpg"),
+                str(html_out.parent),
+            )
+        ).as_posix()
+    except ValueError:
+        expected_shelf = "Bea/author/01.jpg"
+    assert shelf_rebased == expected_shelf
+    assert "vault:" not in shelf_rebased
+    if expected_shelf != "Bea/author/01.jpg":
+        assert (html_out.parent / shelf_rebased).resolve() == (
+            macro.DEFAULT_CORPUS_ROOT / "Bea/author/01.jpg"
+        ).resolve()
+
+
+def test_rebase_rep_path_rejects_malformed_and_drive_relative_vault_locators(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    media = tmp_path / "media_vault"
+    (media / "author" / "bea").mkdir(parents=True)
+    vault_file = media / "author" / "bea" / "01.jpg"
+    vault_file.write_bytes(b"vault")
+    monkeypatch.setenv("VEIL_RLY_MEDIA_ROOT", str(media))
+    html_out = tmp_path / "out" / "dashboard.html"
+    html_out.parent.mkdir(parents=True)
+
+    for bad in ("vault:../secret.png", "vault:/abs", "vault:bea/../../evil.png", "vault:bea/", "vault:bea/D:01.jpg"):
+        assert macro._rebase_rep_path(bad, html_out) == ""
+
+    # Cross-drive relpath failure emits a file:// URI rather than echoing vault:
+    monkeypatch.setattr(macro.os.path, "relpath", lambda *_a, **_kw: (_ for _ in ()).throw(ValueError("different drives")))
+    assert macro._rebase_rep_path("vault:bea/01.jpg", html_out) == vault_file.resolve().as_uri()

@@ -36,6 +36,7 @@ SCRIPTS_DIR = Path(__file__).resolve().parent
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
+import rly_cast_paths as cast_paths  # noqa: E402
 from rly_cast_paths import prompt_alignments_path as resolve_alignments_path, ro_sqlite_uri  # noqa: E402
 from rly_xy_matrix import LINK_MODES, atomic_write_text, write_matrix_html  # noqa: E402
 
@@ -1415,6 +1416,28 @@ def compute_prompt_anatomy_and_alignment(
     return report_section, card_alignment_status
 
 
+def _vault_locator_parts(rep_path: str) -> tuple[str, str] | None:
+    """Parse ``vault:{slug}/{name}``; return ``None`` when the locator is unusable."""
+    if not isinstance(rep_path, str) or not rep_path.startswith("vault:"):
+        return None
+    rest = rep_path[len("vault:") :]
+    if "/" not in rest or "\\" in rest:
+        return None
+    slug, name = rest.split("/", 1)
+    if (
+        not slug
+        or not name
+        or "/" in name
+        or "\\" in name
+        or ":" in name
+        or name in {".", ".."}
+        or ".." in Path(name).parts
+        or not cast_paths.is_safe_slug(slug)
+    ):
+        return None
+    return slug, name
+
+
 def _rebase_rep_path(
     rep_path: str,
     html_out: Path,
@@ -1422,11 +1445,41 @@ def _rebase_rep_path(
 ) -> str:
     """Rebase a corpus-relative ``rep_path`` against ``html_out.parent``.
 
-    Absolute targets are made relative directly; relative targets are first
-    anchored at ``corpus_root`` (default: the RLY corpus root). On a drive
-    or path mismatch ``os.path.relpath`` cannot express, the original path
-    is returned unchanged.
+    Absolute targets are made relative directly; relative shelf targets are
+    first anchored at ``corpus_root`` (default: the RLY corpus root). Vault
+    locators ``vault:{slug}/{name}`` resolve against ``media_author_root()``
+    and never against ``RLY_Thot``. On a cross-drive mismatch for a validated
+    vault target, a ``file://`` URI is emitted; malformed vault locators
+    return ``""`` so unusable raw strings are not echoed into HTML ``src``.
     """
+    vault_parts = _vault_locator_parts(rep_path)
+    if vault_parts is not None or (
+        isinstance(rep_path, str) and rep_path.startswith("vault:")
+    ):
+        if vault_parts is None:
+            return ""
+        slug, name = vault_parts
+        try:
+            media_root = cast_paths.media_author_root()
+        except cast_paths.CastPathError:
+            return ""
+        if media_root is None:
+            return ""
+        try:
+            resolved_root = media_root.resolve()
+            target = (media_root / slug / name).resolve()
+            if target == resolved_root or not target.is_relative_to(resolved_root):
+                return ""
+            slug_dir = (media_root / slug).resolve()
+            if target != slug_dir and not target.is_relative_to(slug_dir):
+                return ""
+            try:
+                return Path(os.path.relpath(str(target), str(Path(html_out).parent))).as_posix()
+            except ValueError:
+                return target.as_uri()
+        except (ValueError, OSError, RuntimeError):
+            return ""
+
     raw = Path(rep_path)
     try:
         base = Path(html_out).parent

@@ -5,7 +5,9 @@ from __future__ import annotations
 import json
 import math
 import os
+import re
 import subprocess
+import sys
 import tempfile
 import time
 import urllib.error
@@ -21,6 +23,12 @@ from pathlib import Path
 from typing import Any
 
 from PIL import Image
+
+_SCRIPTS_DIR = Path(__file__).resolve().parent
+if str(_SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(_SCRIPTS_DIR))
+
+import rly_cast_paths as _cast_paths  # noqa: E402
 
 __all__ = [
     "StillResult",
@@ -552,6 +560,61 @@ def _first_readable_name(paths: Sequence[Path], *, root: Path) -> str | None:
     return None
 
 
+def _reject_duplicate_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    """Fail closed on duplicate JSON keys. Matches lab-readiness parsing."""
+    out: dict[str, Any] = {}
+    for key, value in pairs:
+        if key in out:
+            raise ValueError(f"duplicate JSON key: {key!r}")
+        out[key] = value
+    return out
+
+
+def _character_slug(safe_name: str, char_dir: Path) -> str:
+    """Prefer a safe card slug; otherwise normalize the shelf folder name."""
+    card = char_dir / "character.json"
+    if card.is_file() and _resolved_under(card, char_dir) is not None:
+        try:
+            payload = json.loads(
+                card.read_text(encoding="utf-8-sig"),
+                object_pairs_hook=_reject_duplicate_keys,
+            )
+        except json.JSONDecodeError:
+            payload = None
+        except ValueError as exc:
+            if "duplicate JSON key" in str(exc):
+                raise ValueError(
+                    f"character.json has a duplicate JSON key: {card}"
+                ) from exc
+            payload = None
+        except (OSError, UnicodeError, RecursionError):
+            payload = None
+        if isinstance(payload, dict):
+            raw = payload.get("slug")
+            if isinstance(raw, str):
+                candidate = raw.strip().lower()
+                if _cast_paths.is_safe_slug(candidate):
+                    return candidate
+    return re.sub(r"[\s_-]+", "_", safe_name.strip().lower())
+
+
+def _author_plate_from_dir(author_dir: Path, containment_root: Path) -> str | None:
+    if author_dir.is_dir() and _resolved_under(author_dir, containment_root) is not None:
+        return _first_readable_name(
+            sorted(author_dir.iterdir()), root=containment_root
+        )
+    return None
+
+
+def _warn_missing_plate(safe_name: str, author_dir: Path) -> str:
+    warnings.warn(
+        f"No valid author plate found for {safe_name!r} in {author_dir}; falling back to '01.jpg'",
+        RuntimeWarning,
+        stacklevel=3,
+    )
+    return "01.jpg"
+
+
 def _first_valid_plate(name: str) -> str:
     safe_name = _safe_character_name(name)
     char_dir = _AUTHOR_SHELF / safe_name
@@ -559,11 +622,35 @@ def _first_valid_plate(name: str) -> str:
         raise RuntimeError(
             f"character directory for {safe_name!r} resolves outside the author shelf"
         )
+    # Chromatic and StudioShoot pickers dual-read author plates from the vault
+    # too. This helper therefore returns a basename only; vault-selected names
+    # match end-to-end when the picker opens the same resolved folder.
+    slug = _character_slug(safe_name, char_dir)
+    result = _cast_paths.resolve_author_dir_result(slug, char_dir)
+    if result.status == "rejected":
+        raise _cast_paths.CastPathError(
+            result.reason
+            or f"vault author directory for {slug!r} failed containment"
+        )
     author_dir = char_dir / "author"
-    if author_dir.is_dir() and _resolved_under(author_dir, char_dir) is not None:
-        author_hit = _first_readable_name(sorted(author_dir.iterdir()), root=char_dir)
+    if result.status == "vault_hit":
+        if result.author_dir is None or result.containment_root is None:
+            raise _cast_paths.CastPathError(
+                f"author directory resolution for {slug!r} is incomplete"
+            )
+        # Whole-folder vault precedence: an empty vault slug dir stays a vault
+        # hit and must not merge shelf author/ or character-folder files.
+        author_dir = result.author_dir
+        author_hit = _author_plate_from_dir(author_dir, result.containment_root)
         if author_hit is not None:
             return author_hit
+        return _warn_missing_plate(safe_name, author_dir)
+    if result.status == "shelf_fallback":
+        if result.author_dir is not None and result.containment_root is not None:
+            author_dir = result.author_dir
+            author_hit = _author_plate_from_dir(author_dir, result.containment_root)
+            if author_hit is not None:
+                return author_hit
     if char_dir.is_dir() and _resolved_under(char_dir, _AUTHOR_SHELF) is not None:
         preview_hit = _first_readable_name(
             sorted(
@@ -587,12 +674,7 @@ def _first_valid_plate(name: str) -> str:
         )
         if root_hit is not None:
             return root_hit
-    warnings.warn(
-        f"No valid author plate found for {safe_name!r} in {author_dir}; falling back to '01.jpg'",
-        RuntimeWarning,
-        stacklevel=2,
-    )
-    return "01.jpg"
+    return _warn_missing_plate(safe_name, author_dir)
 
 
 def verify_png(path: Path) -> None:

@@ -184,7 +184,7 @@ def _adult_slugs(root: Path) -> set[str]:
 
 
 def _check_slug(slug: str, blocked: set[str], adults: set[str], label: str) -> str:
-    if not readiness._is_safe_slug(slug):
+    if not cast_paths.is_safe_slug(slug):
         raise LabBenchError(f"{label}.slug is not a safe slug: {slug!r}")
     if readiness._norm_eval_slug(slug) in blocked:
         raise LabBenchError(f"{label}.slug is excluded or archived under-21: {slug}")
@@ -333,13 +333,31 @@ def _lint_resolved_prompt(
     raise LabBenchError(f"{label}.prompt failed lint: {issues}{hint}")
 
 
-def _author_dir(root: Path, slug: str) -> Path:
+def _shelf_folder_for_slug(root: Path, slug: str) -> Path:
     shelf = root / SHELF_REL
     if shelf.is_dir():
         for folder in sorted(shelf.iterdir()):
-            if readiness._norm_eval_slug(folder.name) == slug and (folder / "author").is_dir():
-                return folder / "author"
-    raise LabBenchError(f"no author plates for {slug} under {shelf}; ArcFace could not score it")
+            if folder.is_dir() and readiness._norm_eval_slug(folder.name) == slug:
+                return folder
+    return shelf / slug
+
+
+def _author_dir(root: Path, slug: str) -> Path:
+    shelf = root / SHELF_REL
+    folder = _shelf_folder_for_slug(root, slug)
+    result = cast_paths.resolve_author_dir_result(slug, folder)
+    if result.status == "rejected":
+        raise cast_paths.CastPathError(
+            result.reason
+            or f"vault author directory for {slug!r} failed containment"
+        )
+    if result.status == "missing" or result.author_dir is None:
+        raise LabBenchError(f"no author plates for {slug} under {shelf}; ArcFace could not score it")
+    if result.status not in ("vault_hit", "shelf_fallback"):
+        raise LabBenchError(
+            f"author directory resolution for {slug!r} returned unexpected status {result.status!r}"
+        )
+    return result.author_dir
 
 
 def load_bench_plan(
@@ -1251,6 +1269,9 @@ def main(argv: Sequence[str] | None = None) -> int:
             cache_dir=args.cache_dir,
             skip_review_lane=args.skip_review_lane,
         )
+    except cast_paths.CastPathError as exc:
+        print(json.dumps({"ok": False, "errors": [str(exc)]}))
+        return 2
     except (ValueError, TypeError, RuntimeError, OSError) as exc:
         print(json.dumps({"ok": False, "errors": [str(exc)]}))
         return 2

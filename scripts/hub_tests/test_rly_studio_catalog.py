@@ -17,6 +17,14 @@ if str(SCRIPTS_DIR) not in sys.path:
 import rly_studio_catalog as catalog  # noqa: E402
 
 
+@pytest.fixture(autouse=True)
+def _isolate_author_media(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    media = tmp_path / "_empty_media"
+    (media / "author").mkdir(parents=True)
+    monkeypatch.setenv("VEIL_RLY_MEDIA_ROOT", str(media))
+    monkeypatch.delenv("VEIL_RLY_ROOT", raising=False)
+
+
 def _write_alignments(root: Path) -> None:
     path = root / "docs" / "rly" / "prompt_alignments.json"
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -353,3 +361,120 @@ def test_emit_plan_refuses_fenced_challenge(studio: tuple[Path, Path]) -> None:
 def test_missing_media_census_is_unavailable(tmp_path: Path) -> None:
     report = catalog.media_census(tmp_path / "missing")
     assert report["available"] is False
+
+
+def test_author_txt_counts_media_vault_without_merging_shelf(
+    studio: tuple[Path, Path], tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    root, _media = studio
+    media = tmp_path / "cast_media"
+    vault = media / "author" / "aspen"
+    vault.mkdir(parents=True)
+    (vault / "vault.txt").write_text("vault", encoding="utf-8")
+    (vault / "extra.txt").write_text("extra", encoding="utf-8")
+    monkeypatch.setenv("VEIL_RLY_MEDIA_ROOT", str(media))
+    rows = catalog.adult_characters(root)
+    assert rows[0]["author_txt"] == 2
+
+
+def test_author_txt_falls_back_to_shelf_when_media_dir_missing(
+    studio: tuple[Path, Path], tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    root, _media = studio
+    media = tmp_path / "cast_media"
+    (media / "author").mkdir(parents=True)
+    monkeypatch.setenv("VEIL_RLY_MEDIA_ROOT", str(media))
+    rows = catalog.adult_characters(root)
+    assert rows[0]["author_txt"] == 1
+
+
+def test_escaping_vault_dir_raises_cast_path_error(
+    studio: tuple[Path, Path], tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    root, _media = studio
+    media = tmp_path / "cast_media"
+    author_root = media / "author"
+    author_root.mkdir(parents=True)
+    outside = tmp_path / "outside_txt"
+    outside.mkdir()
+    (outside / "leak.txt").write_text("leak", encoding="utf-8")
+    try:
+        (author_root / "aspen").symlink_to(outside, target_is_directory=True)
+    except OSError:
+        pytest.skip("directory symlinks are not available")
+    monkeypatch.setenv("VEIL_RLY_MEDIA_ROOT", str(media))
+    with pytest.raises(catalog.cast_paths.CastPathError, match="escapes|containment"):
+        catalog.adult_characters(root)
+
+
+def test_empty_vault_slug_dir_does_not_fall_back_to_shelf(
+    studio: tuple[Path, Path], tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    root, _media = studio
+    media = tmp_path / "cast_media"
+    vault = media / "author" / "aspen"
+    vault.mkdir(parents=True)
+    monkeypatch.setenv("VEIL_RLY_MEDIA_ROOT", str(media))
+    rows = catalog.adult_characters(root)
+    assert rows[0]["author_txt"] == 0
+
+
+def test_cli_blank_media_root_fails_closed(
+    studio: tuple[Path, Path],
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    root, media = studio
+    monkeypatch.setenv("VEIL_RLY_MEDIA_ROOT", "   ")
+    rc = catalog.main(["--root", str(root), "--media-root", str(media), "census"])
+    captured = capsys.readouterr()
+    assert rc != 0
+    assert "Traceback" not in captured.err
+    assert "Traceback" not in captured.out
+    assert "REJECT:" in captured.err
+    assert "VEIL_RLY_MEDIA_ROOT" in captured.err
+
+
+def test_cli_missing_media_root_fails_closed(
+    studio: tuple[Path, Path],
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    root, media = studio
+    missing = tmp_path / "missing_media_root"
+    monkeypatch.setenv("VEIL_RLY_MEDIA_ROOT", str(missing))
+    rc = catalog.main(["--root", str(root), "--media-root", str(media), "census"])
+    captured = capsys.readouterr()
+    assert rc != 0
+    assert "Traceback" not in captured.err
+    assert "Traceback" not in captured.out
+    assert "REJECT:" in captured.err
+    assert "VEIL_RLY_MEDIA_ROOT" in captured.err
+
+
+def test_cli_escaping_vault_dir_fails_closed(
+    studio: tuple[Path, Path],
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    root, media = studio
+    vault_media = tmp_path / "cast_media"
+    author_root = vault_media / "author"
+    author_root.mkdir(parents=True)
+    outside = tmp_path / "outside_txt"
+    outside.mkdir()
+    (outside / "leak.txt").write_text("leak", encoding="utf-8")
+    try:
+        (author_root / "aspen").symlink_to(outside, target_is_directory=True)
+    except OSError:
+        pytest.skip("directory symlinks are not available")
+    monkeypatch.setenv("VEIL_RLY_MEDIA_ROOT", str(vault_media))
+    rc = catalog.main(["--root", str(root), "--media-root", str(media), "census"])
+    captured = capsys.readouterr()
+    assert rc != 0
+    assert "Traceback" not in captured.err
+    assert "Traceback" not in captured.out
+    assert "REJECT:" in captured.err
+    assert "author_txt" not in captured.out

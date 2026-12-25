@@ -24,6 +24,8 @@ existing ``.txt`` files are kept unless ``--overwrite`` is also given.
 
 Zero network calls, zero GPU imports at top level, zero mutations to live
 media, ``character.json``, ``*.metadata.json``, or ADR 0030 files.
+``--backfill-txt`` stays read-only on the media vault unless
+``--allow-vault-write`` is also passed; hub-shelf backfill is unchanged.
 """
 
 from __future__ import annotations
@@ -45,6 +47,12 @@ from typing import Any
 import zlib
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
+SCRIPTS_DIR = Path(__file__).resolve().parent
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
+
+import rly_cast_paths as cast_paths  # noqa: E402
+
 DEFAULT_ROOT = REPO_ROOT / "Models" / "loras" / "Krea2" / "characters" / "RLY_Thot"
 DEFAULT_SCHEMA = REPO_ROOT / "docs" / "rly" / "schema" / "rly_author_corpus_v1.sql"
 DEFAULT_DB = REPO_ROOT / ".80_DBs" / "rly_author_corpus" / "rly_author_corpus.db"
@@ -253,6 +261,57 @@ def _is_contained(path: Path, root_resolved: Path) -> bool:
     except (OSError, ValueError, RuntimeError):
         return False
     return resolved.is_relative_to(root_resolved)
+
+
+def _author_slug_for_card(char_json: dict[str, Any] | None, char_dir: Path) -> str:
+    """Prefer a safe card slug; otherwise normalize the shelf folder name."""
+    raw = _clean_str((char_json or {}).get("slug"))
+    if raw:
+        candidate = raw.strip().lower()
+        if cast_paths.is_safe_slug(candidate):
+            return candidate
+    return re.sub(r"[\s_-]+", "_", char_dir.name.strip().lower())
+
+
+def _harvest_rel_path(
+    file_path: Path,
+    root_resolved: Path,
+    containment_root: Path,
+    *,
+    author_slug: str,
+    author_in_vault: bool,
+) -> str:
+    """Keep shelf-relative paths; vault files use ``vault:{slug}/{name}``."""
+    resolved = file_path.resolve()
+    if author_in_vault:
+        if not cast_paths.is_safe_slug(author_slug):
+            raise cast_paths.CastPathError(
+                f"vault rel_path requires a safe slug, got {author_slug!r}"
+            )
+        return f"vault:{author_slug}/{resolved.name}"
+    try:
+        return resolved.relative_to(root_resolved).as_posix()
+    except ValueError:
+        return resolved.relative_to(containment_root).as_posix()
+
+
+def _author_dir_is_media_vault(author_dir: Path) -> bool:
+    """True when ``author_dir`` resolves strictly inside ``media_author_root()``.
+
+    Propagates ``CastPathError`` when media-root membership cannot be proved,
+    so ``--backfill-txt`` cannot treat an unknown vault as a writable shelf.
+    """
+    media_root = cast_paths.media_author_root()
+    if media_root is None:
+        return False
+    try:
+        resolved_author = Path(author_dir).resolve()
+        resolved_media = media_root.resolve()
+    except OSError as exc:
+        raise cast_paths.CastPathError(
+            f"cannot prove vault membership for {author_dir}: {exc}"
+        ) from exc
+    return resolved_author != resolved_media and resolved_author.is_relative_to(resolved_media)
 
 
 def sniff_magic_format(path: Path) -> tuple[str, bool]:
@@ -1362,11 +1421,16 @@ def harvest_corpus(
     backfill_txt: bool = False,
     overwrite: bool = False,
     dry_run: bool = False,
+    allow_vault_write: bool = False,
 ) -> dict[str, Any]:
     """Scan ``root`` offline and return normalized corpus tables + summary stats."""
     root_resolved = root.resolve()
     if not root_resolved.is_dir():
         raise FileNotFoundError(f"RLY_Thot root directory not found: {root}")
+
+    # Fail closed before any card scan or sidecar write when the vault root
+    # cannot be proved (blank/invalid VEIL_RLY_MEDIA_ROOT, malformed TOML).
+    cast_paths.media_author_root()
 
     cards: list[dict[str, Any]] = []
     images: list[dict[str, Any]] = []
@@ -1380,6 +1444,8 @@ def harvest_corpus(
     backfill_candidates = 0
     backfill_written = 0
     backfill_skipped_existing = 0
+    backfill_skipped_vault = 0
+    vault_write_warned = False
 
     for char_dir in sorted(root_resolved.iterdir(), key=lambda p: p.name):
         if not char_dir.is_dir():
@@ -1433,16 +1499,39 @@ def harvest_corpus(
         stats_obj = civ.get("stats") if isinstance(civ.get("stats"), dict) else None
         civ_images = civ.get("images") if isinstance(civ.get("images"), list) else []
 
-        author_dir = char_dir / "author"
+        author_slug = _author_slug_for_card(char_json, char_dir)
+        resolution = cast_paths.resolve_author_dir_result(author_slug, char_dir)
+        author_containment = root_resolved
+        author_in_vault = False
+        author_dir: Path | None = None
         local_files: list[Path] = []
-        if author_dir.is_dir():
-            if not _is_contained(author_dir, root_resolved):
+        if resolution.status == "rejected":
+            raise cast_paths.CastPathError(
+                resolution.reason
+                or f"vault author directory for {author_slug!r} failed containment"
+            )
+        if resolution.status in {"vault_hit", "shelf_fallback"}:
+            author_dir = resolution.author_dir
+            if author_dir is None or resolution.containment_root is None:
+                raise cast_paths.CastPathError(
+                    f"author directory resolution for {author_slug!r} is incomplete"
+                )
+            try:
+                author_containment = Path(resolution.containment_root).resolve()
+            except OSError as exc:
+                raise cast_paths.CastPathError(
+                    f"author containment for {author_slug!r} cannot be resolved: {exc}"
+                ) from exc
+            if not _is_contained(author_dir, author_containment):
                 skipped_outside_root += 1
+                author_dir = None
             else:
+                # vault_hit (even empty) never merges shelf files.
+                author_in_vault = resolution.source == "vault"
                 for entry in sorted(author_dir.iterdir(), key=lambda p: p.name):
                     if not entry.is_file():
                         continue
-                    if not _is_contained(entry, root_resolved):
+                    if not _is_contained(entry, author_containment):
                         skipped_outside_root += 1
                         continue
                     if entry.suffix.lower() in IMAGE_SUFFIXES or entry.suffix.lower() in VIDEO_SUFFIXES:
@@ -1464,7 +1553,13 @@ def harvest_corpus(
                 file_size_bytes = file_path.stat().st_size
             except OSError:
                 file_size_bytes = None
-            rel_path = file_path.resolve().relative_to(root_resolved).as_posix()
+            rel_path = _harvest_rel_path(
+                file_path,
+                root_resolved,
+                author_containment,
+                author_slug=author_slug,
+                author_in_vault=author_in_vault,
+            )
 
             if is_video:
                 author_mp4_count += 1
@@ -1735,8 +1830,23 @@ def harvest_corpus(
                     emb_candidates.sort(key=lambda p: prio_map.get(p["prompt_source"], 99))
                     best_prompt_text = emb_candidates[0]["prompt_text"]
                     target_txt = file_path.with_suffix(".txt")
-                    if _is_contained(target_txt, root_resolved):
-                        if target_txt.exists() and not overwrite:
+                    if _is_contained(target_txt, author_containment):
+                        # Re-prove vault membership before any write. A failed
+                        # media-root re-read must not fall through to shelf writes.
+                        reproved_vault = _author_dir_is_media_vault(
+                            author_dir if author_dir is not None else file_path.parent
+                        )
+                        proven_vault = author_in_vault or reproved_vault
+                        if proven_vault and not allow_vault_write:
+                            if not vault_write_warned:
+                                print(
+                                    "warning: --backfill-txt is read-only on the media vault; "
+                                    "pass --allow-vault-write to write .txt sidecars there",
+                                    file=sys.stderr,
+                                )
+                                vault_write_warned = True
+                            backfill_skipped_vault += 1
+                        elif target_txt.exists() and not overwrite:
                             backfill_skipped_existing += 1
                         else:
                             backfill_candidates += 1
@@ -1873,9 +1983,11 @@ def harvest_corpus(
         "backfill": {
             "enabled": backfill_txt,
             "overwrite": overwrite,
+            "allow_vault_write": allow_vault_write,
             "candidates": backfill_candidates,
             "written": backfill_written,
             "skipped_existing": backfill_skipped_existing,
+            "skipped_vault": backfill_skipped_vault,
         },
     }
 
@@ -2064,8 +2176,14 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         help=(
             "Write verbatim .txt sidecars ONLY from each unmatched "
             "(dim_mismatch/extra_beyond_civitai) image's own embedded prompt; "
-            "suppressed under --dry-run (candidates are still counted)"
+            "suppressed under --dry-run (candidates are still counted). "
+            "Media-vault author dirs stay read-only unless --allow-vault-write"
         ),
+    )
+    parser.add_argument(
+        "--allow-vault-write",
+        action="store_true",
+        help="Allow --backfill-txt to write .txt sidecars into the media vault",
     )
     parser.add_argument(
         "--overwrite",
@@ -2082,51 +2200,56 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
 
 def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
-    corpus = harvest_corpus(
-        args.root,
-        with_sharpness=args.with_sharpness,
-        backfill_txt=args.backfill_txt,
-        overwrite=args.overwrite,
-        dry_run=args.dry_run,
-    )
-    summary = corpus["summary"]
+    try:
+        corpus = harvest_corpus(
+            args.root,
+            with_sharpness=args.with_sharpness,
+            backfill_txt=args.backfill_txt,
+            overwrite=args.overwrite,
+            dry_run=args.dry_run,
+            allow_vault_write=args.allow_vault_write,
+        )
+        summary = corpus["summary"]
 
-    if not args.dry_run:
-        ddl_sha256 = write_sqlite_atomic(corpus, args.schema, args.db)
-        summary["db_path"] = str(args.db.resolve())
-        summary["ddl_sha256"] = ddl_sha256
-    else:
-        ddl_bytes = args.schema.read_bytes().replace(b"\r\n", b"\n")
-        summary["ddl_sha256"] = hashlib.sha256(ddl_bytes).hexdigest()
+        if not args.dry_run:
+            ddl_sha256 = write_sqlite_atomic(corpus, args.schema, args.db)
+            summary["db_path"] = str(args.db.resolve())
+            summary["ddl_sha256"] = ddl_sha256
+        else:
+            ddl_bytes = args.schema.read_bytes().replace(b"\r\n", b"\n")
+            summary["ddl_sha256"] = hashlib.sha256(ddl_bytes).hexdigest()
 
-    payload = json.dumps(
-        _sanitize_json_value(summary), indent=2, ensure_ascii=False, allow_nan=False
-    )
-    if args.json_out is not None:
-        args.json_out.parent.mkdir(parents=True, exist_ok=True)
-        tmp_json: Path | None = None
-        try:
-            with tempfile.NamedTemporaryFile(
-                mode="w",
-                encoding="utf-8",
-                newline="\n",
-                dir=str(args.json_out.parent),
-                prefix=f".{args.json_out.stem}.",
-                suffix=".tmp.json",
-                delete=False,
-            ) as fh:
-                tmp_json = Path(fh.name)
-                fh.write(payload + "\n")
-            os.replace(str(tmp_json), str(args.json_out))
-        except Exception:
-            if tmp_json is not None and tmp_json.exists():
-                try:
-                    tmp_json.unlink()
-                except OSError:
-                    pass
-            raise
-    print(payload)
-    return 0
+        payload = json.dumps(
+            _sanitize_json_value(summary), indent=2, ensure_ascii=False, allow_nan=False
+        )
+        if args.json_out is not None:
+            args.json_out.parent.mkdir(parents=True, exist_ok=True)
+            tmp_json: Path | None = None
+            try:
+                with tempfile.NamedTemporaryFile(
+                    mode="w",
+                    encoding="utf-8",
+                    newline="\n",
+                    dir=str(args.json_out.parent),
+                    prefix=f".{args.json_out.stem}.",
+                    suffix=".tmp.json",
+                    delete=False,
+                ) as fh:
+                    tmp_json = Path(fh.name)
+                    fh.write(payload + "\n")
+                os.replace(str(tmp_json), str(args.json_out))
+            except Exception:
+                if tmp_json is not None and tmp_json.exists():
+                    try:
+                        tmp_json.unlink()
+                    except OSError:
+                        pass
+                raise
+        print(payload)
+        return 0
+    except cast_paths.CastPathError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
 
 
 if __name__ == "__main__":
